@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pico English</title>
+<meta name="claude:search" content="Pico English, app con un loro como mascota para aprender inglés desde español, organizada por niveles del Marco Común Europeo A1, A2, B1 y B2. Cada nivel tiene unidades con vocabulario, gramática explicada, ejercicios de opción múltiple, dictados, diálogos para escuchar, ordenar frases y pronunciación con micrófono, más prácticas de escucha y de habla por nivel. Guarda racha, puntos y estrellas, e incluye test de nivel y repaso de errores, Incluye nivel avanzado C1, temas para reuniones de trabajo, viajes y ciencias con guía de frases, juegos de contrarreloj, parejas y deletreo, reto diario y logros. Al estilo de Duolingo.">
+<meta name="theme-color" content="#1f3bd1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: cheerful but clear, Spanish copy, short instructions
+   IDEA a metro line: four stations A1 → B2, each unit a stop you collect
+   PICTURE the route band at the top, progress filled along the line, token at your level
+   COLOUR cobalt band + white ground; one colour per level (orange, yellow, green, cobalt)
+   TYPE Lexend 800 for titles, Lexend 400 body (designed for easy reading)
+   LAYOUT phone column up to 640px; band full width; on laptop the same column centred */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1120);--ink:light-dark(#14182b,#eef0f8);--soft:light-dark(#5b6178,#a6acc4);--line:light-dark(#e3e6f0,#262c45);--card:light-dark(#f5f6fb,#161b2f);--band:light-dark(#1f3bd1,#152a96);--ok:#17a34a;--bad:#e5383b;--a1:#ff6b35;--a2:#f2a900;--b1:#21a366;--b2:#3d5afe;--c1:#c2185b;--tw:#0b7d8c;--tt:#e8505b;--ts:#6d4aff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{background:var(--band);color:#fff;padding:14px 0 8px}
+.top{display:flex;align-items:center;gap:10px}
+.top h1{font-size:26px;line-height:1.05;margin:0;flex:1;font-weight:800;letter-spacing:-.02em}
+.top h1 small{display:block;font-size:13px;font-weight:400;letter-spacing:0;opacity:.85;margin-top:3px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border-radius:99px;padding:5px 11px;font-weight:600;font-size:15px;white-space:nowrap}
+.chip svg{width:18px;height:18px}
+#route{display:block;width:100%;height:168px;margin-top:2px}
+#route .st{cursor:pointer}
+#route text{font-family:Lexend,sans-serif}
+.lvhead{padding:22px 0 8px}
+.lvhead h2{font-size:32px;line-height:1.05;margin:0 0 4px;letter-spacing:-.02em;font-weight:800}
+.lvhead p{margin:0;color:var(--soft)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 4px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--lc);transition:width .4s}
+.small{font-size:14px;color:var(--soft)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.msg:empty{display:none}
+.view{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none}
+.tabs a svg{width:24px;height:24px}
+.tabs a.on{color:var(--lc)}
+.vt{font-size:32px;line-height:1.05;letter-spacing:-.02em;margin:24px 0 6px;font-weight:800}
+.view h3{font-size:20px;margin:26px 0 10px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.tcard{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 6px;border-radius:18px;border:2px solid var(--line);background:var(--card)}
+.tcard b{font-size:14px;line-height:1.2}
+.tcard i{font-style:normal;font-size:13px;color:var(--soft)}
+.tcard.on{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 10%,var(--bg))}
+.srch{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:6px}
+.srch:focus{outline:3px solid color-mix(in srgb,var(--lc) 50%,transparent);border-color:var(--lc)}
+.pcat{font-size:15px;font-weight:600;color:var(--lc);margin:16px 0 6px}
+.ph{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ph b{display:block;font-weight:600}.ph i{display:block;font-style:normal;color:var(--soft);font-size:14px}
+.ib2{width:44px;height:44px;border-radius:12px;border:0;display:grid;place-items:center;background:color-mix(in srgb,var(--lc) 14%,transparent);color:var(--lc)}
+.ib2 svg{width:20px;height:20px}
+.cp{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-height:40px;padding:0 10px;font-size:14px}
+.daily{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:18px;border-radius:22px;background:color-mix(in srgb,var(--lc) 14%,var(--bg));margin:14px 0}
+.daily b{font-size:20px}.daily p{margin:4px 0 12px}
+.pic.big{width:84px;height:84px;border-radius:22px;background:var(--bg)}.pic.big svg{width:62px;height:62px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.game{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;border-radius:18px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card)}
+.game b{font-size:18px}.game span{font-size:14px;color:var(--soft)}.game i{font-style:normal;font-size:14px;font-weight:600;color:var(--lc)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.mem{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{min-height:88px;border-radius:16px;border:2px solid transparent;background:var(--lc);color:#fff;font-size:16px;font-weight:600;padding:6px;display:grid;place-items:center}
+.mc span{display:none}
+.mc::after{content:'?';font-size:30px;font-weight:800;opacity:.8}
+.mc.up,.mc.done{background:var(--bg);color:var(--ink);border-color:var(--lc)}
+.mc.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.mc.up span,.mc.done span{display:block}
+.mc.up::after,.mc.done::after{content:none}
+.sform{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.sform input{flex:1 1 200px;font:inherit;font-size:20px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px;margin:14px 0}
+.stats div{background:var(--card);border-radius:16px;padding:12px 14px}
+.stats b{display:block;font-size:26px;line-height:1.1}.stats span{font-size:14px;color:var(--soft)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:30px}
+.bd{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:18px;background:var(--card);border:2px solid var(--line)}
+.bd b{font-size:15px;line-height:1.2}.bd span:last-child{font-size:13px;color:var(--soft)}
+.bd:not(.on) .pic{filter:grayscale(1);opacity:.45}
+.bd.on{border-color:var(--lc)}
+.newb{display:grid;gap:6px;justify-items:center;margin:10px 0}
+.newb span{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--a2) 22%,var(--bg));border-radius:99px;padding:6px 14px 6px 8px}
+.newb svg{width:28px;height:28px;color:var(--a2)}
+.end .acts{max-width:420px;margin:18px auto 0}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:8px}.ib svg{width:22px;height:22px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:600;background:var(--card);border:2px solid var(--line)}
+.btn.main{background:var(--lc,var(--band));border-color:transparent;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.units{list-style:none;margin:10px 0 40px;padding:0;display:grid;gap:12px}
+.unit{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+.pic{position:relative;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--lc) 16%,var(--bg));color:var(--lc)}
+.pic svg{width:48px;height:48px}
+.unit .n{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:var(--lc);border:2px solid var(--card)}
+.banner{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:8px;background:color-mix(in srgb,var(--lc) 16%,var(--bg));color:var(--lc);border-radius:22px;padding:18px 18px 0;margin-bottom:16px;overflow:hidden}
+.banner .bi svg{width:clamp(90px,26vw,130px);height:auto;display:block;margin-bottom:18px}
+.mas{display:flex;align-items:flex-end;justify-content:flex-end;gap:6px}
+.mas svg{width:clamp(80px,22vw,110px);height:auto;display:block}
+.say2{background:var(--bg);color:var(--ink);border-radius:14px 14px 4px 14px;padding:8px 12px;font-weight:600;font-size:15px;margin-bottom:56px;white-space:nowrap}
+.end .mas{justify-content:center}.end .mas svg{width:150px}.end .say2{background:var(--card);margin-bottom:90px}
+.unit.done .pic{box-shadow:inset 0 0 0 3px var(--lc)}
+.unit b{display:block;font-size:17px;line-height:1.25}
+.unit span{font-size:14px;color:var(--soft)}
+.stars{display:flex;gap:2px}
+.stars svg{width:20px;height:20px}
+/* lesson */
+#lesson{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:5}
+#lesson.on{display:flex}
+.lbar{display:flex;align-items:center;gap:12px;padding:14px 16px;max-width:640px;width:100%;margin:0 auto}
+.lbar .bar{flex:1;margin:0}
+.x{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.x svg{width:24px;height:24px}
+#stage{flex:1;overflow-y:auto;max-width:640px;width:100%;margin:0 auto;padding:8px 16px 24px}
+.kind{font-size:14px;font-weight:600;color:var(--lc);margin:6px 0 2px}
+.q{font-size:24px;line-height:1.25;font-weight:800;margin:0 0 18px;letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 16px;min-height:54px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);font-size:17px}
+.opt.sel{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 12%,var(--bg))}
+.say{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:16px;background:var(--lc);color:#fff;padding:12px 18px;min-height:48px;font-weight:600;margin-bottom:16px}
+.say.big{width:96px;height:96px;border-radius:50%;justify-content:center;padding:0}
+.say svg{width:22px;height:22px}.say.big svg{width:40px;height:40px}
+.slot{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:18px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tile{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:8px 14px;min-height:46px;background:var(--bg);font-size:17px}
+.tile.used{visibility:hidden}
+.theory{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.theory h3{margin:0 0 6px;font-size:19px}
+.theory p{margin:6px 0}
+.ex{border-left:4px solid var(--lc);padding-left:12px;margin:8px 0}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.w{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:6px 10px 6px 6px;width:100%;text-align:left;background:var(--bg)}
+.w svg{width:20px;height:20px;flex:none;color:var(--lc)}
+.w i{font-style:normal;color:var(--soft);font-size:14px;display:block}
+.w .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--lc) 14%,transparent);flex:none}
+.foot{border-top:2px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.foot.good{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:transparent}
+.foot.wrong{background:color-mix(in srgb,var(--bad) 14%,var(--bg));border-color:transparent}
+.fin{max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.msg{flex:1 1 260px}
+.msg b{font-size:19px;display:block}
+.good .msg b{color:var(--ok)}.wrong .msg b{color:var(--bad)}
+.foot .btn.main{flex:1 1 180px}
+.good .btn.main{background:var(--ok)}.wrong .btn.main{background:var(--bad)}
+.end{text-align:center;padding-top:16px}
+.end .stars{justify-content:center;margin:16px 0}
+.end .stars svg{width:56px;height:56px}
+.end h2{font-size:36px;line-height:1.05;margin:0}
+.heard{margin-top:14px;color:var(--soft)}
+.dlg{display:grid;gap:8px;margin:4px 0 18px}
+.bub{margin:0;max-width:85%;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--card);border:2px solid var(--line)}
+.bub.r{justify-self:end;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--lc) 12%,var(--bg))}
+.bub.on{border-color:var(--lc)}
+.dlg.blur .bub{filter:blur(5px);user-select:none}
+.q2{font-size:19px;line-height:1.3;margin:4px 0 12px}
+.big{font-size:22px;line-height:1.35;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.row .say{margin:0}
+.wd{font-weight:600}
+#mic.rec{box-shadow:0 0 0 8px color-mix(in srgb,var(--lc) 30%,transparent)}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.4}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>Pico English<small>Del A1 al C1, parada a parada</small></h1>
+      <span class="chip" title="Días seguidos"><svg viewBox="0 0 24 24" fill="#ffb02e"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg><span id="streak">0</span></span>
+      <span class="chip" title="Puntos"><svg viewBox="0 0 24 24" fill="#ffd23f"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span id="xp">0</span></span>
+    </div>
+    <svg id="route" role="img" aria-label="Ruta de niveles A1 a B2"></svg>
+  </div>
+</header>
+<main class="wrap view" id="v-aprender">
+  <section class="lvhead">
+    <h2 id="lvTitle">A1 · Principiante</h2>
+    <p id="lvDesc"></p>
+    <div class="bar"><i id="lvBar" style="width:0"></i></div>
+    <div class="small" id="lvStat"></div>
+    <div class="acts">
+      <button class="btn main ib" id="lisBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Escucha</button>
+      <button class="btn main ib" id="spkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Habla</button>
+      <button class="btn" id="testBtn">Test de nivel</button>
+      <button class="btn" id="revBtn">Repasar errores</button>
+    </div>
+  </section>
+  <ul class="units" id="units"></ul>
+</main>
+<section class="wrap view" id="v-temas" hidden></section>
+<section class="wrap view" id="v-juegos" hidden></section>
+<section class="wrap view" id="v-logros" hidden></section>
+<nav class="tabs" id="tabs" aria-label="Secciones">
+  <a href="#aprender" data-t="aprender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2z" fill="currentColor"/></svg>Aprender</a>
+  <a href="#temas" data-t="temas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z" fill="currentColor" stroke-linejoin="round"/></svg>Temas</a>
+  <a href="#juegos" data-t="juegos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/><circle cx="18" cy="14" r="1.3" fill="currentColor"/></svg>Juegos</a>
+  <a href="#logros" data-t="logros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M8.5 9 6 2h4l2 5M15.5 9 18 2h-4l-1 3"/></svg>Logros</a>
+</nav>
+<div id="lesson" aria-live="polite">
+  <div class="lbar"><button class="x" id="close" aria-label="Salir de la lección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><i id="lBar" style="width:0"></i></div></div>
+  <div id="stage"></div>
+  <div class="foot" id="foot"><div class="fin"><div class="msg" id="msg"></div><button class="btn" id="skip" hidden>Saltar</button><button class="btn main" id="check" disabled>Comprobar</button></div></div>
+</div>
+<script>
+{
+/* ---------- contenido ---------- */
+const U=(t,s,w,g,q,f,x={})=>({t,s,w:w.split(';').map(x=>{const[en,es]=x.split('|');return{en,es}}),g,q,f,...x});
+const LV=[
+{id:'A1',name:'Principiante',short:'Principiante',col:'--a1',desc:'Presentarte, hablar de tu familia, la hora y tu rutina con frases simples.',units:[
+U('Saludos y presentaciones','Verbo to be','hello|hola;goodbye|adiós;name|nombre;friend|amigo;nice to meet you|mucho gusto;how are you?|¿cómo estás?;thank you|gracias;please|por favor',
+['Verbo <b>to be</b> (ser / estar)','<p>Se conjuga distinto según la persona:</p><p class="ex">I <b>am</b> · you <b>are</b> · he / she / it <b>is</b> · we / they <b>are</b></p><p>Contracciones habituales: I\'m, you\'re, she\'s, they\'re.</p>'],
+[['She ___ my friend.','is','am','are'],['I ___ from Mexico.','am','is','are'],['They ___ students.','are','is','am'],['___ you OK?','Are','Is','Am']],
+[['Mi nombre es Ana','My name is Ana'],['Mucho gusto','Nice to meet you'],['Ella es mi amiga','She is my friend']]),
+U('La familia','Posesivos','mother|madre;father|padre;brother|hermano;sister|hermana;son|hijo;daughter|hija;grandmother|abuela;husband|esposo',
+['Adjetivos posesivos','<p class="ex">my (mi) · your (tu/su) · his (de él) · her (de ella) · our (nuestro) · their (de ellos)</p><p>No cambian en plural: <i>my brothers</i>, nunca "mys".</p>'],
+[['This is Tom. ___ sister is a doctor.','His','Her','Their'],['Ana loves ___ father.','her','his','your'],['We visit ___ grandmother on Sundays.','our','their','my'],['Is this ___ book? (tuyo)','your','you','yours']],
+[['Mi hermana es alta','My sister is tall'],['Su padre es médico','His father is a doctor'],['Tengo dos hermanos','I have two brothers']]),
+U('Números y la hora','What time is it?','twelve|doce;twenty|veinte;hundred|cien;o\'clock|en punto;half past|y media;morning|mañana;today|hoy;tomorrow|mañana (día)',
+['Decir la hora','<p class="ex">It\'s three <b>o\'clock</b> (3:00) · It\'s <b>half past</b> three (3:30) · It\'s a <b>quarter to</b> four (3:45)</p><p>Para preguntar: <b>What time is it?</b> Con horarios usa <b>at</b>: <i>at 8 o\'clock</i>.</p>'],
+[['The class starts ___ nine.','at','in','on'],['3:30 = It\'s ___ three.','half past','half to','thirty to'],['___ time is it?','What','How','Which'],['20 + 12 =','thirty-two','twenty-two','thirty-twelve']],
+[['¿Qué hora es?','What time is it'],['Son las diez en punto','It is ten o\'clock'],['Nos vemos mañana','See you tomorrow']]),
+U('Rutina diaria','Presente simple','wake up|despertarse;breakfast|desayuno;work|trabajar;shower|ducharse;go to bed|ir a dormir;always|siempre;never|nunca;usually|normalmente',
+['Presente simple','<p>Hábitos y rutinas. Con <b>he / she / it</b> se añade <b>-s</b>:</p><p class="ex">I work → she work<b>s</b> · I watch → he watch<b>es</b></p><p>Negativo con <b>don\'t / doesn\'t</b>: <i>He doesn\'t work on Sunday.</i></p>'],
+[['He ___ up at seven.','wakes','wake','waking'],['She ___ like coffee.','doesn\'t','don\'t','isn\'t'],['___ you work on Saturdays?','Do','Does','Are'],['I ___ eat breakfast. (nunca)','never','always','usually']],
+[['Siempre desayuno a las siete','I always eat breakfast at seven'],['Ella trabaja en un banco','She works in a bank'],['No me ducho por la noche','I do not shower at night']])]},
+{id:'A2',name:'Básico',short:'Básico',col:'--a2',desc:'Contar lo que hiciste, comparar, hacer planes y moverte por la ciudad.',units:[
+U('El fin de semana pasado','Pasado simple','yesterday|ayer;last week|la semana pasada;went|fue / fui;ate|comió;saw|vio;bought|compró;travelled|viajó;ago|hace (tiempo)',
+['Pasado simple','<p>Verbos regulares terminan en <b>-ed</b> (worked, played). Los irregulares se aprenden: go → <b>went</b>, eat → <b>ate</b>, see → <b>saw</b>, buy → <b>bought</b>.</p><p class="ex">Did you go? · I didn\'t go (con did, el verbo vuelve a su forma base)</p>'],
+[['I ___ to the beach last summer.','went','go','gone'],['Did you ___ the movie?','see','saw','seen'],['She ___ a new phone yesterday.','bought','buyed','buys'],['We arrived two hours ___.','ago','before','last']],
+[['Ayer comí pizza','Yesterday I ate pizza'],['¿Viste el partido?','Did you see the game'],['No fui al trabajo','I did not go to work']]),
+U('De compras','Comparativos','cheap|barato;expensive|caro;size|talla;price|precio;receipt|recibo;sale|rebajas;bigger|más grande;better|mejor',
+['Comparativos y superlativos','<p class="ex">cheap → cheap<b>er</b> → the cheap<b>est</b><br>expensive → <b>more</b> expensive → the <b>most</b> expensive</p><p>Irregulares: good → <b>better</b> → the best · bad → <b>worse</b> → the worst. Se usa <b>than</b>: <i>bigger than</i>.</p>'],
+[['This shirt is ___ than that one.','cheaper','more cheap','cheapest'],['It is the ___ shop in town.','most expensive','more expensive','expensivest'],['My phone is ___ than yours.','better','gooder','best'],['Can I pay by card? Do you need the ___?','receipt','size','sale']],
+[['¿Cuánto cuesta esto?','How much is this'],['Es demasiado caro','It is too expensive'],['¿Tiene una talla más grande?','Do you have a bigger size']]),
+U('Planes y viajes','Going to','plan|plan;weekend|fin de semana;trip|viaje;invite|invitar;maybe|quizás;probably|probablemente;next|próximo;soon|pronto',
+['Futuro con going to','<p>Para planes ya decididos:</p><p class="ex">I\'m <b>going to</b> visit my aunt next week.</p><p>Para decisiones del momento o predicciones se usa <b>will</b>: <i>It\'s cold, I\'ll close the window.</i></p>'],
+[['We ___ going to travel to Spain.','are','is','will'],['She is going ___ a new car.','to buy','buy','buying'],['The phone is ringing. I ___ answer it!','\'ll','am going','going to'],['See you ___ weekend!','next','last','ago']],
+[['Voy a visitar a mi tía','I am going to visit my aunt'],['¿Qué vas a hacer este fin de semana?','What are you going to do this weekend'],['Quizás vayamos a la playa','Maybe we will go to the beach']]),
+U('En la ciudad','Preposiciones de lugar','turn left|gira a la izquierda;straight ahead|todo recto;corner|esquina;opposite|enfrente de;next to|al lado de;between|entre;near|cerca;street|calle',
+['Preposiciones de lugar','<p class="ex"><b>in</b> the park · <b>on</b> Main Street · <b>at</b> the corner · <b>next to</b> the bank · <b>between</b> A and B · <b>opposite</b> the school</p><p>Para preguntar: <i>Excuse me, where is the station?</i></p>'],
+[['The bank is ___ the pharmacy and the café.','between','next','opposite to'],['The hotel is ___ Oxford Street.','on','at','in to'],['Go ___ ahead and turn left.','straight','right','direct'],['The bus stop is ___ the corner.','at','on','between']],
+[['¿Dónde está la estación?','Where is the station'],['Gira a la derecha en la esquina','Turn right at the corner'],['Está cerca del hotel','It is near the hotel']])]},
+{id:'B1',name:'Intermedio',short:'Intermedio',col:'--b1',desc:'Hablar de experiencias, trabajo, salud y tecnología con más detalle.',units:[
+U('Experiencias de vida','Presente perfecto','ever|alguna vez;never|nunca;already|ya;yet|todavía / ya;just|acabar de;since|desde;for|durante;experience|experiencia',
+['Presente perfecto','<p><b>have / has + participio</b> para experiencias y acciones que llegan al presente.</p><p class="ex">Have you <b>ever</b> been to London? · I\'ve <b>just</b> finished. · I\'ve lived here <b>since</b> 2015 / <b>for</b> ten years.</p><p><b>yet</b> va en preguntas y negativas, al final: <i>I haven\'t eaten yet.</i></p>'],
+[['Have you ___ been to London?','ever','yet','since'],['I\'ve lived here ___ 2015.','since','for','ago'],['She ___ already finished her work.','has','have','is'],['I haven\'t seen that film ___.','yet','already','just']],
+[['Nunca he estado en Japón','I have never been to Japan'],['Acabo de comer','I have just eaten'],['Lo conozco desde hace años','I have known him for years']]),
+U('El trabajo','Obligación y consejo','job interview|entrevista de trabajo;skills|habilidades;salary|salario;deadline|fecha límite;colleague|colega;apply|postularse;hire|contratar;resign|renunciar',
+['must, have to, should','<p class="ex"><b>must</b>: obligación que siente quien habla · <b>have to</b>: obligación externa · <b>should</b>: consejo · <b>don\'t have to</b>: no es necesario · <b>mustn\'t</b>: prohibido</p>'],
+[['You ___ wear a uniform. It\'s the rule.','have to','should to','must to'],['You look tired. You ___ rest.','should','must not','have'],['It\'s Sunday, you ___ go to work.','don\'t have to','mustn\'t','shouldn\'t to'],['I want to ___ for that job.','apply','hire','resign']],
+[['Deberías actualizar tu currículum','You should update your resume'],['Tengo que terminar esto hoy','I have to finish this today'],['La fecha límite es el viernes','The deadline is on Friday']]),
+U('Salud','Primer condicional','headache|dolor de cabeza;appointment|cita;prescription|receta;recover|recuperarse;symptoms|síntomas;healthy|saludable;injury|lesión;advice|consejo',
+['Primer condicional','<p>Situaciones reales o probables: <b>if + presente, will + verbo</b>.</p><p class="ex">If you rest, you <b>will</b> feel better. · You\'ll get sick <b>unless</b> you wear a coat.</p>'],
+[['If you rest, you ___ better.','will feel','feel will','would felt'],['If it ___ tomorrow, we\'ll stay home.','rains','will rain','rained'],['I need to make an ___ with the doctor.','appointment','advice','injury'],['She gave me good ___.','advice','advices','an advice']],
+[['Tengo dolor de cabeza','I have a headache'],['Si comes bien te recuperarás','If you eat well you will recover'],['El médico me dio una receta','The doctor gave me a prescription']]),
+U('Tecnología','Pasado continuo','download|descargar;device|dispositivo;password|contraseña;update|actualizar;screen|pantalla;share|compartir;settings|ajustes;battery|batería',
+['Pasado continuo','<p><b>was / were + -ing</b> para una acción en progreso en el pasado, a menudo interrumpida:</p><p class="ex">I <b>was watching</b> TV <b>when</b> she called. · <b>While</b> they <b>were working</b>, the power went off.</p>'],
+[['I ___ watching a video when the battery died.','was','were','did'],['They ___ playing online all night.','were','was','are'],['___ I was downloading the app, it crashed.','While','When was','During'],['Don\'t ___ your password with anyone.','share','update','download']],
+[['Olvidé mi contraseña','I forgot my password'],['Estaba actualizando el teléfono','I was updating the phone'],['Cambia los ajustes de la pantalla','Change the screen settings']])]},
+{id:'B2',name:'Intermedio alto',short:'Int. alto',col:'--b2',desc:'Hipótesis, voz pasiva, estilo indirecto y phrasal verbs para sonar natural.',units:[
+U('Hipótesis y lamentos','2.º y 3.er condicional','regret|arrepentirse;wish|desear;unless|a menos que;provided|siempre que;consequence|consecuencia;opportunity|oportunidad;choice|elección;otherwise|de lo contrario',
+['Segundo y tercer condicional','<p class="ex"><b>2.º</b> (irreal en presente): If I <b>were</b> rich, I <b>would</b> travel.<br><b>3.º</b> (irreal en pasado): If she <b>had studied</b>, she <b>would have passed</b>.</p><p><b>I wish</b> + pasado: <i>I wish I knew</i> (ojalá supiera).</p>'],
+[['If I ___ you, I would accept the offer.','were','am','would be'],['If she had studied, she ___ passed.','would have','would','had'],['I wish I ___ speak French.','could','can','will'],['We\'ll go, ___ it rains. (a menos que)','unless','provided','otherwise']],
+[['Si tuviera tiempo aprendería piano','If I had time I would learn piano'],['Ojalá hubiera ido','I wish I had gone'],['Me arrepiento de esa decisión','I regret that decision']]),
+U('Noticias','Voz pasiva','survey|encuesta;launch|lanzar;release|publicar;according to|según;widely|ampliamente;founded|fundado;banned|prohibido;estimated|estimado',
+['Voz pasiva','<p><b>be + participio</b> cuando importa la acción más que quién la hace:</p><p class="ex">The bridge <b>was built</b> in 1990. · The results <b>will be released</b> tomorrow. · It <b>is estimated</b> that…</p><p>Quién lo hace va con <b>by</b>: <i>written by Orwell</i>.</p>'],
+[['The bridge ___ in 1990.','was built','built','has build'],['The new phone will ___ next month.','be launched','launch','been launched'],['English ___ widely spoken.','is','are','has'],['___ to the survey, most people agree.','According','Accordingly','By']],
+[['El libro fue escrito por Orwell','The book was written by Orwell'],['La empresa fue fundada en 1998','The company was founded in 1998'],['Se estima que cuesta millones','It is estimated that it costs millions']]),
+U('Lo que dijeron','Estilo indirecto','claim|afirmar;deny|negar;admit|admitir;suggest|sugerir;explain|explicar;warn|advertir;promise|prometer;insist|insistir',
+['Estilo indirecto','<p>Al reportar lo que alguien dijo, el tiempo verbal retrocede:</p><p class="ex">"I am tired" → She said she <b>was</b> tired.<br>"I will call" → He said he <b>would</b> call.</p><p>Verbos útiles: <i>suggest + -ing</i>, <i>deny + -ing</i>, <i>warn somebody not to…</i></p>'],
+[['"I am tired." → She said she ___ tired.','was','is','has been'],['"I will help." → He said he ___ help.','would','will','can'],['He denied ___ the money.','taking','to take','take'],['She suggested ___ a taxi.','getting','to get','get']],
+[['Dijo que llegaría tarde','He said he would be late'],['Admitió que había mentido','She admitted that she had lied'],['Me advirtió que no fuera','He warned me not to go']]),
+U('Phrasal verbs','Verbos frasales','give up|rendirse / dejar;look forward to|tener ganas de;put off|posponer;come up with|idear;run out of|quedarse sin;get along with|llevarse bien;take over|tomar el control;figure out|descifrar',
+['Phrasal verbs','<p>Verbo + partícula con significado propio. Algunos se separan: <i>put the meeting <b>off</b></i>. Tras <b>look forward to</b> va <b>-ing</b>:</p><p class="ex">I look forward to <b>hearing</b> from you.</p>'],
+[['We\'ve run ___ of milk.','out','off','over'],['Don\'t give ___! You can do it.','up','in','out'],['I look forward to ___ you.','seeing','see','saw'],['They put ___ the meeting until Monday.','off','up','on']],
+[['No te rindas','Do not give up'],['Me llevo bien con mi jefe','I get along with my boss'],['Ella ideó un plan','She came up with a plan']])]},
+{id:'C1',name:'Avanzado',short:'Avanzado',col:'--c1',desc:'Matices, registro formal, inversión, deducciones y expresiones idiomáticas para hablar con fluidez y precisión.',units:[
+U('Debatir y argumentar','Conectores formales','nevertheless|sin embargo;whereas|mientras que;furthermore|además;albeit|aunque;hence|por lo tanto;to some extent|hasta cierto punto;drawback|desventaja;compelling|convincente',
+['Conectores para argumentar','<p class="ex">Contraste: <b>nevertheless, however, whereas</b> · Añadir: <b>furthermore, moreover</b> · Consecuencia: <b>hence, therefore</b> · Concesión: <b>despite + sustantivo</b>, <b>although + frase</b>, <b>albeit + adjetivo</b></p><p><i>Despite the rain</i>, pero <i>although it rained</i>.</p>'],
+[['The plan is risky; ___, it is our best option.','nevertheless','because','despite'],['___ the rain, the event went ahead.','Despite','Although','However'],['Costs rose sharply; ___, profits fell.','hence','whereas','albeit'],['She agreed, ___ reluctantly.','albeit','whereas','furthermore']],
+[['Hasta cierto punto estoy de acuerdo','To some extent I agree'],['Es un argumento convincente','It is a compelling argument'],['Sin embargo hay una desventaja','However there is a drawback']]),
+U('Inversión y énfasis','Inversión negativa','rarely|rara vez;hardly|apenas;under no circumstances|bajo ninguna circunstancia;not only|no solo;little did I know|poco sabía yo;seldom|casi nunca;no sooner|en cuanto;what matters|lo que importa',
+['Inversión para dar énfasis','<p>Tras una expresión negativa al inicio, el auxiliar va antes del sujeto, como en una pregunta:</p><p class="ex"><b>Rarely have I</b> seen… · <b>Not only did he</b> arrive late, but… · <b>No sooner had</b> we left <b>than</b>…</p><p>Frases hendidas: <i><b>What matters is</b> the result.</i></p>'],
+[['Rarely ___ such a beautiful view.','have I seen','I have seen','I saw'],['Not only ___ late, but he also forgot the report.','was he','he was','he is'],['No sooner had we arrived ___ it started raining.','than','when','that'],['Under no circumstances ___ open this door.','should you','you should','you must to']],
+[['Nunca había visto algo así','Never had I seen anything like it'],['Lo que importa es el resultado','What matters is the result'],['Poco sabía yo la verdad','Little did I know the truth']]),
+U('Modales en pasado','Deducir y criticar','must have|debe de haber;might have|puede que haya;can\'t have|no puede haber;should have|debería haber;needn\'t have|no hacía falta;assumption|suposición;evidence|evidencia;likely|probable',
+['Modales + have + participio','<p class="ex"><b>must have</b> gone (seguro que fue) · <b>might have</b> gone (quizá fue) · <b>can\'t have</b> gone (imposible que fuera) · <b>should have</b> gone (debió ir y no fue) · <b>needn\'t have</b> gone (fue, pero no hacía falta)</p>'],
+[['The lights are off. They ___ gone out.','must have','should have','can have'],['You ___ told me! I would have helped.','should have','must have','can\'t have'],['She ___ seen us; she was asleep.','can\'t have','must have','should have'],['We ___ hurried; the train was late anyway.','needn\'t have','mustn\'t have','can\'t have']],
+[['Debe de haberlo olvidado','He must have forgotten it'],['Deberíamos haber salido antes','We should have left earlier'],['Es probable que llueva','It is likely to rain']]),
+U('Expresiones idiomáticas','Idioms','break the ice|romper el hielo;hit the nail on the head|dar en el clavo;a piece of cake|pan comido;under the weather|indispuesto;on the same page|en la misma sintonía;cut corners|hacer las cosas a medias;the last straw|la gota que colmó el vaso;once in a blue moon|muy de vez en cuando',
+['Expresiones idiomáticas','<p>Su significado no se deduce palabra por palabra. Apréndelas como bloques y con su contexto:</p><p class="ex">The exam was <b>a piece of cake</b>. · I\'m <b>under the weather</b> today. · Let\'s make sure we\'re <b>on the same page</b>.</p>'],
+[['The exam was ___. I finished in 20 minutes.','a piece of cake','the last straw','under the weather'],['I\'m feeling a bit ___ today, so I\'ll stay home.','under the weather','on the same page','a piece of cake'],['Let\'s make sure we\'re all ___ before the launch.','on the same page','cutting corners','breaking the ice'],['You\'ve ___! That\'s exactly the problem.','hit the nail on the head','cut corners','broken the ice']],
+[['Fue pan comido','It was a piece of cake'],['Rompamos el hielo',"Let's break the ice"],['Eso fue la gota que colmó el vaso','That was the last straw']])]}];
+
+/* diálogos de escucha, uno por unidad (mismo orden) */
+const DLG=[
+[["Hi! I'm Carlos. What's your name?","Hello Carlos, I'm Emma. Nice to meet you.","Nice to meet you too. Where are you from?","I'm from Canada. And you?","I'm from Mexico."],["¿De dónde es Emma?","De Canadá","De México","De Estados Unidos"]],
+[["Who is that woman?","That's my sister, Lucy. She's a nurse.","And the man next to her?","That's her husband, Paul. He's a teacher."],["¿En qué trabaja Paul?","Es profesor","Es enfermero","Es médico"]],
+[["Excuse me, what time is it?","It's half past eight.","Oh no! My class starts at nine.","Don't worry, you have thirty minutes."],["¿A qué hora empieza la clase?","A las nueve","A las ocho y media","A las ocho"]],
+[["What time do you usually wake up?","I wake up at six. I always have a shower and eat breakfast.","Do you work on Saturdays?","No, I never work on weekends."],["¿Qué no hace nunca?","Trabajar los fines de semana","Desayunar","Ducharse"]],
+[["What did you do last weekend?","I went to the beach with my friends.","Did you swim?","Yes, and we ate fish at a small restaurant. It was great!"],["¿Qué comieron?","Pescado","Pizza","Pollo"]],
+[["How much is this jacket?","It's eighty dollars, but it's on sale today.","Do you have a cheaper one?","Yes, this blue one is forty-five dollars."],["¿Cuánto cuesta la chaqueta azul?","45 dólares","80 dólares","40 dólares"]],
+[["Are you going to do anything this weekend?","Yes, I'm going to visit my parents in Valencia.","Are you going to drive?","No, I'm going to take the train."],["¿Cómo va a viajar?","En tren","En coche","En avión"]],
+[["Excuse me, is there a pharmacy near here?","Yes. Go straight ahead and turn left at the corner.","Is it far?","No, it's next to the bank, opposite the park."],["¿Dónde está la farmacia?","Al lado del banco","Dentro del parque","Al lado del parque"]],
+[["Have you ever been to Japan?","No, I haven't, but I've always wanted to go.","I went there last year. The food was amazing.","Have you booked your next trip yet?","Not yet, but I'm thinking about Peru."],["¿Quién ha estado en Japón?","La persona que pregunta","La persona que responde","Ninguna de las dos"]],
+[["Why do you want to work here?","I have the skills you need, and I enjoy working in a team.","You would have to work some weekends. Is that a problem?","Not at all. I'm very flexible."],["¿Qué tendría que hacer a veces?","Trabajar algunos fines de semana","Viajar mucho","Trabajar de noche"]],
+[["What are your symptoms?","I've had a headache and a sore throat since Monday.","It's probably a cold. If you drink lots of water and rest, you'll recover soon.","Do I need a prescription?","No, you don't."],["¿Desde cuándo se siente mal?","Desde el lunes","Desde ayer","Desde hace un mes"]],
+[["What happened to your phone?","I was updating it when the screen went black.","Did you try charging the battery?","Yes, but it still doesn't work."],["¿Qué estaba haciendo cuando pasó?","Actualizando el teléfono","Cargando la batería","Viendo un video"]],
+[["Do you regret not taking that job in London?","Sometimes. If I had accepted it, I would have earned much more.","So why did you say no?","My family is here. If I were alone, I would probably go."],["¿Por qué rechazó el trabajo?","Por su familia","Por el salario","Porque no habla inglés"]],
+[["Have you heard the news? A new bridge will be built across the river.","Really? When will it be finished?","According to the report, it is expected to open in 2028.","That will save a lot of time."],["¿Cuándo se espera que abra el puente?","En 2028","En 2026","No se sabe"]],
+[["What did the manager say?","She said the meeting would be moved to Thursday.","Did she explain why?","She admitted that the report wasn't ready yet."],["¿Por qué se cambió la reunión?","El informe no estaba listo","La gerente estaba enferma","Era día festivo"]],
+[["We've run out of coffee again!","I know. I'll get some later. I keep putting it off.","By the way, did you figure out the problem with the printer?","Yes, I came up with a simple solution."],["¿Qué se les acabó?","El café","El papel","La leche"]],
+[["Some people argue that remote work reduces productivity.","To some extent I agree, but the evidence is mixed.","Furthermore, it saves hours of commuting.","That's a compelling point, albeit not the whole picture."],["¿Qué ventaja del trabajo remoto se menciona?","Ahorra horas de traslado","Aumenta el salario","Mejora la conexión"]],
+[["How was the conference?","Never have I seen so many brilliant speakers in one place.","Did you present your paper?","Not only did I present it, but I was also invited to publish it."],["¿Qué le ofrecieron?","Publicar su trabajo","Un puesto de trabajo","Dar otra charla"]],
+[["Where's Daniel? The meeting started ten minutes ago.","He must have missed the train.","He should have left earlier, then.","Well, he can't have known about the strike."],["¿Por qué creen que Daniel llega tarde?","Perdió el tren","Está enfermo","Se quedó dormido"]],
+[["How was your first day at the new job?","A piece of cake, actually. Everyone was really friendly.","Did you have to give a presentation?","Yes, but I told a joke to break the ice, and it went well."],["¿Qué hizo para romper el hielo?","Contó un chiste","Llevó café","Llegó temprano"]]];
+LV.flatMap(l=>l.units).forEach((u,i)=>{u.d=DLG[i][0];u.dq=DLG[i][1]});
+
+/* ---------- ilustraciones (SVG propias) ---------- */
+const PARROT='<ellipse cx="48" cy="95" rx="22" ry="4" fill="#000" opacity=".18"/><path d="M32 70 L16 97 L27 93 L24 100 L42 77z" fill="#2f6bff"/><ellipse cx="46" cy="58" rx="24" ry="28" fill="#e63946"/><ellipse cx="54" cy="66" rx="13" ry="17" fill="#ffd23f"/><path d="M24 50 C27 70 40 82 52 85 C45 72 41 60 37 46z" fill="#21a366"/><path d="M27 66 C32 76 42 83 52 85 C44 80 37 74 33 64z" fill="#2f6bff"/><path d="M48 12 C45 3 52 1 56 9 C58 1 67 3 62 12z" fill="#e63946"/><circle cx="56" cy="30" r="20" fill="#e63946"/><path d="M40 22 a20 20 0 0 1 30 -4" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="63" cy="30" rx="10" ry="11" fill="#fff"/><circle cx="64" cy="28" r="4.6" fill="#14182b"/><circle cx="65.6" cy="26.4" r="1.6" fill="#fff"/><path d="M70 25 C85 23 89 36 82 45 C80 39 76 37 70 37z" fill="#ffb02e"/><path d="M70 37 C75 38 78 41 78 45 C74 45 71 42 70 40z" fill="#14182b"/><path d="M41 85v7M50 86v7" stroke="#ffb02e" stroke-width="4" stroke-linecap="round"/>';
+const parrot=(w=100)=>`<svg viewBox="0 0 100 100" width="${w}" aria-hidden="true">${PARROT}</svg>`;
+const T='font-family="Lexend,sans-serif" font-weight="800" text-anchor="middle"';
+const ART={
+hi:`<rect x="4" y="8" width="40" height="28" rx="9" fill="currentColor"/><path d="M12 34 l-2 12 12-10z" fill="currentColor"/><text x="24" y="28" font-size="15" fill="#fff" ${T}>Hi!</text><rect x="28" y="28" width="32" height="22" rx="9" fill="#ffd23f"/><path d="M52 48 l4 10-11-7z" fill="#ffd23f"/><circle cx="37" cy="39" r="2.4" fill="#14182b"/><circle cx="44" cy="39" r="2.4" fill="#14182b"/><circle cx="51" cy="39" r="2.4" fill="#14182b"/>`,
+family:`<circle cx="20" cy="18" r="8" fill="currentColor"/><path d="M6 52 a14 17 0 0 1 28 0z" fill="currentColor"/><circle cx="44" cy="18" r="8" fill="#ffd23f"/><path d="M30 52 a14 17 0 0 1 28 0z" fill="#ffd23f"/><circle cx="32" cy="36" r="6" fill="#14182b"/><path d="M22 58 a10 12 0 0 1 20 0z" fill="#14182b"/>`,
+clock:`<rect x="26" y="4" width="12" height="7" rx="3" fill="#ffd23f"/><circle cx="32" cy="35" r="24" fill="currentColor"/><circle cx="32" cy="35" r="18" fill="#fff"/><path d="M32 35V22M32 35l9 5" stroke="#14182b" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="35" r="3" fill="#14182b"/>`,
+coffee:`<path d="M22 20c-3-4 3-6 0-11M32 20c-3-4 3-6 0-11" stroke="#ffd23f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M44 30h4a7 7 0 0 1 0 14h-4" fill="none" stroke="currentColor" stroke-width="5"/><path d="M12 24h32v18a12 12 0 0 1-12 12h-8a12 12 0 0 1-12-12z" fill="currentColor"/><rect x="8" y="56" width="44" height="5" rx="2.5" fill="#14182b" opacity=".3"/>`,
+beach:`<circle cx="48" cy="14" r="8" fill="#ffd23f"/><path d="M22 46V20" stroke="#14182b" stroke-width="3"/><path d="M6 24a16 12 0 0 1 32 0z" fill="#e63946"/><path d="M14 24a8 12 0 0 1 16 0z" fill="#fff" opacity=".5"/><path d="M2 46c8-5 14 5 22 0s14-5 22 0 12 3 16 1v15H2z" fill="currentColor"/>`,
+bag:`<path d="M23 22a9 9 0 0 1 18 0" fill="none" stroke="#14182b" stroke-width="4"/><path d="M12 22h40l-4 36H16z" fill="currentColor"/><path d="M12 22h40l-1 8H13z" fill="#000" opacity=".15"/><rect x="34" y="36" width="16" height="11" rx="2" fill="#ffd23f" transform="rotate(-15 42 41)"/>`,
+suitcase:`<path d="M24 20v-6h16v6" fill="none" stroke="#14182b" stroke-width="4"/><rect x="10" y="20" width="44" height="34" rx="6" fill="currentColor"/><path d="M22 20v34M42 20v34" stroke="#ffd23f" stroke-width="5"/><circle cx="18" cy="58" r="3.5" fill="#14182b"/><circle cx="46" cy="58" r="3.5" fill="#14182b"/>`,
+pin:`<path d="M4 50 L60 40 M14 62 L30 30 M40 62 L52 30" stroke="#14182b" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="55" rx="8" ry="3" fill="#14182b" opacity=".3"/><path d="M32 54 C20 40 18 32 18 26 a14 14 0 0 1 28 0c0 6-2 14-14 28z" fill="currentColor"/><circle cx="32" cy="26" r="6" fill="#fff"/>`,
+plane:`<path d="M4 50c10-4 20-2 30 2" stroke="#14182b" stroke-opacity=".25" stroke-width="3" stroke-dasharray="4 5" fill="none"/><path d="M6 30 L58 10 L44 54 L32 40z" fill="currentColor"/><path d="M58 10 L32 40 L30 54 L38 44z" fill="#14182b" opacity=".35"/><path d="M58 10 L32 40 L6 30z" fill="#fff" opacity=".25"/>`,
+briefcase:`<path d="M24 22v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6" fill="none" stroke="#14182b" stroke-width="4"/><rect x="8" y="22" width="48" height="32" rx="6" fill="currentColor"/><rect x="8" y="34" width="48" height="5" fill="#000" opacity=".15"/><rect x="28" y="32" width="8" height="9" rx="2" fill="#ffd23f"/>`,
+heart:`<path d="M32 56 C10 42 6 30 10 22 a12 12 0 0 1 22-2 a12 12 0 0 1 22 2 c4 8 0 20-22 34z" fill="currentColor"/><path d="M32 26v16M24 34h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M14 24a8 8 0 0 1 8-6" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+phone:`<rect x="18" y="5" width="28" height="54" rx="6" fill="#14182b"/><rect x="21" y="11" width="22" height="40" rx="2" fill="currentColor"/><rect x="24" y="16" width="14" height="7" rx="3.5" fill="#fff"/><rect x="26" y="27" width="14" height="7" rx="3.5" fill="#ffd23f"/><rect x="24" y="38" width="10" height="7" rx="3.5" fill="#fff"/><circle cx="32" cy="55" r="2" fill="#fff"/>`,
+sign:`<rect x="29" y="8" width="6" height="50" rx="2" fill="#14182b"/><ellipse cx="32" cy="58" rx="12" ry="3" fill="#14182b" opacity=".3"/><path d="M8 14h36l8 8-8 8H8z" fill="currentColor"/><path d="M56 32H20l-8 8 8 8h36z" fill="#ffd23f"/>`,
+news:`<rect x="8" y="10" width="46" height="44" rx="4" fill="#fff" stroke="currentColor" stroke-width="4"/><rect x="14" y="17" width="34" height="7" fill="currentColor"/><rect x="14" y="29" width="15" height="15" fill="#ffd23f"/><path d="M33 31h15M33 37h15M33 43h15M14 49h34" stroke="#14182b" stroke-opacity=".5" stroke-width="2.5"/>`,
+quote:`<rect x="4" y="8" width="40" height="28" rx="9" fill="currentColor"/><path d="M12 34 l-2 10 10-8z" fill="currentColor"/><text x="24" y="38" font-size="32" fill="#fff" font-family="Georgia,serif" text-anchor="middle">“</text><rect x="26" y="30" width="34" height="22" rx="8" fill="#ffd23f"/><path d="M52 50l4 9-10-6z" fill="#ffd23f"/><path d="M33 39h20M33 45h12" stroke="#14182b" stroke-width="3" stroke-linecap="round"/>`,
+puzzle:`<path d="M6 18h14a6 6 0 1 1 12 0h2v12a6 6 0 1 0 0 12v14H6z" fill="currentColor"/><path d="M36 18h22v38H36V42a6 6 0 1 0 0-12z" fill="#ffd23f"/><path d="M8 20h10" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>`};
+Object.assign(ART,{
+scale:`<rect x="30" y="10" width="4" height="42" fill="#14182b"/><rect x="18" y="52" width="28" height="6" rx="3" fill="#14182b"/><path d="M10 16h44" stroke="#14182b" stroke-width="4" stroke-linecap="round"/><path d="M12 16 4 36M12 16l8 20M52 16l-8 20M52 16l8 20" stroke="#14182b" stroke-width="2"/><path d="M3 36a9 8 0 0 0 18 0z" fill="currentColor"/><path d="M43 36a9 8 0 0 0 18 0z" fill="#ffd23f"/>`,
+swap:`<path d="M8 22h36" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M40 9l15 13-15 13z" fill="currentColor"/><path d="M56 44H20" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/><path d="M24 31 9 44l15 13z" fill="#ffd23f"/>`,
+magnifier:`<path d="M38 38l16 16" stroke="#14182b" stroke-width="8" stroke-linecap="round"/><circle cx="26" cy="26" r="19" fill="currentColor"/><circle cx="26" cy="26" r="12" fill="#fff"/><path d="M19 23a8 8 0 0 1 7-7" stroke="#ffd23f" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+spark:`<path d="M30 4l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="currentColor"/><path d="M50 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffd23f"/>`,
+video:`<rect x="4" y="8" width="56" height="40" rx="5" fill="#14182b"/><rect x="8" y="12" width="23" height="15" rx="2" fill="currentColor"/><rect x="33" y="12" width="23" height="15" rx="2" fill="#ffd23f"/><rect x="8" y="29" width="23" height="15" rx="2" fill="#ffd23f"/><rect x="33" y="29" width="23" height="15" rx="2" fill="currentColor"/><circle cx="19.5" cy="19.5" r="3.5" fill="#fff"/><circle cx="44.5" cy="19.5" r="3.5" fill="#fff"/><circle cx="19.5" cy="36.5" r="3.5" fill="#fff"/><circle cx="44.5" cy="36.5" r="3.5" fill="#fff"/><rect x="24" y="50" width="16" height="6" rx="2" fill="#14182b"/>`,
+key:`<circle cx="20" cy="22" r="14" fill="currentColor"/><circle cx="20" cy="22" r="5" fill="#fff"/><path d="M30 32l22 22M44 46l6-6M50 52l5-5" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/>`,
+plate:`<circle cx="32" cy="32" r="19" fill="currentColor"/><circle cx="32" cy="32" r="12" fill="#fff"/><path d="M6 8v12a3 3 0 0 0 6 0V8M9 22v34" stroke="#14182b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M57 8c-5 6-5 16 0 20v28" stroke="#14182b" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+flask:`<path d="M24 6h16M27 6v16L12 50a6 6 0 0 0 5 8h30a6 6 0 0 0 5-8L37 22V6" fill="#fff" stroke="#14182b" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 40h28l5 11a4 4 0 0 1-4 5H17a4 4 0 0 1-4-5z" fill="currentColor"/><circle cx="28" cy="48" r="3" fill="#ffd23f"/><circle cx="37" cy="44" r="2" fill="#fff"/>`,
+bulb:`<path d="M32 5a18 18 0 0 1 10 33v8H22v-8A18 18 0 0 1 32 5z" fill="#ffd23f"/><rect x="22" y="48" width="20" height="5" rx="2" fill="#14182b"/><rect x="25" y="55" width="14" height="4" rx="2" fill="#14182b"/><path d="M26 29l6 6 6-6" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M24 17a10 10 0 0 1 6-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+chart:`<path d="M8 6v50h50" stroke="#14182b" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="14" y="38" width="9" height="16" fill="currentColor"/><rect x="27" y="28" width="9" height="26" fill="currentColor"/><rect x="40" y="18" width="9" height="36" fill="currentColor"/><path d="M14 30 30 20l10 4 14-14" stroke="#ffd23f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+globe:`<circle cx="32" cy="32" r="25" fill="currentColor"/><path d="M12 22c8 2 10 8 6 12s2 10 8 10M40 9c-4 6 2 10 8 10s7 8 3 12" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 14a25 25 0 0 1 10-5" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+trophy:`<path d="M18 14H8a10 10 0 0 0 12 12M46 14h10a10 10 0 0 1-12 12" stroke="#ffd23f" stroke-width="4" fill="none"/><path d="M18 6h28v16a14 14 0 0 1-28 0z" fill="#ffd23f"/><path d="M24 10v10" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><rect x="29" y="35" width="6" height="11" fill="currentColor"/><rect x="18" y="46" width="28" height="11" rx="3" fill="currentColor"/>`,
+cards:`<g transform="rotate(-10 19 32)"><rect x="6" y="14" width="26" height="36" rx="5" fill="currentColor"/><text x="19" y="39" font-size="18" fill="#fff" ${T}>A</text></g><g transform="rotate(8 43 30)"><rect x="30" y="12" width="26" height="36" rx="5" fill="#ffd23f"/><text x="43" y="37" font-size="18" fill="#14182b" ${T}>a</text></g>`,
+abc:`<rect x="4" y="14" width="56" height="36" rx="8" fill="currentColor"/><text x="32" y="38" font-size="17" fill="#fff" ${T}>ABC</text><rect x="42" y="42" width="12" height="3" rx="1.5" fill="#ffd23f"/>`,
+bolt:`<path d="M37 3 12 36h17l-4 25 27-35H35z" fill="currentColor"/><path d="M37 3 12 36h8L37 3z" fill="#ffd23f"/>`,
+medal:`<path d="M18 2h11l6 18H24zM35 2h11l-6 18H29z" fill="currentColor"/><circle cx="32" cy="40" r="19" fill="#ffd23f"/><circle cx="32" cy="40" r="12" fill="none" stroke="#fff" stroke-width="3"/><path d="M32 33l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="#fff"/>`});
+const ART_ORDER=['hi','family','clock','coffee','beach','bag','suitcase','pin','plane','briefcase','heart','phone','sign','news','quote','puzzle','scale','swap','magnifier','spark'];
+LV.flatMap(l=>l.units).forEach((u,i)=>u.art=ART_ORDER[i]);
+const art=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ART[k]||''}</svg>`;
+
+/* ---------- inglés para… (temas) ---------- */
+const TOP=[
+{id:'work',name:'Reuniones de trabajo',short:'Trabajo',col:'--tw',art:'video',desc:'Dirige reuniones, da tu opinión con cortesía, negocia y sobrevive a las videollamadas.',units:[
+U('Abrir y dirigir una reunión','Agenda y turnos','agenda|orden del día;item|punto (de la agenda);minutes|acta;to chair|presidir;attendee|asistente;to kick off|arrancar;to move on|pasar a lo siguiente;to wrap up|concluir',
+['Frases para dirigir','<p class="ex">Let\'s <b>get started</b>. · The <b>first item</b> on the agenda is… · Let\'s <b>move on to</b>… · To <b>wrap up</b>…</p><p>Después de <b>let\'s</b> el verbo va sin <i>to</i>: <i>let\'s begin</i>.</p>'],
+[["Let's ___ started, everyone's here.",'get','make','do'],['The first ___ on the agenda is the budget.','item','minute','chair'],["OK, let's move ___ to the next point.",'on','up','off'],['Who is taking the ___ today? (acta)','minutes','agenda','items']],
+[['Empecemos',"Let's get started"],['Pasemos al siguiente punto',"Let's move on to the next item"],['¿Quién toma el acta?','Who is taking the minutes']],
+{art:'video',d:["Good morning, everyone. Let's get started.","Before we begin, can everyone hear me?","Yes, loud and clear.","Great. The first item on the agenda is the new budget.","Sorry, Maria, you're on mute."],dq:['¿Cuál es el primer punto de la agenda?','El nuevo presupuesto','Las ventas','Las vacaciones']}),
+U('Opinar y negociar','Acuerdo y desacuerdo','proposal|propuesta;deal|acuerdo;compromise|término medio;to agree|estar de acuerdo;to disagree|no estar de acuerdo;concern|preocupación;budget|presupuesto;stakeholder|parte interesada',
+['Opinar con cortesía','<p class="ex">In my opinion… · I see your point, <b>but</b>… · I\'m afraid I don\'t agree. · <b>Would you be willing to</b>…?</p><p>En inglés profesional se suaviza el desacuerdo: <i>I\'m not sure that\'s the best option</i> en lugar de <i>That\'s wrong</i>.</p>'],
+[['I see your ___, but I have a concern.','point','idea','opinion of'],["I'm afraid I don't ___ with that.",'agree','agreed','agreeing'],['___ you be willing to reduce the price?','Would','Will be','Do'],['We need a ___ that works for both sides.','compromise','stakeholder','concern']],
+[['En mi opinión es demasiado caro','In my opinion it is too expensive'],['Entiendo tu punto','I see your point'],['¿Podemos llegar a un acuerdo?','Can we reach a deal']],
+{art:'scale',d:["I think we should launch the product in March.","I see your point, but I'm worried about the deadline.","What if we launch a smaller version first?","That sounds like a good compromise."],dq:['¿Qué proponen al final?','Lanzar primero una versión más pequeña','Cancelar el producto','Lanzarlo completo en marzo']}),
+U('Videollamadas y seguimiento','Pedir aclaraciones','to mute|silenciar;share my screen|compartir mi pantalla;connection|conexión;follow-up|seguimiento;action item|tarea asignada;to clarify|aclarar;to summarize|resumir;reminder|recordatorio',
+['Pedir que repitan o aclaren','<p class="ex">Sorry, <b>could you repeat</b> that? · <b>What do you mean by</b>…? · <b>Just to clarify</b>, … · I\'ll <b>send</b> a follow-up email.</p><p><b>Could you…?</b> suena más amable que <b>Can you…?</b></p>'],
+[['Sorry, could you ___ that, please?','repeat','repeating','to repeat'],['Can everyone see my ___?','screen','mute','reminder'],['Just to ___, the deadline is Friday?','clarify','summarize','follow'],["I'll send a ___ email with the action items.",'follow-up','follow-on','following']],
+[['Estás silenciado',"You're on mute"],['Voy a compartir mi pantalla',"I'm going to share my screen"],['Te enviaré un resumen',"I'll send you a summary"]],
+{art:'phone',d:["Can everyone see my screen?","Not yet. I think your connection is slow.","How about now?","Yes, now we can see it.","Great. Just to summarize, Tom will send the report by Friday."],dq:['¿Quién enviará el informe?','Tom','La persona que comparte pantalla','Nadie']})],
+phrases:[['Abrir la reunión',[["Let's get started.","Empecemos."],["Thanks for joining.","Gracias por conectarse."],["The purpose of today's meeting is…","El objetivo de la reunión de hoy es…"],["Shall we go through the agenda?","¿Repasamos la agenda?"]]],
+['Dar tu opinión',[["In my opinion…","En mi opinión…"],["I'd like to add something.","Me gustaría añadir algo."],["I see your point, but…","Entiendo tu punto, pero…"],["I'm not sure that's the best option.","No estoy seguro de que sea la mejor opción."]]],
+['Interrumpir y aclarar',[["Sorry to interrupt, but…","Perdón por interrumpir, pero…"],["Could you repeat that, please?","¿Podría repetirlo, por favor?"],["What do you mean by…?","¿Qué quiere decir con…?"],["Just to clarify…","Solo para aclarar…"]]],
+['Videollamadas',[["You're on mute.","Estás silenciado."],["Can you see my screen?","¿Ven mi pantalla?"],["You're breaking up.","Se corta tu audio."],["I'll turn off my camera for a moment.","Apagaré mi cámara un momento."]]],
+['Cerrar',[["Let's wrap up.","Vamos cerrando."],["To sum up…","En resumen…"],["What are the next steps?","¿Cuáles son los siguientes pasos?"],["I'll send a follow-up email.","Enviaré un correo de seguimiento."]]]]},
+{id:'travel',name:'Viajes',short:'Viajes',col:'--tt',art:'globe',desc:'Aeropuerto, hotel, restaurante, transporte y emergencias: lo que necesitas fuera de casa.',units:[
+U('En el aeropuerto','Check-in y embarque','boarding pass|pase de abordar;gate|puerta de embarque;luggage|equipaje;carry-on|equipaje de mano;delayed|retrasado;customs|aduana;window seat|asiento de ventanilla;departure|salida',
+['Preguntas educadas','<p class="ex"><b>Could I</b> have a window seat? · <b>Where is</b> gate 12? · <b>How long</b> is the delay?</p><p>Con <b>Could I…?</b> pides algo de forma amable.</p>'],
+[['___ I have a window seat, please?','Could','Do','Am'],['Your flight is ___. It leaves at 9 instead of 7.','delayed','departure','boarding'],['Please show your ___ pass at the gate.','boarding','board','boarded'],['How ___ bags are you checking?','many','much','long']],
+[['¿Dónde está la puerta doce?','Where is gate twelve'],['Solo llevo equipaje de mano','I only have carry-on luggage'],['Mi vuelo está retrasado','My flight is delayed']],
+{art:'plane',d:["Good morning. Can I see your passport, please?","Here you are.","Are you checking any bags?","Just one. Could I have a window seat?","Sure. Boarding is at gate twelve at ten thirty."],dq:['¿En qué puerta es el embarque?','En la puerta 12','En la puerta 10','En la puerta 30']}),
+U('En el hotel','Peticiones y quejas','reservation|reserva;check-in|registro de entrada;check-out|salida del hotel;key card|tarjeta llave;available|disponible;towel|toalla;air conditioning|aire acondicionado;front desk|recepción',
+['Peticiones y problemas','<p class="ex">I have a reservation <b>under the name</b>… · The air conditioning <b>doesn\'t work</b>. · <b>Could you send</b> more towels?</p><p>Para quejarte con cortesía: <i>I\'m afraid there\'s a problem with…</i></p>'],
+[['I have a reservation ___ the name Garcia.','under','on','with'],['What time is ___? (salida)','check-out','check-in','front desk'],["The air conditioning ___ work.","doesn't","don't","isn't"],['Is there a room ___ for tonight?','available','reservation','free of']],
+[['Tengo una reserva','I have a reservation'],['¿A qué hora es el desayuno?','What time is breakfast'],['Necesito más toallas','I need more towels']],
+{art:'key',d:["Hi, I have a reservation under the name Lopez.","Welcome. Here is your key card. You're in room 305.","Thank you. What time is check-out?","Check-out is at eleven. Breakfast is from seven to ten."],dq:['¿Hasta qué hora es el desayuno?','Hasta las diez','Hasta las once','Hasta las siete']}),
+U('Restaurante y emergencias','Pedir y pedir ayuda','menu|menú;bill|cuenta;tip|propina;allergic|alérgico;pharmacy|farmacia;lost|perdido;police|policía;help|ayuda',
+['En el restaurante y en apuros','<p class="ex"><b>I\'d like</b> the chicken, please. · <b>Could we have</b> the bill? · I\'m <b>allergic to</b> nuts.</p><p>En una emergencia: <i>Call an ambulance!</i> · <i>I\'ve lost my passport.</i> Número de emergencias: 911 en EE. UU. y México, 112 en Europa.</p>'],
+[["I'd ___ the soup, please.",'like','want to','liking'],['Could we have the ___, please? We want to pay.','bill','menu','tip'],["I'm allergic ___ peanuts.",'to','of','with'],["I've ___ my passport. Where is the police station?",'lost','lose','losing']],
+[['La cuenta por favor','The bill please'],['Soy alérgico al marisco','I am allergic to seafood'],['Perdí mi pasaporte','I lost my passport']],
+{art:'plate',d:["Are you ready to order?","Yes, I'd like the fish, please. Are there any nuts in the sauce? I'm allergic.","No, there aren't. Would you like something to drink?","Just water, please. And could we have the bill at the end?"],dq:['¿Por qué pregunta por la salsa?','Es alérgico a los frutos secos','No le gusta el pescado','Quiere más salsa']})],
+phrases:[['Aeropuerto',[["Where is the check-in desk?","¿Dónde está el mostrador de facturación?"],["Is the flight on time?","¿El vuelo va a tiempo?"],["I missed my connection.","Perdí mi conexión."],["My luggage didn't arrive.","Mi equipaje no llegó."]]],
+['Transporte',[["How do I get to the city center?","¿Cómo llego al centro?"],["A ticket to the airport, please.","Un boleto al aeropuerto, por favor."],["Which platform is it?","¿Qué andén es?"],["Please take me to this address.","Lléveme a esta dirección, por favor."]]],
+['Hotel',[["I have a reservation under the name…","Tengo una reserva a nombre de…"],["Is breakfast included?","¿El desayuno está incluido?"],["Could I have a late check-out?","¿Puedo dejar la habitación más tarde?"],["The Wi-Fi isn't working.","El wifi no funciona."]]],
+['Restaurante',[["A table for two, please.","Una mesa para dos, por favor."],["What do you recommend?","¿Qué me recomienda?"],["I'm allergic to…","Soy alérgico a…"],["Could we have the bill, please?","¿Nos trae la cuenta, por favor?"]]],
+['Emergencias',[["Help!","¡Ayuda!"],["Call an ambulance!","¡Llame a una ambulancia!"],["I need a doctor.","Necesito un médico."],["Where is the nearest pharmacy?","¿Dónde está la farmacia más cercana?"],["I've lost my passport.","Perdí mi pasaporte."]]]]},
+{id:'sci',name:'Ciencias',short:'Ciencias',col:'--ts',art:'flask',desc:'El método científico, el laboratorio y cómo presentar datos y resultados en inglés.',units:[
+U('El método científico','Hipótesis y experimentos','hypothesis|hipótesis;experiment|experimento;variable|variable;sample|muestra;data|datos;to measure|medir;result|resultado;conclusion|conclusión',
+['Lenguaje científico','<p class="ex">We <b>hypothesize</b> that… · The samples <b>were measured</b> twice. · The data <b>suggest</b> that…</p><p>En ciencia se usa mucho la <b>voz pasiva</b> y verbos prudentes como <i>suggest, indicate, appear to</i>.</p>'],
+[['The samples ___ at room temperature.','were stored','stored','was store'],['The data ___ that the drug is effective.','suggest','suggests to','suggesting'],['We tested our ___ with a simple experiment.','hypothesis','conclusion','sample'],['Temperature is the independent ___.','variable','data','result']],
+[['Repetimos el experimento tres veces','We repeated the experiment three times'],['Los datos sugieren una relación','The data suggest a relationship'],['Medimos la temperatura cada hora','We measured the temperature every hour']],
+{art:'bulb',d:["What is your hypothesis?","We think plants grow faster with blue light.","How will you test it?","We'll compare two groups of plants for four weeks and measure their height."],dq:['¿Qué van a medir?','La altura de las plantas','La temperatura','La cantidad de agua']}),
+U('En el laboratorio','Instrucciones y seguridad','beaker|vaso de precipitados;gloves|guantes;goggles|gafas de protección;to heat|calentar;to mix|mezclar;solution|solución;microscope|microscopio;safety|seguridad',
+['Instrucciones (imperativo)','<p class="ex"><b>Put on</b> your goggles. · <b>Do not</b> touch the solution. · <b>First</b>… <b>then</b>… <b>finally</b>…</p><p>Las instrucciones usan el verbo sin sujeto: <i>Heat the water to 80 °C.</i></p>'],
+[['___ on your gloves before you start.','Put','Puts','Putting'],['Do ___ touch the hot plate.','not','no',"don't"],['___, mix the two solutions. Then heat them.','First','Finally','Last'],['Look at the cells under the ___.','microscope','beaker','goggles']],
+[['Ponte las gafas de protección','Put on your safety goggles'],['Mezcla las dos soluciones','Mix the two solutions'],['No toques el vaso caliente','Do not touch the hot beaker']],
+{art:'flask',d:["Before we start, put on your gloves and goggles.","Should I heat the solution now?","Not yet. First, mix the two liquids in the beaker.","And then?","Then heat it slowly and write down the temperature."],dq:['¿Qué hay que hacer primero?','Mezclar los dos líquidos','Calentar la solución','Anotar la temperatura']}),
+U('Presentar datos','Describir gráficas','increase|aumentar;decrease|disminuir;peak|pico;steady|estable;sharply|bruscamente;slightly|ligeramente;average|promedio;significant|significativo',
+['Describir tendencias','<p class="ex">Sales <b>increased sharply</b> in May. · There was a <b>slight decrease</b> in June. · Temperatures <b>peaked</b> at 40 °C.</p><p>Verbo + adverbio (<i>rose sharply</i>) o adjetivo + sustantivo (<i>a sharp rise</i>).</p>'],
+[['The temperature rose ___ in the afternoon.','sharply','sharp','sharpness'],['There was a ___ decrease in the number of cases.','slight','slightly','slights'],['The results are statistically ___.','significant','significance','signify'],['The ___ age of the participants was 34.','average','peak','steady']],
+[['Las ventas aumentaron ligeramente','Sales increased slightly'],['La curva alcanzó un pico en julio','The curve peaked in July'],['Los resultados son significativos','The results are significant']],
+{art:'chart',d:["As you can see in this graph, the number of visitors increased sharply in spring.","What happened in summer?","It reached a peak in July and then decreased slightly.","And what was the average?","About two thousand visitors per day."],dq:['¿Cuándo hubo más visitantes?','En julio','En primavera','En invierno']})],
+phrases:[['Presentar',[["Today I'm going to talk about…","Hoy voy a hablar de…"],["As you can see in this graph…","Como pueden ver en esta gráfica…"],["Let me explain the method.","Permítanme explicar el método."],["To conclude…","Para concluir…"]]],
+['Hipótesis y resultados',[["We hypothesize that…","Planteamos la hipótesis de que…"],["The results suggest that…","Los resultados sugieren que…"],["This is consistent with previous studies.","Esto coincide con estudios previos."],["Further research is needed.","Se necesita más investigación."]]],
+['Laboratorio',[["Put on your goggles and gloves.","Ponte las gafas y los guantes."],["Write down the results.","Anota los resultados."],["Repeat the measurement.","Repite la medición."],["Dispose of the waste safely.","Desecha los residuos de forma segura."]]],
+['Preguntas tras una charla',[["Thank you for your question.","Gracias por su pregunta."],["That's a good point.","Es un buen punto."],["Could you elaborate on that?","¿Podría ampliar eso?"],["I'm not sure, but I can find out.","No estoy seguro, pero puedo averiguarlo."]]]]}];
+
+/* ---------- estado ---------- */
+const K='ingles.pasoapaso.v1';
+const DEF={xp:0,streak:0,last:'',done:{},miss:[],lvl:'A1',topic:'work',daily:'',maxStreak:0,badges:[]};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S={...DEF}}
+S.stats=Object.assign({lessons:0,speak:0,listen:0,daily:0,games:0,bestTime:0,bestPairs:0,spell:0},S.stats||{});if(!Array.isArray(S.badges))S.badges=[];
+const markDay=()=>{if(S.last!==day()){S.streak=S.last===day(-1)?S.streak+1:1;S.last=day()}S.maxStreak=Math.max(S.maxStreak||0,S.streak)};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+if(S.last&&S.last!==day()&&S.last!==day(-1))S.streak=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const lvOf=id=>LV.find(l=>l.id===id)||LV[0];
+const pct=l=>Math.round(l.units.filter((u,i)=>S.done[l.id+'-'+i]).length/l.units.length*100);
+const STAR=f=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="${f?'#ffc21a':'none'}" stroke="${f?'#e6a800':'var(--line)'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+
+/* ---------- voz ---------- */
+let voice=null,voice2=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/google|samantha|natural/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null;voice2=v.find(x=>/^en/i.test(x.lang)&&x!==voice&&!/female|samantha/i.test(x.name))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=slow?.7:.92;speechSynthesis.speak(u)}catch(e){}}
+function sayAll(lines,slow,mark){try{speechSynthesis.cancel();lines.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=i%2?voice2||voice:voice;if(v)u.voice=v;u.pitch=i%2?.8:1.1;u.rate=slow?.72:.92;if(mark)u.onstart=()=>mark(i);speechSynthesis.speak(u)})}catch(e){}}
+let selfMode=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+
+/* ---------- inicio ---------- */
+function drawRoute(){
+  const s=$('route'),W=s.clientWidth||360,H=168,m=Math.max(52,W*.1),y=86,step=(W-2*m)/(LV.length-1);
+  const cur=LV.findIndex(l=>l.id===S.lvl);
+  let h=`<line x1="${m}" y1="${y}" x2="${W-m}" y2="${y}" stroke="rgba(255,255,255,.25)" stroke-width="12" stroke-linecap="round"/>`;
+  LV.forEach((l,i)=>{if(i<LV.length-1){const p=pct(l)/100;if(p>0)h+=`<line x1="${m+i*step}" y1="${y}" x2="${m+i*step+step*p}" y2="${y}" stroke="${css(l.col)}" stroke-width="12" stroke-linecap="round"/>`}});
+  LV.forEach((l,i)=>{const x=m+i*step,c=css(l.col),p=pct(l),on=i===cur,r=on?27:21,C=2*Math.PI*(r+6);
+    h+=`<g class="st" data-l="${l.id}" tabindex="0" role="button" aria-label="Nivel ${l.id}, ${p}% completado">
+    <circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/>
+    <circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 ${x} ${y})" stroke-linecap="round"/>
+    <circle cx="${x}" cy="${y+3}" r="${r}" fill="rgba(0,0,0,.25)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>
+    <text x="${x}" y="${y+6}" text-anchor="middle" fill="#fff" font-weight="800" font-size="${on?18:15}">${l.id}</text>
+    <text x="${x}" y="${y+56}" text-anchor="middle" fill="rgba(255,255,255,${on?1:.7})" font-size="13">${W>=600?l.name:W>=440||on?l.short:''}</text></g>`});
+  if(cur>=0){const x=m+cur*step;h+=`<svg x="${x-24}" y="${y-81}" width="48" height="48" viewBox="0 0 100 100">${PARROT}</svg>`}
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;
+  s.querySelectorAll('.st').forEach(g=>{const go=()=>{S.lvl=g.dataset.l;save();home()};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+}
+const ro=new ResizeObserver(()=>drawRoute());ro.observe($('route'));
+function home(){
+  const l=lvOf(S.lvl);document.body.style.setProperty('--lc',`var(${l.col})`);
+  $('streak').textContent=S.streak;$('xp').textContent=S.xp;
+  $('lvTitle').textContent=`${l.id} · ${l.name}`;$('lvDesc').textContent=l.desc;
+  const p=pct(l),n=l.units.filter((u,i)=>S.done[l.id+'-'+i]).length;
+  $('lvBar').style.width=p+'%';$('lvStat').textContent=`${n} de ${l.units.length} unidades completadas · ${p}%`;
+  $('revBtn').textContent=`Mis errores (${S.miss.length})`;$('revBtn').disabled=!S.miss.length;
+  unitCards($('units'),l);
+  drawRoute();
+}
+function unitCards(el,l){
+  el.innerHTML=l.units.map((u,i)=>{const st=S.done[l.id+'-'+i]||0;
+    return `<li><button class="unit${st?' done':''}" data-i="${i}"><span class="pic">${art(u.art)}<span class="n">${i+1}</span></span><span><b>${esc(u.t)}</b><span>${esc(u.s)} · ${u.w.length} palabras</span></span><span class="stars">${[1,2,3].map(k=>STAR(k<=st)).join('')}</span></button></li>`}).join('');
+  el.querySelectorAll('.unit').forEach(b=>b.onclick=()=>startUnit(l,+b.dataset.i));
+}
+const setLc=c=>document.body.style.setProperty('--lc',`var(${c})`);
+const TABS=['aprender','temas','juegos','logros'];
+function show(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'aprender';
+  TABS.forEach(x=>{$('v-'+x).hidden=x!==t});document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
+  $('route').style.display=t==='aprender'?'':'none';$('streak').textContent=S.streak;$('xp').textContent=S.xp;
+  if(t==='aprender')home();else if(t==='temas')temas();else if(t==='juegos')juegos();else logros();}
+window.addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+
+/* ---------- temas ---------- */
+function temas(){const t=TOP.find(x=>x.id===S.topic)||TOP[0],v=$('v-temas');setLc(t.col);
+  v.innerHTML=`<h2 class="vt">Inglés para…</h2><p>Lecciones y frases listas para usar en situaciones reales.</p>
+  <div class="tgrid">${TOP.map(x=>`<button class="tcard${x===t?' on':''}" data-k="${x.id}" style="--lc:var(${x.col})"><span class="pic">${art(x.art)}</span><b>${esc(x.name)}</b><i>${pct(x)}% completado</i></button>`).join('')}</div>
+  <p>${esc(t.desc)}</p><h3>Lecciones</h3><ul class="units" id="tunits"></ul>
+  <h3>Guía rápida de frases</h3><p class="small">Para tenerla a mano en el momento: toca para escuchar o copia la frase.</p>
+  <input type="search" class="srch" id="pq" placeholder="Buscar en inglés o español" aria-label="Buscar frase"><div id="pb"></div>`;
+  unitCards($('tunits'),t);
+  v.querySelectorAll('.tcard').forEach(b=>b.onclick=()=>{S.topic=b.dataset.k;save();temas()});
+  const fold=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),draw=()=>{const q=fold($('pq').value.trim());
+    const html=t.phrases.map(([c,list])=>{const r=list.filter(([en,es])=>!q||fold(en+' '+es).includes(q));
+      return r.length?`<div class="pcat">${esc(c)}</div>${r.map(([en,es])=>`<div class="ph"><button class="ib2" data-say="${esc(en)}" aria-label="Escuchar">${SPK}</button><div><b>${esc(en)}</b><i>${esc(es)}</i></div><button class="cp" data-cp="${esc(en)}">Copiar</button></div>`).join('')}`:''}).join('');
+    $('pb').innerHTML=html||'<p class="small">No hay frases con esa búsqueda.</p>';
+    $('pb').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+    $('pb').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.cp).then(()=>{b.textContent='Copiado'},()=>{b.textContent='No se pudo'})}catch(e){b.textContent='No se pudo'}});};
+  $('pq').oninput=draw;draw();}
+
+/* ---------- juegos y retos ---------- */
+function juegos(){const l=lvOf(S.lvl),i=LV.indexOf(l),v=$('v-juegos'),done=S.daily===day();setLc(l.col);
+  v.innerHTML=`<h2 class="vt">Juegos y retos</h2>
+  <div class="daily"><span class="pic big">${art('trophy')}</span><div><b>Reto del día</b><p>12 ejercicios variados de ${l.id}: escucha, habla, gramática y vocabulario. ${done?'¡Completado hoy! Vuelve mañana por otro bonus.':'Gana 50 puntos extra.'}</p><button class="btn main" id="gDaily">${done?'Repetir sin bonus':'Aceptar el reto'}</button></div></div>
+  <div class="ggrid">${[['time','bolt','Contrarreloj','60 segundos para traducir todas las palabras que puedas. Cada error resta 3 segundos.',`Récord: ${S.stats.bestTime} aciertos`],
+    ['pairs','cards','Parejas','Encuentra las 6 parejas inglés–español con los menos movimientos posibles.',S.stats.bestPairs?`Récord: ${S.stats.bestPairs} movimientos`:'Aún sin récord'],
+    ['spell','abc','Deletrea','Escucha la palabra y escríbela bien. Entrena el oído y la ortografía.',`${S.stats.spell} palabras deletreadas`]]
+    .map(([k,a,n,d,r])=>`<button class="game" data-g="${k}"><span class="pic">${art(a)}</span><b>${n}</b><span>${d}</span><i>${r}</i></button>`).join('')}</div>
+  <p class="small">Los juegos usan palabras de ${LV.slice(0,i+1).map(x=>x.id).join(', ')}. Cambia tu nivel en Aprender.</p>`;
+  $('gDaily').onclick=startDaily;
+  v.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>({time:gTime,pairs:gPairs,spell:gSpell})[b.dataset.g]());}
+function startDaily(){const l=lvOf(S.lvl);const steps=shuf(shuf(l.units).slice(0,2).flatMap(u=>unitSteps(u,l))).slice(0,12);L={mode:'daily',steps,i:0,ok:0,bad:0,total:0};openL()}
+const poolWords=()=>{const l=lvOf(S.lvl);return LV.slice(0,LV.indexOf(l)+1).flatMap(x=>x.units.flatMap(u=>u.w))};
+let G=null;
+function openGame(){if(G&&G.timer)clearInterval(G.timer);L={mode:'game'};$('lesson').classList.add('on');document.body.style.overflow='hidden';$('foot').hidden=true;$('lBar').style.width='0'}
+function gEnd(title,line,xp,apply,again){if(G&&G.timer)clearInterval(G.timer);apply();S.xp+=xp;S.stats.games++;markDay();const nb=awards();save();
+  $('lBar').style.width='100%';
+  $('stage').innerHTML=`<div class="end pop"><div class="mas"><span class="say2">Well done!</span>${parrot(150)}</div><h2>${esc(title)}</h2><p>${esc(line)} · +${xp} puntos</p>${nbHTML(nb)}<div class="acts"><button class="btn main" id="again">Jugar otra vez</button><button class="btn" id="gback">Salir</button></div></div>`;
+  $('again').onclick=again;$('gback').onclick=closeL}
+function gTime(){openGame();const W=poolWords();G={score:0,t:60,timer:null};const g=G;
+  const next=()=>{if(G!==g||g.t<=0)return;const w=W[Math.random()*W.length|0],en=Math.random()<.5,right=en?w.es:w.en;
+    const opts=shuf([w,...shuf(W.filter(x=>x.en!==w.en&&x.es!==w.es)).slice(0,3)]).map(o=>en?o.es:o.en);
+    $('stage').innerHTML=`<div class="kind">Contrarreloj · ${g.score} aciertos · ${Math.ceil(g.t)} s</div><h2 class="q">“${esc(en?w.en:w.es)}”</h2><p class="small">${en?'Elige la traducción al español':'Elige la palabra en inglés'}</p><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    if(en)say(w.en);
+    $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===right;
+      $('stage').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===right)x.classList.add('ok')});
+      if(ok)g.score++;else{b.classList.add('no');g.t=Math.max(0,g.t-3)}setTimeout(next,ok?250:800)})};
+  g.timer=setInterval(()=>{g.t-=.1;$('lBar').style.width=Math.max(0,g.t/60*100)+'%';
+    if(g.t<=0)gEnd('Contrarreloj',`${g.score} aciertos en 60 segundos`,g.score*3,()=>{S.stats.bestTime=Math.max(S.stats.bestTime,g.score)},gTime)},100);next()}
+function gPairs(){openGame();const seen=new Set(),ws=shuf(poolWords().filter(w=>!seen.has(w.es)&&seen.add(w.es))).slice(0,6);
+  const cards=shuf(ws.flatMap((w,i)=>[{i,t:w.en,en:1},{i,t:w.es}]));G={moves:0,found:0,open:[],start:Date.now()};const g=G;
+  $('stage').innerHTML=`<div class="kind">Parejas · <span id="gm">0</span> movimientos</div><h2 class="q">Une cada palabra con su traducción</h2><div class="mem">${cards.map((c,k)=>`<button class="mc" data-k="${k}" aria-label="Carta ${k+1}"><span>${esc(c.t)}</span></button>`).join('')}</div>`;
+  const bs=[...$('stage').querySelectorAll('.mc')];
+  bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k,c=cards[k];if(g.open.length>1||b.classList.contains('up')||b.classList.contains('done'))return;
+    b.classList.add('up');if(c.en)say(c.t);g.open.push(k);
+    if(g.open.length===2){g.moves++;$('gm').textContent=g.moves;const[a,z]=g.open;
+      if(cards[a].i===cards[z].i){setTimeout(()=>{bs[a].classList.replace('up','done');bs[z].classList.replace('up','done');g.open=[];g.found++;$('lBar').style.width=(g.found/6*100)+'%';
+        if(g.found===6){const sec=Math.round((Date.now()-g.start)/1000);setTimeout(()=>gEnd('Parejas',`${g.moves} movimientos en ${sec} segundos`,40,()=>{S.stats.bestPairs=S.stats.bestPairs?Math.min(S.stats.bestPairs,g.moves):g.moves},gPairs),500)}},300)}
+      else setTimeout(()=>{bs[a].classList.remove('up');bs[z].classList.remove('up');g.open=[]},900)}})}
+function gSpell(){openGame();const ws=shuf(poolWords().filter(w=>/^[a-z]{3,}$/i.test(w.en))).slice(0,8);G={i:0,ok:0};const g=G;
+  const showW=()=>{const w=ws[g.i];let hint=0;$('lBar').style.width=(g.i/ws.length*100)+'%';
+    $('stage').innerHTML=`<div class="kind">Deletrea · ${g.i+1} de ${ws.length}</div><h2 class="q">Escribe la palabra que oyes</h2>
+    <div class="row"><button class="say big" id="sp" aria-label="Escuchar">${SPK}</button><button class="btn" id="sl">Lento</button><button class="btn" id="hn">Pista</button></div>
+    <p class="small">Significa: ${esc(w.es)}</p><form id="sf" class="sform"><input id="si" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escribe aquí" aria-label="Palabra"><button class="btn main">Comprobar</button></form><p id="sr" class="heard"></p>`;
+    $('sp').onclick=()=>say(w.en);$('sl').onclick=()=>say(w.en,1);
+    $('hn').onclick=()=>{hint=Math.min(w.en.length-1,hint+1);$('si').value=w.en.slice(0,hint);$('si').focus()};
+    $('sf').onsubmit=e=>{e.preventDefault();const val=$('si').value.trim().toLowerCase();if(!val||$('si').disabled)return;const ok=val===w.en.toLowerCase();if(ok)g.ok++;
+      $('sr').innerHTML=ok?'<b style="color:var(--ok)">¡Correcto!</b>':`<b style="color:var(--bad)">Se escribe: ${esc(w.en)}</b>`;$('si').disabled=true;say(w.en);
+      setTimeout(()=>{if(G!==g)return;g.i++;g.i<ws.length?showW():gEnd('Deletrea',`${g.ok} de ${ws.length} palabras correctas`,g.ok*5,()=>{S.stats.spell+=g.ok},gSpell)},ok?900:1900)};
+    setTimeout(()=>say(w.en),300);$('si').focus()};showW()}
+
+/* ---------- logros ---------- */
+const lvBadge=l=>({id:'lv-'+l.id,name:'Nivel '+l.id+' completo',desc:'Completa todas las unidades de '+l.id,art:'medal',ok:()=>pct(l)===100});
+const BADGES=[
+{id:'first',name:'Primer paso',desc:'Completa tu primera lección',art:'spark',ok:()=>S.stats.lessons>=1},
+{id:'st3',name:'Constante',desc:'Racha de 3 días',art:'bolt',ok:()=>S.maxStreak>=3},
+{id:'st7',name:'Imparable',desc:'Racha de 7 días',art:'bolt',ok:()=>S.maxStreak>=7},
+{id:'xp500',name:'500 puntos',desc:'Reúne 500 puntos',art:'trophy',ok:()=>S.xp>=500},
+{id:'xp2000',name:'Experto',desc:'Reúne 2000 puntos',art:'trophy',ok:()=>S.xp>=2000},
+{id:'ear',name:'Buen oído',desc:'50 ejercicios de escucha correctos',art:'magnifier',ok:()=>S.stats.listen>=50},
+{id:'voice',name:'Buena pronunciación',desc:'25 ejercicios de habla correctos',art:'quote',ok:()=>S.stats.speak>=25},
+{id:'daily5',name:'Retador',desc:'Completa 5 retos del día',art:'trophy',ok:()=>S.stats.daily>=5},
+{id:'fast',name:'Rayo',desc:'15 aciertos en Contrarreloj',art:'bolt',ok:()=>S.stats.bestTime>=15},
+{id:'mem',name:'Memoria de loro',desc:'Parejas en 10 movimientos o menos',art:'cards',ok:()=>S.stats.bestPairs>0&&S.stats.bestPairs<=10},
+{id:'spell',name:'Deletreador',desc:'Deletrea 30 palabras',art:'abc',ok:()=>S.stats.spell>=30},
+...LV.map(lvBadge),
+{id:'t-work',name:'Listo para la oficina',desc:'Completa Reuniones de trabajo',art:'video',ok:()=>pct(TOP[0])===100},
+{id:'t-travel',name:'Trotamundos',desc:'Completa Viajes',art:'globe',ok:()=>pct(TOP[1])===100},
+{id:'t-sci',name:'Científico',desc:'Completa Ciencias',art:'flask',ok:()=>pct(TOP[2])===100}];
+function awards(){const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&b.ok());nb.forEach(b=>S.badges.push(b.id));return nb}
+const nbHTML=nb=>nb.length?`<div class="newb">${nb.map(b=>`<span>${art('medal')} Nuevo logro: <b>${esc(b.name)}</b></span>`).join('')}</div>`:'';
+function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();const v=$('v-logros');
+  v.innerHTML=`<h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
+  <p class="small">${S.badges.length} de ${BADGES.length} logros desbloqueados</p>
+  <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges.includes(b.id)?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join('')}</div>`}
+
+/* ---------- motor de lecciones ---------- */
+let L=null;
+const mc=(kind,q,a,wrong,extra={})=>({type:'mc',kind,q,a,opts:shuf([a,...wrong]),...extra});
+const others=(u,w,k,n=3)=>shuf(u.w.filter(x=>x!==w).map(x=>x[k])).slice(0,n);
+function unitSteps(u,l){
+  const ws=shuf(u.w),st=[];
+  ws.slice(0,3).forEach(w=>st.push(mc('Vocabulario',`¿Qué significa “${w.en}”?`,w.es,others(u,w,'es'),{speak:w.en,word:w})));
+  ws.slice(3,5).forEach(w=>st.push(mc('Traduce al inglés',`¿Cómo se dice “${w.es}”?`,w.en,others(u,w,'en'),{word:w})));
+  ws.slice(5,7).forEach(w=>st.push(wordListen(u.w,w)));
+  u.q.forEach(([q,a,...wr])=>st.push(mc('Gramática',q,a,wr,{speak:null})));
+  const f=shuf(u.f);
+  st.push({type:'build',kind:'Ordena la frase',q:f[0][0],a:f[0][1]});
+  st.push(dictStep(f[1][1],l),meanStep(f[2],l),dialogStep(u));
+  st.push(repeatStep(shuf(u.d)[0],'Repite la línea del diálogo'),sayStep(f[0]),repeatStep(ws[7].en,'Pronuncia la palabra'));
+  return shuf(st);
+}
+const levelF=l=>l.units.flatMap(u=>u.f);
+const wordListen=(pool,w)=>({type:'listen',kind:'Escucha',q:'Toca la palabra que oyes',a:w.en,opts:shuf([w.en,...shuf(pool.filter(x=>x!==w)).slice(0,3).map(x=>x.en)]),speak:w.en,word:w,echo:1});
+function dictStep(en,l){const mine=en.split(' ');const extra=[...new Set(levelF(l).flatMap(x=>x[1].split(' ')).filter(w=>!mine.includes(w)))];
+  return {type:'build',kind:'Dictado',q:'Escucha y ordena lo que oyes',a:en,audio:1,tiles:shuf([...mine,...shuf(extra).slice(0,2)])}}
+const meanStep=([es,en],l)=>({type:'listen',kind:'Comprende la frase',q:'¿Qué significa la frase que oyes?',speak:en,a:es,opts:shuf([es,...shuf(levelF(l).filter(x=>x[1]!==en)).slice(0,3).map(x=>x[0])])});
+const dialogStep=u=>({type:'dialog',kind:'Conversación',lines:u.d,q:u.dq[0],a:u.dq[1],opts:shuf(u.dq.slice(1))});
+const repeatStep=(en,kind='Escucha y repite')=>({type:'speak',kind,mode:'repeat',a:en});
+const sayStep=([es,en])=>({type:'speak',kind:'Habla: dilo en inglés',mode:'say',es,a:en});
+function startPractice(what){const l=lvOf(S.lvl),F=shuf(levelF(l)),W=l.units.flatMap(u=>u.w);let st=[];
+  if(what==='listen'){st=[...l.units.map(dialogStep),...F.slice(0,3).map(x=>dictStep(x[1],l)),...F.slice(3,6).map(x=>meanStep(x,l)),...shuf(W).slice(0,2).map(w=>wordListen(W,w))]}
+  else{const D=shuf(l.units.flatMap(u=>u.d));st=[...F.slice(0,4).map(x=>repeatStep(x[1])),...F.slice(4,8).map(sayStep),...D.slice(0,3).map(x=>repeatStep(x,'Repite la línea del diálogo')),...shuf(W).slice(0,2).map(w=>repeatStep(w.en,'Pronuncia la palabra'))]}
+  L={mode:'practice',steps:shuf(st),i:0,ok:0,bad:0,total:0};openL()}
+function startUnit(l,i){const u=l.units[i];setLc(l.col);L={mode:'unit',key:l.id+'-'+i,unit:u,steps:[{type:'intro',kind:'Antes de empezar'},...unitSteps(u,l)],i:0,ok:0,bad:0,total:0};openL()}
+function startReview(){const pool=shuf(S.miss).slice(0,10);const all=LV.flatMap(l=>l.units.flatMap(u=>u.w));
+  const steps=pool.map(w=>{const wr=shuf(all.filter(x=>x.en!==w.en)).slice(0,3);return Math.random()<.5?mc('Repaso',`¿Qué significa “${w.en}”?`,w.es,wr.map(x=>x.es),{speak:w.en,word:w}):mc('Repaso',`¿Cómo se dice “${w.es}”?`,w.en,wr.map(x=>x.en),{word:w})});
+  L={mode:'review',steps,i:0,ok:0,bad:0,total:0};openL()}
+function startTest(){const steps=[];LV.forEach(l=>{shuf(l.units.flatMap(u=>u.q)).slice(0,3).forEach(([q,a,...wr])=>steps.push(mc('Test de nivel · '+l.id,q,a,wr,{lv:l.id})))});
+  L={mode:'test',steps,i:0,ok:0,bad:0,total:0,score:{}};openL()}
+function openL(){$('lesson').classList.add('on');document.body.style.overflow='hidden';L.total=L.steps.length;render()}
+function closeL(){if(G&&G.timer)clearInterval(G.timer);G=null;$('foot').hidden=false;$('lesson').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}L=null;show()}
+let sel=null,built=[];
+function setFoot(state,html){const f=$('foot');f.className='foot'+(state?' '+state:'');$('msg').innerHTML=html||'';}
+function render(){
+  const st=L.steps[L.i];sel=null;built=[];setFoot('','');
+  $('lBar').style.width=Math.round(L.i/L.steps.length*100)+'%';$('lBar').style.background='var(--lc)';
+  const ck=$('check'),sk=$('skip');ck.textContent='Comprobar';ck.disabled=true;ck.className='btn main';sk.hidden=true;ck.onclick=check;
+  const g=$('stage');g.scrollTop=0;
+  if(!st)return finish();
+  let h=`<div class="pop"><div class="kind">${esc(st.kind)}</div>`;
+  if(st.type==='intro'){const u=L.unit;
+    h+=`<div class="banner"><div class="bi">${art(u.art)}</div><div class="mas"><span class="say2">Let's go!</span>${parrot()}</div></div><h2 class="q">${esc(u.t)}</h2><div class="theory"><h3>${u.g[0]}</h3>${u.g[1]}</div><p class="small">Toca una palabra para escucharla.</p><div class="vocab">${u.w.map(w=>`<button class="w" data-say="${esc(w.en)}"><span class="ic">${SPK}</span><span><b>${esc(w.en)}</b><i>${esc(w.es)}</i></span></button>`).join('')}</div>`;
+    ck.textContent='Empezar ejercicios';ck.disabled=false;ck.onclick=()=>{L.i++;render()};}
+  else if(st.type==='mc'){h+=`<h2 class="q">${esc(st.q)}</h2>${st.speak?`<button class="say" data-say="${esc(st.speak)}">${SPK} Escuchar</button>`:''}<div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+  else if(st.type==='listen'){h+=`<h2 class="q">${esc(st.q)}</h2><button class="say big" data-say="${esc(st.speak)}" aria-label="Reproducir">${SPK}</button> <button class="btn" data-slow="${esc(st.speak)}">Lento</button><div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+  else if(st.type==='dialog'){h+=`<h2 class="q">Escucha la conversación</h2><div class="row"><button class="say" id="play">${SPK} Escuchar</button><button class="btn" id="slowp">Lento</button><button class="btn" id="showt">Ver texto</button></div><div class="dlg blur" id="dlg">${st.lines.map((x,i)=>`<p class="bub${i%2?' r':''}">${esc(x)}</p>`).join('')}</div><h3 class="q2">${esc(st.q)}</h3><div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+  else if(st.type==='build'){st.tiles=st.tiles||shuf(st.a.split(' '));h+=`<h2 class="q">${esc(st.q)}</h2>${st.audio?`<div class="row"><button class="say big" data-say="${esc(st.a)}" aria-label="Reproducir">${SPK}</button><button class="btn" data-slow="${esc(st.a)}">Lento</button></div>`:''}<div class="slot" id="slot"></div><div class="pool">${st.tiles.map((t,i)=>`<button class="tile" data-t="${i}">${esc(t)}</button>`).join('')}</div>`}
+  else if(st.type==='speak'){
+    h+=st.mode==='say'?`<h2 class="q">Dilo en inglés:</h2><p class="big">${esc(st.es)}</p><div class="row"><button class="btn" data-say="${esc(st.a)}">Escuchar pista</button></div>`
+      :`<h2 class="q">Escucha y repite:</h2><p class="big"><b>${esc(st.a)}</b></p><div class="row"><button class="say" data-say="${esc(st.a)}">${SPK} Escuchar</button><button class="btn" data-slow="${esc(st.a)}">Lento</button></div>`;
+    if(!selfMode&&SR){h+=`<button class="say big" id="mic" aria-label="Hablar">${MIC}</button><p class="heard" id="heard">Toca el micrófono y habla.</p>`;sk.hidden=false}
+    else{h+=`<p class="heard">Aquí no se puede usar el micrófono. Repite la frase en voz alta dos veces y pulsa “Ya lo dije”.</p>`;ck.textContent='Ya lo dije';ck.disabled=false}}
+  g.innerHTML=h+'</div>';
+  g.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  g.querySelectorAll('[data-slow]').forEach(b=>b.onclick=()=>say(b.dataset.slow,1));
+  g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.o;ck.disabled=false;if(st.echo)say(sel)});
+  g.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{b.classList.add('used');built.push(+b.dataset.t);drawSlot(st);});
+  if(st.type==='listen')setTimeout(()=>say(st.speak),350);
+  if(st.type==='build'&&st.audio)setTimeout(()=>say(st.a),350);
+  if(st.type==='speak'){if(st.mode==='repeat')setTimeout(()=>say(st.a),350);if($('mic'))$('mic').onclick=()=>listen(st);sk.onclick=()=>{L.i++;render()}}
+  if(st.type==='dialog'){const mark=i=>g.querySelectorAll('.bub').forEach((b,k)=>b.classList.toggle('on',k===i));
+    $('play').onclick=()=>sayAll(st.lines,0,mark);$('slowp').onclick=()=>sayAll(st.lines,1,mark);
+    $('showt').onclick=()=>$('dlg').classList.toggle('blur');setTimeout(()=>sayAll(st.lines,0,mark),400)}
+}
+function drawSlot(st){const s=$('slot');s.innerHTML=built.map((t,k)=>`<button class="tile" data-k="${k}">${esc(st.tiles[t])}</button>`).join('');
+  s.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=built.splice(+b.dataset.k,1)[0];document.querySelector(`.pool [data-t="${t}"]`).classList.remove('used');drawSlot(st)});
+  $('check').disabled=!built.length}
+function listen(st){try{const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;
+  $('heard').textContent='Escuchando…';$('mic').classList.add('rec');
+  r.onresult=e=>{const alts=[...e.results[0]].map(x=>x.transcript);sel=alts.find(a=>score(a,st.a)>=.75)||alts[0];$('heard').textContent='Oí: “'+sel+'”';$('check').disabled=false};
+  r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){selfMode=true;render()}else $('heard').textContent='No te escuché bien, toca el micrófono otra vez.'};
+  r.onend=()=>{const m=$('mic');if(m)m.classList.remove('rec')};r.start()}catch(e){selfMode=true;render()}}
+const diff=(heard,target)=>{const A=norm(heard).split(' ');return target.split(' ').map(w=>`<span class="wd" style="color:${A.includes(norm(w))?'var(--ok)':'var(--bad)'}">${esc(w)}</span>`).join(' ')};
+function score(a,b){const A=norm(a).split(' '),B=norm(b).split(' ');return B.filter(w=>A.includes(w)).length/B.length}
+function check(){
+  const st=L.steps[L.i];let good,answer=st.a;
+  if(st.type==='build')good=norm(built.map(t=>st.tiles[t]).join(' '))===norm(st.a);
+  else if(st.type==='speak')good=selfMode||!SR||score(sel||'',st.a)>=.75;
+  else good=sel===st.a;
+  if(st.lv){L.score[st.lv]=(L.score[st.lv]||0)+(good?1:0)}
+  if(good){L.ok++;S.xp+=10;if(st.type==='speak')S.stats.speak++;else if(st.type==='listen'||st.type==='dialog'||st.audio)S.stats.listen++;if(L.mode==='review'&&st.word)S.miss=S.miss.filter(w=>w.en!==st.word.en);
+    setFoot('good',st.type==='speak'?(sel?`<b>¡Bien dicho!</b>${diff(sel,st.a)}`:`<b>¡Muy bien!</b>${st.mode==='say'?'Se dice: '+esc(st.a):'Sigue practicando en voz alta.'}`)
+      :`<b>¡Correcto!</b>${st.type==='mc'&&!st.word?esc(st.q.replace('___',st.a)):''}`)}
+  else{L.bad++;if(st.word&&!S.miss.some(w=>w.en===st.word.en))S.miss.push(st.word);
+    if(L.mode!=='test'&&!st.retry)L.steps.push({...st,retry:1,opts:st.opts&&shuf(st.opts),tiles:null});
+    setFoot('wrong',st.type==='speak'?`<b>Casi. Se dice:</b>${diff(sel||'',st.a)}<br><span class="small">Oí: “${esc(sel||'')}”. Las palabras en rojo no se entendieron.</span>`:`<b>Respuesta correcta:</b>${esc(answer)}`)}
+  const full=st.q?st.q.replace('___',st.a).replace(/\s*\([^)]*\)/g,''):'';
+  const spoken=st.type==='build'?st.a:st.word?st.word.en:st.type==='mc'?full:st.type==='listen'?st.speak:st.type==='speak'&&(!good||st.mode==='say')?st.a:null;
+  if(st.type==='dialog')$('dlg').classList.remove('blur');
+  if(spoken)say(spoken);
+  save();const ck=$('check');ck.textContent='Continuar';ck.disabled=false;$('skip').hidden=true;ck.onclick=()=>{L.i++;render()};ck.focus();
+  $('stage').querySelectorAll('button').forEach(b=>b.disabled=true);
+}
+function finish(){
+  $('lBar').style.width='100%';const g=$('stage'),ck=$('check');let h=`<div class="end pop"><div class="mas"><span class="say2">${L.mode==='test'?'Here you go!':'Great job!'}</span>${parrot(150)}</div>`;
+  if(L.mode==='test'){let lvl='A1';for(const l of LV){if((L.score[l.id]||0)>=2)lvl=l.id;else break}
+    S.lvl=lvl;h+=`<h2>Tu nivel recomendado: ${lvl}</h2><p>${LV.map(l=>`${l.id}: ${L.score[l.id]||0}/3`).join(' · ')}</p><p class="small">Empieza por las unidades de ${lvl} que no tengas completas.</p>`}
+  else{const errs=L.steps.filter(s=>s.retry).length,graded=L.steps.length-errs-(L.mode==='unit'?1:0),acc=graded?Math.max(0,graded-errs)/graded:1;
+    const stars=acc>=.9?3:acc>=.7?2:1;
+    if(L.mode==='unit'){S.done[L.key]=Math.max(S.done[L.key]||0,stars);S.stats.lessons++}
+    if(L.mode==='daily'&&S.daily!==day()){S.daily=day();S.xp+=50;S.stats.daily++;h+='<p><b>Reto del día superado: +50 puntos extra</b></p>'}
+    h+=`<h2>${stars===3?'¡Perfecto!':stars===2?'¡Muy bien!':'¡Lección completada!'}</h2><div class="stars">${[1,2,3].map(k=>STAR(k<=stars)).join('')}</div><p>${Math.round(acc*100)}% de aciertos a la primera · +${L.ok*10} puntos</p>`}
+  markDay();
+  h+=`${nbHTML(awards())}<p class="small">Racha: ${S.streak} ${S.streak===1?'día':'días'}</p></div>`;save();
+  g.innerHTML=h;setFoot('','');ck.textContent='Volver al inicio';ck.disabled=false;ck.onclick=closeL;
+}
+$('close').onclick=closeL;
+$('testBtn').onclick=startTest;$('lisBtn').onclick=()=>startPractice('listen');$('spkBtn').onclick=()=>startPractice('speak');$('revBtn').onclick=startReview;
+document.addEventListener('keydown',e=>{if(!L)return;if(e.key==='Escape')closeL();if(L.mode==='game')return;if(e.key==='Enter'&&!$('check').disabled&&document.activeElement.tagName!=='BUTTON')$('check').click();
+  const st=L.steps[L.i];if(st&&/^[1-4]$/.test(e.key)){const b=$('stage').querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}});
+show();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
