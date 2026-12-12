@@ -1,11 +1,11 @@
-// Configuración de Firebase para Pico English (proyecto: pico-english).
-// Estos datos identifican el proyecto; no son secretos. La seguridad está en firestore.rules.
+// Configuración de Firebase para Pico English.
+// Pega aquí los datos de tu proyecto: Firebase → Configuración del proyecto → Tus apps → App web → firebaseConfig.
+// Mientras los valores digan "TU_...", la app funciona sin inicio de sesión, como antes.
 window.PICO_FIREBASE = {
-  apiKey: "AIzaSyByIjpHaCU-2ESatfKRtGMtPfxtfW16iAs",
-  authDomain: "pico-english.firebaseapp.com",
-  projectId: "pico-english",
-  storageBucket: "pico-english.firebasestorage.app",
-  messagingSenderId: "730550308626",
-  appId: "1:730550308626:web:b046c5a10bb3906b1cadcb",
-  measurementId: "G-N42BF437SC"
+  apiKey: "TU_API_KEY",
+  authDomain: "TU_PROYECTO.firebaseapp.com",
+  projectId: "TU_PROYECTO",
+  storageBucket: "TU_PROYECTO.appspot.com",
+  messagingSenderId: "TU_NUMERO",
+  appId: "TU_APP_ID"
 };
