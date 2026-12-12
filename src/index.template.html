@@ -384,6 +384,7 @@ details.del[open]{padding-bottom:12px}
 .drbig{width:min(64vw,300px);height:min(64vw,300px);border-radius:50%;border:0;background:#3d5afe;color:#fff;display:grid;place-items:center;margin-top:24px;box-shadow:0 0 0 12px rgba(61,90,254,.22)}
 .drbig svg{width:45%;height:45%}
 .drrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.drmus{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.drmus .btn{min-height:56px;font-size:16px;background:#161b2f;border-color:#262c45;color:#eef0f8}
 #drive .drrow .btn{min-height:72px;font-size:20px;background:#161b2f;border-color:#262c45;color:#eef0f8}
 .drtext{font-size:26px;line-height:1.3;font-weight:600;min-height:2.6em;margin:0}
 .drhint{color:#a6acc4;font-size:15px;margin:0}
@@ -1289,7 +1290,7 @@ const MSTY={
  calm:{n:'Tranquila',bpm:56,prog:[[48,55,59,64],[45,52,55,60],[41,48,52,57],[43,50,55,62]],mel:[72,74,76,79,81,84]},
  lofi:{n:'Lo-fi',bpm:74,prog:[[50,57,60,65],[43,50,53,59],[48,55,59,64],[45,52,55,60]],mel:[69,72,74,76,79]},
  piano:{n:'Piano',bpm:64,prog:[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]],mel:[76,79,81,84]}};
-const musVol=v=>({low:.35,mid:.6,high:.8})[v]||.6;
+const musVol=v=>({low:.35,mid:.6,high:.85})[v]||.6;
 const mHz=m=>440*Math.pow(2,(m-69)/12);
 function mTone(t,m,dur,type,v,att=.02,detune=0){const c=DR.ac,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=mHz(m);o.detune.value=detune;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+.05)}
@@ -1305,10 +1306,10 @@ function mSched(){const st=MSTY[MUS.style];if(!MUS.on||!st||!DR.ac)return;const 
     else{const pat=[0,1,2,3,2,1,2,3];mTone(t,ch[pat[s]]+12,sd*3,'triangle',.05,.005);mTone(t,ch[pat[s]]+24,sd*2,'sine',.012,.005);if(s===0)mTone(t,ch[0]-12,sd*8,'sine',.06,.05)}
     MUS.t+=sd;MUS.step++}}
 function musStart(style){musStop();if(!style||style==='off'||!MSTY[style])return;try{if(!DR.ac)DR.ac=new (window.AudioContext||window.webkitAudioContext)();DR.ac.resume()}catch(e){return}
-  const c=DR.ac,f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=3200;g.gain.value=0;g.gain.linearRampToValueAtTime(MUS.vol,c.currentTime+1.5);const k=c.createDynamicsCompressor();k.threshold.value=-30;k.knee.value=20;k.ratio.value=4;const mk=c.createGain();mk.gain.value=2.6;f.connect(k);k.connect(mk);mk.connect(g);g.connect(c.destination);
+  const c=DR.ac,f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=3200;g.gain.value=0;g.gain.linearRampToValueAtTime(MUS.vol,c.currentTime+1.5);const k=c.createDynamicsCompressor();k.threshold.value=-34;k.knee.value=20;k.ratio.value=4;const mk=c.createGain();mk.gain.value=4;const lim=c.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;f.connect(k);k.connect(mk);mk.connect(g);g.connect(lim);lim.connect(c.destination);
   MUS.bus=f;MUS.out=g;MUS.style=style;MUS.on=true;MUS.t=c.currentTime+.1;MUS.step=0;mSched();MUS.timer=setInterval(mSched,200)}
 function musStop(){clearInterval(MUS.timer);MUS.timer=null;if(MUS.on&&MUS.out&&DR.ac){const g=MUS.out,t=DR.ac.currentTime;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.4)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},600)}MUS.on=false}
-function musDuck(d){if(!MUS.on||!MUS.out||!DR.ac)return;const t=DR.ac.currentTime;try{MUS.out.gain.cancelScheduledValues(t);MUS.out.gain.setTargetAtTime(MUS.vol*(d?.45:1),t,d?.08:.5)}catch(e){}}
+function musDuck(d){if(!MUS.on||!MUS.out||!DR.ac)return;const t=DR.ac.currentTime;try{MUS.out.gain.cancelScheduledValues(t);MUS.out.gain.setTargetAtTime(MUS.vol*(d?.6:1),t,d?.08:.5)}catch(e){}}
 function drStep(){if(!DR.on||DR.paused)return;
   if(!DR.q.length){if(drNow()>=DR.cfg.min*60000)return drFinish();DR.item=drItem(DR.cfg.sec);DR.q=DR.item.slice()}
   const s=DR.q.shift();DR.cur=s;drShow(s);
@@ -1347,12 +1348,18 @@ function drStart(){const c=DR.cfg;S.drive=c;save();const sec=DRIVE_SEC.find(x=>x
   $('drive').innerHTML=`<div class="drw drplay"><div class="drtop"><span>${esc(sec.n)} · ${esc(c.lvl)}</span><span id="drTime" aria-live="off"></span><button class="x" id="drX" aria-label="Salir del modo manejo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <button class="drbig" id="drPlay" aria-label="Pausar"></button>
   <div class="drrow"><button class="btn" id="drRep">Repetir</button><button class="btn" id="drNext">Siguiente</button></div>
+  ${c.sec==='vocab'?'<div class="drmus" id="drMus"></div>':''}
   <p class="drtext" id="drText" lang="en" aria-live="polite"></p>
   ${c.showText?'':'<p class="drhint">Pantalla mínima para tu seguridad. Usa los botones del volante o del Bluetooth: ⏯ pausa · ⏭ siguiente · ⏮ repetir.</p>'}</div>`;
   $('drPlay').onclick=drToggle;$('drNext').onclick=drNext;$('drRep').onclick=drRepeat;$('drX').onclick=()=>{if(confirm('¿Terminar la sesión?'))drFinish()};
   DR.tick=setInterval(()=>{if(DR.on){drShow(null);if(!DR.paused&&!DR.cur&&!DR.q.length&&drNow()>=DR.cfg.min*60000)drFinish()}},1000);
-  MUS.vol=musVol(DR.cfg.mvol);musStart(drMusic());
+  MUS.vol=musVol(DR.cfg.mvol);musStart(drMusic());drMusUI();
   drBtn();drStep()}
+const MNAME={calm:'Tranquila',lofi:'Lo-fi',piano:'Piano',off:'Sin música'},VNAME={low:'Bajo',mid:'Medio',high:'Alto'};
+function drMusUI(){const m=$('drMus');if(!m)return;const c=DR.cfg;
+  m.innerHTML=`<button class="btn" id="drMs">♪ Música: ${MNAME[c.music]||'Tranquila'}</button><button class="btn" id="drMv"${c.music==='off'?' disabled':''}>Volumen: ${VNAME[c.mvol]||'Medio'}</button>`;
+  $('drMs').onclick=()=>{const o=['calm','lofi','piano','off'];c.music=o[(o.indexOf(c.music)+1)%o.length];S.drive=c;save();if(!DR.paused)musStart(drMusic());drMusUI()};
+  $('drMv').onclick=()=>{const o=['low','mid','high'];c.mvol=o[(o.indexOf(c.mvol)+1)%o.length];S.drive=c;save();MUS.vol=musVol(c.mvol);if(MUS.on&&MUS.out&&DR.ac)MUS.out.gain.setTargetAtTime(MUS.vol,DR.ac.currentTime,.2);drMusUI()}}
 function openDrive(){drStop();const prev=S.drive||{},c=DR.cfg={sec:prev.sec||'shadow',lvl:prev.lvl||S.lvl||'A1',min:prev.min||15,speed:prev.speed||'normal',pause:prev.pause||'m',es:prev.es!==false,showText:!!prev.showText,studied:!!prev.studied,music:prev.music||'calm',mvol:prev.mvol&&prev.mvol!=='low'?prev.mvol:'mid'};
   const d=$('drive');d.classList.add('on');document.body.style.overflow='hidden';
   const chips=(name,opts,val)=>`<div class="drchips" role="radiogroup" aria-label="${name}">${opts.map(([v,t])=>`<button type="button" class="chipb${String(val)===String(v)?' on':''}" data-f="${name}" data-v="${v}" role="radio" aria-checked="${String(val)===String(v)}">${t}</button>`).join('')}</div>`;
