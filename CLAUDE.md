@@ -10,12 +10,12 @@ Responde al usuario en **español**.
 |---|---|
 | `index.html` | **Archivo generado.** Toda la app. No editar a mano: se regenera con `src/build.py`. |
 | `src/index.template.html` | Plantilla con estilos, lógica y las unidades originales. El marcador `/*PACKS*/` es donde se inyecta el contenido ampliado. |
-| `src/packs/*.txt` | Contenido ampliado por nivel (formato de texto propio, ver abajo). `A1x.txt` amplía las unidades 1–20; `A1n1.txt`, `A1n2.txt` añaden unidades nuevas. `Twork.txt`, `Ttravel.txt`, `Tsci.txt` son los Temas. |
+| `src/packs/*.txt` | Contenido ampliado por nivel (formato de texto propio, ver abajo). `A1x.txt` amplía las unidades 1–20; `A1n1.txt`, `A1n2.txt` añaden unidades nuevas. `Twork.txt`, `Ttravel.txt`, `Tsci.txt` son los Temas. `VOC.txt` es la pestaña Vocabulario. |
 | `src/build.py` | Inyecta los paquetes en la plantilla, escribe `index.html`, revisa sintaxis y valida el contenido (`node` necesario). |
 | `firebase-config.js` | Configuración real del proyecto Firebase `pico-english`. |
 | `firestore.rules` | Reglas de seguridad (copiar a Firebase → Firestore → Reglas). |
 | `privacidad.html`, `eliminar-cuenta.html` | Páginas estáticas (no se generan con build.py). |
-| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v14`) en cada cambio publicado.** |
+| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v15`) en cada cambio publicado.** |
 
 Para regenerar: `python3 src/build.py` (debe terminar con `problems 0`).
 
@@ -57,6 +57,8 @@ Claves de ilustración válidas: hi, family, clock, coffee, beach, bag, suitcase
 
 - **Sonido** (cerca de `/* ---------- voz`): `say`/`sayAll` pasan por `speakU` (cancel → resume → speak con 140 ms de espera en Android, guarda las utterances en `UQ`). Si la voz no arranca en 3,5 s sale el aviso `ttsHelp` con los pasos para instalar la voz en inglés. Efectos `sfx('tap'|'ok'|'bad'|'win')` con WebAudio; se apagan con `S.sfx=false` (Logros → Sonido, que también tiene "Probar voz").
 - **Dibujos**: `PIC` (palabra en inglés → emoji) y `pic(en)`. Se ven en el vocabulario de la intro, en la respuesta tras comprobar y en el ejercicio `type:'pic'` (modos `tap` "Toca la imagen" y `name` "¿Qué es esto?"), que sustituye hasta 3 preguntas de significado en la etapa 1. Para añadir dibujos, amplía `PIC` (evita emojis posteriores a Emoji 13, no se ven en Android antiguos).
+
+- **Vocabulario** (pestaña `#vocab`, `vocab()` / `VSEC` / `vPractice` en la plantilla; contenido en `src/packs/VOC.txt` cargado con `loadVoc`). 5 secciones: Verbos en todos sus tiempos (14 tiempos `T` + 34 verbos `V`; `B` es *to be* escrito a mano; los ejemplos en inglés y español se generan con `vEx` con sujeto *I*), Conectores, Preposiciones de tiempo y lugar, Adjetivos y adverbios, Frases de supervivencia. Formato: `#S clave|título|English|descripción|arte[|same]`, `C categoría|English|<p>nota</p>`, `I en|es|ejemplo en|ejemplo es[|mal1;mal2;mal3]`. El ejemplo en inglés debe contener la palabra (para el ejercicio de completar). `same` = los distractores de "completa" salen de la misma categoría. Práctica: 12 preguntas por sección, por categoría o 8 por verbo (modo `vocab`, cuenta en `S.stats.vocab`).
 
 ## Pendiente
 

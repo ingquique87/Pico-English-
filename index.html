@@ -126,6 +126,21 @@ header{background:var(--band);color:#fff;padding:14px 0 8px}
 .kind{font-size:14px;font-weight:600;color:var(--lc);margin:6px 0 2px}
 .q{font-size:24px;line-height:1.25;font-weight:800;margin:0 0 18px;letter-spacing:-.01em}
 .opts{display:grid;gap:10px}
+.vsecs{display:grid;gap:10px;margin-top:12px}
+.vsec{display:flex;gap:14px;align-items:center;text-align:left;padding:14px;border:2px solid var(--line);border-radius:18px;background:var(--card,var(--bg));color:inherit;font:inherit;cursor:pointer}
+.vsec .bi{width:64px;height:64px;flex:none;display:grid;place-items:center}.vsec .bi svg{width:64px;height:64px}
+.vsec b{display:block;font-size:17px}.vsec i{display:block;color:var(--soft);font-size:14px;margin-bottom:2px}
+.vback{margin-bottom:8px}.vh{margin:22px 0 6px;font-size:18px}.vh i{color:var(--soft);font-weight:500;font-size:15px}
+.vnote{font-size:15px;color:var(--soft);margin-bottom:8px}.vnote p{margin:0}
+.vits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin-bottom:10px}
+.vit,.vex{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer;margin:4px 0}
+.vit .ic,.vex .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--lc) 14%,transparent);flex:none}
+.vit .ic svg,.vex .ic svg{width:20px;height:20px}.vit .em{font-size:24px}
+.vit b,.vex b{display:block}.vit i,.vex i{display:block;color:var(--soft);font-size:14px}.vex small{display:block;font-size:12px;color:var(--lc);font-weight:700}
+.vx{display:block;font-size:14px;margin-top:4px}.vxs{display:block;font-size:13px;color:var(--soft)}
+.vten{border:2px solid var(--line);border-radius:14px;padding:4px 12px;margin:6px 0}.vten summary{cursor:pointer;padding:8px 0;list-style-position:inside}.vten summary i{color:var(--soft)}
+.vform{margin:6px 0;padding-left:0;list-style:none;font-size:15px}.vform li{margin:3px 0}.vform b{display:inline-block;width:18px;color:var(--lc)}
+.vsub{margin:-6px 0 12px}
 .ims{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt.im{font-size:56px;line-height:1;min-height:112px;display:grid;place-items:center;text-align:center}
 .bigim{font-size:96px;line-height:1.1;text-align:center;margin:6px 0 12px}
@@ -180,7 +195,8 @@ header{background:var(--band);color:#fff;padding:14px 0 8px}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.4}}}
 
 :root{--lnk:light-dark(#1f3bd1,#9fb0ff)}
-.tabs{grid-template-columns:repeat(var(--tabs,4),minmax(0,1fr))}
+.tabs{grid-template-columns:repeat(var(--tabs,5),minmax(0,1fr))}
+.tabs.many a{font-size:11px;letter-spacing:-.2px}
 .tabs a[hidden]{display:none}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 #auth{position:fixed;inset:0;z-index:8;background:var(--band);overflow-y:auto;display:none}
@@ -398,6 +414,7 @@ details.del[open]{padding-bottom:12px}
   <ul class="units" id="units"></ul>
 </main>
 <section class="wrap view" id="v-temas" hidden></section>
+<section class="wrap view" id="v-vocab" hidden></section>
 <section class="wrap view" id="v-juegos" hidden></section>
 <section class="wrap view" id="v-salas" hidden></section>
 <section class="wrap view" id="v-logros" hidden></section>
@@ -405,6 +422,7 @@ details.del[open]{padding-bottom:12px}
 <nav class="tabs" id="tabs" aria-label="Secciones">
   <a href="#aprender" data-t="aprender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2z" fill="currentColor"/></svg>Aprender</a>
   <a href="#temas" data-t="temas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z" fill="currentColor" stroke-linejoin="round"/></svg>Temas</a>
+  <a href="#vocab" data-t="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 15l2.5-6 2.5 6M7.8 13h3.4" stroke-linecap="round"/><path d="M14.5 9h3M14.5 12h3M14.5 15h3" stroke-linecap="round"/></svg>Vocabulario</a>
   <a href="#juegos" data-t="juegos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/><circle cx="18" cy="14" r="1.3" fill="currentColor"/></svg>Juegos</a>
   <a href="#salas" data-t="salas" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z" fill="currentColor"/></svg>Salas</a>
   <a href="#logros" data-t="logros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M8.5 9 6 2h4l2 5M15.5 9 18 2h-4l-1 3"/></svg>Logros</a>
@@ -1069,6 +1087,15 @@ function loadPack(id,txt){const l=LV.find(x=>x.id===id)||TOP.find(x=>x.id===id);
     else if(k==='F')u.f.push(v.split('|').map(z=>z.trim()));
     else if(k==='D'){const L2=v.split('|').map(z=>z.trim());if(!u.d)u.d=L2;else u.d2=L2}
     else if(k==='DQ'){const L2=v.split('|').map(z=>z.trim());if(!u.dq)u.dq=L2;else u.dq2=L2}})}
+/* ---------- vocabulario (src/packs/VOC.txt) ---------- */
+const VOC=[];
+function loadVoc(txt){let s=null,c=null;txt.split('\n').forEach(r=>{r=r.trim();if(!r)return;const x=r.slice(2).split('|').map(z=>z.trim());
+  if(r.startsWith('#S ')){const [k,n,en,d,art,fl]=r.slice(3).split('|');s={k,n,en,d,art,same:fl==='same',cats:[],tenses:[],verbs:[]};VOC.push(s);c=null}
+  else if(r.startsWith('T ')){const [k,n,en,use,af,ne,qu,mk]=x;s.tenses.push({k,n,en,use,af,ne,qu,mk})}
+  else if(r.startsWith('B ')){const ex={};s.tenses.forEach((t,i)=>ex[t.k]=[x[i*2],x[i*2+1]]);s.verbs.push({base:'be',past:'was / were',pp:'been',ing:'being',inf:'ser / estar',ex})}
+  else if(r.startsWith('V ')){const [base,past,pp,ing,inf,pres,pret,pes,ger,fut,ce,cs]=x;s.verbs.push({base,past,pp,ing,inf,pres,pret,pes,ger,fut:fut||inf,ce,cs})}
+  else if(r.startsWith('C ')){const [n,en,note]=x;c={n,en,note,items:[]};s.cats.push(c)}
+  else if(r.startsWith('I ')){const [en,es,xe,xs,wr]=x;c.items.push({en,es,xe,xs,wr:wr?wr.split(';'):null,cat:c})}})}
 loadPack('A1',String.raw`#X 0
 W good morning=buenos días; good night=buenas noches; see you later=hasta luego; Mr.=señor; Mrs.=señora; country=país; from=de (origen); welcome=bienvenido
 Q We ___ from Colombia.|are|is|am
@@ -5646,6 +5673,251 @@ F Hay que proteger la privacidad|We need to protect privacy
 D Do you think genetic engineering is ethical?|On the one hand, it could cure serious diseases.|And on the other hand?|There are risks, and patients must always give their consent.|So it should be strictly regulated.|Exactly. Whereas the science is exciting, the rules have to be clear.
 DQ ¿Qué debe dar siempre el paciente?|Su consentimiento|Su privacidad|Una cura
 `);
+loadVoc(String.raw`#S verbs|Verbos en todos sus tiempos|Verbs in all tenses|Los 14 tiempos del inglés con estructura, uso y ejemplos para 34 verbos de uso diario.|clock
+T ps|Presente simple|Present simple|Hábitos, rutinas y verdades generales.|I/you/we/they + verbo · he/she/it + verbo-s|I don't + verbo · she doesn't + verbo|Do you + verbo? · Does she + verbo?|every day, always, usually, never, on Mondays
+T pc|Presente continuo|Present continuous|Lo que pasa ahora mismo o planes ya acordados.|I am / you are / she is + verbo-ing|I'm not + verbo-ing|Are you + verbo-ing?|now, right now, at the moment, today
+T pa|Pasado simple|Past simple|Acciones terminadas en un momento del pasado.|verbo-ed o forma irregular (ate, went)|I didn't + verbo|Did you + verbo?|yesterday, last week, in 2020, two days ago
+T pac|Pasado continuo|Past continuous|Una acción en progreso en el pasado, a menudo interrumpida.|I/she was · you/we/they were + verbo-ing|I wasn't + verbo-ing|Were you + verbo-ing?|when, while, at 8 last night
+T pp|Presente perfecto|Present perfect|Experiencias o acciones del pasado que importan ahora.|I have / she has + participio|I haven't + participio|Have you + participio?|already, yet, ever, never, just, today
+T ppc|Presente perfecto continuo|Present perfect continuous|Algo que empezó antes y sigue hasta ahora.|I have / she has been + verbo-ing|I haven't been + verbo-ing|Have you been + verbo-ing?|for, since, lately, recently, all day
+T pap|Pasado perfecto|Past perfect|Lo que pasó antes de otra acción pasada.|had + participio|I hadn't + participio|Had you + participio?|before, after, by the time, already
+T papc|Pasado perfecto continuo|Past perfect continuous|Una acción que duraba antes de otro momento del pasado.|had been + verbo-ing|I hadn't been + verbo-ing|Had you been + verbo-ing?|for, since, before, when
+T fw|Futuro con will|Future with will|Decisiones del momento, promesas y predicciones.|will + verbo|I won't + verbo|Will you + verbo?|tomorrow, soon, next year, I think
+T fg|Futuro con going to|Future with going to|Planes e intenciones ya decididos.|am/is/are going to + verbo|I'm not going to + verbo|Are you going to + verbo?|next week, this weekend, tonight
+T fc|Futuro continuo|Future continuous|Una acción que estará en progreso en el futuro.|will be + verbo-ing|I won't be + verbo-ing|Will you be + verbo-ing?|at this time tomorrow, at 9 tonight
+T fp|Futuro perfecto|Future perfect|Algo que ya estará terminado en un momento futuro.|will have + participio|I won't have + participio|Will you have + participio?|by Friday, by then, by 2030
+T co|Condicional|Conditional|Situaciones hipotéticas, deseos y peticiones amables.|would + verbo|I wouldn't + verbo|Would you + verbo?|if I had…, I'd like…
+T cp|Condicional perfecto|Conditional perfect|Lo que habría pasado en el pasado (y no pasó).|would have + participio|I wouldn't have + participio|Would you have + participio?|if I had known…
+B I am at home every day.|Estoy en casa todos los días.|I am at home right now.|Estoy en casa ahora mismo.|I was at home yesterday.|Estuve en casa ayer.|I was being very careful when you called.|Estaba siendo muy cuidadoso cuando llamaste.|I have been at home today.|He estado en casa hoy.|I have been feeling tired lately.|Me he estado sintiendo cansado últimamente.|I had been at home before you arrived.|Había estado en casa antes de que llegaras.|I had been waiting for a long time before that.|Había estado esperando por mucho tiempo antes de eso.|I will be at home tomorrow.|Estaré en casa mañana.|I am going to be at home next week.|Voy a estar en casa la próxima semana.|I will be traveling at this time tomorrow.|Estaré viajando mañana a esta hora.|I will have been here for a year by Friday.|Para el viernes habré estado aquí un año.|I would be at home if I had time.|Estaría en casa si tuviera tiempo.|I would have been at home if I had known.|Habría estado en casa si lo hubiera sabido.
+V have|had|had|having|tener|tengo|tuve|tenido|teniendo|tendr|a meeting|una reunión
+V do|did|done|doing|hacer|hago|hice|hecho|haciendo|har|my homework|mi tarea
+V go|went|gone|going|ir|voy|fui|ido|yendo||to the gym|al gimnasio
+V make|made|made|making|preparar|preparo|preparé|preparado|preparando||a cake|un pastel
+V take|took|taken|taking|tomar|tomo|tomé|tomado|tomando||the bus|el autobús
+V eat|ate|eaten|eating|comer|como|comí|comido|comiendo||a sandwich|un sándwich
+V drink|drank|drunk|drinking|beber|bebo|bebí|bebido|bebiendo||coffee|café
+V see|saw|seen|seeing|ver|veo|vi|visto|viendo||my friends|a mis amigos
+V read|read|read|reading|leer|leo|leí|leído|leyendo||a book|un libro
+V write|wrote|written|writing|escribir|escribo|escribí|escrito|escribiendo||an email|un correo
+V speak|spoke|spoken|speaking|hablar|hablo|hablé|hablado|hablando||with my boss|con mi jefe
+V buy|bought|bought|buying|comprar|compro|compré|comprado|comprando||food|comida
+V pay|paid|paid|paying|pagar|pago|pagué|pagado|pagando||the bills|las cuentas
+V drive|drove|driven|driving|manejar|manejo|manejé|manejado|manejando||to work|al trabajo
+V teach|taught|taught|teaching|enseñar|enseño|enseñé|enseñado|enseñando||a class|una clase
+V send|sent|sent|sending|enviar|envío|envié|enviado|enviando||a message|un mensaje
+V sleep|slept|slept|sleeping|dormir|duermo|dormí|dormido|durmiendo||eight hours|ocho horas
+V run|ran|run|running|correr|corro|corrí|corrido|corriendo||in the park|en el parque
+V give|gave|given|giving|dar|doy|di|dado|dando||a gift|un regalo
+V bring|brought|brought|bringing|traer|traigo|traje|traído|trayendo||my lunch|mi almuerzo
+V leave|left|left|leaving|salir|salgo|salí|salido|saliendo|saldr|the office|de la oficina
+V come|came|come|coming|venir|vengo|vine|venido|viniendo|vendr|to class|a clase
+V wear|wore|worn|wearing|usar|uso|usé|usado|usando||a uniform|uniforme
+V work|worked|worked|working|trabajar|trabajo|trabajé|trabajado|trabajando||at home|en casa
+V study|studied|studied|studying|estudiar|estudio|estudié|estudiado|estudiando||English|inglés
+V listen|listened|listened|listening|escuchar|escucho|escuché|escuchado|escuchando||to music|música
+V cook|cooked|cooked|cooking|cocinar|cocino|cociné|cocinado|cocinando||dinner|la cena
+V live|lived|lived|living|vivir|vivo|viví|vivido|viviendo||in Mexico|en México
+V learn|learned|learned|learning|aprender|aprendo|aprendí|aprendido|aprendiendo||new words|palabras nuevas
+V call|called|called|calling|llamar|llamo|llamé|llamado|llamando||my mom|a mi mamá
+V travel|traveled|traveled|traveling|viajar|viajo|viajé|viajado|viajando||to Cancun|a Cancún
+V help|helped|helped|helping|ayudar|ayudo|ayudé|ayudado|ayudando||my parents|a mis papás
+V play|played|played|playing|jugar|juego|jugué|jugado|jugando||soccer|fútbol
+
+#S conn|Conectores y palabras de enlace|Linking words|Une ideas para hablar y escribir con fluidez: sumar, contrastar, explicar causas y ordenar.|swap
+C Sumar ideas|Addition|<p>Para añadir información a lo que ya dijiste.</p>
+I and|y|I bought bread and milk.|Compré pan y leche.
+I also|también|She speaks English. She also speaks French.|Ella habla inglés. También habla francés.
+I too|también (al final)|I like pizza too.|A mí también me gusta la pizza.
+I as well|también (formal, al final)|He plays the guitar as well.|Él también toca la guitarra.
+I besides|además|Besides, the hotel was very cheap.|Además, el hotel era muy barato.
+I moreover|además (formal)|Moreover, the plan saves money.|Además, el plan ahorra dinero.
+I in addition|adicionalmente|In addition, we offer free parking.|Adicionalmente, ofrecemos estacionamiento gratis.
+I not only|no solo|She is not only smart but also kind.|No solo es lista, sino también amable.
+C Contraste|Contrast|<p>Para mostrar una idea opuesta o inesperada.</p>
+I but|pero|It is small but comfortable.|Es pequeño pero cómodo.
+I however|sin embargo|The food was good. However, it was expensive.|La comida estaba buena. Sin embargo, era cara.
+I although|aunque|Although it was raining, we went out.|Aunque llovía, salimos.
+I even though|aun cuando|Even though he was tired, he finished the work.|Aun cuando estaba cansado, terminó el trabajo.
+I despite|a pesar de|Despite the traffic, we arrived on time.|A pesar del tráfico, llegamos a tiempo.
+I on the other hand|por otro lado|The city is fun. On the other hand, it is noisy.|La ciudad es divertida. Por otro lado, es ruidosa.
+I instead|en cambio / en su lugar|We didn't drive. We took the train instead.|No manejamos. En su lugar, tomamos el tren.
+I whereas|mientras que|I like coffee, whereas my sister prefers tea.|A mí me gusta el café, mientras que mi hermana prefiere el té.
+C Causa|Cause|<p>Para explicar por qué pasa algo.</p>
+I because|porque|I stayed home because I was sick.|Me quedé en casa porque estaba enfermo.
+I because of|por / debido a (+ sustantivo)|The flight was late because of the storm.|El vuelo se retrasó por la tormenta.
+I since|ya que|Since you are here, let's start.|Ya que estás aquí, empecemos.
+I due to|debido a|The class was canceled due to the rain.|La clase se canceló debido a la lluvia.
+I as|como (causa)|As it was late, we took a taxi.|Como era tarde, tomamos un taxi.
+C Resultado|Result|<p>Para decir la consecuencia de algo.</p>
+I so|así que|It was cold, so I wore a jacket.|Hacía frío, así que me puse una chamarra.
+I therefore|por lo tanto|Prices went up. Therefore, sales went down.|Los precios subieron. Por lo tanto, las ventas bajaron.
+I as a result|como resultado|He trained every day. As a result, he won.|Entrenó todos los días. Como resultado, ganó.
+I that's why|por eso|I love the beach. That's why I live in Cancun.|Me encanta la playa. Por eso vivo en Cancún.
+I so that|para que|Speak slowly so that everyone understands.|Habla despacio para que todos entiendan.
+C Orden y secuencia|Sequence|<p>Para contar pasos o historias en orden.</p>
+I first|primero|First, open the app.|Primero, abre la app.
+I then|luego|Then, choose your level.|Luego, elige tu nivel.
+I next|después / a continuación|Next, press the green button.|A continuación, presiona el botón verde.
+I after that|después de eso|After that, we had dinner.|Después de eso, cenamos.
+I meanwhile|mientras tanto|Meanwhile, my brother was cooking.|Mientras tanto, mi hermano cocinaba.
+I finally|finalmente|Finally, we arrived at the hotel.|Finalmente, llegamos al hotel.
+C Ejemplos y aclaraciones|Examples|<p>Para dar ejemplos o explicar mejor una idea.</p>
+I for example|por ejemplo|I like fruit, for example mangoes.|Me gusta la fruta, por ejemplo los mangos.
+I such as|como (ejemplos)|We visited cities such as Rome and Paris.|Visitamos ciudades como Roma y París.
+I in other words|en otras palabras|He missed the deadline. In other words, he is in trouble.|No cumplió el plazo. En otras palabras, está en problemas.
+I actually|en realidad|Actually, I'm from Monterrey.|En realidad, soy de Monterrey.
+C Conclusión|Conclusion|<p>Para cerrar o resumir lo que dijiste.</p>
+I in conclusion|en conclusión|In conclusion, exercise is good for everyone.|En conclusión, el ejercicio es bueno para todos.
+I to sum up|en resumen|To sum up, the project was a success.|En resumen, el proyecto fue un éxito.
+I overall|en general|Overall, it was a great trip.|En general, fue un gran viaje.
+I anyway|de todos modos / en fin|Anyway, let's talk about tomorrow.|En fin, hablemos de mañana.
+
+#S preps|Preposiciones clave de tiempo y lugar|Prepositions of time and place|In, on, at y las preposiciones que más se usan para decir cuándo y dónde.|pin|same
+C Tiempo: in, on, at|Time: in, on, at|<p><b>in</b> para meses, años, estaciones y partes del día · <b>on</b> para días y fechas · <b>at</b> para horas exactas y momentos.</p>
+I in (time)|en (meses, años)|My birthday is in May.|Mi cumpleaños es en mayo.|on;at;since
+I in the morning|en la mañana|I run in the morning.|Corro en la mañana.|on the morning;at the morning;by the morning
+I on (time)|el (días y fechas)|The party is on Saturday.|La fiesta es el sábado.|in;at;since
+I at (time)|a las (hora exacta)|The class starts at 9 o'clock.|La clase empieza a las 9.|in;on;since
+I at night|en la noche|I read at night.|Leo en la noche.|in night;on night;by night time
+I on the weekend|el fin de semana|We go to the beach on the weekend.|Vamos a la playa el fin de semana.|in the weekend;at weekend;since the weekend
+C Tiempo: duración y límites|Time: duration and limits|<p>Para decir cuánto dura algo, desde cuándo y hasta cuándo.</p>
+I for|durante / por (cantidad de tiempo)|I lived in Texas for three years.|Viví en Texas durante tres años.|since;on;at
+I since|desde (punto de inicio)|I have worked here since 2020.|Trabajo aquí desde 2020.|for;during;on
+I during|durante (+ evento)|He slept during the movie.|Se durmió durante la película.|since;for;on
+I before|antes de|Wash your hands before dinner.|Lávate las manos antes de cenar.|since;on;in
+I after|después de|We walk after lunch.|Caminamos después de comer.|since;on;in
+I until|hasta|The store is open until 10 p.m.|La tienda abre hasta las 10 p.m.|since;during;for
+I by|para (a más tardar)|Send the report by Friday.|Manda el reporte para el viernes.|since;during;at
+I from … to|de … a|I work from 9 to 5.|Trabajo de 9 a 5.|since … to;at … to;during … to
+I within|dentro de (plazo)|You will get an answer within two days.|Recibirás una respuesta dentro de dos días.|since;at;on
+C Lugar: in, on, at|Place: in, on, at|<p><b>in</b> dentro de un espacio o ciudad · <b>on</b> sobre una superficie · <b>at</b> en un punto o lugar concreto.</p>
+I in (place)|en / dentro de|The keys are in my bag.|Las llaves están en mi bolsa.|at;since;during
+I on (place)|sobre / encima de|Your phone is on the table.|Tu teléfono está sobre la mesa.|in;at;since
+I at (place)|en (punto concreto)|I'm at the bus stop.|Estoy en la parada del autobús.|on;since;during
+C Lugar: posición|Place: position|<p>Para decir dónde está algo en relación con otra cosa.</p>
+I under|debajo de|The cat is under the bed.|El gato está debajo de la cama.
+I behind|detrás de|The garden is behind the house.|El jardín está detrás de la casa.
+I in front of|enfrente de|There is a bus stop in front of the bank.|Hay una parada de autobús enfrente del banco.
+I next to|junto a / al lado de|Sit next to me.|Siéntate junto a mí.
+I between|entre (dos)|The pharmacy is between the bank and the café.|La farmacia está entre el banco y el café.
+I among|entre (varios)|I found my keys among the papers.|Encontré mis llaves entre los papeles.
+I above|arriba de / por encima de|There is a light above the door.|Hay una luz arriba de la puerta.
+I below|debajo de / por debajo de|The temperature is below zero.|La temperatura está bajo cero.
+I near|cerca de|The hotel is near the beach.|El hotel está cerca de la playa.
+I across from|frente a (al otro lado)|The bank is across from the park.|El banco está frente al parque.
+I inside|dentro de|Wait inside the car.|Espera dentro del coche.
+I outside|afuera de|I'll wait outside the store.|Esperaré afuera de la tienda.
+C Lugar: movimiento|Place: movement|<p>Para describir hacia dónde o por dónde se mueve algo.</p>
+I to|a / hacia|We go to school by bus.|Vamos a la escuela en autobús.|at;since;during
+I into|adentro de (entrar)|She walked into the room.|Ella entró al cuarto.
+I out of|fuera de (salir)|Get out of the car.|Sal del coche.
+I through|a través de|We drove through the tunnel.|Manejamos a través del túnel.
+I across|de un lado a otro|Walk across the street carefully.|Cruza la calle con cuidado.
+I along|a lo largo de|We walked along the beach.|Caminamos a lo largo de la playa.
+I around|alrededor de|They ran around the park.|Corrieron alrededor del parque.
+I up|hacia arriba|Go up the stairs.|Sube las escaleras.
+I down|hacia abajo|Walk down the street.|Camina calle abajo.
+
+#S adj|Adjetivos y adverbios de uso diario|Everyday adjectives and adverbs|Las palabras para describir personas, cosas y cómo, cuándo y cuánto pasa algo.|spark
+C Adjetivos opuestos|Opposite adjectives|<p>El adjetivo va <b>antes</b> del sustantivo y nunca cambia en plural: <i>a big house, big houses</i>.</p>
+I big|grande|They live in a big house.|Viven en una casa grande.
+I small|pequeño|I have a small car.|Tengo un coche pequeño.
+I hot|caliente / caluroso|Be careful, the soup is hot.|Cuidado, la sopa está caliente.
+I cold|frío|It's cold today.|Hoy hace frío.
+I easy|fácil|The test was easy.|El examen fue fácil.
+I difficult|difícil|English grammar can be difficult.|La gramática del inglés puede ser difícil.
+I cheap|barato|This shirt is cheap.|Esta camisa es barata.
+I expensive|caro|Restaurants here are expensive.|Los restaurantes aquí son caros.
+I early|temprano|I had an early meeting.|Tuve una reunión temprano.
+I late|tarde|Sorry, I'm late.|Perdón, llegué tarde.
+I full|lleno|The bus is full.|El autobús está lleno.
+I empty|vacío|The fridge is empty.|El refrigerador está vacío.
+I noisy|ruidoso|The street is very noisy.|La calle es muy ruidosa.
+I quiet|tranquilo / silencioso|It's a quiet neighborhood.|Es un vecindario tranquilo.
+C Adjetivos para describir|Describing adjectives|<p>Para hablar de personas, lugares y experiencias.</p>
+I friendly|amable / amigable|The people here are very friendly.|La gente aquí es muy amable.
+I busy|ocupado|I'm busy right now.|Estoy ocupado ahora mismo.
+I tired|cansado|I'm tired after work.|Estoy cansado después del trabajo.
+I ready|listo|Are you ready?|¿Estás listo?
+I safe|seguro|This area is safe at night.|Esta zona es segura de noche.
+I useful|útil|This app is very useful.|Esta app es muy útil.
+I delicious|delicioso|The tacos were delicious.|Los tacos estaban deliciosos.
+I boring|aburrido (que aburre)|The movie was boring.|La película fue aburrida.
+I bored|aburrido (que se aburre)|I'm bored at home.|Estoy aburrido en casa.
+I interesting|interesante|That's an interesting idea.|Es una idea interesante.
+C Adverbios de modo|Adverbs of manner|<p>Dicen <b>cómo</b> se hace algo. Muchos se forman con <b>-ly</b>: <i>quick → quickly</i>. Ojo: <i>good → well</i>.</p>
+I quickly|rápidamente|She finished the test quickly.|Ella terminó el examen rápidamente.
+I slowly|despacio|Please speak slowly.|Por favor habla despacio.
+I carefully|con cuidado|Drive carefully.|Maneja con cuidado.
+I well|bien|You speak English very well.|Hablas inglés muy bien.
+I badly|mal|I slept badly last night.|Dormí mal anoche.
+I fast|rápido|He drives too fast.|Él maneja demasiado rápido.
+I hard|duro / mucho|They work hard.|Ellos trabajan duro.
+I loudly|en voz alta / fuerte|Don't talk so loudly.|No hables tan fuerte.
+C Adverbios de frecuencia|Adverbs of frequency|<p>Van <b>antes</b> del verbo principal y <b>después</b> de <i>be</i>: <i>I always walk · I am always late</i>.</p>
+I always|siempre|I always drink coffee in the morning.|Siempre tomo café en la mañana.
+I usually|normalmente|We usually eat at two.|Normalmente comemos a las dos.
+I often|a menudo|She often visits her grandmother.|Ella visita a su abuela a menudo.
+I sometimes|a veces|I sometimes work on Saturdays.|A veces trabajo los sábados.
+I rarely|rara vez|He rarely watches TV.|Él rara vez ve la tele.
+I never|nunca|I never eat meat.|Nunca como carne.
+C Adverbios de tiempo y grado|Time and degree|<p>Dicen <b>cuándo</b> y <b>cuánto</b>.</p>
+I already|ya|I have already eaten.|Ya comí.
+I yet|todavía (negativas) / ya (preguntas)|I haven't finished yet.|Todavía no termino.
+I still|todavía / aún|I still live with my parents.|Todavía vivo con mis papás.
+I soon|pronto|See you soon.|Nos vemos pronto.
+I very|muy|The test was very easy.|El examen fue muy fácil.
+I too|demasiado|This coffee is too hot.|Este café está demasiado caliente.
+I enough|suficiente|We don't have enough time.|No tenemos suficiente tiempo.
+I almost|casi|I'm almost ready.|Ya casi estoy listo.
+I really|realmente / de verdad|I really like this song.|De verdad me gusta esta canción.
+
+#S talk|Frases de transición y supervivencia conversacional|Conversation survival phrases|Frases para no quedarte callado: pedir que repitan, ganar tiempo, aclarar, opinar y cambiar de tema.|quote
+C Pedir que repitan|Asking to repeat|<p>Cuando no entendiste. Siempre es mejor preguntar que adivinar.</p>
+I Sorry, could you repeat that?|Perdón, ¿podrías repetir eso?|Sorry, could you repeat that? I didn't hear you.|Perdón, ¿podrías repetir eso? No te escuché.
+I Could you speak more slowly, please?|¿Podrías hablar más despacio, por favor?|Could you speak more slowly, please? My English is not perfect.|¿Podrías hablar más despacio, por favor? Mi inglés no es perfecto.
+I Pardon?|¿Perdón? / ¿Cómo dice?|Pardon? What was your name?|¿Perdón? ¿Cuál era su nombre?
+I Can you say that again?|¿Puedes decirlo otra vez?|Can you say that again? It's noisy here.|¿Puedes decirlo otra vez? Hay mucho ruido aquí.
+C Aclarar y comprobar|Clarifying|<p>Para confirmar que entendiste bien.</p>
+I What do you mean?|¿Qué quieres decir?|What do you mean by soon?|¿Qué quieres decir con pronto?
+I What does that word mean?|¿Qué significa esa palabra?|What does that word mean? I don't know it.|¿Qué significa esa palabra? No la conozco.
+I How do you spell that?|¿Cómo se escribe eso?|How do you spell that? Is it with two Ls?|¿Cómo se escribe eso? ¿Es con dos L?
+I So you mean…|O sea que quieres decir…|So you mean we start tomorrow?|¿O sea que empezamos mañana?
+I Just to be clear…|Solo para que quede claro…|Just to be clear, the meeting is at ten?|Solo para que quede claro, ¿la reunión es a las diez?
+C Ganar tiempo para pensar|Buying time|<p>Muletillas naturales para pensar sin quedarte en silencio.</p>
+I Let me think.|Déjame pensar.|Let me think. Maybe on Tuesday.|Déjame pensar. Tal vez el martes.
+I Well…|Pues…|Well, I'm not sure.|Pues, no estoy seguro.
+I That's a good question.|Es una buena pregunta.|That's a good question. I need to check.|Es una buena pregunta. Necesito revisarlo.
+I How can I put it?|¿Cómo te lo explico?|How can I put it? It's a little complicated.|¿Cómo te lo explico? Es un poco complicado.
+I Give me a second.|Dame un segundo.|Give me a second, I'm looking for it.|Dame un segundo, lo estoy buscando.
+C Cuando no sabes una palabra|When you don't know a word|<p>Describe la cosa en lugar de quedarte callado.</p>
+I How do you say … in English?|¿Cómo se dice … en inglés?|How do you say cuchara in English?|¿Cómo se dice cuchara en inglés?
+I It's a kind of…|Es un tipo de…|It's a kind of fruit, small and red.|Es un tipo de fruta, pequeña y roja.
+I It's something you use to…|Es algo que usas para…|It's something you use to open bottles.|Es algo que usas para abrir botellas.
+I I don't know the word.|No sé la palabra.|I don't know the word, but it's like a big spoon.|No sé la palabra, pero es como una cuchara grande.
+C Dar tu opinión|Giving your opinion|<p>Para decir lo que piensas de forma natural.</p>
+I I think…|Creo que…|I think it's a good idea.|Creo que es una buena idea.
+I In my opinion…|En mi opinión…|In my opinion, the first option is better.|En mi opinión, la primera opción es mejor.
+I I agree.|Estoy de acuerdo.|I agree. Let's do it.|Estoy de acuerdo. Hagámoslo.
+I I'm not sure about that.|No estoy seguro de eso.|I'm not sure about that. It looks expensive.|No estoy seguro de eso. Se ve caro.
+I I see your point, but…|Entiendo tu punto, pero…|I see your point, but I prefer the train.|Entiendo tu punto, pero prefiero el tren.
+C Reaccionar y mostrar interés|Reacting|<p>Respuestas cortas que mantienen viva la conversación.</p>
+I Really?|¿En serio?|Really? I didn't know that.|¿En serio? No lo sabía.
+I That sounds great!|¡Suena genial!|A trip to the beach? That sounds great!|¿Un viaje a la playa? ¡Suena genial!
+I That makes sense.|Tiene sentido.|That makes sense. Thanks for explaining.|Tiene sentido. Gracias por explicarlo.
+I No way!|¡No puede ser!|No way! You won the lottery?|¡No puede ser! ¿Ganaste la lotería?
+I Good for you!|¡Qué bien por ti!|You got the job? Good for you!|¿Conseguiste el trabajo? ¡Qué bien por ti!
+C Cambiar de tema y retomar|Changing the subject|<p>Para pasar a otra idea o regresar a lo anterior.</p>
+I By the way…|Por cierto…|By the way, did you call Ana?|Por cierto, ¿llamaste a Ana?
+I Speaking of…|Hablando de…|Speaking of food, are you hungry?|Hablando de comida, ¿tienes hambre?
+I Going back to…|Regresando a…|Going back to the plan, what time do we leave?|Regresando al plan, ¿a qué hora salimos?
+I Anyway…|En fin…|Anyway, how was your weekend?|En fin, ¿qué tal tu fin de semana?
+C Terminar la conversación|Ending a conversation|<p>Para despedirte con amabilidad.</p>
+I It was nice talking to you.|Fue un gusto platicar contigo.|It was nice talking to you. See you soon!|Fue un gusto platicar contigo. ¡Nos vemos pronto!
+I I have to go now.|Ya me tengo que ir.|Sorry, I have to go now. I have a meeting.|Perdón, ya me tengo que ir. Tengo una reunión.
+I Let's keep in touch.|Sigamos en contacto.|Let's keep in touch. Here's my number.|Sigamos en contacto. Aquí está mi número.
+I Talk to you later.|Hablamos luego.|Talk to you later. Bye!|Hablamos luego. ¡Adiós!
+`);
 const EN_T={
 A1:['Greetings and introductions','The family','Numbers and time','Daily routine','Food and drink','The house','Clothes and colors','Abilities','Right now','Days, months and dates'],
 A2:['Last weekend','Shopping','Plans and trips','In the city','The weather','At the restaurant','The body and health','Jobs','Free time','On the phone'],
@@ -5776,11 +6048,11 @@ function unitCards(el,l,idx,off=0){idx=idx||l.units.map((u,i)=>i);
   el.querySelectorAll('.unit').forEach(b=>b.onclick=()=>startUnit(l,+b.dataset.i));
 }
 const setLc=c=>document.body.style.setProperty('--lc',`var(${c})`);
-const TABS=['aprender','temas','juegos','salas','logros','grupos'];
+const TABS=['aprender','temas','vocab','juegos','salas','logros','grupos'];
 function show(){let t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'aprender';if(t==='grupos'&&!isTeacher())t='aprender';if(t==='salas'&&!canRooms())t='aprender';
   TABS.forEach(x=>{$('v-'+x).hidden=x!==t});document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
   $('route').style.display=t==='aprender'?'':'none';$('streak').textContent=S.streak;$('xp').textContent=S.xp;
-  if(t==='aprender')home();else if(t==='temas')temas();else if(t==='juegos')juegos();else if(t==='grupos')grupos();else if(t==='salas')salas();else logros();}
+  if(t==='aprender')home();else if(t==='temas')temas();else if(t==='vocab')vocab();else if(t==='juegos')juegos();else if(t==='grupos')grupos();else if(t==='salas')salas();else logros();}
 window.addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 
 /* ---------- modo manejo (aprender mientras conduces, solo audio) ---------- */
@@ -5885,6 +6157,69 @@ function openDrive(){drStop();const prev=S.drive||{},c=DR.cfg={sec:prev.sec||'sh
     $('drStudied').onchange=e=>c.studied=e.target.checked;$('drEs').onchange=e=>c.es=e.target.checked;$('drShowT').onchange=e=>c.showText=e.target.checked;
     $('drGo').onclick=drStart};
   draw();d.scrollTop=0}
+
+/* ---------- sección Vocabulario ---------- */
+let VSEC=null;
+const vcl=s=>String(s).replace(/\s*\([^)]*\)/g,'').trim();
+const VTM={ps:['every day','todos los días'],pc:['right now','ahora mismo'],pa:['yesterday','ayer'],pac:['when you called','cuando llamaste'],pp:['today','hoy'],ppc:['lately','últimamente'],pap:['before you arrived','antes de que llegaras'],papc:['for a long time before that','por mucho tiempo antes de eso'],fw:['tomorrow','mañana'],fg:['next week','la próxima semana'],fc:['at this time tomorrow','mañana a esta hora'],fp:['by Friday','para el viernes'],co:['if I had time','si tuviera tiempo'],cp:['if I had known','si lo hubiera sabido']};
+function vPh(v){const f=v.fut;return {ps:[v.base,v.pres],pc:['am '+v.ing,'estoy '+v.ger],pa:[v.past,v.pret],pac:['was '+v.ing,'estaba '+v.ger],pp:['have '+v.pp,'he '+v.pes],ppc:['have been '+v.ing,'he estado '+v.ger],pap:['had '+v.pp,'había '+v.pes],papc:['had been '+v.ing,'había estado '+v.ger],fw:['will '+v.base,f+'é'],fg:['am going to '+v.base,'voy a '+v.inf],fc:['will be '+v.ing,'estaré '+v.ger],fp:['will have '+v.pp,'habré '+v.pes],co:['would '+v.base,f+'ía'],cp:['would have '+v.pp,'habría '+v.pes]}}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function vEx(v,k){if(v.ex)return v.ex[k];const p=vPh(v)[k],m=VTM[k];return [`I ${p[0]} ${v.ce} ${m[0]}.`,cap(`${p[1]} ${v.cs} ${m[1]}`)+'.']}
+const uniq=a=>a.filter((x,i)=>x&&a.indexOf(x)===i);
+const esKey=s=>vcl(s).toLowerCase().split(/[\s\/,]+/).filter(w=>w.length>=4);
+const esNear=(a,b)=>{const A=esKey(a),B=esKey(b);return A.some(x=>B.some(y=>x.includes(y)||y.includes(x)))};
+function vBlank(it){const parts=vcl(it.en).split('…').map(p=>p.trim()).filter(Boolean);let s=it.xe;
+  for(const p of parts){const re=new RegExp('\\b'+p.replace(/[.*+?^()[\]{}|]/g,'\\$&')+'\\b','i');if(!re.test(s))return null;s=s.replace(re,'___')}return s}
+function vItemSteps(sec,n,cat){const all=sec.cats.flatMap(c=>c.items),pool=cat?cat.items:all,st=[];
+  shuf(pool).slice(0,n).forEach((it,j)=>{const en=vcl(it.en),w={en,es:it.es},others=shuf(all.filter(o=>o!==it&&vcl(o.en)!==en));
+    const ces=uniq(others.filter(o=>!esNear(o.es,it.es)).map(o=>o.es)).slice(0,3),cen=uniq(others.map(o=>vcl(o.en)).filter(e=>e!==en)).slice(0,3);
+    const kinds=['mean','toen','lis'];const bl=sec.k!=='talk'&&vBlank(it);if(bl)kinds.push('fill','fill');if(sec.k==='conn'||sec.k==='talk')kinds.push('cat');
+    const k=kinds[(j+Math.floor(Math.random()*kinds.length))%kinds.length];
+    if(k==='mean')st.push(mc('Vocabulario',`¿Qué significa “${en}”?`,it.es,ces,{speak:en,word:w}));
+    else if(k==='toen')st.push(mc('Traduce al inglés',`¿Cómo se dice “${it.es}”?`,en,cen,{word:w}));
+    else if(k==='lis')st.push({type:'listen',kind:'Escucha',q:'Toca lo que oyes',a:en,opts:shuf([en,...cen]),speak:en,word:w});
+    else if(k==='fill'){const ds=it.wr||uniq(shuf(all.filter(o=>o!==it&&(sec.same?o.cat===it.cat:o.cat!==it.cat)&&!esNear(o.es,it.es)&&vBlank(o)!==undefined).map(o=>vcl(o.en))).filter(e=>e!==en)).slice(0,3);
+      if(ds.length<3)st.push(mc('Vocabulario',`¿Qué significa “${en}”?`,it.es,ces,{speak:en,word:w}));
+      else st.push(mc('Completa la frase',bl,en,ds,{sub:`En español: “${it.xs}”`,sayA:it.xe,word:w}))}
+    else{const cs=shuf(sec.cats.filter(c=>c!==it.cat)).slice(0,3).map(c=>c.n);st.push(mc('¿Para qué sirve?',`¿Para qué sirve “${en}”?`,it.cat.n,cs,{speak:en,sayA:it.xe,sub:`Ejemplo: ${it.xe}`}))}});
+  return st}
+function vVerbSteps(sec,n,only){const V=sec.verbs,T=sec.tenses,st=[];
+  for(let j=0;j<n;j++){const v=only||V[Math.random()*V.length|0],t=T[Math.random()*T.length|0],r=Math.random(),regular=v.base!=='be';
+    if(regular&&r<.28){const form=Math.random()<.5?'past':'pp',ans=v[form];
+      const ds=uniq([v.base,v.pp,v.past,v.ing,v.base+'ed',v.past+'ed',v.base+'s'].filter(x=>x!==ans)).slice(0,3);
+      st.push(mc('Formas del verbo',`¿Cuál es el ${form==='past'?'pasado simple':'participio pasado'} de “${v.base}”?`,ans,ds,{sayA:`${v.base}, ${v.past}, ${v.pp}`,sub:`${v.base} = ${v.inf}`}))}
+    else if(regular&&r<.72){const P=vPh(v),[en,es]=vEx(v,t.k),ph=P[t.k][0],q=en.replace('I '+ph+' ','I ___ ');
+      const ds=uniq(shuf(T.filter(x=>x!==t).map(x=>P[x.k][0])).filter(x=>x!==ph)).slice(0,3);
+      st.push(mc(`Tiempos · ${t.n}`,q,ph,ds,{sub:`En español: “${es}”`,sayA:en}))}
+    else{const [en]=vEx(v,t.k);st.push({type:'listen',kind:'Escucha el tiempo verbal',q:'¿En qué tiempo está la frase que oyes?',a:t.n,opts:shuf([t.n,...shuf(T.filter(x=>x!==t)).slice(0,3).map(x=>x.n)]),speak:en})}}
+  return st}
+function vPractice(sec,opt={}){const steps=sec.k==='verbs'?vVerbSteps(sec,opt.verb?8:12,opt.verb):vItemSteps(sec,12,opt.cat);
+  L={mode:'vocab',sec:sec.k,steps:shuf(steps),i:0,ok:0,bad:0,total:0};openL()}
+function vocab(){const v=$('v-vocab');setLc('--b1');const sec=VOC.find(s=>s.k===VSEC);
+  if(!sec){v.innerHTML=`<h2 class="vt">Vocabulario<span class="en2" lang="en">Vocabulary</span></h2><p class="small">Toca una sección para ver las palabras con ejemplos, escucharlas y practicar.</p>
+    <div class="vsecs">${VOC.map(s=>{const n=s.k==='verbs'?s.verbs.length+' verbos · '+s.tenses.length+' tiempos':s.cats.reduce((a,c)=>a+c.items.length,0)+' palabras y frases';
+      return `<button class="vsec" data-k="${s.k}"><span class="bi">${art(s.art)}</span><span><b>${esc(s.n)}</b><i lang="en">${esc(s.en)}</i><span class="small">${n}</span></span></button>`}).join('')}</div>`;
+    v.querySelectorAll('.vsec').forEach(b=>b.onclick=()=>{VSEC=b.dataset.k;vocab();scrollTo(0,0)});return}
+  let h=`<button class="btn vback" id="vBack">← Vocabulario</button><h2 class="vt">${esc(sec.n)}<span class="en2" lang="en">${esc(sec.en)}</span></h2><p>${esc(sec.d)}</p>
+    <button class="btn main wide" id="vPr">Practicar · 12 preguntas</button>`;
+  if(sec.k==='verbs'){const ex=sec.verbs.find(x=>x.base==='work')||sec.verbs[0];
+    h+=`<h3 class="vh">Los ${sec.tenses.length} tiempos</h3><p class="small">Toca un tiempo para ver cuándo se usa y cómo se forma. Ejemplos con <b>${esc(ex.base)}</b> (${esc(ex.inf)}).</p>
+    ${sec.tenses.map(t=>{const [en,es]=vEx(ex,t.k);return `<details class="vten"><summary><b>${esc(t.n)}</b> <i lang="en">${esc(t.en)}</i></summary><p>${esc(t.use)}</p>
+      <ul class="vform"><li><b>+</b> ${esc(t.af)}</li><li><b>−</b> ${esc(t.ne)}</li><li><b>?</b> ${esc(t.qu)}</li></ul><p class="small">Palabras clave: <i lang="en">${esc(t.mk)}</i></p>
+      <button class="vex" data-say="${esc(en)}"><span class="ic">${SPK}</span><span><b lang="en">${esc(en)}</b><i>${esc(es)}</i></span></button></details>`}).join('')}
+    <h3 class="vh">Verbos</h3><p class="small">Toca un verbo para verlo en los ${sec.tenses.length} tiempos.</p>
+    ${sec.verbs.map((vb,i)=>`<details class="vten vverb" data-i="${i}"><summary><b lang="en">${esc(vb.base)}</b> · <span lang="en">${esc(vb.past)} · ${esc(vb.pp)}</span> <i>${esc(vb.inf)}</i></summary><div class="vvb"></div></details>`).join('')}`}
+  else h+=sec.cats.map((c,ci)=>`<h3 class="vh">${esc(c.n)} <i lang="en">· ${esc(c.en)}</i></h3>${c.note?`<div class="vnote">${c.note}</div>`:''}
+    <div class="vits">${c.items.map(it=>{const e=pic(vcl(it.en));return `<button class="vit" data-w="${esc(vcl(it.en))}" data-x="${esc(it.xe)}"><span class="ic">${e?`<span class="em" aria-hidden="true">${e}</span>`:SPK}</span><span><b lang="en">${esc(it.en)}</b><i>${esc(it.es)}</i><span class="vx" lang="en">${esc(it.xe)}</span><span class="vxs">${esc(it.xs)}</span></span></button>`}).join('')}</div>
+    <button class="btn vcat" data-c="${ci}">Practicar “${esc(c.n)}”</button>`).join('');
+  v.innerHTML=h;
+  $('vBack').onclick=()=>{VSEC=null;vocab();scrollTo(0,0)};$('vPr').onclick=()=>vPractice(sec);
+  v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  v.querySelectorAll('.vit').forEach(b=>b.onclick=()=>sayAll([b.dataset.w,b.dataset.x]));
+  v.querySelectorAll('.vcat').forEach(b=>b.onclick=()=>vPractice(sec,{cat:sec.cats[+b.dataset.c]}));
+  v.querySelectorAll('.vverb').forEach(d=>d.addEventListener('toggle',()=>{const box=d.querySelector('.vvb');if(!d.open||box.innerHTML)return;const vb=sec.verbs[+d.dataset.i];
+    box.innerHTML=`<p class="small" lang="en">${esc(vb.base)} · ${esc(vb.past)} · ${esc(vb.pp)} · ${esc(vb.ing)}</p>${sec.tenses.map(t=>{const [en,es]=vEx(vb,t.k);return `<button class="vex" data-say="${esc(en)}"><span class="ic">${SPK}</span><span><small>${esc(t.n)}</small><b lang="en">${esc(en)}</b><i>${esc(es)}</i></span></button>`}).join('')}<button class="btn main wide" data-pv="${d.dataset.i}">Practicar “${esc(vb.base)}” · 8 preguntas</button>`;
+    box.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));box.querySelector('[data-pv]').onclick=()=>vPractice(sec,{verb:vb})}))}
 
 /* ---------- temas ---------- */
 function temas(){const t=TOP.find(x=>x.id===S.topic)||TOP[0],v=$('v-temas');setLc(t.col);
@@ -6167,7 +6502,7 @@ const BADGES=[
 function awards(){const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&b.ok());nb.forEach(b=>S.badges.push(b.id));return nb}
 const nbHTML=nb=>nb.length?`<div class="newb">${nb.map(b=>`<span>${art('medal')} Nuevo logro: <b>${esc(b.name)}</b></span>`).join('')}</div>`:'';
 function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();const v=$('v-logros');
-  v.innerHTML=`${acctHTML()}<h2 class="vt">Sonido</h2><div class="sndc"><button class="btn" id="sfxT" aria-pressed="${S.sfx!==false}">Efectos al tocar y responder: ${S.sfx===false?'No':'Sí'}</button><button class="btn" id="ttsT">Probar voz en inglés</button></div><h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
+  v.innerHTML=`${acctHTML()}<h2 class="vt">Sonido</h2><div class="sndc"><button class="btn" id="sfxT" aria-pressed="${S.sfx!==false}">Efectos al tocar y responder: ${S.sfx===false?'No':'Sí'}</button><button class="btn" id="ttsT">Probar voz en inglés</button></div><h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo'],[S.stats.vocab||0,'prácticas de vocabulario']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
   <p class="small">${S.badges.length} de ${BADGES.length} logros desbloqueados</p>
   <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges.includes(b.id)?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join('')}</div>`;bindAcct()}
 
@@ -6268,7 +6603,7 @@ async function enter(){
   try{const c=await db.collection('progress').doc(ME.uid).get();if(c.exists)mergeCloud(c.data())}catch(e){}
   if(S.last&&S.last!==day()&&S.last!==day(-1))S.streak=0;
   save();pushNow();applyRole();hideAuth();show()}
-function applyRole(){const t=isTeacher();document.querySelector('#tabs [data-t=grupos]').hidden=!t;document.querySelector('#tabs [data-t=salas]').hidden=!canRooms();$('tabs').style.setProperty('--tabs',document.querySelectorAll('#tabs a:not([hidden])').length)}
+function applyRole(){const t=isTeacher();document.querySelector('#tabs [data-t=grupos]').hidden=!t;document.querySelector('#tabs [data-t=salas]').hidden=!canRooms();const nt=document.querySelectorAll('#tabs a:not([hidden])').length;$('tabs').style.setProperty('--tabs',nt);$('tabs').classList.toggle('many',nt>=6)}
 async function boot(){
   if(!CLOUD){show();return}
   if(S.uid&&S.me){ME=S.me;applyRole();show()}else authScreen('loading');
@@ -6618,7 +6953,7 @@ function render(){
     h+=`<div class="banner"><div class="bi">${art('trophy')}</div><div class="mas"><span class="say2">Good luck!</span>${parrot()}</div></div><h2 class="q">Test de nivel<span class="en2" lang="en">Placement test</span></h2>
     <div class="theory"><p>Hasta <b>${L.steps.length-1} preguntas</b> de A1 a C1: gramática, vocabulario, escucha${sp?' y habla':''}.</p><p>Empieza fácil y sube de nivel. Cuando un nivel se vuelve difícil, el test termina ahí y te dice dónde empezar.</p><p>Sube el volumen${sp?' y permite el micrófono cuando te lo pida':''}. No hay pistas ni texto de los audios: responde lo que sepas.</p></div>`;
     ck.textContent='Empezar test';ck.disabled=false;ck.onclick=()=>{L.i++;render()};}
-  else if(st.type==='mc'){h+=`<h2 class="q">${esc(st.q)}</h2>${st.speak?`<button class="say" data-say="${esc(st.speak)}">${SPK} Escuchar</button>`:''}<div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+  else if(st.type==='mc'){h+=`<h2 class="q">${esc(st.q)}</h2>${st.sub?`<p class="small vsub">${esc(st.sub)}</p>`:''}${st.speak?`<button class="say" data-say="${esc(st.speak)}">${SPK} Escuchar</button>`:''}<div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
   else if(st.type==='pic'){h+=st.mode==='tap'?`<h2 class="q">Toca la imagen de: <b lang="en">${esc(st.a)}</b></h2><button class="say" data-say="${esc(st.a)}">${SPK} Escuchar</button><div class="ims">${st.opts.map((o,i)=>`<button class="opt im" data-o="${esc(o)}" aria-label="Imagen ${i+1}">${pic(o)}</button>`).join('')}</div>`
       :`<h2 class="q">¿Qué es esto en inglés?</h2><div class="bigim" aria-hidden="true">${pic(st.a)}</div><div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}" lang="en">${esc(o)}</button>`).join('')}</div>`}
   else if(st.type==='listen'){h+=`<h2 class="q">${esc(st.q)}</h2><button class="say big" data-say="${esc(st.speak)}" aria-label="Reproducir">${SPK}</button> <button class="btn" data-slow="${esc(st.speak)}">Lento</button><div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
@@ -6666,7 +7001,7 @@ function check(){
     if(L.mode!=='test'&&!st.retry)L.steps.push({...st,retry:1,opts:st.opts&&shuf(st.opts),tiles:null});
     setFoot('wrong',st.type==='speak'?`<b>Casi. Se dice:</b>${diff(sel||'',st.a)}<br><span class="small">Oí: “${esc(sel||'')}”. Las palabras en rojo no se entendieron.</span>`:`<b>Respuesta correcta:</b>${esc(answer)}`)}
   const full=st.q?st.q.replace('___',st.a).replace(/\s*\([^)]*\)/g,''):'';
-  const spoken=st.type==='build'?st.a:st.word?st.word.en:st.type==='mc'?full:st.type==='listen'?st.speak:st.type==='speak'&&(!good||st.mode==='say')?st.a:null;
+  const spoken=st.sayA?st.sayA:st.type==='build'?st.a:st.word?st.word.en:st.type==='mc'?full:st.type==='listen'?st.speak:st.type==='speak'&&(!good||st.mode==='say')?st.a:null;
   if(st.type==='dialog')$('dlg').classList.remove('blur');
   if(spoken)setTimeout(()=>say(spoken),good?420:520);
   if(st.word&&st.type!=='pic'&&pic(st.word.en))$('msg').insertAdjacentHTML('afterbegin',`<span class="fpic" aria-hidden="true">${pic(st.word.en)}</span>`);
@@ -6686,6 +7021,7 @@ function finish(){
     if(L.mode==='unit'&&L.stage!=null){const a=stagesOf(L.key);a[L.stage]=Math.max(a[L.stage],stars);S.stg[L.key]=a;if(a.every(x=>x))S.done[L.key]=Math.max(S.done[L.key]||0,Math.min(...a));S.stats.lessons++;
       h+=`<p><b>Etapa ${L.stage+1} de 3 completada · ${STG[L.stage].n}</b></p>`;L.next=L.stage<2?L.stage+1:null}
     else if(L.mode==='unit'){S.done[L.key]=Math.max(S.done[L.key]||0,stars);S.stats.lessons++}
+    if(L.mode==='vocab')S.stats.vocab=(S.stats.vocab||0)+1;
     if(L.mode==='daily'&&S.daily!==day()){S.daily=day();S.xp+=50;S.stats.daily++;h+='<p><b>Reto del día superado: +50 puntos extra</b></p>'}
     h+=`<h2>${stars===3?'¡Perfecto!':stars===2?'¡Muy bien!':'¡Lección completada!'}</h2><div class="stars">${[1,2,3].map(k=>STAR(k<=stars)).join('')}</div><p>${Math.round(acc*100)}% de aciertos a la primera · +${L.ok*10} puntos</p>`}
   markDay();

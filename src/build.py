@@ -15,6 +15,11 @@ for tp in ['work','travel','sci']:
     txt=open(f,encoding='utf-8').read()
     assert '`' not in txt and '${' not in txt and '\\' not in txt, tp
     packs.append(f"loadPack('{tp}',String.raw`{txt}`);")
+f=ROOT/'src/packs/VOC.txt'
+if f.exists():
+    txt=open(f,encoding='utf-8').read()
+    assert '`' not in txt and '${' not in txt and '\\' not in txt, 'VOC'
+    packs.append(f"loadVoc(String.raw`{txt}`);")
 assert base.count('/*PACKS*/')==1
 out=base.replace('/*PACKS*/','\n'.join(packs))
 open(ROOT/'index.html','w',encoding='utf-8').write(out)
@@ -40,6 +45,10 @@ TOP.forEach(t=>{console.log(t.id,'units',t.units.length,'levels',['b','i','a'].m
   u.q.forEach(q=>{if(q.length!==4||new Set(q.slice(1)).size!==3||!q[0].includes('___'))e(t,u,'opts '+q.join('|'))});
   u.f.forEach(f=>{if(f.length!==2||/[,.?!¿¡]/.test(f[1]))e(t,u,'phrase '+f.join('|'))});
   if(!u.d||u.d.length<4)e(t,u,'dialog');if(!u.dq||u.dq.length!==4||new Set(u.dq.slice(1)).size!==3)e(t,u,'dq');if(!ART_KEYS.includes(u.art))e(t,u,'art '+u.art);if(!u.g||!u.g[1])e(t,u,'no grammar')})});
+VOC.forEach(s=>{const n=s.k==='verbs'?s.verbs.length:s.cats.reduce((a,c)=>a+c.items.length,0);console.log('vocab',s.k,n,s.k==='verbs'?'tenses '+s.tenses.length:'cats '+s.cats.length);
+ if(s.k==='verbs'){if(s.tenses.length!==14)e({id:'VOC'},{t:s.k},'tenses');s.verbs.forEach(v=>{if(v.ex){if(Object.values(v.ex).some(x=>!x||!x[0]||!x[1]))e({id:'VOC'},{t:v.base},'be ex')}else if([v.base,v.past,v.pp,v.ing,v.inf,v.pres,v.pret,v.pes,v.ger,v.ce,v.cs].some(x=>!x))e({id:'VOC'},{t:v.base},'verb fields')})}
+ else s.cats.forEach(c=>c.items.forEach(it=>{if(!it.en||!it.es||!it.xe||!it.xs)e({id:'VOC'},{t:it.en},'item fields');if(it.wr&&it.wr.length!==3)e({id:'VOC'},{t:it.en},'wr');
+   if(s.k!=='talk'&&!(it.xe.toLowerCase().includes(it.en.replace(/\s*\(.*?\)/g,'').split('…')[0].trim().toLowerCase())))e({id:'VOC'},{t:it.en},'example lacks item')}))});
 console.log('problems',bad);
 """
 open('/tmp/pico_check.js','w').write(js[a:b]+"\nconst shuf=a=>a.slice().sort(()=>Math.random()-.5);\n"+js[c:d].replace('let L=null;','')+"\n"+re.search(r"const isBig=.*?\n(?=function startUnit)",js,re.S).group(0)+check)

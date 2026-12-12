@@ -126,6 +126,21 @@ header{background:var(--band);color:#fff;padding:14px 0 8px}
 .kind{font-size:14px;font-weight:600;color:var(--lc);margin:6px 0 2px}
 .q{font-size:24px;line-height:1.25;font-weight:800;margin:0 0 18px;letter-spacing:-.01em}
 .opts{display:grid;gap:10px}
+.vsecs{display:grid;gap:10px;margin-top:12px}
+.vsec{display:flex;gap:14px;align-items:center;text-align:left;padding:14px;border:2px solid var(--line);border-radius:18px;background:var(--card,var(--bg));color:inherit;font:inherit;cursor:pointer}
+.vsec .bi{width:64px;height:64px;flex:none;display:grid;place-items:center}.vsec .bi svg{width:64px;height:64px}
+.vsec b{display:block;font-size:17px}.vsec i{display:block;color:var(--soft);font-size:14px;margin-bottom:2px}
+.vback{margin-bottom:8px}.vh{margin:22px 0 6px;font-size:18px}.vh i{color:var(--soft);font-weight:500;font-size:15px}
+.vnote{font-size:15px;color:var(--soft);margin-bottom:8px}.vnote p{margin:0}
+.vits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin-bottom:10px}
+.vit,.vex{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer;margin:4px 0}
+.vit .ic,.vex .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--lc) 14%,transparent);flex:none}
+.vit .ic svg,.vex .ic svg{width:20px;height:20px}.vit .em{font-size:24px}
+.vit b,.vex b{display:block}.vit i,.vex i{display:block;color:var(--soft);font-size:14px}.vex small{display:block;font-size:12px;color:var(--lc);font-weight:700}
+.vx{display:block;font-size:14px;margin-top:4px}.vxs{display:block;font-size:13px;color:var(--soft)}
+.vten{border:2px solid var(--line);border-radius:14px;padding:4px 12px;margin:6px 0}.vten summary{cursor:pointer;padding:8px 0;list-style-position:inside}.vten summary i{color:var(--soft)}
+.vform{margin:6px 0;padding-left:0;list-style:none;font-size:15px}.vform li{margin:3px 0}.vform b{display:inline-block;width:18px;color:var(--lc)}
+.vsub{margin:-6px 0 12px}
 .ims{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt.im{font-size:56px;line-height:1;min-height:112px;display:grid;place-items:center;text-align:center}
 .bigim{font-size:96px;line-height:1.1;text-align:center;margin:6px 0 12px}
@@ -180,7 +195,8 @@ header{background:var(--band);color:#fff;padding:14px 0 8px}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.4}}}
 
 :root{--lnk:light-dark(#1f3bd1,#9fb0ff)}
-.tabs{grid-template-columns:repeat(var(--tabs,4),minmax(0,1fr))}
+.tabs{grid-template-columns:repeat(var(--tabs,5),minmax(0,1fr))}
+.tabs.many a{font-size:11px;letter-spacing:-.2px}
 .tabs a[hidden]{display:none}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 #auth{position:fixed;inset:0;z-index:8;background:var(--band);overflow-y:auto;display:none}
@@ -398,6 +414,7 @@ details.del[open]{padding-bottom:12px}
   <ul class="units" id="units"></ul>
 </main>
 <section class="wrap view" id="v-temas" hidden></section>
+<section class="wrap view" id="v-vocab" hidden></section>
 <section class="wrap view" id="v-juegos" hidden></section>
 <section class="wrap view" id="v-salas" hidden></section>
 <section class="wrap view" id="v-logros" hidden></section>
@@ -405,6 +422,7 @@ details.del[open]{padding-bottom:12px}
 <nav class="tabs" id="tabs" aria-label="Secciones">
   <a href="#aprender" data-t="aprender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2z" fill="currentColor"/></svg>Aprender</a>
   <a href="#temas" data-t="temas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z" fill="currentColor" stroke-linejoin="round"/></svg>Temas</a>
+  <a href="#vocab" data-t="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 15l2.5-6 2.5 6M7.8 13h3.4" stroke-linecap="round"/><path d="M14.5 9h3M14.5 12h3M14.5 15h3" stroke-linecap="round"/></svg>Vocabulario</a>
   <a href="#juegos" data-t="juegos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/><circle cx="18" cy="14" r="1.3" fill="currentColor"/></svg>Juegos</a>
   <a href="#salas" data-t="salas" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z" fill="currentColor"/></svg>Salas</a>
   <a href="#logros" data-t="logros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M8.5 9 6 2h4l2 5M15.5 9 18 2h-4l-1 3"/></svg>Logros</a>
@@ -1069,6 +1087,15 @@ function loadPack(id,txt){const l=LV.find(x=>x.id===id)||TOP.find(x=>x.id===id);
     else if(k==='F')u.f.push(v.split('|').map(z=>z.trim()));
     else if(k==='D'){const L2=v.split('|').map(z=>z.trim());if(!u.d)u.d=L2;else u.d2=L2}
     else if(k==='DQ'){const L2=v.split('|').map(z=>z.trim());if(!u.dq)u.dq=L2;else u.dq2=L2}})}
+/* ---------- vocabulario (src/packs/VOC.txt) ---------- */
+const VOC=[];
+function loadVoc(txt){let s=null,c=null;txt.split('\n').forEach(r=>{r=r.trim();if(!r)return;const x=r.slice(2).split('|').map(z=>z.trim());
+  if(r.startsWith('#S ')){const [k,n,en,d,art,fl]=r.slice(3).split('|');s={k,n,en,d,art,same:fl==='same',cats:[],tenses:[],verbs:[]};VOC.push(s);c=null}
+  else if(r.startsWith('T ')){const [k,n,en,use,af,ne,qu,mk]=x;s.tenses.push({k,n,en,use,af,ne,qu,mk})}
+  else if(r.startsWith('B ')){const ex={};s.tenses.forEach((t,i)=>ex[t.k]=[x[i*2],x[i*2+1]]);s.verbs.push({base:'be',past:'was / were',pp:'been',ing:'being',inf:'ser / estar',ex})}
+  else if(r.startsWith('V ')){const [base,past,pp,ing,inf,pres,pret,pes,ger,fut,ce,cs]=x;s.verbs.push({base,past,pp,ing,inf,pres,pret,pes,ger,fut:fut||inf,ce,cs})}
+  else if(r.startsWith('C ')){const [n,en,note]=x;c={n,en,note,items:[]};s.cats.push(c)}
+  else if(r.startsWith('I ')){const [en,es,xe,xs,wr]=x;c.items.push({en,es,xe,xs,wr:wr?wr.split(';'):null,cat:c})}})}
 /*PACKS*/
 const EN_T={
 A1:['Greetings and introductions','The family','Numbers and time','Daily routine','Food and drink','The house','Clothes and colors','Abilities','Right now','Days, months and dates'],
@@ -1200,11 +1227,11 @@ function unitCards(el,l,idx,off=0){idx=idx||l.units.map((u,i)=>i);
   el.querySelectorAll('.unit').forEach(b=>b.onclick=()=>startUnit(l,+b.dataset.i));
 }
 const setLc=c=>document.body.style.setProperty('--lc',`var(${c})`);
-const TABS=['aprender','temas','juegos','salas','logros','grupos'];
+const TABS=['aprender','temas','vocab','juegos','salas','logros','grupos'];
 function show(){let t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'aprender';if(t==='grupos'&&!isTeacher())t='aprender';if(t==='salas'&&!canRooms())t='aprender';
   TABS.forEach(x=>{$('v-'+x).hidden=x!==t});document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
   $('route').style.display=t==='aprender'?'':'none';$('streak').textContent=S.streak;$('xp').textContent=S.xp;
-  if(t==='aprender')home();else if(t==='temas')temas();else if(t==='juegos')juegos();else if(t==='grupos')grupos();else if(t==='salas')salas();else logros();}
+  if(t==='aprender')home();else if(t==='temas')temas();else if(t==='vocab')vocab();else if(t==='juegos')juegos();else if(t==='grupos')grupos();else if(t==='salas')salas();else logros();}
 window.addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 
 /* ---------- modo manejo (aprender mientras conduces, solo audio) ---------- */
@@ -1309,6 +1336,69 @@ function openDrive(){drStop();const prev=S.drive||{},c=DR.cfg={sec:prev.sec||'sh
     $('drStudied').onchange=e=>c.studied=e.target.checked;$('drEs').onchange=e=>c.es=e.target.checked;$('drShowT').onchange=e=>c.showText=e.target.checked;
     $('drGo').onclick=drStart};
   draw();d.scrollTop=0}
+
+/* ---------- sección Vocabulario ---------- */
+let VSEC=null;
+const vcl=s=>String(s).replace(/\s*\([^)]*\)/g,'').trim();
+const VTM={ps:['every day','todos los días'],pc:['right now','ahora mismo'],pa:['yesterday','ayer'],pac:['when you called','cuando llamaste'],pp:['today','hoy'],ppc:['lately','últimamente'],pap:['before you arrived','antes de que llegaras'],papc:['for a long time before that','por mucho tiempo antes de eso'],fw:['tomorrow','mañana'],fg:['next week','la próxima semana'],fc:['at this time tomorrow','mañana a esta hora'],fp:['by Friday','para el viernes'],co:['if I had time','si tuviera tiempo'],cp:['if I had known','si lo hubiera sabido']};
+function vPh(v){const f=v.fut;return {ps:[v.base,v.pres],pc:['am '+v.ing,'estoy '+v.ger],pa:[v.past,v.pret],pac:['was '+v.ing,'estaba '+v.ger],pp:['have '+v.pp,'he '+v.pes],ppc:['have been '+v.ing,'he estado '+v.ger],pap:['had '+v.pp,'había '+v.pes],papc:['had been '+v.ing,'había estado '+v.ger],fw:['will '+v.base,f+'é'],fg:['am going to '+v.base,'voy a '+v.inf],fc:['will be '+v.ing,'estaré '+v.ger],fp:['will have '+v.pp,'habré '+v.pes],co:['would '+v.base,f+'ía'],cp:['would have '+v.pp,'habría '+v.pes]}}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function vEx(v,k){if(v.ex)return v.ex[k];const p=vPh(v)[k],m=VTM[k];return [`I ${p[0]} ${v.ce} ${m[0]}.`,cap(`${p[1]} ${v.cs} ${m[1]}`)+'.']}
+const uniq=a=>a.filter((x,i)=>x&&a.indexOf(x)===i);
+const esKey=s=>vcl(s).toLowerCase().split(/[\s\/,]+/).filter(w=>w.length>=4);
+const esNear=(a,b)=>{const A=esKey(a),B=esKey(b);return A.some(x=>B.some(y=>x.includes(y)||y.includes(x)))};
+function vBlank(it){const parts=vcl(it.en).split('…').map(p=>p.trim()).filter(Boolean);let s=it.xe;
+  for(const p of parts){const re=new RegExp('\\b'+p.replace(/[.*+?^()[\]{}|]/g,'\\$&')+'\\b','i');if(!re.test(s))return null;s=s.replace(re,'___')}return s}
+function vItemSteps(sec,n,cat){const all=sec.cats.flatMap(c=>c.items),pool=cat?cat.items:all,st=[];
+  shuf(pool).slice(0,n).forEach((it,j)=>{const en=vcl(it.en),w={en,es:it.es},others=shuf(all.filter(o=>o!==it&&vcl(o.en)!==en));
+    const ces=uniq(others.filter(o=>!esNear(o.es,it.es)).map(o=>o.es)).slice(0,3),cen=uniq(others.map(o=>vcl(o.en)).filter(e=>e!==en)).slice(0,3);
+    const kinds=['mean','toen','lis'];const bl=sec.k!=='talk'&&vBlank(it);if(bl)kinds.push('fill','fill');if(sec.k==='conn'||sec.k==='talk')kinds.push('cat');
+    const k=kinds[(j+Math.floor(Math.random()*kinds.length))%kinds.length];
+    if(k==='mean')st.push(mc('Vocabulario',`¿Qué significa “${en}”?`,it.es,ces,{speak:en,word:w}));
+    else if(k==='toen')st.push(mc('Traduce al inglés',`¿Cómo se dice “${it.es}”?`,en,cen,{word:w}));
+    else if(k==='lis')st.push({type:'listen',kind:'Escucha',q:'Toca lo que oyes',a:en,opts:shuf([en,...cen]),speak:en,word:w});
+    else if(k==='fill'){const ds=it.wr||uniq(shuf(all.filter(o=>o!==it&&(sec.same?o.cat===it.cat:o.cat!==it.cat)&&!esNear(o.es,it.es)&&vBlank(o)!==undefined).map(o=>vcl(o.en))).filter(e=>e!==en)).slice(0,3);
+      if(ds.length<3)st.push(mc('Vocabulario',`¿Qué significa “${en}”?`,it.es,ces,{speak:en,word:w}));
+      else st.push(mc('Completa la frase',bl,en,ds,{sub:`En español: “${it.xs}”`,sayA:it.xe,word:w}))}
+    else{const cs=shuf(sec.cats.filter(c=>c!==it.cat)).slice(0,3).map(c=>c.n);st.push(mc('¿Para qué sirve?',`¿Para qué sirve “${en}”?`,it.cat.n,cs,{speak:en,sayA:it.xe,sub:`Ejemplo: ${it.xe}`}))}});
+  return st}
+function vVerbSteps(sec,n,only){const V=sec.verbs,T=sec.tenses,st=[];
+  for(let j=0;j<n;j++){const v=only||V[Math.random()*V.length|0],t=T[Math.random()*T.length|0],r=Math.random(),regular=v.base!=='be';
+    if(regular&&r<.28){const form=Math.random()<.5?'past':'pp',ans=v[form];
+      const ds=uniq([v.base,v.pp,v.past,v.ing,v.base+'ed',v.past+'ed',v.base+'s'].filter(x=>x!==ans)).slice(0,3);
+      st.push(mc('Formas del verbo',`¿Cuál es el ${form==='past'?'pasado simple':'participio pasado'} de “${v.base}”?`,ans,ds,{sayA:`${v.base}, ${v.past}, ${v.pp}`,sub:`${v.base} = ${v.inf}`}))}
+    else if(regular&&r<.72){const P=vPh(v),[en,es]=vEx(v,t.k),ph=P[t.k][0],q=en.replace('I '+ph+' ','I ___ ');
+      const ds=uniq(shuf(T.filter(x=>x!==t).map(x=>P[x.k][0])).filter(x=>x!==ph)).slice(0,3);
+      st.push(mc(`Tiempos · ${t.n}`,q,ph,ds,{sub:`En español: “${es}”`,sayA:en}))}
+    else{const [en]=vEx(v,t.k);st.push({type:'listen',kind:'Escucha el tiempo verbal',q:'¿En qué tiempo está la frase que oyes?',a:t.n,opts:shuf([t.n,...shuf(T.filter(x=>x!==t)).slice(0,3).map(x=>x.n)]),speak:en})}}
+  return st}
+function vPractice(sec,opt={}){const steps=sec.k==='verbs'?vVerbSteps(sec,opt.verb?8:12,opt.verb):vItemSteps(sec,12,opt.cat);
+  L={mode:'vocab',sec:sec.k,steps:shuf(steps),i:0,ok:0,bad:0,total:0};openL()}
+function vocab(){const v=$('v-vocab');setLc('--b1');const sec=VOC.find(s=>s.k===VSEC);
+  if(!sec){v.innerHTML=`<h2 class="vt">Vocabulario<span class="en2" lang="en">Vocabulary</span></h2><p class="small">Toca una sección para ver las palabras con ejemplos, escucharlas y practicar.</p>
+    <div class="vsecs">${VOC.map(s=>{const n=s.k==='verbs'?s.verbs.length+' verbos · '+s.tenses.length+' tiempos':s.cats.reduce((a,c)=>a+c.items.length,0)+' palabras y frases';
+      return `<button class="vsec" data-k="${s.k}"><span class="bi">${art(s.art)}</span><span><b>${esc(s.n)}</b><i lang="en">${esc(s.en)}</i><span class="small">${n}</span></span></button>`}).join('')}</div>`;
+    v.querySelectorAll('.vsec').forEach(b=>b.onclick=()=>{VSEC=b.dataset.k;vocab();scrollTo(0,0)});return}
+  let h=`<button class="btn vback" id="vBack">← Vocabulario</button><h2 class="vt">${esc(sec.n)}<span class="en2" lang="en">${esc(sec.en)}</span></h2><p>${esc(sec.d)}</p>
+    <button class="btn main wide" id="vPr">Practicar · 12 preguntas</button>`;
+  if(sec.k==='verbs'){const ex=sec.verbs.find(x=>x.base==='work')||sec.verbs[0];
+    h+=`<h3 class="vh">Los ${sec.tenses.length} tiempos</h3><p class="small">Toca un tiempo para ver cuándo se usa y cómo se forma. Ejemplos con <b>${esc(ex.base)}</b> (${esc(ex.inf)}).</p>
+    ${sec.tenses.map(t=>{const [en,es]=vEx(ex,t.k);return `<details class="vten"><summary><b>${esc(t.n)}</b> <i lang="en">${esc(t.en)}</i></summary><p>${esc(t.use)}</p>
+      <ul class="vform"><li><b>+</b> ${esc(t.af)}</li><li><b>−</b> ${esc(t.ne)}</li><li><b>?</b> ${esc(t.qu)}</li></ul><p class="small">Palabras clave: <i lang="en">${esc(t.mk)}</i></p>
+      <button class="vex" data-say="${esc(en)}"><span class="ic">${SPK}</span><span><b lang="en">${esc(en)}</b><i>${esc(es)}</i></span></button></details>`}).join('')}
+    <h3 class="vh">Verbos</h3><p class="small">Toca un verbo para verlo en los ${sec.tenses.length} tiempos.</p>
+    ${sec.verbs.map((vb,i)=>`<details class="vten vverb" data-i="${i}"><summary><b lang="en">${esc(vb.base)}</b> · <span lang="en">${esc(vb.past)} · ${esc(vb.pp)}</span> <i>${esc(vb.inf)}</i></summary><div class="vvb"></div></details>`).join('')}`}
+  else h+=sec.cats.map((c,ci)=>`<h3 class="vh">${esc(c.n)} <i lang="en">· ${esc(c.en)}</i></h3>${c.note?`<div class="vnote">${c.note}</div>`:''}
+    <div class="vits">${c.items.map(it=>{const e=pic(vcl(it.en));return `<button class="vit" data-w="${esc(vcl(it.en))}" data-x="${esc(it.xe)}"><span class="ic">${e?`<span class="em" aria-hidden="true">${e}</span>`:SPK}</span><span><b lang="en">${esc(it.en)}</b><i>${esc(it.es)}</i><span class="vx" lang="en">${esc(it.xe)}</span><span class="vxs">${esc(it.xs)}</span></span></button>`}).join('')}</div>
+    <button class="btn vcat" data-c="${ci}">Practicar “${esc(c.n)}”</button>`).join('');
+  v.innerHTML=h;
+  $('vBack').onclick=()=>{VSEC=null;vocab();scrollTo(0,0)};$('vPr').onclick=()=>vPractice(sec);
+  v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  v.querySelectorAll('.vit').forEach(b=>b.onclick=()=>sayAll([b.dataset.w,b.dataset.x]));
+  v.querySelectorAll('.vcat').forEach(b=>b.onclick=()=>vPractice(sec,{cat:sec.cats[+b.dataset.c]}));
+  v.querySelectorAll('.vverb').forEach(d=>d.addEventListener('toggle',()=>{const box=d.querySelector('.vvb');if(!d.open||box.innerHTML)return;const vb=sec.verbs[+d.dataset.i];
+    box.innerHTML=`<p class="small" lang="en">${esc(vb.base)} · ${esc(vb.past)} · ${esc(vb.pp)} · ${esc(vb.ing)}</p>${sec.tenses.map(t=>{const [en,es]=vEx(vb,t.k);return `<button class="vex" data-say="${esc(en)}"><span class="ic">${SPK}</span><span><small>${esc(t.n)}</small><b lang="en">${esc(en)}</b><i>${esc(es)}</i></span></button>`}).join('')}<button class="btn main wide" data-pv="${d.dataset.i}">Practicar “${esc(vb.base)}” · 8 preguntas</button>`;
+    box.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));box.querySelector('[data-pv]').onclick=()=>vPractice(sec,{verb:vb})}))}
 
 /* ---------- temas ---------- */
 function temas(){const t=TOP.find(x=>x.id===S.topic)||TOP[0],v=$('v-temas');setLc(t.col);
@@ -1591,7 +1681,7 @@ const BADGES=[
 function awards(){const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&b.ok());nb.forEach(b=>S.badges.push(b.id));return nb}
 const nbHTML=nb=>nb.length?`<div class="newb">${nb.map(b=>`<span>${art('medal')} Nuevo logro: <b>${esc(b.name)}</b></span>`).join('')}</div>`:'';
 function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();const v=$('v-logros');
-  v.innerHTML=`${acctHTML()}<h2 class="vt">Sonido</h2><div class="sndc"><button class="btn" id="sfxT" aria-pressed="${S.sfx!==false}">Efectos al tocar y responder: ${S.sfx===false?'No':'Sí'}</button><button class="btn" id="ttsT">Probar voz en inglés</button></div><h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
+  v.innerHTML=`${acctHTML()}<h2 class="vt">Sonido</h2><div class="sndc"><button class="btn" id="sfxT" aria-pressed="${S.sfx!==false}">Efectos al tocar y responder: ${S.sfx===false?'No':'Sí'}</button><button class="btn" id="ttsT">Probar voz en inglés</button></div><h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo'],[S.stats.vocab||0,'prácticas de vocabulario']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
   <p class="small">${S.badges.length} de ${BADGES.length} logros desbloqueados</p>
   <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges.includes(b.id)?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join('')}</div>`;bindAcct()}
 
@@ -1692,7 +1782,7 @@ async function enter(){
   try{const c=await db.collection('progress').doc(ME.uid).get();if(c.exists)mergeCloud(c.data())}catch(e){}
   if(S.last&&S.last!==day()&&S.last!==day(-1))S.streak=0;
   save();pushNow();applyRole();hideAuth();show()}
-function applyRole(){const t=isTeacher();document.querySelector('#tabs [data-t=grupos]').hidden=!t;document.querySelector('#tabs [data-t=salas]').hidden=!canRooms();$('tabs').style.setProperty('--tabs',document.querySelectorAll('#tabs a:not([hidden])').length)}
+function applyRole(){const t=isTeacher();document.querySelector('#tabs [data-t=grupos]').hidden=!t;document.querySelector('#tabs [data-t=salas]').hidden=!canRooms();const nt=document.querySelectorAll('#tabs a:not([hidden])').length;$('tabs').style.setProperty('--tabs',nt);$('tabs').classList.toggle('many',nt>=6)}
 async function boot(){
   if(!CLOUD){show();return}
   if(S.uid&&S.me){ME=S.me;applyRole();show()}else authScreen('loading');
@@ -2042,7 +2132,7 @@ function render(){
     h+=`<div class="banner"><div class="bi">${art('trophy')}</div><div class="mas"><span class="say2">Good luck!</span>${parrot()}</div></div><h2 class="q">Test de nivel<span class="en2" lang="en">Placement test</span></h2>
     <div class="theory"><p>Hasta <b>${L.steps.length-1} preguntas</b> de A1 a C1: gramática, vocabulario, escucha${sp?' y habla':''}.</p><p>Empieza fácil y sube de nivel. Cuando un nivel se vuelve difícil, el test termina ahí y te dice dónde empezar.</p><p>Sube el volumen${sp?' y permite el micrófono cuando te lo pida':''}. No hay pistas ni texto de los audios: responde lo que sepas.</p></div>`;
     ck.textContent='Empezar test';ck.disabled=false;ck.onclick=()=>{L.i++;render()};}
-  else if(st.type==='mc'){h+=`<h2 class="q">${esc(st.q)}</h2>${st.speak?`<button class="say" data-say="${esc(st.speak)}">${SPK} Escuchar</button>`:''}<div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+  else if(st.type==='mc'){h+=`<h2 class="q">${esc(st.q)}</h2>${st.sub?`<p class="small vsub">${esc(st.sub)}</p>`:''}${st.speak?`<button class="say" data-say="${esc(st.speak)}">${SPK} Escuchar</button>`:''}<div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
   else if(st.type==='pic'){h+=st.mode==='tap'?`<h2 class="q">Toca la imagen de: <b lang="en">${esc(st.a)}</b></h2><button class="say" data-say="${esc(st.a)}">${SPK} Escuchar</button><div class="ims">${st.opts.map((o,i)=>`<button class="opt im" data-o="${esc(o)}" aria-label="Imagen ${i+1}">${pic(o)}</button>`).join('')}</div>`
       :`<h2 class="q">¿Qué es esto en inglés?</h2><div class="bigim" aria-hidden="true">${pic(st.a)}</div><div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}" lang="en">${esc(o)}</button>`).join('')}</div>`}
   else if(st.type==='listen'){h+=`<h2 class="q">${esc(st.q)}</h2><button class="say big" data-say="${esc(st.speak)}" aria-label="Reproducir">${SPK}</button> <button class="btn" data-slow="${esc(st.speak)}">Lento</button><div class="opts">${st.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
@@ -2090,7 +2180,7 @@ function check(){
     if(L.mode!=='test'&&!st.retry)L.steps.push({...st,retry:1,opts:st.opts&&shuf(st.opts),tiles:null});
     setFoot('wrong',st.type==='speak'?`<b>Casi. Se dice:</b>${diff(sel||'',st.a)}<br><span class="small">Oí: “${esc(sel||'')}”. Las palabras en rojo no se entendieron.</span>`:`<b>Respuesta correcta:</b>${esc(answer)}`)}
   const full=st.q?st.q.replace('___',st.a).replace(/\s*\([^)]*\)/g,''):'';
-  const spoken=st.type==='build'?st.a:st.word?st.word.en:st.type==='mc'?full:st.type==='listen'?st.speak:st.type==='speak'&&(!good||st.mode==='say')?st.a:null;
+  const spoken=st.sayA?st.sayA:st.type==='build'?st.a:st.word?st.word.en:st.type==='mc'?full:st.type==='listen'?st.speak:st.type==='speak'&&(!good||st.mode==='say')?st.a:null;
   if(st.type==='dialog')$('dlg').classList.remove('blur');
   if(spoken)setTimeout(()=>say(spoken),good?420:520);
   if(st.word&&st.type!=='pic'&&pic(st.word.en))$('msg').insertAdjacentHTML('afterbegin',`<span class="fpic" aria-hidden="true">${pic(st.word.en)}</span>`);
@@ -2110,6 +2200,7 @@ function finish(){
     if(L.mode==='unit'&&L.stage!=null){const a=stagesOf(L.key);a[L.stage]=Math.max(a[L.stage],stars);S.stg[L.key]=a;if(a.every(x=>x))S.done[L.key]=Math.max(S.done[L.key]||0,Math.min(...a));S.stats.lessons++;
       h+=`<p><b>Etapa ${L.stage+1} de 3 completada · ${STG[L.stage].n}</b></p>`;L.next=L.stage<2?L.stage+1:null}
     else if(L.mode==='unit'){S.done[L.key]=Math.max(S.done[L.key]||0,stars);S.stats.lessons++}
+    if(L.mode==='vocab')S.stats.vocab=(S.stats.vocab||0)+1;
     if(L.mode==='daily'&&S.daily!==day()){S.daily=day();S.xp+=50;S.stats.daily++;h+='<p><b>Reto del día superado: +50 puntos extra</b></p>'}
     h+=`<h2>${stars===3?'¡Perfecto!':stars===2?'¡Muy bien!':'¡Lección completada!'}</h2><div class="stars">${[1,2,3].map(k=>STAR(k<=stars)).join('')}</div><p>${Math.round(acc*100)}% de aciertos a la primera · +${L.ok*10} puntos</p>`}
   markDay();
