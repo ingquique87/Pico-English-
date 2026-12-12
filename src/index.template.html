@@ -1192,13 +1192,14 @@ function ttsHelp(force){if(ttsOK&&!force)return;if(ttsShown&&!force)return;ttsSh
 document.addEventListener('click',function un(){document.removeEventListener('click',un,true);try{if(HAS_TTS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;UQ.push(u);speechSynthesis.speak(u)}}catch(e){}try{sfxCtx()}catch(e){}},true);
 /* efectos de sonido (WebAudio, sin archivos) */
 let AC=null;function sfxCtx(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=AC||new C();if(AC.state==='suspended')AC.resume();return AC}
-const SFX={tap:[[520,.045,'triangle',.12]],ok:[[660,.09,'triangle',.2],[880,.09,'triangle',.2],[1320,.18,'triangle',.18]],bad:[[196,.12,'sawtooth',.09],[147,.22,'sawtooth',.09]],win:[[523,.11,'triangle',.2],[659,.11,'triangle',.2],[784,.11,'triangle',.2],[1047,.32,'triangle',.2]]};
+const SFX={click:[[740,.03,'sine',.07],[1110,.035,'sine',.05]],tap:[[520,.045,'triangle',.12]],ok:[[660,.09,'triangle',.2],[880,.09,'triangle',.2],[1320,.18,'triangle',.18]],bad:[[196,.12,'sawtooth',.09],[147,.22,'sawtooth',.09]],win:[[523,.11,'triangle',.2],[659,.11,'triangle',.2],[784,.11,'triangle',.2],[1047,.32,'triangle',.2]]};
 function sfx(k){try{if(typeof S!=='undefined'&&S&&S.sfx===false)return;const c=sfxCtx();if(!c)return;let t=c.currentTime+.01;
   (SFX[k]||[]).forEach(([f,d,ty,v])=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02);t+=d*.85})}catch(e){}}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.opt,.tile,.chip,#sfxT,#ttsT');if(!t||t.disabled)return;
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button,a[href^="#"],.unit,[role=button],summary');if(!t||t.disabled)return;
   if(t.id==='sfxT'){S.sfx=S.sfx===false;save();t.textContent='Efectos al tocar y responder: '+(S.sfx?'Sí':'No');t.setAttribute('aria-pressed',S.sfx);if(S.sfx)sfx('ok');return}
   if(t.id==='ttsT'){ttsOK=false;ttsShown=false;pickVoice();say('Hello! I am Pico. Can you hear me?');setTimeout(()=>{const d=document.getElementById('ttsDg');if(d)d.textContent=ttsDiag()},2500);return}
-  if(!(typeof G!=='undefined'&&G))sfx('tap')},true);
+  if(t.id==='check'&&t.textContent.trim()==='Comprobar')return;
+  if(t.matches('.opt,.tile,.chip,.im'))return void(!(typeof G!=='undefined'&&G)&&sfx('tap'));sfx('click')},true);
 let selfMode=false;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
@@ -1282,19 +1283,45 @@ function drItem(kind){const c=DR.cfg,us=drUnits(),u=us[Math.random()*us.length|0
   const T=DRIVE_TALK[drBand(c.lvl)],t=T[Math.random()*T.length|0];
   return [SAY('Tu turno. '+t[0],{es:1,show:t[0]}),BEEP,WAIT(Math.round(9000*({s:.7,m:1,l:1.4}[c.pause]||1))),SAY('Por ejemplo:',{es:1}),SAY(t[1],{slow:1,show:t[1]}),BEEP,WAIT(drPause(t[1])),WAIT(800)]}
 function drNow(){return DR.elapsed+(DR.on&&!DR.paused&&DR.t0?Date.now()-DR.t0:0)}
+/* música de fondo generada con WebAudio (Modo manejo · Vocabulario en audio) */
+const MUS={on:false,bus:null,timer:null,t:0,step:0,style:null,vol:.08};
+const MSTY={
+ calm:{n:'Tranquila',bpm:56,prog:[[48,55,59,64],[45,52,55,60],[41,48,52,57],[43,50,55,62]],mel:[72,74,76,79,81,84]},
+ lofi:{n:'Lo-fi',bpm:74,prog:[[50,57,60,65],[43,50,53,59],[48,55,59,64],[45,52,55,60]],mel:[69,72,74,76,79]},
+ piano:{n:'Piano',bpm:64,prog:[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]],mel:[76,79,81,84]}};
+const mHz=m=>440*Math.pow(2,(m-69)/12);
+function mTone(t,m,dur,type,v,att=.02,detune=0){const c=DR.ac,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=mHz(m);o.detune.value=detune;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+.05)}
+function mNoise(t,dur,v,hp){const c=DR.ac,n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='highpass';f.frequency.value=hp;g.gain.value=v;s.connect(f);f.connect(g);g.connect(MUS.bus);s.start(t)}
+function mKick(t,v){const c=DR.ac,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+.25)}
+function mSched(){const st=MSTY[MUS.style];if(!MUS.on||!st||!DR.ac)return;const c=DR.ac,sd=60/st.bpm/2;
+  while(MUS.t<c.currentTime+.6){const t=MUS.t,s=MUS.step%8,bar=Math.floor(MUS.step/8),ch=st.prog[bar%4],r=Math.random();
+    if(MUS.style==='calm'){if(s===0)ch.forEach((m,i)=>{mTone(t,m,sd*8*1.15,'sine',.05,1.2,-4);mTone(t,m,sd*8*1.1,'triangle',.018,1.4,6)});
+      if((s===2||s===5)&&r<.55)mTone(t,st.mel[Math.random()*st.mel.length|0],2.2,'sine',.045,.01)}
+    else if(MUS.style==='lofi'){if(s===0||s===4)ch.forEach(m=>mTone(t,m+12,sd*3.5,'triangle',.03,.01));if(s===0||s===3||s===4)mTone(t,ch[0]-12,sd*2.5,'sine',.09,.01);
+      if(s===0||s===4)mKick(t,.35);if(s===2||s===6)mNoise(t,.12,.05,1800);if(s%2)mNoise(t,.04,.025,7000);if(s===7&&r<.4)mTone(t,st.mel[Math.random()*st.mel.length|0],.6,'triangle',.03,.01)}
+    else{const pat=[0,1,2,3,2,1,2,3];mTone(t,ch[pat[s]]+12,sd*3,'triangle',.05,.005);mTone(t,ch[pat[s]]+24,sd*2,'sine',.012,.005);if(s===0)mTone(t,ch[0]-12,sd*8,'sine',.06,.05)}
+    MUS.t+=sd;MUS.step++}}
+function musStart(style){musStop();if(!style||style==='off'||!MSTY[style])return;try{if(!DR.ac)DR.ac=new (window.AudioContext||window.webkitAudioContext)();DR.ac.resume()}catch(e){return}
+  const c=DR.ac,f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=2600;g.gain.value=0;g.gain.linearRampToValueAtTime(MUS.vol,c.currentTime+2);f.connect(g);g.connect(c.destination);
+  MUS.bus=f;MUS.out=g;MUS.style=style;MUS.on=true;MUS.t=c.currentTime+.1;MUS.step=0;mSched();MUS.timer=setInterval(mSched,200)}
+function musStop(){clearInterval(MUS.timer);MUS.timer=null;if(MUS.on&&MUS.out&&DR.ac){const g=MUS.out,t=DR.ac.currentTime;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.4)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},600)}MUS.on=false}
+function musDuck(d){if(!MUS.on||!MUS.out||!DR.ac)return;const t=DR.ac.currentTime;try{MUS.out.gain.cancelScheduledValues(t);MUS.out.gain.setTargetAtTime(MUS.vol*(d?.35:1),t,d?.08:.5)}catch(e){}}
 function drStep(){if(!DR.on||DR.paused)return;
   if(!DR.q.length){if(drNow()>=DR.cfg.min*60000)return drFinish();DR.item=drItem(DR.cfg.sec);DR.q=DR.item.slice()}
   const s=DR.q.shift();DR.cur=s;drShow(s);
-  const next=()=>{if(DR.cur===s&&DR.on&&!DR.paused){DR.timer=setTimeout(drStep,s.k==='say'?280:0)}};
-  if(s.k==='say'){try{const u=new SpeechSynthesisUtterance(s.text);u.lang=s.es?'es-MX':'en-US';const v=s.es?esVoice:(s.alt?voice2||voice:voice);if(v)u.voice=v;if(!s.es&&s.alt)u.pitch=.85;
+  const next=()=>{if(s.k==='say')musDuck(false);if(DR.cur===s&&DR.on&&!DR.paused){DR.timer=setTimeout(drStep,s.k==='say'?280:0)}};
+  if(s.k==='say'){musDuck(true);try{const u=new SpeechSynthesisUtterance(s.text);u.lang=s.es?'es-MX':'en-US';const v=s.es?esVoice:(s.alt?voice2||voice:voice);if(v)u.voice=v;if(!s.es&&s.alt)u.pitch=.85;
       u.rate=s.es?1:(DR.cfg.speed==='slow'?.78:.92)*(s.slow?.78:1);u.onend=next;u.onerror=next;speechSynthesis.speak(u)}catch(e){next()}}
   else if(s.k==='beep'){drBeep();DR.timer=setTimeout(next,350)}
   else DR.timer=setTimeout(next,s.ms)}
 function drShow(s){if(s&&s.show)DR.text=s.show;const t=$('drText');if(t)t.textContent=DR.cfg.showText?(DR.text||''):'';
   const left=Math.max(0,DR.cfg.min*60000-drNow()),m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);const tm=$('drTime');if(tm)tm.textContent=`${m}:${String(sec).padStart(2,'0')}`;
   try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:DR.cfg.showText&&DR.text?DR.text:DR.label,artist:'Pico English · Modo manejo',album:DR.label})}catch(e){}}
-function drPlay(){if(!DR.on)return;if(!DR.paused&&DR.t0)return;DR.paused=false;DR.t0=Date.now();try{DR.audio&&DR.audio.play()}catch(e){}drBtn();if(DR.cur){DR.q.unshift(DR.cur);DR.cur=null}drStep()}
-function drPauseNow(){if(!DR.on||DR.paused)return;DR.elapsed=drNow();DR.t0=0;DR.paused=true;clearTimeout(DR.timer);const c=DR.cur;DR.cur=null;if(c)DR.q.unshift(c);try{speechSynthesis.cancel()}catch(e){}drBtn()}
+const drMusic=()=>DR.cfg&&DR.cfg.sec==='vocab'?(DR.cfg.music||'calm'):'off';
+function drPlay(){if(!DR.on)return;if(!DR.paused&&DR.t0)return;DR.paused=false;DR.t0=Date.now();musStart(drMusic());try{DR.audio&&DR.audio.play()}catch(e){}drBtn();if(DR.cur){DR.q.unshift(DR.cur);DR.cur=null}drStep()}
+function drPauseNow(){if(!DR.on||DR.paused)return;DR.elapsed=drNow();DR.t0=0;DR.paused=true;musStop();clearTimeout(DR.timer);const c=DR.cur;DR.cur=null;if(c)DR.q.unshift(c);try{speechSynthesis.cancel()}catch(e){}drBtn()}
 function drToggle(){DR.paused?drPlay():drPauseNow()}
 function drNext(){if(!DR.on)return;clearTimeout(DR.timer);DR.cur=null;DR.q=[];try{speechSynthesis.cancel()}catch(e){}if(DR.paused)drPlay();else drStep()}
 function drRepeat(){if(!DR.on)return;clearTimeout(DR.timer);DR.cur=null;DR.q=DR.item.slice();try{speechSynthesis.cancel()}catch(e){}if(DR.paused)drPlay();else drStep()}
@@ -1302,9 +1329,9 @@ function drBtn(){const b=$('drPlay');if(!b)return;b.innerHTML=DR.paused?'<svg vi
   try{navigator.mediaSession.playbackState=DR.paused?'paused':'playing'}catch(e){}}
 async function drLock(){try{if('wakeLock' in navigator)DR.lock=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(DR.on&&document.visibilityState==='visible')drLock()});
-function drStop(){DR.on=false;clearTimeout(DR.timer);clearInterval(DR.tick);try{speechSynthesis.cancel()}catch(e){}try{DR.audio&&DR.audio.pause()}catch(e){}try{DR.lock&&DR.lock.release()}catch(e){}DR.lock=null;
+function drStop(){DR.on=false;musStop();clearTimeout(DR.timer);clearInterval(DR.tick);try{speechSynthesis.cancel()}catch(e){}try{DR.audio&&DR.audio.pause()}catch(e){}try{DR.lock&&DR.lock.release()}catch(e){}DR.lock=null;
   try{['play','pause','nexttrack','previoustrack'].forEach(a=>navigator.mediaSession.setActionHandler(a,null))}catch(e){}}
-function drClose(){drStop();$('drive').classList.remove('on');$('drive').innerHTML='';document.body.style.overflow=''}
+function drClose(){drStop();musStop();$('drive').classList.remove('on');$('drive').innerHTML='';document.body.style.overflow=''}
 function drFinish(){const mins=Math.max(1,Math.round(drNow()/60000));drStop();const xp=mins*2;S.xp+=xp;S.stats.drive=(S.stats.drive||0)+mins;markDay();save();
   try{const u=new SpeechSynthesisUtterance('Great job! Session complete.');u.lang='en-US';if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}
   $('drive').innerHTML=`<div class="drw"><div class="drend">${parrot(130)}<h2>¡Sesión terminada!</h2><p>${mins} ${mins===1?'minuto':'minutos'} de práctica · +${xp} puntos</p><p class="small">Llevas ${S.stats.drive} minutos en modo manejo.</p>
@@ -1323,8 +1350,9 @@ function drStart(){const c=DR.cfg;S.drive=c;save();const sec=DRIVE_SEC.find(x=>x
   ${c.showText?'':'<p class="drhint">Pantalla mínima para tu seguridad. Usa los botones del volante o del Bluetooth: ⏯ pausa · ⏭ siguiente · ⏮ repetir.</p>'}</div>`;
   $('drPlay').onclick=drToggle;$('drNext').onclick=drNext;$('drRep').onclick=drRepeat;$('drX').onclick=()=>{if(confirm('¿Terminar la sesión?'))drFinish()};
   DR.tick=setInterval(()=>{if(DR.on){drShow(null);if(!DR.paused&&!DR.cur&&!DR.q.length&&drNow()>=DR.cfg.min*60000)drFinish()}},1000);
+  MUS.vol=DR.cfg.mvol==='mid'?.13:.075;musStart(drMusic());
   drBtn();drStep()}
-function openDrive(){drStop();const prev=S.drive||{},c=DR.cfg={sec:prev.sec||'shadow',lvl:prev.lvl||S.lvl||'A1',min:prev.min||15,speed:prev.speed||'normal',pause:prev.pause||'m',es:prev.es!==false,showText:!!prev.showText,studied:!!prev.studied};
+function openDrive(){drStop();const prev=S.drive||{},c=DR.cfg={sec:prev.sec||'shadow',lvl:prev.lvl||S.lvl||'A1',min:prev.min||15,speed:prev.speed||'normal',pause:prev.pause||'m',es:prev.es!==false,showText:!!prev.showText,studied:!!prev.studied,music:prev.music||'calm',mvol:prev.mvol||'low'};
   const d=$('drive');d.classList.add('on');document.body.style.overflow='hidden';
   const chips=(name,opts,val)=>`<div class="drchips" role="radiogroup" aria-label="${name}">${opts.map(([v,t])=>`<button type="button" class="chipb${String(val)===String(v)?' on':''}" data-f="${name}" data-v="${v}" role="radio" aria-checked="${String(val)===String(v)}">${t}</button>`).join('')}</div>`;
   const draw=()=>{d.innerHTML=`<div class="drw"><div class="drtop"><span></span><span></span><button class="x" id="drX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -1337,15 +1365,17 @@ function openDrive(){drStop();const prev=S.drive||{},c=DR.cfg={sec:prev.sec||'sh
   <h3>Duración</h3>${chips('min',[[10,'10 min'],[15,'15 min'],[20,'20 min'],[30,'30 min']],c.min)}
   <h3>Velocidad de la voz</h3>${chips('speed',[['normal','Normal'],['slow','Lenta']],c.speed)}
   <h3>Tiempo para repetir</h3>${chips('pause',[['s','Corto'],['m','Normal'],['l','Largo']],c.pause)}
+  ${c.sec==='vocab'?`<h3>Música de fondo</h3>${chips('music',[['calm','Tranquila'],['lofi','Lo-fi'],['piano','Piano'],['off','Sin música']],c.music)}${c.music!=='off'?`${chips('mvol',[['low','Volumen bajo'],['mid','Volumen medio']],c.mvol)}<div class="drchips"><button type="button" class="chipb" id="drMusT">${MUS.on?'■ Detener muestra':'▶ Escuchar muestra'}</button></div>`:''}<p class="small">La música baja sola cuando Pico habla.</p>`:''}
   <label class="drchk"><input type="checkbox" id="drEs"${c.es?' checked':''}> Decir la traducción al español</label>
   <label class="drchk"><input type="checkbox" id="drShowT"${c.showText?' checked':''}> Mostrar el texto en pantalla (para acompañantes)</label>
   <button class="btn main wide drgo" id="drGo">Empezar · Start</button>
   <div class="drtips"><h3>Fuera de la app</h3><ul><li><b>Podcasts:</b> busca "inglés para hispanohablantes" y deja episodios descargados antes de salir.</li><li><b>Música:</b> elige 2 o 3 canciones por semana, lee la letra en casa y cántalas manejando.</li><li><b>Asistente de voz en inglés:</b> pide direcciones o música en inglés.</li><li><b>Repite el mismo audio 2 o 3 veces:</b> cada vez entenderás más.</li></ul></div></div>`;
     $('drX').onclick=drClose;
-    d.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{c.sec=b.dataset.sec;draw()});
-    d.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;c[f]=f==='min'?+b.dataset.v:b.dataset.v;draw()});
+    d.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{c.sec=b.dataset.sec;if(c.sec!=='vocab')musStop();draw()});
+    d.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;c[f]=f==='min'?+b.dataset.v:b.dataset.v;if((f==='music'||f==='mvol')&&MUS.on){MUS.vol=c.mvol==='mid'?.13:.075;musStart(c.music)}if(f==='music'&&c.music==='off')musStop();draw()});
     $('drStudied').onchange=e=>c.studied=e.target.checked;$('drEs').onchange=e=>c.es=e.target.checked;$('drShowT').onchange=e=>c.showText=e.target.checked;
-    $('drGo').onclick=drStart};
+    if($('drMusT'))$('drMusT').onclick=()=>{if(MUS.on){musStop()}else{MUS.vol=c.mvol==='mid'?.13:.075;musStart(c.music)}draw()};
+    $('drGo').onclick=()=>{musStop();drStart()}};
   draw();d.scrollTop=0}
 
 /* ---------- sección Vocabulario ---------- */
