@@ -9,6 +9,12 @@ for lv in ['A1','A2','B1','B2','C1']:
     txt='\n'.join(open(f,encoding='utf-8').read() for f in fs)
     assert '`' not in txt and '${' not in txt and '\\' not in txt, lv
     packs.append(f"loadPack('{lv}',String.raw`{txt}`);")
+for tp in ['work','travel','sci']:
+    f=ROOT/f'src/packs/T{tp}.txt'
+    if not f.exists(): continue
+    txt=open(f,encoding='utf-8').read()
+    assert '`' not in txt and '${' not in txt and '\\' not in txt, tp
+    packs.append(f"loadPack('{tp}',String.raw`{txt}`);")
 assert base.count('/*PACKS*/')==1
 out=base.replace('/*PACKS*/','\n'.join(packs))
 open(ROOT/'index.html','w',encoding='utf-8').write(out)
@@ -27,6 +33,13 @@ LV.forEach(l=>{const big=l.units.filter(isBig2).length;console.log(l.id,'units',
   [u.dq,u.dq2].forEach(dq=>{if(!dq||dq.length!==4||new Set(dq.slice(1)).size!==3)e(l,u,'dq '+dq)});
   if(u.d.length<4||u.d2.length<4)e(l,u,'dialog short');if(!ART_KEYS.includes(u.art))e(l,u,'art '+u.art);if(!u.te)e(l,u,'no te');if(!u.g||!u.g[1])e(l,u,'no grammar');
   for(let k=0;k<3;k++){const n=stageSteps(u,l,k).length;if(n!==20)e(l,u,'stage '+k+' has '+n)}})});
+TOP.forEach(t=>{console.log(t.id,'units',t.units.length,'levels',['b','i','a'].map(x=>t.units.filter(u=>u.lv===x).length).join('/'));
+ if(t.units.length!==10)e(t,{t:''},'topic units '+t.units.length);
+ t.units.forEach(u=>{if(!['b','i','a'].includes(u.lv))e(t,u,'lv '+u.lv);if(u.w.length<8)e(t,u,'words '+u.w.length);if(u.q.length<4)e(t,u,'q '+u.q.length);if(u.f.length<3)e(t,u,'f '+u.f.length);
+  if(new Set(u.w.map(w=>w.es)).size!==u.w.length||new Set(u.w.map(w=>w.en.toLowerCase())).size!==u.w.length)e(t,u,'dup words');
+  u.q.forEach(q=>{if(q.length!==4||new Set(q.slice(1)).size!==3||!q[0].includes('___'))e(t,u,'opts '+q.join('|'))});
+  u.f.forEach(f=>{if(f.length!==2||/[,.?!¿¡]/.test(f[1]))e(t,u,'phrase '+f.join('|'))});
+  if(!u.d||u.d.length<4)e(t,u,'dialog');if(!u.dq||u.dq.length!==4||new Set(u.dq.slice(1)).size!==3)e(t,u,'dq');if(!ART_KEYS.includes(u.art))e(t,u,'art '+u.art);if(!u.g||!u.g[1])e(t,u,'no grammar')})});
 console.log('problems',bad);
 """
 open('/tmp/pico_check.js','w').write(js[a:b]+"\nconst shuf=a=>a.slice().sort(()=>Math.random()-.5);\n"+js[c:d].replace('let L=null;','')+"\n"+re.search(r"const isBig=.*?\n(?=function startUnit)",js,re.S).group(0)+check)

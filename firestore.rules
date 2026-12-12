@@ -33,6 +33,31 @@ service cloud.firestore {
       allow update: if signedIn() && resource.data.teacherUid == request.auth.uid
         && request.resource.data.teacherUid == request.auth.uid;
       allow delete: if signedIn() && resource.data.teacherUid == request.auth.uid;
+
+      function ownsGroup() {
+        return get(/databases/$(database)/documents/groups/$(code)).data.teacherUid == request.auth.uid;
+      }
+      function inGroup() {
+        return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.groupId == code;
+      }
+
+      // Salas de speaking: las crea el maestro del grupo; las ven él y los alumnos del grupo.
+      match /rooms/{room} {
+        allow read: if signedIn() && (ownsGroup() || inGroup());
+        allow create, update: if signedIn() && ownsGroup()
+          && request.resource.data.teacherUid == request.auth.uid
+          && request.resource.data.link is string
+          && request.resource.data.link.matches('https://([a-z0-9-]+[.])*(meet[.]google[.]com|zoom[.]us|zoom[.]com)(/.*)?');
+        allow delete: if signedIn() && ownsGroup();
+
+        // Asistencia: cada alumno del grupo registra solo la suya; el maestro la lee y la borra.
+        match /att/{uid} {
+          allow read: if signedIn() && (ownsGroup() || request.auth.uid == uid);
+          allow create, update: if signedIn() && request.auth.uid == uid && inGroup()
+            && request.resource.data.uid == uid;
+          allow delete: if signedIn() && ownsGroup();
+        }
+      }
     }
 
     // Avance: cada alumno escribe el suyo; lo puede leer él mismo y el maestro de su grupo.
@@ -40,6 +65,19 @@ service cloud.firestore {
       allow read: if signedIn()
         && (request.auth.uid == uid || resource.data.teacherUid == request.auth.uid);
       allow write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Juegos desbloqueados por alumno: los edita solo el maestro cuyo uid está en progress/{uid}.teacherUid.
+    // Los juegos de todo el grupo se guardan en groups/{code}.games.
+    match /unlocks/{uid} {
+      function teacherOf() {
+        return get(/databases/$(database)/documents/progress/$(uid)).data.teacherUid == request.auth.uid;
+      }
+      allow read: if signedIn() && (request.auth.uid == uid || teacherOf());
+      allow create, update: if signedIn() && teacherOf()
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.games is list;
+      allow delete: if signedIn() && teacherOf();
     }
   }
 }

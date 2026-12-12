@@ -10,11 +10,11 @@ Responde al usuario en **español**.
 |---|---|
 | `index.html` | **Archivo generado.** Toda la app. No editar a mano: se regenera con `src/build.py`. |
 | `src/index.template.html` | Plantilla con estilos, lógica y las unidades originales. El marcador `/*PACKS*/` es donde se inyecta el contenido ampliado. |
-| `src/packs/*.txt` | Contenido ampliado por nivel (formato de texto propio, ver abajo). `A1x.txt` amplía las unidades 1–20; `A1n1.txt`, `A1n2.txt` añaden unidades nuevas. |
+| `src/packs/*.txt` | Contenido ampliado por nivel (formato de texto propio, ver abajo). `A1x.txt` amplía las unidades 1–20; `A1n1.txt`, `A1n2.txt` añaden unidades nuevas. `Twork.txt`, `Ttravel.txt`, `Tsci.txt` son los Temas. |
 | `src/build.py` | Inyecta los paquetes en la plantilla, escribe `index.html`, revisa sintaxis y valida el contenido (`node` necesario). |
 | `firebase-config.js` | Configuración real del proyecto Firebase `pico-english`. |
 | `firestore.rules` | Reglas de seguridad (copiar a Firebase → Firestore → Reglas). |
-| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v10`) en cada cambio publicado.** |
+| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v11`) en cada cambio publicado.** |
 
 Para regenerar: `python3 src/build.py` (debe terminar con `problems 0`).
 
@@ -33,6 +33,8 @@ D línea|línea|línea|línea  ← diálogo 1 (luego un segundo D para el diálo
 DQ pregunta|correcta|incorrecta|incorrecta   ← una por diálogo
 ```
 
+En los Temas, `#N` lleva un 5.º campo con el nivel (`b` Básico, `i` Intermedio, `a` Avanzado) y `LV b|i|a` etiqueta una unidad existente tras `#X n`. Cada lección de Tema: 8 W, 5 Q, 3 F, 1 D y 1 DQ.
+
 Una unidad "completa" (16 W, 12 Q, 8 F, 2 D, 2 DQ) usa el motor de **3 etapas de 20 preguntas** (Aprende, Practica, Domina) con bloqueo en orden. Las unidades más pequeñas (los Temas) usan la lección única de 18 ejercicios.
 
 Claves de ilustración válidas: hi, family, clock, coffee, beach, bag, suitcase, pin, plane, briefcase, heart, phone, sign, news, quote, puzzle, scale, swap, magnifier, spark, video, key, plate, flask, bulb, chart, globe, trophy, cards, abc, bolt, medal.
@@ -41,16 +43,17 @@ Claves de ilustración válidas: hi, family, clock, coffee, beach, bag, suitcase
 
 - A1, A2, B1, B2: **40 unidades completas** cada uno.
 - C1: **30 de 40**. Las 20 originales ya están ampliadas (`C1x.txt`) y hay 10 nuevas (`C1n1.txt`). Faltan 10 unidades nuevas en `src/packs/C1n2.txt`.
-- Cuentas con Firebase: alumno/maestro, grupos con código u opción "sin grupo", panel del maestro con el avance (etapas, estrellas, errores, test de nivel).
+- Temas (Trabajo, Viajes, Ciencias): **10 lecciones cada uno**, agrupadas en Básico (4), Intermedio (3) y Avanzado (3).
+- **20 juegos** (`GAMES` y `GRUN` en la plantilla). Alumno con maestro: ve los juegos de su grupo (`groups/{code}.games`; si el maestro no lo ha configurado, los 3 clásicos) más los extra de `unlocks/{uid}.games`. Sin maestro o sin cuenta: todos visibles. El maestro los edita en Grupos (por grupo) y en la ficha del alumno (extra).
+- **Videollamada** después de la etapa 3 de cada unidad completa: Pico dice sus líneas de `d` y `d2` con voz y el alumno responde hablando (`startCall`). Resultado en `S.vc` (se sincroniza en `progress.vc`).
+- **Salas de speaking** (pestaña Salas, visible para maestros y alumnos con grupo): `groups/{code}/rooms/{id}` con tema, enlace de Meet/Zoom, fecha, duración y preguntas guía; asistencia en `.../rooms/{id}/att/{uid}`.
+- Cuentas con Firebase: alumno/maestro, grupos con código u opción "sin grupo", panel del maestro con el avance (etapas, estrellas, errores, test de nivel, videollamadas).
 - Test de nivel adaptativo con gramática, vocabulario, escucha y habla.
+- `firestore.rules` incluye las reglas de `unlocks` y `rooms`: **hay que publicarlas en Firebase** para que funcionen.
 
-## Pendiente (pedido por el usuario)
+## Pendiente
 
 1. **C1:** escribir las 10 unidades que faltan (`C1n2.txt`). Temas propuestos: verbos de patrón (accuse of, blame for), condicionales sin if (but for, otherwise), posición de only/even, adjetivo + preposición (conducive to, prone to), lenguaje vago (sort of, or so), colocaciones de negocios, idioms de negocios, verbos preposicionales formales (account for, refrain from), probabilidad (bound to, set to, liable to) y un repaso C1 (presentación académica).
-2. **Temas:** 10 lecciones por tema (Trabajo, Viajes y Ciencias; hoy tienen 3 cada uno), repartidas en 3 niveles: Básico, Intermedio y Avanzado. Etiquetar cada unidad con su nivel y agrupar la lista por nivel.
-3. **20 juegos** (hoy hay 3: Contrarreloj, Parejas y Deletrea). Los maestros los desbloquean por alumno o para todo el grupo desde el panel. Si el alumno no tiene maestro, todos están visibles. Guardar los desbloqueos en Firestore (por ejemplo `unlocks/{uid}`, editable solo por el maestro cuyo `teacherUid` está en `progress/{uid}`) y actualizar `firestore.rules`.
-4. **Simulación de videollamada** al final de cada unidad, después de la etapa 3. Una pantalla tipo llamada donde el personaje dice las líneas del diálogo con voz y el alumno responde **solo hablando** (reconocimiento de voz).
-5. **Salas de speaking:** el maestro crea salas para su grupo con un **enlace de Meet o Zoom**, tema, fecha y preguntas guía. Los alumnos del grupo las ven y se unen desde la app, y se registra la asistencia. Sugerencia: `groups/{code}/rooms/{id}` con su regla.
 
 ## Notas
 

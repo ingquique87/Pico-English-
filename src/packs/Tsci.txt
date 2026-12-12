@@ -1,0 +1,98 @@
+// Temas · Ciencias. Niveles: b = Básico, i = Intermedio, a = Avanzado
+#X 0
+LV i
+#X 1
+LV b
+#X 2
+LV i
+#N Números y medidas|Numbers and measurements|Leer cifras y unidades|scale|b
+G Decir números en inglés|<p class="ex">3.5 = three <b>point</b> five · 25% = twenty-five <b>percent</b> · 2 kg = two <b>kilograms</b> · <b>How long</b> is it? It's 10 cm <b>long</b>.</p><p>En inglés el decimal se marca con <b>punto</b> (<i>point</i>), no con coma.</p>
+W length=longitud; weight=peso; width=ancho; height=altura; percent=por ciento; to weigh=pesar; volume=volumen; ruler=regla
+Q 2.5 se lee: two ___ five.|point|comma|dot and
+Q How much does the sample ___?|weigh|weight|weighs
+Q The table is two meters ___.|long|length|longs
+Q What is the ___ of the box? About 30 cm.|width|wide|widely
+Q Sixty ___ of the students passed.|percent|percents|percentage of
+F Pesa tres kilos|It weighs three kilograms
+F Mide diez centímetros de largo|It's ten centimeters long
+F ¿Cuál es la altura?|What is the height
+D How long is the sample?|It's four point five centimeters long.|And how much does it weigh?|It weighs twelve grams. I measured it with the digital scale.
+DQ ¿Cuánto pesa la muestra?|Doce gramos|Cuatro gramos|Cuarenta y cinco gramos
+#N El cuerpo humano|The human body|Presente simple para hechos|heart|b
+G Describir funciones|<p class="ex">The heart <b>pumps</b> blood. · The lungs <b>take in</b> oxygen. · Bones <b>are made of</b> calcium.</p><p>Para hechos científicos usa el <b>presente simple</b>; con <i>he/she/it</i> añade <b>-s</b>: <i>it pumps</i>.</p>
+W heart=corazón; lungs=pulmones; brain=cerebro; bone=hueso; blood=sangre; muscle=músculo; skin=piel; stomach=estómago
+Q The heart ___ blood around the body.|pumps|pump|pumping
+Q We breathe with our ___.|lungs|bones|muscles
+Q Bones are made ___ calcium.|of|by|with
+Q The ___ controls the whole body.|brain|stomach|skin
+Q The ___ is the largest organ of the body.|skin|heart|blood
+F El corazón bombea sangre|The heart pumps blood
+F El cerebro controla el cuerpo|The brain controls the body
+F Los huesos son fuertes|Bones are strong
+D What does the heart do?|It pumps blood around the body.|And what about the lungs?|They take in oxygen when we breathe.
+DQ ¿Qué hacen los pulmones?|Toman oxígeno al respirar|Bombean sangre|Controlan el cuerpo
+#N La Tierra y el espacio|Earth and space|Comparativos y superlativos|globe|b
+G Comparar en ciencia|<p class="ex">The Sun is <b>bigger than</b> the Earth. · Jupiter is <b>the largest</b> planet. · Mercury is <b>the closest</b> planet <b>to</b> the Sun.</p><p>Adjetivos cortos: <b>-er / the -est</b>. Largos: <b>more / the most</b> (<i>the most distant</i>).</p>
+W planet=planeta; star=estrella; moon=luna; orbit=órbita; gravity=gravedad; atmosphere=atmósfera; solar system=sistema solar; to rotate=girar (rotar)
+Q Jupiter is the ___ planet in the solar system.|largest|larger|most large
+Q The Sun is much bigger ___ the Earth.|than|that|as
+Q The Moon ___ around the Earth.|orbits|orbit|orbiting
+Q The Earth ___ once every 24 hours.|rotates|rotate|rotation
+Q Without ___, we would float away.|gravity|orbit|atmosphere
+F La Tierra gira alrededor del Sol|The Earth goes around the Sun
+F Júpiter es el planeta más grande|Jupiter is the largest planet
+F La Luna no tiene atmósfera|The Moon has no atmosphere
+D Which planet is the closest to the Sun?|Mercury. It's also the smallest planet.|And which one is the largest?|Jupiter. It's more than ten times bigger than the Earth.
+DQ ¿Qué planeta es el más pequeño?|Mercurio|Júpiter|La Tierra
+#N Medio ambiente y clima|Environment and climate|Causa y efecto|spark|i
+G Expresar causa y efecto|<p class="ex">Burning fossil fuels <b>leads to</b> global warming. · <b>As a result</b>, sea levels are rising. · Floods are <b>caused by</b> heavy rain.</p><p><b>Lead to / cause</b> van de la causa al efecto; <b>be caused by / result from</b>, del efecto a la causa.</p>
+W emissions=emisiones; greenhouse gas=gas de efecto invernadero; renewable=renovable; drought=sequía; to rise=subir (aumentar); pollution=contaminación; carbon footprint=huella de carbono; to reduce=reducir
+Q Burning coal leads ___ more pollution.|to|for|at
+Q The floods were caused ___ heavy rain.|by|from|of
+Q Sea levels ___ rising every year.|are|is|has
+Q Solar and wind are ___ energy sources.|renewable|renew|renewing
+Q We must ___ our carbon footprint.|reduce|rise|cause by
+F La contaminación causa problemas de salud|Pollution causes health problems
+F Debemos reducir las emisiones|We must reduce emissions
+F El nivel del mar está subiendo|Sea levels are rising
+D Why are temperatures rising so fast?|Mainly because of greenhouse gas emissions from cars and factories.|What can we do about it?|Switch to renewable energy and reduce our carbon footprint.|As a result, future droughts may be less severe.
+DQ Según el diálogo, ¿por qué suben las temperaturas?|Por las emisiones de gases|Por las sequías|Por la energía renovable
+#N Escribir un artículo científico|Writing a research paper|Estructura y pasiva|magnifier|a
+G Las partes del artículo|<p class="ex"><b>This study aims to</b> examine… · Participants <b>were recruited</b> from… · <b>Our findings indicate that</b>… · <b>Further research is needed</b>.</p><p>Partes: <i>abstract, introduction, methods, results, discussion</i>. En <b>methods</b> domina la pasiva en pasado.</p>
+W abstract=resumen; findings=hallazgos; peer review=revisión por pares; methodology=metodología; to cite=citar; literature review=revisión bibliográfica; participant=participante; journal=revista científica
+Q This study aims ___ examine the effects of sleep.|to|for|at
+Q Fifty participants ___ recruited online.|were|was|are been
+Q Our ___ indicate that exercise improves memory.|findings|find|founding
+Q All sources must be ___ correctly.|cited|cite|citing
+Q The paper was accepted after ___ review.|peer|pair|per
+F Este estudio pretende analizar el sueño|This study aims to analyze sleep
+F Los participantes fueron elegidos al azar|Participants were selected at random
+F Se necesita más investigación|Further research is needed
+D How is your paper going?|I've finished the methods and results. Now I'm writing the abstract.|Which journal are you sending it to?|A neuroscience journal. Peer review usually takes about three months.
+DQ ¿Cuánto suele tardar la revisión por pares?|Unos tres meses|Unas tres semanas|Un año
+#N Resultados y limitaciones|Results and limitations|Lenguaje prudente (hedging)|puzzle|a
+G Matizar las conclusiones|<p class="ex">The results <b>may</b> be explained by… · <b>It is likely that</b>… · <b>One limitation of</b> this study <b>is</b>… · <b>These findings should be interpreted with caution</b>.</p><p>En ciencia se evita afirmar de más: usa <b>may, might, appear to, suggest</b>.</p>
+W limitation=limitación; bias=sesgo; sample size=tamaño de la muestra; reliable=fiable; to interpret=interpretar; evidence=evidencia; correlation=correlación; causation=causalidad
+Q One limitation of this study ___ the small sample size.|is|are|be
+Q The results ___ be explained by other factors.|may|mays|can to
+Q Correlation does not ___ causation.|imply|implies|implying
+Q These results should be interpreted with ___.|caution|careful|cautious
+Q There is strong ___ that the drug works.|evidence|evidences|evident
+F Una limitación es el tamaño de la muestra|One limitation is the sample size
+F Los resultados podrían explicarse de otra forma|The results might be explained differently
+F Correlación no implica causalidad|Correlation does not imply causation
+D Your data show a strong correlation between coffee and memory.|Yes, but correlation does not imply causation.|True. Were there any other limitations?|The sample size was small, so the results should be interpreted with caution.
+DQ ¿Qué limitación menciona?|La muestra era pequeña|El café era malo|No había correlación
+#N Ciencia, ética y tecnología|Science, ethics and technology|Argumentar a favor y en contra|bolt|a
+G Debatir con argumentos|<p class="ex"><b>On the one hand</b>, AI can save lives. <b>On the other hand</b>, it raises privacy concerns. · <b>It could be argued that</b>… · <b>Whereas</b> some experts…, others…</p><p>Conectores de contraste: <b>however, whereas, although, on the other hand</b>.</p>
+W artificial intelligence=inteligencia artificial; genetic engineering=ingeniería genética; privacy=privacidad; ethical=ético; consent=consentimiento; to regulate=regular; breakthrough=gran avance; risk=riesgo
+Q On the one hand it's useful. On the other ___, it's risky.|hand|side|way
+Q It could be ___ that AI will create new jobs.|argued|argue|arguing
+Q ___ some scientists support it, others are worried.|Whereas|However|Despite
+Q Patients must give their ___ before the test.|consent|ethical|privacy
+Q Governments need to ___ new technologies.|regulate|regulation|regulating
+F La inteligencia artificial plantea dudas éticas|Artificial intelligence raises ethical questions
+F Por otro lado hay riesgos|On the other hand there are risks
+F Hay que proteger la privacidad|We need to protect privacy
+D Do you think genetic engineering is ethical?|On the one hand, it could cure serious diseases.|And on the other hand?|There are risks, and patients must always give their consent.|So it should be strictly regulated.|Exactly. Whereas the science is exciting, the rules have to be clear.
+DQ ¿Qué debe dar siempre el paciente?|Su consentimiento|Su privacidad|Una cura
