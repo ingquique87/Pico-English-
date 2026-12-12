@@ -1,0 +1,98 @@
+// Temas · Trabajo. Niveles: b = Básico, i = Intermedio, a = Avanzado
+#X 0
+LV i
+#X 1
+LV i
+#X 2
+LV b
+#N Presentarte en el trabajo|Introducing yourself at work|Presente simple y puestos|hi|b
+G Hablar de tu trabajo|<p class="ex">I <b>work as</b> an engineer. · I'm <b>in charge of</b> sales. · I <b>work for</b> a bank.</p><p>Usa <b>a/an</b> con las profesiones: <i>I'm <b>a</b> designer</i>, <i>I'm <b>an</b> accountant</i>.</p>
+W colleague=colega; manager=gerente; department=departamento; team=equipo; position=puesto; to be in charge of=estar a cargo de; company=empresa; new hire=nuevo empleado
+Q I work ___ an accountant in the finance team.|as|like|for
+Q She's ___ engineer at a big company.|an|a|the
+Q I'm in charge ___ the marketing team.|of|for|with
+Q Nice to ___ you. I'm the new designer.|meet|know|find
+Q Which department ___ you work in?|do|are|does
+F Soy el nuevo gerente de ventas|I'm the new sales manager
+F Trabajo en el departamento de finanzas|I work in the finance department
+F Encantado de conocerte|Nice to meet you
+D Hi, you must be the new hire. I'm Laura, from marketing.|Nice to meet you, Laura. I'm Daniel. I work as a designer.|Welcome to the team! Who is your manager?|Mr. Smith. I'm in charge of the new website.
+DQ ¿De qué está a cargo Daniel?|Del nuevo sitio web|Del equipo de marketing|De las ventas
+#N En la oficina|Around the office|There is / there are y lugares|briefcase|b
+G Pedir y ubicar cosas|<p class="ex"><b>Is there</b> a printer on this floor? · The meeting room is <b>next to</b> the kitchen. · <b>Can I borrow</b> your charger?</p><p>Usa <b>there is</b> con singular y <b>there are</b> con plural.</p>
+W printer=impresora; desk=escritorio; meeting room=sala de juntas; floor=piso (planta); stapler=engrapadora; laptop=computadora portátil; to borrow=pedir prestado; break room=sala de descanso
+Q ___ there a printer on this floor?|Is|Are|Has
+Q There ___ two meeting rooms upstairs.|are|is|be
+Q Can I ___ your stapler for a minute?|borrow|lend|take off
+Q The break room is next ___ the elevator.|to|of|at
+Q My laptop is ___ my desk.|on|in front|at the
+F ¿Hay una impresora en este piso?|Is there a printer on this floor
+F ¿Me prestas tu cargador?|Can I borrow your charger
+F La sala de juntas está al lado de la cocina|The meeting room is next to the kitchen
+D Excuse me, is there a printer on this floor?|Yes, it's next to the break room.|Thanks. Can I borrow your stapler too?|Sure, it's on my desk. Bring it back later, please.
+DQ ¿Dónde está la impresora?|Al lado de la sala de descanso|En el escritorio|En otro piso
+#N Agendar una reunión|Scheduling a meeting|Proponer fechas y horas|clock|b
+G Proponer y confirmar horarios|<p class="ex"><b>Are you free</b> on Tuesday? · <b>How about</b> 3 p.m.? · <b>Let's meet</b> on Friday <b>at</b> ten.</p><p>Preposiciones: <b>on</b> + día (<i>on Monday</i>), <b>at</b> + hora (<i>at 9</i>), <b>in</b> + mes (<i>in May</i>).</p>
+W available=disponible; schedule=agenda; to reschedule=cambiar la fecha; calendar invite=invitación de calendario; to confirm=confirmar; time slot=espacio (horario); busy=ocupado; deadline=fecha límite
+Q Are you free ___ Thursday?|on|in|at
+Q How ___ ten o'clock?|about|is|for
+Q Sorry, I'm ___ all morning. I have a training.|busy|available|free
+Q Can we ___ the meeting to next week?|reschedule|schedule up|confirm to
+Q The meeting starts ___ 2 p.m.|at|on|in
+F ¿Estás libre el martes?|Are you free on Tuesday
+F ¿Qué tal a las tres?|How about three o'clock
+F Te envío una invitación|I'll send you an invite
+D Hi Ana, are you free on Tuesday for a quick meeting?|Sorry, I'm busy all day. How about Wednesday?|Wednesday works. Is ten o'clock OK?|Perfect. Send me a calendar invite, please.
+DQ ¿Cuándo será la reunión?|El miércoles a las diez|El martes a las diez|El miércoles por la tarde
+#N Correos profesionales|Professional emails|Fórmulas formales|news|i
+G Estructura de un correo|<p class="ex"><b>Dear</b> Ms. Lee, · <b>I am writing to</b> ask about… · <b>Please find attached</b> the report. · <b>I look forward to hearing</b> from you. · <b>Best regards</b>,</p><p>Después de <b>look forward to</b> el verbo va en <b>-ing</b>.</p>
+W attachment=archivo adjunto; subject line=asunto; to reply=responder; request=solicitud; to forward=reenviar; regards=saludos; inquiry=consulta; signature=firma
+Q I look forward to ___ from you.|hearing|hear|heard
+Q Please find ___ the invoice for March.|attached|attaching|attach
+Q I am writing ___ ask about your prices.|to|for|that
+Q Could you ___ this email to the sales team?|forward|reply|attach
+Q Best ___, Carlos Pérez|regards|regard|regarding
+F Le escribo para pedir información|I am writing to ask for information
+F Adjunto el informe|Please find attached the report
+F Quedo atento a su respuesta|I look forward to hearing from you
+D Did you reply to the client's inquiry?|Not yet. What should I write in the subject line?|Something clear, like price request. And attach the catalog.|OK. I'll forward you a copy before I send it.
+DQ ¿Qué va a adjuntar en el correo?|El catálogo|La factura|El informe
+#N Presentaciones|Giving a presentation|Señalizar la estructura|chart|a
+G Lenguaje para presentar|<p class="ex"><b>I'd like to start by</b>… · <b>Moving on to</b> my next point… · <b>As you can see</b> on this slide… · <b>To sum up</b>,…</p><p>Estas frases de transición ayudan al público a seguir tu estructura. Después de <b>start by</b> usa <b>-ing</b>.</p>
+W slide=diapositiva; audience=público; outline=esquema; key point=punto clave; to highlight=destacar; handout=material impreso; Q&A session=ronda de preguntas; takeaway=conclusión principal
+Q I'd like to start ___ giving you some background.|by|with|for
+Q Moving on ___ the next slide, we can see the costs.|to|at|in
+Q As you can ___, sales went up in May.|see|look|watch
+Q I'd like to ___ three key points.|highlight|underline to|light
+Q To ___ up, the project was a success.|sum|summary|resume
+F Empezaré con un breve esquema|I'll start with a short outline
+F Como pueden ver en esta diapositiva|As you can see on this slide
+F Ahora pasemos a las preguntas|Now let's move on to questions
+D Good afternoon. I'd like to start by giving you a short outline.|First, the results. Then, our plans for next year.|As you can see on this slide, sales grew by twenty percent.|To sum up, the key takeaway is that online sales are the future.|We now have time for a short Q&A session.
+DQ ¿Cuánto crecieron las ventas?|Un veinte por ciento|Un doce por ciento|Un dos por ciento
+#N Entrevista de trabajo|Job interview|Presente perfecto y logros|briefcase|a
+G Hablar de experiencia y logros|<p class="ex">I<b>'ve worked</b> in sales <b>for</b> five years. · I <b>managed</b> a team of ten in 2021. · My main <b>strength</b> is…</p><p><b>Present perfect</b> para experiencia hasta hoy (<i>for/since</i>); <b>pasado simple</b> para hechos con fecha.</p>
+W strength=fortaleza; weakness=debilidad; experience=experiencia; skill=habilidad; achievement=logro; to apply for=postularse a; salary=salario; to hire=contratar
+Q I ___ in customer service since 2019.|have worked|worked|work
+Q In 2020 I ___ a team of eight people.|led|have led|lead
+Q Why did you apply ___ this position?|for|to|at
+Q My greatest ___ is that I'm very organized.|strength|weakness|skill to
+Q I've been a teacher ___ ten years.|for|since|during
+F He trabajado en ventas cinco años|I've worked in sales for five years
+F Mi mayor fortaleza es la comunicación|My greatest strength is communication
+F ¿Por qué quieres este puesto?|Why do you want this position
+D So, tell me about your experience.|I've worked in marketing for six years. Last year I led a team of five.|What would you say is your greatest strength?|I'm very good at solving problems under pressure.|And why did you apply for this position?|I want to grow and take on more responsibility.
+DQ ¿Cuánto tiempo ha trabajado en marketing?|Seis años|Cinco años|Un año
+#N Feedback y conflictos|Feedback and conflict|Suavizar el mensaje|swap|a
+G Dar feedback con tacto|<p class="ex"><b>You might want to</b> check the figures. · <b>It would be great if</b> you could… · <b>I see where you're coming from</b>, but…</p><p>Para críticas usa el modelo <b>positivo + sugerencia + positivo</b>, y modales suaves: <i>could, might, would</i>.</p>
+W feedback=comentarios (retroalimentación); to improve=mejorar; misunderstanding=malentendido; to point out=señalar; constructive=constructivo; tension=tensión; to resolve=resolver; perspective=punto de vista
+Q You might want ___ double-check these numbers.|to|for|that
+Q It would be great ___ you could send it earlier.|if|that|when
+Q I think there was a small ___ about the deadline.|misunderstanding|misunderstand|misunderstood
+Q I see where you're coming ___, but I disagree.|from|to|of
+Q Thanks for the ___ feedback. It really helps.|constructive|construct|constructing
+F Gracias por tus comentarios|Thanks for your feedback
+F Creo que hubo un malentendido|I think there was a misunderstanding
+F Podrías revisar los números otra vez|You could check the numbers again
+D Do you have a minute? I'd like to give you some feedback on the report.|Sure. Is something wrong?|The analysis is excellent. You might want to add a short summary at the start.|That makes sense. I'll add one today.|Great. Overall, it's a very strong piece of work.
+DQ ¿Qué le sugiere añadir al informe?|Un resumen al inicio|Más gráficas|Un análisis nuevo
