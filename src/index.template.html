@@ -320,6 +320,12 @@ details.lvd .bar{margin:0 0 8px}
 .gchk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:6px;margin:8px 0}
 .ck{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;border-radius:12px;background:var(--card);font-size:15px}
 .ck input{width:20px;height:20px;accent-color:var(--lc);flex:none}.ck i{font-style:normal;color:var(--soft);font-size:13px}
+.alinks{text-align:center;margin:14px 0 0;font-size:14px}.alinks a{color:#fff;opacity:.9}
+.alinks2{margin-top:14px}.alinks2 a,.del a{color:var(--lnk)}
+details.del{margin:18px 0 6px;border:2px solid color-mix(in srgb,var(--bad) 35%,var(--line));border-radius:16px;padding:0 14px}
+details.del summary{cursor:pointer;font-weight:600;color:var(--bad);min-height:44px;display:flex;align-items:center}
+details.del[open]{padding-bottom:12px}
+.btn.danger{background:var(--bad);color:#fff;border-color:transparent;width:100%}
 </style>
 </head>
 <body>
@@ -1436,7 +1442,7 @@ const msg=e=>AERR[e&&e.code]||('Algo salió mal'+(e&&e.code?` (${e.code})`:'')+'
 
 /* --- sincronización del avance --- */
 function errList(){return Object.entries(S.errs||{}).map(([en,v])=>({en,es:v.es||'',n:v.n||0})).sort((a,b)=>b.n-a.n).slice(0,40)}
-function pushNow(){if(!db||!ME)return Promise.resolve();clearTimeout(pushT);
+function pushNow(){if(!db||!ME||DELETING)return Promise.resolve();clearTimeout(pushT);
   return db.collection('progress').doc(ME.uid).set({uid:ME.uid,name:ME.name,role:ME.role,groupId:ME.groupId||null,teacherUid:ME.teacherUid||null,
     xp:S.xp||0,streak:S.streak||0,maxStreak:S.maxStreak||0,last:S.last||'',lvl:S.lvl||'A1',done:S.done||{},stg:S.stg||{},badges:S.badges||[],stats:S.stats||{},
     test:S.test||null,vc:S.vc||{},errs:errList(),miss:(S.miss||[]).slice(0,50),lastSeen:ts()}).catch(()=>{})}
@@ -1472,7 +1478,7 @@ function authScreen(mode,d={}){authMode=mode;const a=$('auth');a.classList.add('
     <div class="or">o</div><button type="button" class="btn wide" id="gbtn">Continuar con Google</button>`}
   else if(mode==='reset')h=`<h2>Recuperar contraseña</h2><p class="small">Te enviaremos un enlace para crear una nueva.</p><form id="af" novalidate><label class="fld">Correo<input id="ae" type="email" autocomplete="email" value="${esc(d.email||'')}"></label><p class="aerr" id="aerr" role="alert">${esc(d.err||'')}</p><p class="aok" id="aok" role="status"></p><button class="btn main wide" id="asub">Enviar enlace</button></form><button type="button" class="lnk" data-m="login">← Volver</button>`;
   else if(mode==='profile')h=`<h2>Completa tu perfil</h2><p class="small">${esc(d.email||'')}</p><form id="af" novalidate><label class="fld">Nombre<input id="an" autocomplete="name" maxlength="60" value="${esc(d.name||'')}"></label>${roleHTML(d.role)}${codeHTML(d.code,d.grp)}<p class="aerr" id="aerr" role="alert">${esc(d.err||'')}</p><button class="btn main wide" id="asub">Continuar</button></form><button type="button" class="lnk" id="other">Usar otra cuenta</button>`;
-  a.innerHTML=`<div class="authc"><div class="ahead">${parrot(72)}<h1>Pico English<small>Del A1 al C1, parada a parada</small></h1></div><div class="acard pop">${h}</div></div>`;
+  a.innerHTML=`<div class="authc"><div class="ahead">${parrot(72)}<h1>Pico English<small>Del A1 al C1, parada a parada</small></h1></div><div class="acard pop">${h}</div><p class="alinks"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminar cuenta</a></p></div>`;
   a.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>authScreen(b.dataset.m,{email:fv('ae')}));
   const roleSync=()=>{const r=a.querySelector('input[name=role]:checked'),c=$('codef'),ci=$('codein');if(c)c.hidden=!!r&&r.value==='teacher';if(ci)ci.hidden=pickGrp()==='no'};
   a.querySelectorAll('input[name=role],input[name=grp]').forEach(r=>r.onchange=roleSync);roleSync();
@@ -1530,12 +1536,45 @@ async function boot(){
   auth.onAuthStateChanged(u=>{handleUser(u).catch(e=>authScreen('login',{err:msg(e)}))})}
 
 /* --- tu cuenta (en Logros) --- */
+const SUPPORT='siiv.tecnologias@gmail.com';
+let DELETING=false;
+const usesPassword=()=>{try{return auth.currentUser.providerData.some(p=>p.providerId==='password')}catch(e){return false}};
+async function deleteAccount(pw){const u=auth&&auth.currentUser;if(!u||!db)throw{code:'unavailable'};
+  if(pw)await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pw));
+  else{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account',login_hint:u.email||''});await u.reauthenticateWithPopup(p)}
+  DELETING=true;clearTimeout(pushT);const uid=u.uid,teacher=isTeacher(),gid=ME&&ME.groupId;
+  const killRooms=async g=>{const rs=await db.collection('groups').doc(g).collection('rooms').get();
+    for(const r of rs.docs){const at=await r.ref.collection('att').get();await Promise.all(at.docs.map(d=>d.ref.delete()));await r.ref.delete()}};
+  if(teacher){const st=await db.collection('progress').where('teacherUid','==',uid).get();
+    await Promise.all(st.docs.map(d=>db.collection('unlocks').doc(d.id).delete().catch(()=>{})));
+    const gs=await db.collection('groups').where('teacherUid','==',uid).get();
+    for(const g of gs.docs){await killRooms(g.id);await g.ref.delete()}}
+  else if(gid){try{const rs=await db.collection('groups').doc(gid).collection('rooms').get();await Promise.all(rs.docs.map(r=>r.ref.collection('att').doc(uid).delete().catch(()=>{})))}catch(e){}}
+  await db.collection('unlocks').doc(uid).delete().catch(()=>{});
+  await db.collection('progress').doc(uid).delete();
+  await db.collection('users').doc(uid).delete();
+  ME=null;S=freshState();try{localStorage.removeItem(K)}catch(e){}
+  await u.delete()}
 function acctHTML(){if(!CLOUD||!ME)return '';const t=isTeacher();
   return `<div class="acct"><span class="av" aria-hidden="true">${esc((ME.name||'?').trim().charAt(0).toUpperCase())}</span><div><b>${esc(ME.name)}</b><span>${esc(ME.email)}</span><span><span class="badge">${t?'Maestro':'Alumno'}</span>${t?'':` · ${ME.groupId?`Grupo: ${esc(ME.groupName||'')} (${esc(ME.groupId)})`:'Sin grupo, estudias por tu cuenta'}`}</span></div></div>
   ${t?'':`<p class="small">${ME.groupId?'¿Cambias de grupo? Escribe el nuevo código.':'¿Tienes un código de tu maestro? Únete a su grupo.'}</p>`}
   ${t?'':`<form id="jf" class="sform"><input id="jc" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="${ME.groupId?'Código del nuevo grupo':'Código de grupo'}" aria-label="Código de grupo"><button class="btn main">${ME.groupId?'Cambiar de grupo':'Unirme'}</button></form><p class="aerr" id="jerr" role="alert"></p>`}
-  <div class="acts2">${t?'<a class="btn" href="#grupos">Ver mis grupos</a>':''}${!t&&ME.groupId?`<button class="btn" id="leave"${db?'':' disabled'}>Salir del grupo</button>`:''}<button class="btn" id="logout"${auth?'':' disabled title="Necesitas conexión"'}>Cerrar sesión</button></div>`}
+  <div class="acts2">${t?'<a class="btn" href="#grupos">Ver mis grupos</a>':''}${!t&&ME.groupId?`<button class="btn" id="leave"${db?'':' disabled'}>Salir del grupo</button>`:''}<button class="btn" id="logout"${auth?'':' disabled title="Necesitas conexión"'}>Cerrar sesión</button></div>
+  <details class="del"><summary>Eliminar mi cuenta</summary>
+  <p>Se borrarán <b>para siempre</b> tu cuenta, tu avance, tus estadísticas, tus errores, tus resultados de videollamadas y tu asistencia a salas${t?', además de <b>tus grupos y sus salas</b> (tus alumnos conservan su cuenta, pero dejarán de estar en tu grupo)':''}. No se puede deshacer.</p>
+  <label class="fld">Escribe <b>ELIMINAR</b> para confirmar<input id="dconf" autocomplete="off" autocapitalize="characters"></label>
+  ${usesPassword()?'<label class="fld">Tu contraseña<input id="dpw" type="password" autocomplete="current-password"></label>':'<p class="small">Te pediremos confirmar con tu cuenta de Google.</p>'}
+  <p class="aerr" id="derr" role="alert"></p><button class="btn danger" id="dgo"${auth&&db?'':' disabled title="Necesitas conexión"'}>Eliminar mi cuenta para siempre</button>
+  <p class="small">¿Problemas para eliminarla? Escribe a <a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Eliminar mi cuenta de Pico English')}">${SUPPORT}</a>.</p></details>
+  <p class="small alinks2"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p>`}
 function bindAcct(){
+  if($('dgo'))$('dgo').onclick=async()=>{const err=t=>{$('derr').textContent=t};err('');
+    if($('dconf').value.trim().toUpperCase()!=='ELIMINAR')return err('Escribe ELIMINAR para confirmar.');
+    if(usesPassword()&&!$('dpw').value)return err('Escribe tu contraseña.');
+    if(!confirm('Última confirmación: ¿eliminar tu cuenta y todos tus datos para siempre?'))return;
+    const b=$('dgo');b.disabled=true;b.textContent='Eliminando…';
+    try{await deleteAccount(usesPassword()?$('dpw').value:null);alert('Tu cuenta y tus datos se eliminaron. Gracias por usar Pico English.')}
+    catch(e){DELETING=false;b.disabled=false;b.textContent='Eliminar mi cuenta para siempre';err(e&&e.code==='auth/requires-recent-login'?'Por seguridad, cierra sesión, vuelve a entrar e inténtalo de nuevo.':msg(e))}};
   if($('logout'))$('logout').onclick=async()=>{if(!auth)return;$('logout').disabled=true;await pushNow();auth.signOut()};
   if($('leave'))$('leave').onclick=async()=>{if(!db||!confirm(`¿Salir del grupo "${ME.groupName||ME.groupId}"? Tu maestro ya no verá tu avance. Tu progreso no se borra.`))return;$('leave').disabled=true;
     try{await db.collection('users').doc(ME.uid).update({groupId:null,teacherUid:null,groupName:null});Object.assign(ME,{groupId:null,teacherUid:null,groupName:null});S.me=ME;S.unl=null;RM.gid=null;save();await pushNow();applyRole();logros()}

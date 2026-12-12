@@ -14,14 +14,14 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
     }
 
-    // Perfil de cada persona: solo la dueña lo lee y lo edita, y no puede cambiar su tipo de cuenta.
+    // Perfil de cada persona: solo la dueña lo lee, lo edita (sin cambiar su tipo de cuenta) y lo puede borrar.
     match /users/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
       allow create: if signedIn() && request.auth.uid == uid
         && request.resource.data.role in ['student', 'teacher'];
       allow update: if signedIn() && request.auth.uid == uid
         && request.resource.data.role == resource.data.role;
-      allow delete: if false;
+      allow delete: if signedIn() && request.auth.uid == uid;
     }
 
     // Grupos: cualquiera con sesión puede comprobar un código; solo los maestros crean grupos
@@ -50,12 +50,12 @@ service cloud.firestore {
           && request.resource.data.link.matches('https://([a-z0-9-]+[.])*(meet[.]google[.]com|zoom[.]us|zoom[.]com)(/.*)?');
         allow delete: if signedIn() && ownsGroup();
 
-        // Asistencia: cada alumno del grupo registra solo la suya; el maestro la lee y la borra.
+        // Asistencia: cada alumno del grupo registra y puede borrar solo la suya; el maestro la lee y la borra.
         match /att/{uid} {
           allow read: if signedIn() && (ownsGroup() || request.auth.uid == uid);
           allow create, update: if signedIn() && request.auth.uid == uid && inGroup()
             && request.resource.data.uid == uid;
-          allow delete: if signedIn() && ownsGroup();
+          allow delete: if signedIn() && (ownsGroup() || request.auth.uid == uid);
         }
       }
     }
@@ -77,7 +77,7 @@ service cloud.firestore {
       allow create, update: if signedIn() && teacherOf()
         && request.resource.data.teacherUid == request.auth.uid
         && request.resource.data.games is list;
-      allow delete: if signedIn() && teacherOf();
+      allow delete: if signedIn() && (teacherOf() || request.auth.uid == uid);
     }
   }
 }
