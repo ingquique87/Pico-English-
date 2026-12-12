@@ -1,6 +1,6 @@
 # Pico English — guía para Claude Code
 
-App web (PWA) para aprender inglés desde español. Se publica con GitHub Pages en `https://ingquique87.github.io/Pico-English-/` y también se empaqueta como APK con PWABuilder (el APK abre la página publicada, así que no hay que regenerarlo al actualizar).
+App web (PWA) para aprender inglés desde español. Se publica con GitHub Pages en `https://picoenglish.github.io/Pico-English-/` y también se empaqueta como APK con PWABuilder (el APK abre la página publicada, así que no hay que regenerarlo al actualizar).
 
 Responde al usuario en **español**.
 

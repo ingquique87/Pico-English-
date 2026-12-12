@@ -38,7 +38,7 @@ Mientras `firebase-config.js` tenga los valores `TU_...`, la app funciona sin cu
 2. Pestaña **Método de acceso**:
    - **Correo electrónico/contraseña** → activar → Guardar.
    - **Google** → activar → elige tu correo de asistencia → Guardar.
-3. Pestaña **Configuración → Dominios autorizados → Agregar dominio** → escribe `ingquique87.github.io` → Agregar.
+3. Pestaña **Configuración → Dominios autorizados → Agregar dominio** → escribe `picoenglish.github.io` → Agregar.
 
 ### 3. Crear la base de datos
 1. **Compilación → Firestore Database → Crear base de datos**.
