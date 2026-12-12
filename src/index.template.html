@@ -1289,6 +1289,7 @@ const MSTY={
  calm:{n:'Tranquila',bpm:56,prog:[[48,55,59,64],[45,52,55,60],[41,48,52,57],[43,50,55,62]],mel:[72,74,76,79,81,84]},
  lofi:{n:'Lo-fi',bpm:74,prog:[[50,57,60,65],[43,50,53,59],[48,55,59,64],[45,52,55,60]],mel:[69,72,74,76,79]},
  piano:{n:'Piano',bpm:64,prog:[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]],mel:[76,79,81,84]}};
+const musVol=v=>({low:.35,mid:.6,high:.8})[v]||.6;
 const mHz=m=>440*Math.pow(2,(m-69)/12);
 function mTone(t,m,dur,type,v,att=.02,detune=0){const c=DR.ac,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=mHz(m);o.detune.value=detune;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+.05)}
@@ -1304,10 +1305,10 @@ function mSched(){const st=MSTY[MUS.style];if(!MUS.on||!st||!DR.ac)return;const 
     else{const pat=[0,1,2,3,2,1,2,3];mTone(t,ch[pat[s]]+12,sd*3,'triangle',.05,.005);mTone(t,ch[pat[s]]+24,sd*2,'sine',.012,.005);if(s===0)mTone(t,ch[0]-12,sd*8,'sine',.06,.05)}
     MUS.t+=sd;MUS.step++}}
 function musStart(style){musStop();if(!style||style==='off'||!MSTY[style])return;try{if(!DR.ac)DR.ac=new (window.AudioContext||window.webkitAudioContext)();DR.ac.resume()}catch(e){return}
-  const c=DR.ac,f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=2600;g.gain.value=0;g.gain.linearRampToValueAtTime(MUS.vol,c.currentTime+2);f.connect(g);g.connect(c.destination);
+  const c=DR.ac,f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=3200;g.gain.value=0;g.gain.linearRampToValueAtTime(MUS.vol,c.currentTime+1.5);const k=c.createDynamicsCompressor();k.threshold.value=-30;k.knee.value=20;k.ratio.value=4;const mk=c.createGain();mk.gain.value=2.6;f.connect(k);k.connect(mk);mk.connect(g);g.connect(c.destination);
   MUS.bus=f;MUS.out=g;MUS.style=style;MUS.on=true;MUS.t=c.currentTime+.1;MUS.step=0;mSched();MUS.timer=setInterval(mSched,200)}
 function musStop(){clearInterval(MUS.timer);MUS.timer=null;if(MUS.on&&MUS.out&&DR.ac){const g=MUS.out,t=DR.ac.currentTime;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.4)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},600)}MUS.on=false}
-function musDuck(d){if(!MUS.on||!MUS.out||!DR.ac)return;const t=DR.ac.currentTime;try{MUS.out.gain.cancelScheduledValues(t);MUS.out.gain.setTargetAtTime(MUS.vol*(d?.35:1),t,d?.08:.5)}catch(e){}}
+function musDuck(d){if(!MUS.on||!MUS.out||!DR.ac)return;const t=DR.ac.currentTime;try{MUS.out.gain.cancelScheduledValues(t);MUS.out.gain.setTargetAtTime(MUS.vol*(d?.45:1),t,d?.08:.5)}catch(e){}}
 function drStep(){if(!DR.on||DR.paused)return;
   if(!DR.q.length){if(drNow()>=DR.cfg.min*60000)return drFinish();DR.item=drItem(DR.cfg.sec);DR.q=DR.item.slice()}
   const s=DR.q.shift();DR.cur=s;drShow(s);
@@ -1350,9 +1351,9 @@ function drStart(){const c=DR.cfg;S.drive=c;save();const sec=DRIVE_SEC.find(x=>x
   ${c.showText?'':'<p class="drhint">Pantalla mínima para tu seguridad. Usa los botones del volante o del Bluetooth: ⏯ pausa · ⏭ siguiente · ⏮ repetir.</p>'}</div>`;
   $('drPlay').onclick=drToggle;$('drNext').onclick=drNext;$('drRep').onclick=drRepeat;$('drX').onclick=()=>{if(confirm('¿Terminar la sesión?'))drFinish()};
   DR.tick=setInterval(()=>{if(DR.on){drShow(null);if(!DR.paused&&!DR.cur&&!DR.q.length&&drNow()>=DR.cfg.min*60000)drFinish()}},1000);
-  MUS.vol=DR.cfg.mvol==='mid'?.13:.075;musStart(drMusic());
+  MUS.vol=musVol(DR.cfg.mvol);musStart(drMusic());
   drBtn();drStep()}
-function openDrive(){drStop();const prev=S.drive||{},c=DR.cfg={sec:prev.sec||'shadow',lvl:prev.lvl||S.lvl||'A1',min:prev.min||15,speed:prev.speed||'normal',pause:prev.pause||'m',es:prev.es!==false,showText:!!prev.showText,studied:!!prev.studied,music:prev.music||'calm',mvol:prev.mvol||'low'};
+function openDrive(){drStop();const prev=S.drive||{},c=DR.cfg={sec:prev.sec||'shadow',lvl:prev.lvl||S.lvl||'A1',min:prev.min||15,speed:prev.speed||'normal',pause:prev.pause||'m',es:prev.es!==false,showText:!!prev.showText,studied:!!prev.studied,music:prev.music||'calm',mvol:prev.mvol&&prev.mvol!=='low'?prev.mvol:'mid'};
   const d=$('drive');d.classList.add('on');document.body.style.overflow='hidden';
   const chips=(name,opts,val)=>`<div class="drchips" role="radiogroup" aria-label="${name}">${opts.map(([v,t])=>`<button type="button" class="chipb${String(val)===String(v)?' on':''}" data-f="${name}" data-v="${v}" role="radio" aria-checked="${String(val)===String(v)}">${t}</button>`).join('')}</div>`;
   const draw=()=>{d.innerHTML=`<div class="drw"><div class="drtop"><span></span><span></span><button class="x" id="drX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -1365,16 +1366,16 @@ function openDrive(){drStop();const prev=S.drive||{},c=DR.cfg={sec:prev.sec||'sh
   <h3>Duración</h3>${chips('min',[[10,'10 min'],[15,'15 min'],[20,'20 min'],[30,'30 min']],c.min)}
   <h3>Velocidad de la voz</h3>${chips('speed',[['normal','Normal'],['slow','Lenta']],c.speed)}
   <h3>Tiempo para repetir</h3>${chips('pause',[['s','Corto'],['m','Normal'],['l','Largo']],c.pause)}
-  ${c.sec==='vocab'?`<h3>Música de fondo</h3>${chips('music',[['calm','Tranquila'],['lofi','Lo-fi'],['piano','Piano'],['off','Sin música']],c.music)}${c.music!=='off'?`${chips('mvol',[['low','Volumen bajo'],['mid','Volumen medio']],c.mvol)}<div class="drchips"><button type="button" class="chipb" id="drMusT">${MUS.on?'■ Detener muestra':'▶ Escuchar muestra'}</button></div>`:''}<p class="small">La música baja sola cuando Pico habla.</p>`:''}
+  ${c.sec==='vocab'?`<h3>Música de fondo</h3>${chips('music',[['calm','Tranquila'],['lofi','Lo-fi'],['piano','Piano'],['off','Sin música']],c.music)}${c.music!=='off'?`${chips('mvol',[['low','Bajo'],['mid','Medio'],['high','Alto']],c.mvol)}<div class="drchips"><button type="button" class="chipb" id="drMusT">${MUS.on?'■ Detener muestra':'▶ Escuchar muestra'}</button></div>`:''}<p class="small">La música baja sola cuando Pico habla.</p>`:''}
   <label class="drchk"><input type="checkbox" id="drEs"${c.es?' checked':''}> Decir la traducción al español</label>
   <label class="drchk"><input type="checkbox" id="drShowT"${c.showText?' checked':''}> Mostrar el texto en pantalla (para acompañantes)</label>
   <button class="btn main wide drgo" id="drGo">Empezar · Start</button>
   <div class="drtips"><h3>Fuera de la app</h3><ul><li><b>Podcasts:</b> busca "inglés para hispanohablantes" y deja episodios descargados antes de salir.</li><li><b>Música:</b> elige 2 o 3 canciones por semana, lee la letra en casa y cántalas manejando.</li><li><b>Asistente de voz en inglés:</b> pide direcciones o música en inglés.</li><li><b>Repite el mismo audio 2 o 3 veces:</b> cada vez entenderás más.</li></ul></div></div>`;
     $('drX').onclick=drClose;
     d.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{c.sec=b.dataset.sec;if(c.sec!=='vocab')musStop();draw()});
-    d.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;c[f]=f==='min'?+b.dataset.v:b.dataset.v;if((f==='music'||f==='mvol')&&MUS.on){MUS.vol=c.mvol==='mid'?.13:.075;musStart(c.music)}if(f==='music'&&c.music==='off')musStop();draw()});
+    d.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;c[f]=f==='min'?+b.dataset.v:b.dataset.v;if((f==='music'||f==='mvol')&&MUS.on){MUS.vol=musVol(c.mvol);musStart(c.music)}if(f==='music'&&c.music==='off')musStop();draw()});
     $('drStudied').onchange=e=>c.studied=e.target.checked;$('drEs').onchange=e=>c.es=e.target.checked;$('drShowT').onchange=e=>c.showText=e.target.checked;
-    if($('drMusT'))$('drMusT').onclick=()=>{if(MUS.on){musStop()}else{MUS.vol=c.mvol==='mid'?.13:.075;musStart(c.music)}draw()};
+    if($('drMusT'))$('drMusT').onclick=()=>{if(MUS.on){musStop()}else{MUS.vol=musVol(c.mvol);musStart(c.music)}draw()};
     $('drGo').onclick=()=>{musStop();drStart()}};
   draw();d.scrollTop=0}
 
