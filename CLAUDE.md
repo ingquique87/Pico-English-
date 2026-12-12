@@ -15,7 +15,7 @@ Responde al usuario en **español**.
 | `firebase-config.js` | Configuración real del proyecto Firebase `pico-english`. |
 | `firestore.rules` | Reglas de seguridad (copiar a Firebase → Firestore → Reglas). |
 | `privacidad.html`, `eliminar-cuenta.html` | Páginas estáticas (no se generan con build.py). |
-| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v13`) en cada cambio publicado.** |
+| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v14`) en cada cambio publicado.** |
 
 Para regenerar: `python3 src/build.py` (debe terminar con `problems 0`).
 
@@ -54,6 +54,9 @@ Claves de ilustración válidas: hi, family, clock, coffee, beach, bag, suitcase
 - **Eliminar cuenta** en Logros → Tu cuenta (`deleteAccount`): pide escribir ELIMINAR y reautenticar (contraseña o Google); borra `progress`, `users`, `unlocks`, asistencia a salas y, si es maestro, sus grupos y salas; luego borra el usuario de Firebase Auth.
 - **Páginas públicas** para Google Play: `privacidad.html` (política de privacidad) y `eliminar-cuenta.html` (solicitud de eliminación por correo). Correo de soporte: `siiv.tecnologias@gmail.com` (constante `SUPPORT` en la plantilla).
 - `firestore.rules` incluye las reglas de `unlocks` y `rooms`: **hay que publicarlas en Firebase** para que funcionen.
+
+- **Sonido** (cerca de `/* ---------- voz`): `say`/`sayAll` pasan por `speakU` (cancel → resume → speak con 140 ms de espera en Android, guarda las utterances en `UQ`). Si la voz no arranca en 3,5 s sale el aviso `ttsHelp` con los pasos para instalar la voz en inglés. Efectos `sfx('tap'|'ok'|'bad'|'win')` con WebAudio; se apagan con `S.sfx=false` (Logros → Sonido, que también tiene "Probar voz").
+- **Dibujos**: `PIC` (palabra en inglés → emoji) y `pic(en)`. Se ven en el vocabulario de la intro, en la respuesta tras comprobar y en el ejercicio `type:'pic'` (modos `tap` "Toca la imagen" y `name` "¿Qué es esto?"), que sustituye hasta 3 preguntas de significado en la etapa 1. Para añadir dibujos, amplía `PIC` (evita emojis posteriores a Emoji 13, no se ven en Android antiguos).
 
 ## Pendiente
 
