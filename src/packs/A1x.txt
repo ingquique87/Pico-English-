@@ -1,0 +1,351 @@
+#X 0
+W good morning=buenos días; good night=buenas noches; see you later=hasta luego; Mr.=señor; Mrs.=señora; country=país; from=de (origen); welcome=bienvenido
+Q We ___ from Colombia.|are|is|am
+Q He ___ a teacher.|is|are|am
+Q ___ she your sister?|Is|Are|Am
+Q I ___ not tired.|am|is|are
+Q They ___ happy today.|are|is|am
+Q It ___ a beautiful day.|is|are|am
+Q You ___ my best friend.|are|is|am
+Q ___ they from Spain?|Are|Is|Am
+F Buenos días maestra|Good morning teacher
+F Bienvenido a México|Welcome to Mexico
+F ¿De dónde eres?|Where are you from
+F Hasta luego Pedro|See you later Pedro
+F Soy de Guadalajara|I am from Guadalajara
+D Good morning! Are you the new student?|Yes, I am. My name is Luis.|Welcome, Luis! I'm Mrs. Smith, your teacher.|Nice to meet you, Mrs. Smith.
+DQ ¿Quién es la señora Smith?|La maestra|La mamá de Luis|Una alumna
+
+#X 1
+W uncle=tío; aunt=tía; cousin=primo; parents=padres; children=hijos; wife=esposa; grandfather=abuelo; baby=bebé
+Q They are my cousins. ___ names are Ana and Leo.|Their|There|They
+Q I love ___ grandfather.|my|me|I
+Q We visit ___ parents every Sunday.|our|us|we
+Q Is that ___ baby? (de ella)|her|she|hers
+Q My uncle and ___ wife live in Monterrey.|his|he|him
+Q This is my dog. ___ name is Toby.|Its|It's|It
+Q Pablo, is this ___ jacket?|your|you|yours
+Q My aunt has two ___.|children|childs|child
+F Mis padres viven en Puebla|My parents live in Puebla
+F Tengo tres primos|I have three cousins
+F Su esposa es doctora|His wife is a doctor
+F Este es el bebé de mi tía|This is my aunt's baby
+F Nuestro abuelo tiene ochenta años|Our grandfather is eighty years old
+D Is this a photo of your family?|Yes! These are my parents, and this is my grandfather.|Who is the baby?|That's my cousin Sara. She's one year old now.
+DQ ¿Quién es el bebé?|Su prima Sara|Su hermana|Su hija
+
+#X 2
+W quarter=cuarto; minute=minuto; hour=hora; afternoon=tarde; evening=noche (temprano); late=tarde (retraso); early=temprano; o'clock sharp=en punto exacto
+Q It's a quarter ___ five. (4:45)|to|past|at
+Q It's ten ___ six. (6:10)|past|to|at
+Q The meeting is ___ 3 p.m.|at|in|on
+Q I'm ___. The class started ten minutes ago.|late|early|quarter
+Q There are sixty minutes in an ___.|hour|minute|evening
+Q We study in the ___. (por la tarde)|afternoon|night|today
+Q 15 + 15 =|thirty|thirteen|fifty
+Q What time ___ it?|is|are|does
+F Son las cuatro y cuarto|It is a quarter past four
+F Llego temprano|I arrive early
+F La clase es a las nueve|The class is at nine
+F Son las seis y diez|It is ten past six
+F Tengo una hora libre|I have one free hour
+D Excuse me, do you have the time?|Yes, it's a quarter to eleven.|Oh no, I'm late! My bus leaves at eleven.|Hurry up! You have fifteen minutes.
+DQ ¿A qué hora sale su autobús?|A las once|A las diez y cuarto|A las once y cuarto
+
+#X 3
+W get up=levantarse; brush my teeth=lavarme los dientes; get dressed=vestirme; have lunch=comer; have dinner=cenar; come home=volver a casa; every day=todos los días; sometimes=a veces
+Q She ___ her teeth after breakfast.|brushes|brush|brushs
+Q My brother ___ dinner at nine.|has|have|haves
+Q We ___ to bed late on Fridays.|go|goes|going
+Q He ___ to work by car.|goes|go|gos
+Q They don't ___ lunch at home.|have|has|having
+Q ___ she get up early?|Does|Do|Is
+Q I ___ get dressed before breakfast.|usually|usual|use
+Q My dad ___ home at seven.|comes|come|coming
+F Me levanto a las seis|I get up at six
+F Ella se viste rápido|She gets dressed quickly
+F Cenamos a las ocho|We have dinner at eight
+F Él vuelve a casa tarde|He comes home late
+F A veces como en el trabajo|Sometimes I have lunch at work
+D What's your morning routine?|I get up at six thirty, take a shower and get dressed.|Do you have breakfast?|Usually just coffee. I have lunch at two with my colleagues.
+DQ ¿Qué desayuna normalmente?|Solo café|Pan con huevo|Nada
+#X 4
+W rice=arroz; beans=frijoles; orange=naranja; tea=té; coffee=café; soup=sopa; sugar=azúcar; thirsty=sediento
+Q Is there ___ sugar?|any|an|a
+Q I have ___ orange in my bag.|an|a|any
+Q We need ___ rice for dinner.|some|a|an
+Q There isn't ___ coffee left.|any|some|a
+Q Can I have ___ cup of tea?|a|an|any
+Q She eats ___ banana every day.|a|an|some
+Q Do you want ___ soup?|some|a|an
+Q I'm ___. Can I have some water?|thirsty|hungry|tired
+F Quiero arroz con frijoles|I want rice and beans
+F ¿Hay café?|Is there any coffee
+F Ella toma té sin azúcar|She drinks tea without sugar
+F Tengo sed|I am thirsty
+F Me gusta la sopa de pollo|I like chicken soup
+D What's for lunch today?|Chicken soup and rice.|Great! Is there any orange juice?|No, there isn't any juice, but there's some water and tea.
+DQ ¿Qué hay para comer?|Sopa de pollo y arroz|Arroz con frijoles|Jugo de naranja
+
+#X 5
+W sofa=sofá; bed=cama; garden=jardín; stairs=escaleras; floor=piso; wall=pared; lamp=lámpara; apartment=departamento
+Q There ___ a lamp next to the bed.|is|are|be
+Q There ___ three windows in the kitchen.|are|is|am
+Q Are there ___ chairs in the garden?|any|a|an
+Q There ___ any stairs in my apartment.|aren't|isn't|not
+Q ___ there a sofa in the living room?|Is|Are|Do
+Q There is ___ big bed in my bedroom.|a|an|any
+Q How many rooms ___ there?|are|is|do
+Q The picture is on the ___.|wall|floor|stairs
+F Hay un sofá en la sala|There is a sofa in the living room
+F Vivo en un departamento|I live in an apartment
+F ¿Hay jardín?|Is there a garden
+F La lámpara está en la mesa|The lamp is on the table
+F No hay escaleras|There are no stairs
+D How many bedrooms are there in your apartment?|There are three, but they're small.|Is there a garden?|No, there isn't. But there's a nice balcony with plants.
+DQ ¿Qué tiene en lugar de jardín?|Un balcón con plantas|Tres recámaras grandes|Una terraza
+#X 6
+W white=blanco; green=verde; yellow=amarillo; pink=rosa; hat=sombrero; skirt=falda; pants=pantalones; socks=calcetines
+Q I like ___ green hat.|this|these|those
+Q Are ___ your socks? (esas)|those|that|this
+Q She has a ___.|yellow skirt|skirt yellow|yellows skirt
+Q ___ pants are too big. (estos)|These|This|That
+Q My favorite color ___ blue.|is|are|am
+Q How much is ___ white shirt? (esa)|that|those|these
+Q He wears ___ shoes.|black|blacks|a black
+Q Is this hat ___?|new|news|a new
+F Me gusta este sombrero verde|I like this green hat
+F Esos calcetines son blancos|Those socks are white
+F Ella tiene una falda rosa|She has a pink skirt
+F Estos pantalones son nuevos|These pants are new
+F Mi color favorito es el amarillo|My favorite color is yellow
+D I need new clothes for the party.|What about this pink dress?|It's nice, but I prefer that green one.|OK! And these white shoes?|Perfect!
+DQ ¿Qué vestido prefiere?|El verde|El rosa|El blanco
+
+#X 7
+W paint=pintar; draw=dibujar; run=correr; jump=saltar; read=leer; write=escribir; ski=esquiar; very well=muy bien
+Q My grandmother can ___ very well.|paint|paints|painting
+Q ___ your sister ski?|Can|Does can|Is
+Q I can't ___ a car.|drive|drives|to drive
+Q Can you speak English? — Yes, I ___.|can|do|am
+Q He ___ swim. He's learning now.|can't|can|cans
+Q Can they ___ fast?|run|runs|running
+Q She can ___ beautiful pictures.|draw|draws|to draw
+Q Can you ___ your name here, please?|write|writes|wrote
+F Puedo leer en inglés|I can read in English
+F Mi hijo sabe dibujar|My son can draw
+F No sé esquiar|I can't ski
+F ¿Puedes correr rápido?|Can you run fast
+F Ella pinta muy bien|She can paint very well
+D Can you dance?|Not really. But I can sing and play the guitar.|Can you teach me the guitar?|Sure! Can you come on Saturday morning?|Yes, I can.
+DQ ¿Qué le pide aprender?|A tocar la guitarra|A bailar|A cantar
+
+#X 8
+W cook=cocinar; play=jugar; talk=hablar; walk=caminar; rain=llover; at the moment=en este momento; phone=teléfono; homework=tarea
+Q Look! It ___ raining.|is|are|does
+Q They ___ playing football now.|are|is|do
+Q I'm ___ my homework.|doing|do|does
+Q What ___ you doing?|are|is|do
+Q He isn't ___. He's sleeping.|working|work|works
+Q ___ she talking on the phone?|Is|Are|Does
+Q We are ___ in the park.|walking|walk|walks
+Q My mom is ___ dinner at the moment.|cooking|cook|cooks
+F Está lloviendo|It is raining
+F Estoy haciendo mi tarea|I am doing my homework
+F Ella está hablando por teléfono|She is talking on the phone
+F ¿Qué estás cocinando?|What are you cooking
+F Los niños están jugando|The children are playing
+D Hi Mom! What are you doing?|I'm cooking dinner. Are you doing your homework?|Yes, I'm doing my math homework now.|Good! Dinner is at seven.
+DQ ¿Qué tarea está haciendo?|Matemáticas|Inglés|Historia
+#X 9
+W Tuesday=martes; Wednesday=miércoles; Thursday=jueves; Saturday=sábado; Sunday=domingo; summer=verano; winter=invierno; holiday=día festivo
+Q We go to the beach ___ summer.|in|on|at
+Q I see my grandma ___ Sundays.|on|in|at
+Q School starts ___ 8:00.|at|on|in
+Q Her birthday is ___ June 5th.|on|in|at
+Q It's cold ___ winter.|in|on|at
+Q We have a party ___ Saturday night.|on|in|at
+Q The shop closes ___ midnight.|at|on|in
+Q Christmas is ___ December.|in|on|at
+F Trabajo de lunes a viernes|I work from Monday to Friday
+F Mi cumpleaños es el doce de marzo|My birthday is on March twelfth
+F Hace calor en verano|It is hot in summer
+F Nos vemos el sábado|See you on Saturday
+F La tienda abre a las diez|The store opens at ten
+D When is the school holiday?|It starts on Wednesday, December 20th.|Are you going anywhere?|Yes, in January we visit my grandparents.
+DQ ¿Cuándo empiezan las vacaciones?|El miércoles 20 de diciembre|En enero|El sábado
+#X 10
+W cow=vaca; pig=cerdo; chicken=gallina; duck=pato; rabbit=conejo; lion=león; elephant=elefante; zoo=zoológico
+Q There are two ___ in the garden.|rabbits|rabbites|rabbit
+Q The farm has many ___. (patos)|ducks|duckes|duck
+Q I see three ___ at the zoo.|elephants|elephant|elephantes
+Q Those ___ are playing. (niños)|children|childs|childrens
+Q We have two ___ in our class from Brazil. (personas)|people|peoples|persons people
+Q I need two ___ for my shoes. (pies)|feet|foots|feets
+Q The zoo has five ___.|lions|lion|liones
+Q She has three ___. (cajas)|boxes|boxs|box
+F En la granja hay vacas y cerdos|There are cows and pigs on the farm
+F Los niños aman los conejos|Children love rabbits
+F Vamos al zoológico|We go to the zoo
+F Los elefantes son enormes|Elephants are huge
+F Tengo dos gallinas|I have two chickens
+D Let's go to the zoo on Sunday!|Great idea. I want to see the lions and elephants.|My little brother loves the monkeys.|Then let's take him with us.
+DQ ¿Qué animales quiere ver el niño?|Los monos|Los leones|Los elefantes
+
+#X 11
+W sit down=sentarse; stand up=ponerse de pie; repeat=repetir; look at=mirar; turn off=apagar; raise your hand=levantar la mano; quiet=silencio; page=página
+Q Please ___ down.|sit|sits|sitting
+Q ___ your phones, please.|Turn off|Turns off|Turning off
+Q Don't ___ in the classroom.|run|runs|running
+Q ___ at the board, please.|Look|Looks|Looking
+Q ___ your hand to answer.|Raise|Raises|Raising
+Q Please ___ after me: apple.|repeat|repeats|repeating
+Q ___ eat in class!|Don't|Doesn't|Not
+Q Open your book on ___ twelve.|page|quiet|board
+F Siéntense por favor|Sit down please
+F Levanten la mano|Raise your hand
+F Repitan después de mí|Repeat after me
+F No usen el teléfono|Don't use your phone
+F Miren el pizarrón|Look at the board
+D OK everyone, quiet please. Turn off your phones.|Teacher, can I open the window?|Yes, sure. Now look at page fifteen and read the text.|Should we write the answers?|Yes, write them in your notebook.
+DQ ¿Dónde deben escribir las respuestas?|En su cuaderno|En el pizarrón|En el libro
+#X 12
+W what time=a qué hora; how many=cuántos; how much=cuánto; whose=de quién; what color=de qué color; how far=qué tan lejos; answer=respuesta; question=pregunta
+Q ___ do you live? — In Lima.|Where|When|What
+Q ___ is your favorite color?|What|Who|Where
+Q ___ are you sad? — Because I'm tired.|Why|What|How
+Q ___ are you? — I'm fine, thanks.|How|What|Who
+Q ___ time is it?|What|Which|How
+Q ___ is your teacher? — Ms. Diaz.|Who|What|Where
+Q ___ brothers do you have?|How many|How much|What
+Q ___ is the party? — On Friday.|When|Where|Who
+F ¿Qué haces?|What do you do
+F ¿Por qué estás aquí?|Why are you here
+F ¿Quién es tu maestro?|Who is your teacher
+F ¿Cuándo es la fiesta?|When is the party
+F ¿Cuántos hermanos tienes?|How many brothers do you have
+D Can I ask you some questions for my school project?|Sure. What do you want to know?|Where do you work and how many hours a day?|I work in a hospital, eight hours a day.
+DQ ¿Dónde trabaja la persona entrevistada?|En un hospital|En una escuela|En una oficina
+
+#X 13
+W smart=inteligente; quiet=callado; strong=fuerte; nice=agradable; beautiful=hermoso; lazy=flojo; neighbor=vecino; classmate=compañero de clase
+Q My classmates are nice. ___ help me a lot.|They|We|He
+Q I'm Ana. ___ am from Chile.|I|Me|My
+Q Where is Luis? ___ is at home.|He|She|They
+Q You and Ana are smart. ___ are good students.|You|They|We
+Q My neighbor is a woman. ___ is very quiet.|She|He|It
+Q The book is on the table. ___ is new.|It|He|They
+Q My friends and I play tennis. ___ play on Sundays.|We|They|Us
+Q Is ___ your new classmate? (él)|he|him|his
+F Mi vecino es muy callado|My neighbor is very quiet
+F Ellos son mis compañeros de clase|They are my classmates
+F Ella es inteligente y fuerte|She is smart and strong
+F Somos buenos amigos|We are good friends
+F Él es agradable|He is nice
+D Who is the girl next to you in class?|That's Emma, my new classmate.|What is she like?|She's very smart and a little quiet, but she's really nice.
+DQ ¿Cómo es Emma?|Inteligente y algo callada|Floja|Muy ruidosa
+
+#X 14
+W airport=aeropuerto; station=estación; motorcycle=moto; boat=barco; plane=avión; drive=manejar; fast=rápido; slow=lento
+Q How ___ you go to school?|do|does|are
+Q ___ he drive to work?|Does|Do|Is
+Q She ___ take the bus. She walks.|doesn't|don't|isn't
+Q Do they go by ___?|plane|planes|a plane by
+Q We go to the airport ___ taxi.|by|in|on
+Q I go to school on ___.|foot|feet|walk
+Q Does your dad ___ a motorcycle?|have|has|having
+Q The train is very ___. It's late again.|slow|fast|boat
+F Voy en avión|I go by plane
+F ¿Tu papá maneja?|Does your dad drive
+F El tren es rápido|The train is fast
+F No tomo el autobús|I don't take the bus
+F Ella va a pie|She goes on foot
+D How does your mom go to work?|She drives. Her office is far from home.|Does she like driving?|Not really. There is a lot of traffic, so she listens to music in the car.
+DQ ¿Qué hace en el coche?|Escucha música|Habla por teléfono|Lee
+#X 15
+W twenty-five=veinticinco; sixty=sesenta; seventy=setenta; ninety=noventa; change=cambio (dinero); cash=efectivo; card=tarjeta; expensive=caro
+Q 90 =|ninety|nineteen|ninty
+Q How much ___ the tickets?|are|is|does
+Q It's ___ expensive. I can't buy it.|too|to|two
+Q Can I pay ___ cash?|in|by|with in
+Q 70 =|seventy|seventeen|sevendy
+Q How much ___ this book? — Ten dollars.|is|are|do
+Q Here's your ___. Thank you!|change|card|cash
+Q I want to pay ___ card.|by|in|on
+F ¿Puedo pagar en efectivo?|Can I pay in cash
+F Es muy caro|It is very expensive
+F Aquí está su cambio|Here is your change
+F Son noventa pesos|It is ninety pesos
+F Pago con tarjeta|I pay by card
+D How much are these headphones?|They're sixty dollars.|That's expensive. Do you have cheaper ones?|Yes, these are twenty-five. Do you want to pay by card or cash?|Card, please.
+DQ ¿Cuánto cuestan los audífonos baratos?|Veinticinco dólares|Sesenta dólares|Veinte dólares
+
+#X 16
+W short hair=pelo corto; straight=lacio; dark=oscuro; thin=delgado; mustache=bigote; freckles=pecas; earrings=aretes; look like=parecerse a
+Q My sister ___ got straight hair.|has|have|is
+Q Have you ___ a brother?|got|get|gotten
+Q He ___ got a mustache.|hasn't|haven't|isn't
+Q We've got dark ___.|eyes|eye|eyes's
+Q She's ___ and tall.|thin|thins|a thin
+Q What does he look ___?|like|as|how
+Q They ___ got freckles.|have|has|are
+Q She wears long ___.|earrings|freckles|mustache
+F Tiene el pelo lacio|She has got straight hair
+F Mi papá tiene bigote|My dad has got a mustache
+F ¿Tienes pecas?|Have you got freckles
+F Se parece a su mamá|He looks like his mom
+F Ella es delgada y alta|She is thin and tall
+D Who's your favorite singer?|Lila Moon. She's got short dark hair and big earrings.|Has she got blue eyes?|No, brown. And she's got lots of freckles.
+DQ ¿De qué color son los ojos de la cantante?|Cafés|Azules|Verdes
+#X 17
+W excited=emocionado; nervous=nervioso; worried=preocupado; surprised=sorprendido; sleepy=con sueño; hot=con calor; cold=con frío; fine=bien
+Q I'm ___. I want to sleep.|sleepy|thirsty|angry
+Q Are you ___? Take my jacket. (frío)|cold|hot|hungry
+Q She ___ nervous before the exam.|is|has|does
+Q We ___ excited about the trip.|are|have|do
+Q Why ___ he worried?|is|does|has
+Q I'm not angry. I'm just ___.|tired|tireds|a tired
+Q They ___ hungry. They want pizza.|are|have|has
+Q How ___ you today? — Fine, thanks.|are|do|have
+F Estoy emocionado|I am excited
+F Tengo calor|I am hot
+F ¿Estás preocupado?|Are you worried
+F Ella está nerviosa|She is nervous
+F Estoy bien gracias|I am fine thanks
+D You look worried. What's wrong?|I have an exam tomorrow and I'm very nervous.|Don't worry, you're a good student.|Thanks. I'm also tired. I want to go to bed early.
+DQ ¿Por qué está nervioso?|Tiene un examen mañana|Está enfermo|Perdió su teléfono
+
+#X 18
+W water bottle=botella de agua; ice=hielo; chocolate=chocolate; ice cream=helado; pizza=pizza; sandwich=sándwich; to go=para llevar; bill=cuenta
+Q I'd like ___ ice cream, please.|an|a|some a
+Q ___ I have the bill, please?|Can|Do|Am
+Q Would you like ___? — Yes, please.|some ice|a ices|any ice a
+Q I'd ___ a chocolate cake.|like|likes|liking
+Q For here or to ___?|go|take|away
+Q Can I ___ a sandwich, please?|have|has|having
+Q I'd like a pizza ___ cheese.|with|and|of
+Q ___ else? — No, that's all.|Anything|Something|Nothing
+F Para llevar por favor|To go please
+F Quisiera un helado de chocolate|I'd like a chocolate ice cream
+F ¿Me trae la cuenta?|Can I have the bill
+F Sin hielo por favor|No ice please
+F ¿Me da una botella de agua?|Can I have a bottle of water
+D Hi! Can I have a cheese pizza, please?|Sure. For here or to go?|To go, please. And a bottle of water.|With ice?|No ice, thanks.
+DQ ¿Cómo quiere el agua?|Sin hielo|Con hielo|Fría
+#X 19
+W weekend=fin de semana; beach=playa; bake=hornear; friends=amigos; museum=museo; game=partido / juego; sleep late=dormir tarde; so=así que
+Q I'm tired, ___ I go to bed early.|so|because|or
+Q I like the beach ___ it's relaxing.|because|so|but
+Q We play games ___ watch movies.|and|but|so
+Q I want to go out, ___ it's raining.|but|so|or
+Q Do you prefer the museum ___ the park?|or|and|so
+Q She bakes cakes ___ her friends.|for|or|because
+Q On Sundays I sleep ___.|late|lately|later on
+Q My favorite day is Saturday ___ I see my friends.|because|but|or
+F Duermo tarde los domingos|I sleep late on Sundays
+F Horneamos un pastel|We bake a cake
+F Está lloviendo así que me quedo en casa|It is raining so I stay home
+F Me gusta el museo pero prefiero la playa|I like the museum but I prefer the beach
+F Veo a mis amigos el sábado|I see my friends on Saturday
+D What do you do on weekends?|On Saturday I play football, and on Sunday I sleep late.|Do you go out?|Sometimes, but I prefer staying home because I'm tired.
+DQ ¿Por qué prefiere quedarse en casa?|Porque está cansado|Porque llueve|Porque no tiene amigos

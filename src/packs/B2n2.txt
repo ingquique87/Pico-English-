@@ -1,0 +1,280 @@
+#N Cantidades|Quantities|plenty of, a great deal of, hardly any|chart
+G Cuantificadores avanzados|<p class="ex"><b>plenty of</b> (de sobra, + contable o incontable) · <b>a great deal of</b> (mucho, + incontable, formal) · <b>a large number of</b> (+ contable plural) · <b>hardly any</b> (casi nada / casi ningún) · <b>a handful of</b> (unos pocos) · <b>the majority of</b> (la mayoría de)</p>
+W plenty of=de sobra; a great deal of=gran cantidad de; a large number of=un gran número de; hardly any=casi ningún; a handful of=un puñado de; the majority of=la mayoría de; a minority of=una minoría de; loads of=montones de
+W shortage=escasez; surplus=excedente; amount=cantidad; number=número; percentage=porcentaje; supply=suministro; demand=demanda; scarce=escaso
+Q Don't hurry. We have ___ time.|plenty of|a large number of|hardly
+Q There was ___ traffic, so we arrived early.|hardly any|plenty|a large number
+Q ___ students passed the exam. Over 80%.|The majority of|A great deal of|Hardly any
+Q The project required ___ effort.|a great deal of|a large number of|a handful
+Q Only ___ people came to the meeting. Maybe five.|a handful of|plenty|a great deal of
+Q A large ___ of tourists visit the city every year.|number|amount|deal
+Q There's a ___ of nurses in rural hospitals.|shortage|surplus|supply
+Q Water is ___ in the desert.|scarce|plenty|surplus
+Q Prices rise when ___ is higher than supply.|demand|shortage|amount
+Q What ___ of the population lives in cities?|percentage|number|deal
+Q We have ___ of food. Help yourself!|loads|hardly|a number
+Q The ___ of money we spent was shocking.|amount|number|majority
+F Tenemos tiempo de sobra|We have plenty of time
+F Casi no había tráfico|There was hardly any traffic
+F La mayoría de los alumnos aprobó|The majority of students passed
+F Requirió mucho esfuerzo|It required a great deal of effort
+F Solo vinieron unas cuantas personas|Only a handful of people came
+F Hay escasez de enfermeras|There is a shortage of nurses
+F El agua es escasa aquí|Water is scarce here
+F La demanda es mayor que la oferta|Demand is higher than supply
+D How was the conference?|Disappointing. Only a handful of people came.|Really? There was plenty of advertising.|Yes, but the tickets were expensive, and there were hardly any interesting speakers.
+DQ ¿Cuántas personas fueron?|Solo unas cuantas|Muchísimas|Nadie
+D Why are eggs so expensive this month?|There's a shortage. Demand is high and supply is low.|Will prices go down?|Experts say a large number of farms will recover soon.
+DQ ¿Por qué están caros los huevos?|Hay escasez|Subió la gasolina|Por impuestos
+#N Quien sea|Whoever, wherever|whoever, wherever, whenever|globe
+G Palabras con -ever|<p class="ex"><b>whoever</b> (quien sea) · <b>whatever</b> (lo que sea) · <b>wherever</b> (donde sea) · <b>whenever</b> (cuando sea / cada vez que) · <b>whichever</b> (el que sea) · <b>however</b> (como sea)</p><p><i>Sit <b>wherever</b> you like. · <b>Whenever</b> I hear this song, I smile.</i></p>
+W whoever=quien sea; whatever=lo que sea; wherever=donde sea; whenever=cuando sea; whichever=el que sea; however=como sea; no matter=no importa; anyway=de todos modos
+W free=libre; flexible=flexible; welcome=bienvenido; choose=elegir; anything=cualquier cosa; anywhere=cualquier lugar; anytime=cuando quieras; up to you=como tú quieras
+Q Sit ___ you want. There's plenty of space.|wherever|whenever|whoever
+Q ___ I hear this song, I think of you.|Whenever|Wherever|Whatever
+Q ___ wins the game gets a prize.|Whoever|Whatever|Wherever
+Q Take ___ you need from the fridge.|whatever|whoever|whenever
+Q You can choose ___ color you prefer.|whichever|whoever|wherever
+Q ___ hard I try, I can't do it.|However|Whatever|Whenever
+Q No ___ what happens, I'll support you.|matter|mind|problem
+Q Call me ___. I'm free all day.|anytime|anywhere|anything
+Q Pizza or sushi? It's ___ to you.|up|down|for
+Q You're ___ to stay as long as you like.|welcome|free of|flexible to
+Q It was raining, but we went out ___.|anyway|however|whatever
+Q My schedule is ___. I can meet any day.|flexible|welcome|free of
+F Siéntate donde quieras|Sit wherever you want
+F Cada vez que escucho esta canción sonrío|Whenever I hear this song I smile
+F Quien gane recibe un premio|Whoever wins gets a prize
+F Toma lo que necesites|Take whatever you need
+F Como tú quieras|It is up to you
+F Llámame cuando quieras|Call me anytime
+F Pase lo que pase te apoyo|No matter what happens I support you
+F Fuimos de todos modos|We went anyway
+D Where should I put my bags?|Wherever you like. Make yourself at home.|Thanks! What time is dinner?|Whenever you're hungry. And take whatever you want from the fridge.
+DQ ¿Qué le dice sobre el refrigerador?|Que tome lo que quiera|Que no lo abra|Que está vacío
+D Which movie do you want to see?|Whichever you prefer. It's up to you.|OK, the comedy. Whoever arrives first buys the popcorn.|Deal. I'll be there whenever you say.
+DQ ¿Quién compra las palomitas?|Quien llegue primero|La primera persona|La segunda persona
+#N Lenguaje de oficina|Office language|Frases con preposición|briefcase
+G Frases preposicionales de trabajo|<p class="ex"><b>in charge of</b> (a cargo de) · <b>on behalf of</b> (en nombre de) · <b>in favor of</b> (a favor de) · <b>in terms of</b> (en cuanto a) · <b>on time</b> (puntual) · <b>in advance</b> (por adelantado) · <b>out of office</b> (fuera de la oficina) · <b>up to date</b> (al día)</p>
+W in charge of=a cargo de; on behalf of=en nombre de; in favor of=a favor de; in terms of=en cuanto a; up to date=al día; out of office=fuera de la oficina; on hold=en espera; in advance=por adelantado
+W budget=presupuesto; agenda=orden del día; minutes=minuta; proposal=propuesta; approval=aprobación; stakeholder=parte interesada; follow up=dar seguimiento; deadline=fecha límite
+Q Who is in ___ of the marketing team?|charge|control|head
+Q I'm writing on ___ of my manager.|behalf|half|part
+Q Are you in ___ of the new policy?|favor|support|agree
+Q In ___ of cost, the second option is better.|terms|regard|case
+Q Please keep the client list up to ___.|date|day|time
+Q The project is on ___ until we get approval.|hold|wait|stop
+Q I'll be out of ___ until Monday.|office|work|desk
+Q Please send the documents in ___.|advance|before|ahead of
+Q The proposal needs the director's ___.|approval|approve|agenda
+Q I'll ___ up with the client next week.|follow|keep|go
+Q Can you take the ___ during the meeting?|minutes|agenda|proposal
+Q All ___ must agree before we start.|stakeholders|budgets|agendas
+F Ella está a cargo del equipo|She is in charge of the team
+F Escribo en nombre de mi jefe|I am writing on behalf of my boss
+F Estoy a favor de la propuesta|I am in favor of the proposal
+F El proyecto está en espera|The project is on hold
+F Estaré fuera de la oficina|I will be out of office
+F Envía los documentos por adelantado|Send the documents in advance
+F Daré seguimiento al cliente|I will follow up with the client
+F ¿Quién toma la minuta?|Who is taking the minutes
+D Who's in charge of the new proposal?|Laura. She's out of office this week, so I'm writing on behalf of her.|Is the budget approved?|Not yet. The project is on hold until the stakeholders agree.
+DQ ¿Por qué está en espera el proyecto?|Faltan acuerdos de las partes interesadas|Laura renunció|No hay propuesta
+D In terms of cost, which option do you prefer?|I'm in favor of the second one. It's cheaper and faster.|OK. Can you send the details in advance?|Sure. I'll follow up by email today.
+DQ ¿Por qué prefiere la segunda opción?|Es más barata y rápida|Es más segura|Le gusta al jefe
+#N Por suerte|Hopefully, apparently…|Adverbios de actitud|spark
+G Adverbios de actitud|<p>Muestran la opinión de quien habla sobre toda la frase:</p><p class="ex"><b>Hopefully</b>, it won't rain. · <b>Apparently</b>, he quit. · <b>Obviously</b>, we were tired. · <b>Luckily</b>, nobody was hurt. · <b>Surprisingly</b>, it was cheap. · <b>Unfortunately</b>, it's closed.</p>
+W hopefully=ojalá; apparently=al parecer; obviously=obviamente; luckily=por suerte; unfortunately=desafortunadamente; surprisingly=sorprendentemente; honestly=honestamente; frankly=francamente
+W basically=básicamente; clearly=claramente; personally=personalmente; ideally=idealmente; naturally=naturalmente; seriously=en serio; definitely=definitivamente; strangely=curiosamente
+Q ___, nobody was hurt in the accident.|Luckily|Unfortunately|Hopefully
+Q ___, the flight was cancelled, so we stayed another night.|Unfortunately|Luckily|Hopefully
+Q ___, he's leaving the company. That's what I heard.|Apparently|Obviously|Personally
+Q ___, it'll be sunny tomorrow.|Hopefully|Apparently|Frankly
+Q ___, the expensive hotel was worse than the cheap one.|Surprisingly|Hopefully|Ideally
+Q ___, I think it's a bad idea. That's my view.|Personally|Apparently|Luckily
+Q ___, we'd finish today, but it might take longer.|Ideally|Obviously|Luckily
+Q ___? You won the lottery? (en serio)|Seriously|Honestly that|Definitely
+Q ___, the room was empty. Nobody knew why. (curiosamente)|Strangely|Naturally|Basically
+Q ___, I don't care what they think.|Frankly|Hopefully|Ideally
+Q ___, the plan is simple: buy low, sell high.|Basically|Hopefully|Surprisingly
+Q I'll ___ be there. Count on me.|definitely|hopefully not|apparently
+F Por suerte nadie salió herido|Luckily nobody was hurt
+F Ojalá no llueva|Hopefully it won't rain
+F Al parecer renunció|Apparently he quit
+F Sorprendentemente fue barato|Surprisingly it was cheap
+F Personalmente no estoy de acuerdo|Personally I don't agree
+F Desafortunadamente está cerrado|Unfortunately it is closed
+F Honestamente no lo sé|Honestly I don't know
+F ¿En serio?|Seriously
+D Have you heard? Apparently, the office is moving.|Seriously? Where to?|Downtown. Unfortunately, my commute will be longer.|Hopefully they'll let us work from home more.
+DQ ¿Qué espera que permitan?|Trabajar más desde casa|Cambiar de oficina|Llegar más tarde
+D How was the hotel?|Surprisingly good, considering the price.|And the location?|Honestly, a bit far. But luckily there was a bus right outside.
+DQ ¿Qué problema tenía el hotel?|Estaba algo lejos|Era caro|Estaba sucio
+#N Ni de cerca|Nowhere near as…|Comparaciones avanzadas|trophy
+G Comparar con matices|<p class="ex"><b>by far</b> the best (por mucho) · <b>nowhere near as</b> good <b>as</b> (ni de cerca) · <b>twice as</b> expensive <b>as</b> (el doble de) · <b>not quite as</b> big <b>as</b> (no tan… del todo) · <b>just as</b> good <b>as</b> (igual de) · <b>slightly / considerably</b> + comparativo</p>
+W by far=por mucho; nowhere near=ni de cerca; twice as=el doble de; half as=la mitad de; just as=igual de; not quite=no del todo; considerably=considerablemente; marginally=marginalmente
+W rival=rival; competitor=competidor; outperform=superar; equivalent=equivalente; superior=superior; inferior=inferior; match=igualar; ranking=clasificación
+Q This is ___ far the best pizza in town.|by|for|so
+Q The sequel is nowhere ___ as good as the original.|near|close|much
+Q This phone is twice ___ expensive as that one.|as|so|more
+Q The new model is just as fast ___ the old one.|as|than|like
+Q It's not ___ as big as I expected.|quite|much|very
+Q Prices are ___ higher than last year: 40% more.|considerably|marginally|slightly a bit
+Q The difference is ___: just 1%.|marginal|considerable|superior
+Q Our product is ___ to theirs in quality. It's better.|superior|inferior|equivalent
+Q No one can ___ her speed. She's the fastest.|match|outperform to|rank
+Q They're our main ___ in the market.|competitors|rankings|equivalents
+Q This rent is half ___ much as in the city.|as|so|than
+Q We ___ our rivals last year and sold more.|outperformed|matched to|ranked
+F Es por mucho la mejor|It is by far the best
+F No es ni de cerca tan buena|It is nowhere near as good
+F Cuesta el doble|It costs twice as much
+F Es igual de rápido que el otro|It is just as fast as the other one
+F Los precios son considerablemente más altos|Prices are considerably higher
+F Son nuestros principales competidores|They are our main competitors
+F Superamos a nuestros rivales|We outperformed our rivals
+F No es tan grande como esperaba|It is not quite as big as I expected
+D Is the new phone better than the old one?|Slightly. The camera is just as good, but the battery lasts twice as long.|And the price?|It's considerably more expensive. Nowhere near as good value.
+DQ ¿Qué mejoró en el teléfono nuevo?|La batería dura el doble|La cámara|El precio
+D How did our sales compare with our competitors?|We outperformed them by far in Mexico.|And in Colombia?|Not quite as well. The difference was marginal.
+DQ ¿Dónde les fue mucho mejor?|En México|En Colombia|En ambos igual
+#N Dejar y obligar|Make, let, allow|make / let / allow + objeto|key
+G Permitir y obligar|<p class="ex"><b>make</b> + persona + verbo base: My boss <b>made me work</b> late. (obligar)<br><b>let</b> + persona + verbo base: My parents <b>let me go</b>. (dejar)<br><b>allow</b> + persona + <b>to</b> + verbo: They <b>allowed us to</b> enter.<br><b>be allowed to</b>: We <b>aren't allowed to</b> smoke here.</p>
+W make=obligar; let=dejar; allow=permitir; be allowed to=tener permitido; force=forzar; permit=permitir (formal); forbid=prohibir; persuade=convencer
+W curfew=toque de queda; permission=permiso; strict=estricto; rule=regla; punishment=castigo; reward=recompensa; freedom=libertad; independent=independiente
+Q My parents ___ me stay out until midnight.|let|allowed|made to
+Q The teacher made us ___ the essay again.|write|to write|writing
+Q They don't allow customers ___ photos.|to take|take|taking
+Q We aren't allowed ___ phones in class.|to use|use|using
+Q My mom ___ me clean my room every Saturday.|makes|lets to|allows
+Q Will they let you ___ the car?|use|to use|using
+Q He persuaded me ___ the job.|to accept|accept|accepting
+Q The law ___ smoking in restaurants.|forbids|lets|makes
+Q I need my parents' ___ to go on the trip.|permission|freedom|reward
+Q My ___ is 11 p.m. I have to be home by then.|curfew|punishment|rule
+Q They forced him ___ his job.|to leave|leave|leaving
+Q Living alone gives you more ___.|freedom|curfew|permission
+F Mis papás me dejan salir|My parents let me go out
+F El jefe me hizo quedarme tarde|My boss made me stay late
+F No se permite tomar fotos|You aren't allowed to take photos
+F Necesito permiso de mis padres|I need my parents' permission
+F Me convenció de aceptar|She persuaded me to accept
+F La ley prohíbe fumar aquí|The law forbids smoking here
+F Mi hora de llegada es a las once|My curfew is at eleven
+F Quiero más libertad|I want more freedom
+D Were your parents strict?|Very. They made me study every evening and didn't let me watch TV on weekdays.|Were you allowed to go out on weekends?|Yes, but my curfew was ten o'clock.
+DQ ¿Qué no le dejaban hacer entre semana?|Ver televisión|Estudiar|Salir con amigos
+D Are we allowed to bring food into the museum?|No, they don't let visitors eat inside.|What about water?|They allow you to bring a small bottle.
+DQ ¿Qué sí permiten llevar?|Una botella pequeña de agua|Comida|Nada
+#N Probable o imaginario|Likely or imaginary|1.er vs 2.º condicional|scale
+G Primer o segundo condicional|<p class="ex"><b>1.º</b> (real, probable): If it <b>rains</b>, we<b>'ll stay</b> home.<br><b>2.º</b> (imaginario, improbable): If I <b>won</b> the lottery, I<b>'d buy</b> a boat.</p><p>Elige según qué tan probable lo veas: <i>If I <b>get</b> the job…</i> (creo que puede pasar) vs. <i>If I <b>got</b> the job…</i> (lo veo difícil).</p>
+W likely=probable; unlikely=improbable; possibility=posibilidad; imaginary=imaginario; realistic=realista; scenario=escenario; chance=probabilidad; assume=suponer
+W promotion=ascenso; offer=oferta; accept=aceptar; refuse=rechazar; pass=aprobar; fail=reprobar; invite=invitar; move abroad=mudarse al extranjero
+Q If it rains tomorrow, we ___ the picnic.|'ll cancel|'d cancel|cancel will
+Q If I ___ a million dollars, I'd stop working.|had|have|will have
+Q If she passes the exam, she ___ to university.|will go|would go|goes will
+Q If I were the president, I ___ change the law.|would|will|am
+Q If you ___ hard, you'll pass.|study|studied|would study
+Q If dogs could talk, what ___ they say?|would|will|do
+Q What will you do if they ___ you the job? (probable)|offer|offered|would offer
+Q There's a good ___ it will rain.|chance|scenario|assume
+Q Winning the lottery is very ___.|unlikely|likely|realistic
+Q Let's imagine the worst-case ___.|scenario|chance|possibility
+Q I ___ she'll come. She usually does.|assume|imaginary|unlikely
+Q If I got an offer abroad, I'd ___ it.|accept|accepted|accepting
+F Si llueve cancelaremos|If it rains we will cancel
+F Si fuera presidente cambiaría la ley|If I were president I would change the law
+F Si estudias aprobarás|If you study you will pass
+F Es muy improbable|It is very unlikely
+F Hay buena probabilidad de que llueva|There is a good chance it will rain
+F Imaginemos el peor escenario|Let's imagine the worst-case scenario
+F Si me ofrecieran un trabajo afuera lo aceptaría|If they offered me a job abroad I would accept it
+F Supongo que vendrá|I assume she will come
+D What will you do if you get the promotion?|If I get it, I'll buy a new car. I think my chances are good.|And if you got an offer from another country?|That's unlikely, but if it happened, I'd probably move abroad.
+DQ ¿Qué haría si le ofrecieran trabajo en otro país?|Probablemente se mudaría|Lo rechazaría|Compraría un coche
+D If you could have any superpower, what would it be?|I'd fly. I'd never be stuck in traffic again.|That's not realistic!|I know, it's imaginary. But if I could, I'd visit a new country every weekend.
+DQ ¿Qué superpoder elegiría?|Volar|Ser invisible|Leer mentes
+#N Especular|I wonder…|I wonder / I bet / I doubt|magnifier
+G Especular sobre algo|<p class="ex"><b>I wonder</b> why she left. (me pregunto) · <b>I bet</b> he forgot. (apuesto a que) · <b>I doubt</b> they'll come. (dudo que) · <b>I suppose</b> so. · <b>Maybe / Perhaps</b> it's closed. · It <b>could be</b> that…</p><p>Tras <i>I wonder</i>, orden de afirmación: <i>I wonder where he <b>is</b></i>.</p>
+W wonder=preguntarse; bet=apostar; doubt=dudar; suppose=suponer; guess=adivinar; perhaps=quizás; mystery=misterio; theory=teoría
+W explanation=explicación; reason=razón; clue=pista; obvious=obvio; strange=extraño; suspicious=sospechoso; rumor=rumor; figure out=descifrar
+Q I wonder why she ___ so upset.|is|is she|does she
+Q I ___ he forgot again. He always does.|bet|wonder|doubt
+Q I ___ they'll arrive on time. There's a lot of traffic.|doubt|bet|suppose not
+Q I wonder where ___.|he lives|does he live|lives he
+Q ___ the store is closed. The lights are off.|Perhaps|I wonder|I doubt
+Q "Is she coming?" — "I ___ so."|suppose|wonder|doubt it
+Q We need to ___ out what happened.|figure|find up|work up
+Q There's no obvious ___ for the problem.|explanation|clue|mystery
+Q The police found an important ___.|clue|theory|rumor
+Q That man looks ___. He keeps watching the door.|suspicious|obvious|mystery
+Q I have a ___ about why the plant died.|theory|clue of|suppose
+Q It's a ___. Nobody knows who wrote the letter.|mystery|clue|theory
+F Me pregunto por qué se fue|I wonder why she left
+F Apuesto a que lo olvidó|I bet he forgot
+F Dudo que vengan|I doubt they will come
+F Supongo que sí|I suppose so
+F Quizás está cerrado|Perhaps it is closed
+F Tengo una teoría|I have a theory
+F Es un misterio|It is a mystery
+F Tenemos que descifrar qué pasó|We need to figure out what happened
+D I wonder why Ana hasn't replied to my message.|I bet her phone died. She never charges it.|Perhaps she's angry with me.|I doubt it. You didn't do anything wrong.
+DQ ¿Qué cree la segunda persona?|Que se le acabó la batería|Que está enojada|Que perdió el teléfono
+D Someone ate my cake from the fridge.|I wonder who it was. Any clues?|There were chocolate fingerprints on the door.|Then I bet it was your little brother!
+DQ ¿Qué pista encontraron?|Huellas de chocolate en la puerta|Un plato sucio|Migajas en el piso
+#N Por lo tanto|Therefore|so, therefore, consequently|chart
+G Expresar resultado|<p class="ex"><b>so</b> (informal, une oraciones): It was late, <b>so</b> we left.<br><b>therefore / consequently / as a result</b> (formal, inicio de oración): Costs rose. <b>Therefore</b>, prices increased.<br><b>thus</b> (muy formal) · <b>that's why</b> (informal)</p>
+W therefore=por lo tanto; consequently=en consecuencia; as a result=como resultado; thus=así; that's why=por eso; hence=de ahí; due to=debido a; owing to=a causa de
+W cause=causa; effect=efecto; impact=impacto; lead to=provocar; result in=dar como resultado; factor=factor; trend=tendencia; outcome=resultado
+Q It was raining, ___ we stayed home.|so|therefore|consequently
+Q Sales fell. ___, the company cut jobs.|Consequently|So that|Because
+Q The flight was cancelled ___ bad weather.|due to|therefore|as a result
+Q He didn't study. That's ___ he failed.|why|because|reason
+Q Prices rose. As a ___, demand fell.|result|consequence|cause
+Q Stress can ___ to health problems.|lead|result|cause to
+Q Smoking can result ___ serious illness.|in|to|of
+Q The main ___ of the fire was a cigarette.|cause|effect|outcome
+Q Social media has a big ___ on teenagers.|impact|cause|factor
+Q Owing ___ the strike, there were no trains.|to|for|of
+Q Remote work is a growing ___.|trend|cause|outcome
+Q Price is an important ___ when buying a car.|factor|effect|trend
+F Llovía así que nos quedamos|It was raining so we stayed home
+F Por lo tanto subieron los precios|Therefore prices increased
+F Se canceló debido al clima|It was cancelled due to the weather
+F Por eso reprobó|That is why he failed
+F El estrés puede provocar enfermedades|Stress can lead to illness
+F Tiene un gran impacto|It has a big impact
+F Es una tendencia creciente|It is a growing trend
+F Como resultado bajó la demanda|As a result demand fell
+D Why were the trains late this morning?|Owing to a technical problem. Consequently, thousands of people were late for work.|That's why the office was empty at nine!|Exactly. As a result, the meeting was moved to the afternoon.
+DQ ¿Qué pasó con la junta?|Se movió a la tarde|Se canceló|Fue a las nueve
+D What are the effects of working from home?|It can lead to better balance, but it can also result in isolation.|So it depends on the person?|Yes. Personality is an important factor.
+DQ ¿Qué efecto negativo menciona?|El aislamiento|Menos dinero|Más tráfico
+#N Repaso: ensayo de opinión|Review: opinion essay|Ensayo de opinión|medal
+G Estructura de un ensayo de opinión|<p class="ex">Introducción: <b>It is often argued that</b>… <b>In my opinion</b>… · Argumentos: <b>Firstly</b>… <b>Furthermore</b>… <b>For example</b>… · Contraargumento: <b>On the other hand</b>… <b>Although</b>… · Conclusión: <b>In conclusion</b>… <b>All things considered</b>…</p><p>Usa un registro neutral y evita contracciones.</p>
+W essay=ensayo; argue=argumentar; firstly=en primer lugar; furthermore=además; for instance=por ejemplo; in conclusion=en conclusión; all things considered=considerando todo; counterargument=contraargumento
+W thesis=tesis; paragraph=párrafo; evidence=evidencia; point of view=punto de vista; convincing=convincente; summarize=resumir; conclude=concluir; perspective=perspectiva
+Q ___, I will explain the advantages. (en primer lugar)|Firstly|Finally|Furthermore
+Q ___, I believe the benefits outweigh the costs.|In conclusion|For instance|Firstly
+Q It is often ___ that technology isolates people.|argued|argue|arguing
+Q ___, many cities have banned cars downtown. (por ejemplo)|For instance|Furthermore|In conclusion
+Q Online learning is cheap. ___, it is flexible.|Furthermore|However|For instance
+Q A good essay considers the ___ too.|counterargument|thesis|paragraph
+Q Each ___ should focus on one main idea.|paragraph|thesis|essay
+Q Support your opinion with ___.|evidence|perspective|conclude
+Q Her argument was very ___. I changed my mind.|convincing|convinced|convince
+Q ___ considered, it was a good decision.|All things|Everything|All of things
+Q Please ___ the main points in the last paragraph.|summarize|argue|thesis
+Q From my ___, the law is unfair.|perspective|thesis|evidence
+F En mi opinión es necesario|In my opinion it is necessary
+F En primer lugar es más barato|Firstly it is cheaper
+F Además es flexible|Furthermore it is flexible
+F Por ejemplo muchas ciudades lo prohíben|For instance many cities ban it
+F En conclusión estoy a favor|In conclusion I am in favor
+F Considerando todo fue una buena decisión|All things considered it was a good decision
+F Apoya tu opinión con evidencia|Support your opinion with evidence
+F Su argumento fue convincente|Her argument was convincing
+D How should I start my essay about school uniforms?|Begin with "It is often argued that uniforms limit creativity." Then give your opinion.|And the body?|Firstly, explain your main reason. Furthermore, add evidence. Don't forget a counterargument.
+DQ ¿Qué no debe olvidar en el ensayo?|Un contraargumento|Usar contracciones|Escribir un título
+D Did you finish your opinion essay?|Almost. I just need to write the conclusion.|Summarize your main points and restate your opinion.|OK: "All things considered, uniforms do more good than harm."
+DQ ¿Cuál es su opinión sobre los uniformes?|Hacen más bien que mal|Son innecesarios|Limitan la creatividad

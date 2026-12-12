@@ -1,0 +1,340 @@
+#X 0
+W met=conoció; took=tomó; came=vino; had=tuvo; made=hizo; slept=durmió; drank=bebió; wrote=escribió
+Q We ___ a great time at the party.|had|have|haved
+Q She ___ me a long email.|wrote|writed|write
+Q I ___ my best friend in 2015.|met|meet|meeted
+Q They didn't ___ the train.|take|took|taken
+Q He ___ ten hours last night.|slept|sleeped|sleep
+Q ___ you go out on Saturday?|Did|Do|Were
+Q My parents ___ to visit me last month.|came|comed|come
+Q I ___ a cake for her birthday.|made|maked|make
+F Lo conocí hace dos años|I met him two years ago
+F Dormimos mucho|We slept a lot
+F Ella me escribió ayer|She wrote to me yesterday
+F No tomamos fotos|We didn't take photos
+F La semana pasada hice un pastel|Last week I made a cake
+D Did you have a good weekend?|Yes! I met my cousins and we went to a concert.|Did you sleep late on Sunday?|Very late. I slept until noon.
+DQ ¿Hasta qué hora durmió el domingo?|Hasta el mediodía|Hasta las ocho|No durmió
+#X 1
+W cheaper=más barato; more expensive=más caro; the best=el mejor; the worst=el peor; quality=calidad; brand=marca; worse=peor; than=que
+Q This phone is ___ than that one.|cheaper|more cheap|cheapest
+Q My old car was ___ than my new one.|worse|badder|worst
+Q This is the ___ store in town.|best|better|goodest
+Q Gold is more expensive ___ silver.|than|that|as
+Q The red bag is ___ than the black one.|bigger|biger|more big
+Q This brand has better ___.|quality|brand|than
+Q It's ___ day of my life! (el peor)|the worst|the worse|the baddest
+Q Laptops are ___ than tablets.|more expensive|expensiver|most expensive
+F Esta marca es más barata|This brand is cheaper
+F Es el peor precio|It is the worst price
+F Esta tienda es mejor que esa|This store is better than that one
+F Busco buena calidad|I am looking for good quality
+F Es más caro que el otro|It is more expensive than the other one
+D Which phone is better?|This one has a better camera, but it's more expensive.|And the cheaper one?|It's slower, but the quality is OK for the price.
+DQ ¿Qué ventaja tiene el teléfono caro?|Mejor cámara|Es más barato|Es más lento
+#X 2
+W pack=empacar; book=reservar; flight=vuelo; hotel=hotel; stay=quedarse; tonight=esta noche; tomorrow=mañana; vacation=vacaciones
+Q I'm going ___ a hotel for three nights.|to book|book|booking
+Q Are you going to ___ with your aunt?|stay|stays|staying
+Q She ___ going to pack tonight.|is|are|will
+Q We aren't going ___ by plane.|to travel|travel|traveling
+Q What ___ you going to do tomorrow?|are|is|do
+Q I think it ___ be a great trip.|will|is|going
+Q They're going to ___ a car.|rent|rents|renting
+Q Is he going to ___ the flight today?|book|books|booked
+F Voy a reservar un hotel|I am going to book a hotel
+F Vamos a empacar esta noche|We are going to pack tonight
+F ¿Vas a quedarte con tu tía?|Are you going to stay with your aunt
+F No voy a viajar en avión|I am not going to travel by plane
+F Mañana vamos a la playa|Tomorrow we are going to the beach
+D When are you going to book the flight?|Tonight. I'm going to look for cheap tickets.|Where are you going to stay?|With my aunt in Cancun. She has a big house.
+DQ ¿Dónde se va a quedar?|Con su tía en Cancún|En un hotel|En casa de amigos
+#X 3
+W bank=banco; pharmacy=farmacia; supermarket=supermercado; square=plaza; block=cuadra; traffic light=semáforo; cross=cruzar; behind=detrás de
+Q The bank is ___ the supermarket. (enfrente)|opposite|next|between to
+Q Turn right ___ the traffic light.|at|in|on
+Q The pharmacy is two ___ from here.|blocks|block|squares
+Q ___ the street and turn left.|Cross|Crosses|Crossing
+Q The car park is ___ the hotel. (detrás)|behind|behind of|back
+Q Is there a supermarket ___ here? (cerca)|near|next|opposite
+Q The café is ___ the corner of Main Street.|on|in|at the in
+Q Go ___ ahead for two blocks.|straight|right|direct
+F Cruza la calle|Cross the street
+F Gira a la derecha en el semáforo|Turn right at the traffic light
+F La farmacia está a dos cuadras|The pharmacy is two blocks away
+F El banco está enfrente de la plaza|The bank is opposite the square
+F ¿Hay un supermercado cerca?|Is there a supermarket near here
+D Excuse me, how do I get to the main square?|Go straight for three blocks and turn left at the traffic light.|Is it far?|No, it's about five minutes on foot.
+DQ ¿Qué tan lejos está la plaza?|A cinco minutos a pie|A tres cuadras en coche|Muy lejos
+#X 4
+W forecast=pronóstico; spring=primavera; autumn=otoño; humid=húmedo; freezing=helado; heat=calor; thunder=trueno; rainbow=arcoíris
+Q The forecast says it ___ rain tomorrow.|will|is|does
+Q I don't think it ___ snow this year.|will|won't|is
+Q ___ it be sunny on Saturday?|Will|Does|Is
+Q It's 2 degrees. It's ___!|freezing|humid|warm
+Q In ___ the leaves fall from the trees.|autumn|spring|summer
+Q Look! There's a ___ after the rain.|rainbow|thunder|forecast
+Q It ___ be very hot next week, so drink water.|will|wills|is going
+Q Summer in Mérida is hot and ___.|humid|freezing|thunder
+F El pronóstico dice que lloverá|The forecast says it will rain
+F Hace un frío helado|It is freezing
+F Creo que no nevará|I don't think it will snow
+F Mira el arcoíris|Look at the rainbow
+F En primavera hace calor|It is warm in spring
+D What's the forecast for the weekend?|It will be sunny on Saturday, but it will rain on Sunday.|Then let's go to the beach on Saturday.|Good idea. I'll bring sunscreen.
+DQ ¿Qué día lloverá?|El domingo|El sábado|Los dos días
+#X 5
+W starter=entrada; main course=plato fuerte; tip=propina; reservation=reservación; vegetarian dish=platillo vegetariano; a lot of=mucho; few=pocos; little=poco
+Q How ___ water do you drink a day?|much|many|lot
+Q How ___ dishes are vegetarian?|many|much|lot
+Q There aren't ___ tables free.|many|much|a lot
+Q She drinks ___ coffee.|a lot of|many|a lot
+Q I don't have ___ money for a tip.|much|many|a lot
+Q We have a ___ for two at eight.|reservation|tip|starter
+Q The ___ is fish with rice.|main course|starter|tip
+Q How ___ is the tip? — Ten percent.|much|many|lot
+F Tenemos una reservación a las ocho|We have a reservation at eight
+F ¿Cuántos platillos vegetarianos hay?|How many vegetarian dishes are there
+F Dejamos propina|We leave a tip
+F No tengo mucho dinero|I don't have much money
+F De entrada quiero sopa|For a starter I want soup
+D Hi, we have a reservation for two.|Name, please?|Garcia.|Here's your table. The main course today is grilled fish.|Do you have many vegetarian dishes?|Yes, we have five.
+DQ ¿Cuántos platillos vegetarianos hay?|Cinco|Dos|Ninguno
+#X 6
+W arm=brazo; leg=pierna; hand=mano; foot=pie; ear=oreja; tooth=diente; hurt=doler; doctor's=consultorio
+Q I ___ at the doctor's yesterday.|was|were|did
+Q My legs ___ very tired after the race.|were|was|did
+Q ___ you sick last week?|Were|Was|Did
+Q She ___ at school on Monday. She was ill.|wasn't|weren't|didn't
+Q My ___ hurts. I can't walk.|foot|ear|hand
+Q Where ___ you yesterday afternoon?|were|was|did
+Q It ___ a terrible day.|was|were|is was
+Q My ___ hurts. I need a dentist.|tooth|arm|leg
+F Me duele el brazo|My arm hurts
+F Ayer estaba en el consultorio|Yesterday I was at the doctor's
+F ¿Estabas enfermo?|Were you sick
+F No estuvimos en casa|We weren't at home
+F Me duele la oreja|My ear hurts
+D Why weren't you at work yesterday?|I was at the doctor's. My back hurts a lot.|What did the doctor say?|I need to rest for three days.
+DQ ¿Cuántos días debe descansar?|Tres|Uno|Una semana
+#X 7
+W firefighter=bombero; police officer=policía; mechanic=mecánico; farmer=granjero; waiter job=trabajo de mesero; uniform=uniforme; shift=turno; salary=sueldo
+Q She usually ___ a uniform.|wears|is wearing|wear
+Q Today he ___ a day shift.|is working|works|work
+Q Firefighters ___ fires.|fight|are fighting usually|fights
+Q Listen! The police officer ___ to us.|is talking|talks|talk
+Q My brother is a ___. He fixes cars.|mechanic|farmer|firefighter
+Q ___ you work on weekends? — Yes, I do.|Do|Are|Does
+Q What ___ you doing at the moment?|are|do|is
+Q I don't like my job, but the ___ is good.|salary|shift|uniform
+F Él trabaja de noche esta semana|He is working nights this week
+F Los bomberos usan uniforme|Firefighters wear a uniform
+F Mi papá es granjero|My dad is a farmer
+F El sueldo es bueno|The salary is good
+F ¿Qué haces ahora?|What are you doing now
+D What do you do?|I'm a police officer. I usually work days.|Are you working today?|Yes, I'm working the night shift this week, so I'm very tired.
+DQ ¿Qué turno tiene esta semana?|El de noche|El de día|No trabaja
+#X 8
+W knitting=tejer; gardening=jardinería; photography=fotografía; board games=juegos de mesa; collect=coleccionar; stamps=timbres; can't stand=no soportar; don't mind=no me molesta
+Q I can't stand ___ in the rain.|walking|walk|to walking
+Q She loves ___ photos of birds.|taking|take|takes
+Q Would you like ___ board games tonight?|to play|playing|play
+Q My grandpa enjoys ___.|gardening|garden|to gardening
+Q I don't mind ___ the dishes.|doing|do|to do
+Q He ___ stamps from different countries.|collects|collect|collecting
+Q Do you like ___? — Yes, I make scarves.|knitting|knit|knits
+Q I'd like ___ photography.|to learn|learning|learn
+F Me gusta la jardinería|I like gardening
+F No soporto esperar|I can't stand waiting
+F Colecciono timbres|I collect stamps
+F ¿Te gustaría jugar juegos de mesa?|Would you like to play board games
+F No me molesta cocinar|I don't mind cooking
+D What are your hobbies?|I love photography and I collect old cameras.|Do you enjoy taking photos of people?|Not really. I prefer taking photos of nature.
+DQ ¿Qué prefiere fotografiar?|La naturaleza|Personas|Comida
+#X 9
+W signal=señal; battery=batería; charge=cargar; send=enviar; reply=responder; ring=sonar; wrong number=número equivocado; contact=contacto
+Q Can you send ___ the photo? (a mí)|me|I|my
+Q I called Ana, but she didn't answer ___.|me|I|mine
+Q Please tell ___ to call me. (a él)|him|he|his
+Q I don't have ___ number. (de ella)|her|she|hers
+Q We miss ___! Come back soon. (a ti)|you|your|yours
+Q Can you help ___? (a nosotros)|us|we|our
+Q My phone has no ___. I can't call.|signal|reply|contact
+Q Sorry, wrong ___.|number|signal|contact
+F No tengo señal|I have no signal
+F Envíame un mensaje|Send me a message
+F Mi batería está baja|My battery is low
+F Le llamé pero no contestó|I called her but she didn't answer
+F Creo que es número equivocado|I think it is the wrong number
+D Did you call Pedro?|Yes, but he didn't answer me. His phone has no battery.|Send him a message, then.|I did. I'll call him again later.
+DQ ¿Por qué no contestó Pedro?|Su teléfono no tenía batería|Estaba ocupado|Tenía otro número
+#X 10
+W beach resort=hotel de playa; tourist=turista; tour=recorrido; postcard=postal; local food=comida local; sunburn=quemadura de sol; map=mapa; passport=pasaporte
+Q What ___ you do on your last trip?|did|do|were
+Q Where ___ you stay in Rome?|did|were|do
+Q ___ was the weather like?|What|How|Which
+Q Did you ___ the local food?|try|tried|trying
+Q How long ___ the tour?|was|did|were
+Q Who ___ you travel with?|did|do|were
+Q I got a terrible ___ on the beach.|sunburn|postcard|tour
+Q Don't forget your ___! We're going abroad.|passport|postcard|map
+F ¿Con quién viajaste?|Who did you travel with
+F Probamos la comida local|We tried the local food
+F Me quemé con el sol|I got a sunburn
+F Compré postales|I bought postcards
+F ¿Cuánto duró el recorrido?|How long was the tour
+D How was your trip to Cancun?|Great, but I got a sunburn on the first day!|Oh no. What did you do after that?|We took a tour of the ruins and tried lots of local food.
+DQ ¿Qué le pasó el primer día?|Se quemó con el sol|Perdió su pasaporte|Se enfermó
+#X 11
+W quickly=rápidamente; badly=mal; loudly=fuerte (volumen); quietly=en voz baja; easily=fácilmente; seat belt=cinturón de seguridad; highway=carretera; license=licencia
+Q He drives very ___. (mal)|badly|bad|badily
+Q Please speak ___. The baby is sleeping.|quietly|quiet|quietely
+Q She passed the test ___.|easily|easy|easyly
+Q Don't talk so ___ on the phone!|loudly|loud|louder
+Q Put on your ___ before you drive.|seat belt|license|highway
+Q You can't drive without a ___.|license|seat belt|highway
+Q The ___ was closed after the accident.|highway|license|speed
+Q He finished his homework ___.|quickly|quick|quicker than
+F Ponte el cinturón|Put on your seat belt
+F Ella maneja muy rápido|She drives very fast
+F Habla en voz baja|Speak quietly
+F Pasé el examen fácilmente|I passed the test easily
+F La carretera está cerrada|The highway is closed
+D Do you have a driver's license?|Yes, I passed the test easily last year.|Do you drive fast?|No, I drive carefully. The highways here are dangerous.
+DQ ¿Cómo maneja?|Con cuidado|Muy rápido|No maneja
+#X 12
+W host=anfitrión; decorations=decoraciones; balloons=globos; candles=velas; surprise party=fiesta sorpresa; dress up=arreglarse; RSVP=confirmar asistencia; toast=brindis
+Q Would you like ___ the decorations?|to help with|help with|helping with
+Q ___ have a surprise party for Mom!|Let's|Let|Lets us
+Q How about ___ balloons?|buying|buy|to buy
+Q Why don't we ___ a toast?|make|making|to make
+Q Please ___ before Friday.|RSVP|toast|host
+Q She was a great ___. Everybody was happy.|host|guest list|toast
+Q Put the ___ on the cake.|candles|balloons|decorations
+Q Do we need to ___ for the party?|dress up|dress|dressing
+F Hagamos una fiesta sorpresa|Let's have a surprise party
+F ¿Hay que arreglarse?|Do we need to dress up
+F Compremos globos|Let's buy balloons
+F Pon las velas en el pastel|Put the candles on the cake
+F Hagamos un brindis|Let's make a toast
+D Let's have a surprise party for Dad!|Great idea. How about Saturday night?|Perfect. Why don't you buy the balloons and I'll make the cake?|Deal. Let's invite his friends from work too.
+DQ ¿Qué hará la primera persona?|El pastel|Comprar globos|Invitar a sus compañeros
+#X 13
+W slice=rebanada; mix=mezclar; bowl=tazón; spoon=cuchara; knife=cuchillo; bake=hornear; minutes=minutos; serve=servir
+Q ___ , mix the flour and the eggs.|First|Finally|After that
+Q Then ___ the onion into small pieces.|cut|cuts|cutting
+Q ___ that, add the milk.|After|Then|First
+Q ___ , serve the soup hot.|Finally|First|Then that
+Q Bake it ___ 30 minutes.|for|during the|in for
+Q Use a ___ to cut the bread.|knife|spoon|bowl
+Q Put everything in a big ___.|bowl|knife|slice
+Q ___ the cake at 180 degrees.|Bake|Fry|Boil
+F Mezcla todo en un tazón|Mix everything in a bowl
+F Corta el pan en rebanadas|Cut the bread into slices
+F Hornea por treinta minutos|Bake for thirty minutes
+F Por último sirve caliente|Finally serve it hot
+F Necesito una cuchara|I need a spoon
+D How do you make pancakes?|First, mix the flour, milk and eggs in a bowl.|Then?|Then fry them in a hot pan for two minutes on each side. Finally, add honey.
+DQ ¿Qué se añade al final?|Miel|Azúcar|Fruta
+#X 14
+W gym=gimnasio; field=cancha; player=jugador; referee=árbitro; fan=aficionado; goal=gol; tie=empate; championship=campeonato
+Q How often ___ you go to the gym?|do|does|are
+Q He trains ___ times a week. (tres)|three|third|three of
+Q The match ended in a ___: 2 to 2.|tie|goal|fan
+Q The ___ stopped the game.|referee|player|fan
+Q We play football ___ Mondays and Fridays.|on|in|at
+Q She goes swimming ___ a month. (una vez)|once|one|one time a
+Q Our team won the ___!|championship|tie|field
+Q I'm a big ___ of that team.|fan|player|referee
+F Voy al gimnasio tres veces por semana|I go to the gym three times a week
+F Fue un empate|It was a tie
+F Soy aficionado del equipo|I am a fan of the team
+F El árbitro paró el partido|The referee stopped the match
+F Ganamos el campeonato|We won the championship
+D How often does your team train?|Twice a week, on Tuesdays and Thursdays.|Did you win the last match?|No, it was a tie, one to one. The referee was terrible!
+DQ ¿Cómo terminó el último partido?|Empate uno a uno|Ganaron|Perdieron
+#X 15
+W desert=desierto; jungle=selva; island=isla; volcano=volcán; waterfall=cascada; hill=colina; valley=valle; cave=cueva
+Q Is this river ___ long as the Amazon? — No, it's shorter.|as|so|than
+Q The hill isn't as ___ as the mountain.|high|higher|highest
+Q Is a desert as hot ___ a jungle?|as|than|like
+Q This waterfall is as beautiful as ___ one in Iguazú.|the|a|an
+Q My town isn't ___ big as yours.|as|so as|than
+Q A ___ is a mountain with fire inside.|volcano|valley|cave
+Q We swam under the ___.|waterfall|desert|hill
+Q You need a boat to go to the ___.|island|valley|cave
+F La isla es tan bonita como dicen|The island is as beautiful as they say
+F Visitamos una cueva|We visited a cave
+F El desierto no es tan frío como la montaña|The desert is not as cold as the mountain
+F Hay un volcán cerca|There is a volcano nearby
+F Nadamos en la cascada|We swam in the waterfall
+D Was the jungle as hot as the desert?|Not as hot, but it was much more humid.|Did you see any animals?|Yes, monkeys and birds. And we swam in a waterfall.
+DQ ¿Dónde nadaron?|En una cascada|En el mar|En un lago
+#X 16
+W glasses case=estuche de lentes; jacket=chamarra; earphones=audífonos; lost property=objetos perdidos; leave=dejar; forget=olvidar; describe=describir; pick up=recoger
+Q That jacket is ___. My name is inside. (mía)|mine|my|me
+Q Is this phone ___? (tuyo)|yours|your|you
+Q These earphones aren't ours. They're ___. (de ellos)|theirs|their|them
+Q ___ glasses case is this?|Whose|Who's|Who
+Q The black bag is ___. (de él)|his|him|he
+Q I ___ my umbrella on the bus.|left|leave|forgot on
+Q Where is the lost ___ office?|property|object|things
+Q You can ___ your wallet tomorrow.|pick up|picks up|picking
+F Esa chamarra es mía|That jacket is mine
+F Olvidé mis audífonos en el autobús|I left my earphones on the bus
+F ¿Puede describirla?|Can you describe it
+F Puedes recogerla mañana|You can pick it up tomorrow
+F ¿Dónde está la oficina de objetos perdidos?|Where is the lost property office
+D Hello, I left my jacket on the train yesterday.|Can you describe it?|It's blue with a white hood. My name is inside.|Is this one yours?|Yes, it's mine! Thank you!
+DQ ¿Cómo comprobó que era suya?|Tenía su nombre adentro|Por el color|Tenía su cartera
+#X 17
+W nobody=nadie; somewhere=algún lugar; anywhere=en ningún lugar; everywhere=en todas partes; someone=alguien; announcement=anuncio; cancelled=cancelado; waiting room=sala de espera
+Q I can't find my ticket ___.|anywhere|somewhere|nowhere
+Q ___ is in the waiting room. It's empty.|Nobody|Anybody|Somebody
+Q Is there ___ I can ask?|anyone|someone|no one
+Q I left my bag ___ in the station.|somewhere|anywhere|nowhere
+Q There are tourists ___ in summer.|everywhere|anywhere|nowhere
+Q Did you hear the ___? The train is late.|announcement|platform|delay
+Q The 5:00 train is ___. Take the bus.|cancelled|delay|arrival
+Q ___ knows the answer. Ask Ana.|Someone|Anyone|No one
+F El tren está cancelado|The train is cancelled
+F No encuentro mi boleto por ningún lado|I can't find my ticket anywhere
+F Hay alguien en la sala de espera|There is someone in the waiting room
+F Escuché un anuncio|I heard an announcement
+F Hay turistas por todas partes|There are tourists everywhere
+D Excuse me, did you hear the announcement?|Yes, the train to Puebla is cancelled.|Oh no! Is there anyone I can ask about buses?|Ask at the information desk. Someone there can help you.
+DQ ¿A dónde debe ir a preguntar?|Al módulo de información|A la sala de espera|Al andén
+#X 18
+W patient=paciente; selfish=egoísta; brave=valiente; funny=gracioso; serious=serio; creative=creativo; reliable=confiable; easygoing=relajado
+Q What is your sister ___? — She's very creative.|like|likes|look
+Q He never shares. He's ___.|selfish|generous|patient
+Q She isn't afraid of anything. She's ___.|brave|shy|lazy
+Q What does your dad ___ like? — He's tall.|look|be|is
+Q My boss always keeps his promises. He's ___.|reliable|rude|selfish
+Q He never gets angry. He's very ___.|easygoing|serious|rude
+Q What ___ she like? — She likes music.|does|is|do
+Q He laughs a lot and tells jokes. He's ___.|funny|serious|shy
+F Mi jefa es muy paciente|My boss is very patient
+F Es valiente y creativo|He is brave and creative
+F No seas egoísta|Don't be selfish
+F ¿Cómo es tu nuevo compañero?|What is your new classmate like
+F Ella es muy relajada|She is very easygoing
+D What's your new boss like?|She's serious but very fair and reliable.|Is she patient?|Yes, and she's easygoing when things go well.
+DQ ¿Cómo describe a su jefa?|Seria pero justa y confiable|Grosera|Floja
+#X 19
+W hide and seek=escondidillas; tag=las traes; marbles=canicas; doll=muñeca; tricycle=triciclo; kindergarten=kínder; naughty=travieso; ago=hace
+Q When I was four, I ___ ride a tricycle.|could|can|could to
+Q I ___ swim until I was ten.|couldn't|can't|didn't could
+Q ___ you read when you were five?|Could|Can|Did could
+Q We played hide and ___ every day.|seek|search|find
+Q She ___ to kindergarten near her house.|went|go|goes
+Q I was a ___ child. I broke everything!|naughty|brave|reliable
+Q My favorite toy was a ___.|doll|kindergarten|naughty
+Q That was twenty years ___.|ago|before|past
+F Jugábamos a las escondidillas|We played hide and seek
+F Podía andar en triciclo|I could ride a tricycle
+F Era un niño travieso|I was a naughty child
+F Mi juguete favorito era una muñeca|My favorite toy was a doll
+F Eso fue hace veinte años|That was twenty years ago
+D What could you do when you were six?|I could ride a bike and swim, but I couldn't read well.|What games did you play?|Hide and seek and marbles with my cousins.
+DQ ¿Qué no podía hacer bien a los seis?|Leer|Nadar|Andar en bici

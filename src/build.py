@@ -1,0 +1,36 @@
+import os,re,glob
+import pathlib
+ROOT=pathlib.Path(__file__).resolve().parent.parent
+base=open(ROOT/'src/index.template.html',encoding='utf-8').read()
+packs=[]
+for lv in ['A1','A2','B1','B2','C1']:
+    fs=sorted(glob.glob(str(ROOT/f'src/packs/{lv}x.txt')))+sorted(glob.glob(str(ROOT/f'src/packs/{lv}n*.txt')))
+    if not fs: continue
+    txt='\n'.join(open(f,encoding='utf-8').read() for f in fs)
+    assert '`' not in txt and '${' not in txt and '\\' not in txt, lv
+    packs.append(f"loadPack('{lv}',String.raw`{txt}`);")
+assert base.count('/*PACKS*/')==1
+out=base.replace('/*PACKS*/','\n'.join(packs))
+open(ROOT/'index.html','w',encoding='utf-8').write(out)
+print('index.html generado')
+js=re.findall(r'<script>(.*?)</script>',out,re.S)[0];open('/tmp/pico_app.js','w').write(js)
+a=js.index('/* ---------- contenido');b=js.index('/* ---------- estado');c=js.index('/* ---------- motor de lecciones');d=js.index('function startPractice')
+check=r"""
+const ART_KEYS=Object.keys(ART);let bad=0;const e=(l,u,m)=>{bad++;if(bad<60)console.log(' ',l.id,u.t,'→',m)};
+const isBig2=u=>u.w.length>=16&&u.q.length>=12&&u.f.length>=8&&u.d&&u.d2&&u.dq2;
+LV.forEach(l=>{const big=l.units.filter(isBig2).length;console.log(l.id,'units',l.units.length,'complete',big);
+ l.units.forEach((u,i)=>{ if(!isBig2(u)){ if(l.units.length>20) e(l,u,'incomplete w'+u.w.length+' q'+u.q.length+' f'+u.f.length+' d2 '+!!u.d2);return}
+  if(u.w.length!==16)e(l,u,'words '+u.w.length);if(new Set(u.w.map(w=>w.es)).size!==u.w.length)e(l,u,'dup es '+u.w.map(w=>w.es).filter((x,j,a)=>a.indexOf(x)!==j));
+  if(new Set(u.w.map(w=>w.en.toLowerCase())).size!==u.w.length)e(l,u,'dup en '+u.w.map(w=>w.en).filter((x,j,a)=>a.indexOf(x)!==j));
+  if(u.q.length!==12)e(l,u,'q '+u.q.length);u.q.forEach(q=>{if(q.length!==4||new Set(q.slice(1)).size!==3)e(l,u,'opts '+q.join('|'));if(!q[0].includes('___')&&!/=$/.test(q[0]))e(l,u,'blank '+q[0])});
+  if(u.f.length!==8)e(l,u,'f '+u.f.length);u.f.forEach(f=>{if(f.length!==2||/[,.?!¿¡]/.test(f[1]))e(l,u,'phrase '+f.join('|'))});
+  [u.dq,u.dq2].forEach(dq=>{if(!dq||dq.length!==4||new Set(dq.slice(1)).size!==3)e(l,u,'dq '+dq)});
+  if(u.d.length<4||u.d2.length<4)e(l,u,'dialog short');if(!ART_KEYS.includes(u.art))e(l,u,'art '+u.art);if(!u.te)e(l,u,'no te');if(!u.g||!u.g[1])e(l,u,'no grammar');
+  for(let k=0;k<3;k++){const n=stageSteps(u,l,k).length;if(n!==20)e(l,u,'stage '+k+' has '+n)}})});
+console.log('problems',bad);
+"""
+open('/tmp/pico_check.js','w').write(js[a:b]+"\nconst shuf=a=>a.slice().sort(()=>Math.random()-.5);\n"+js[c:d].replace('let L=null;','')+"\n"+re.search(r"const isBig=.*?\n(?=function startUnit)",js,re.S).group(0)+check)
+
+import subprocess
+subprocess.run(['node','--check','/tmp/pico_app.js'],check=True)
+subprocess.run(['node','/tmp/pico_check.js'],check=True)

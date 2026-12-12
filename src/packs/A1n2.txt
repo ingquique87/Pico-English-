@@ -1,0 +1,289 @@
+#N Deletrear|Spelling|El alfabeto|abc
+G El alfabeto en inglés|<p>Las letras que más confunden a los hispanohablantes:</p><p class="ex"><b>A</b> (ei) · <b>E</b> (i) · <b>I</b> (ai) · <b>G</b> (yi) · <b>J</b> (yei) · <b>H</b> (eich) · <b>R</b> (ar) · <b>W</b> (dábol-iu) · <b>Y</b> (uai) · <b>Z</b> (zi / zed)</p><p>Para pedirlo: <i>How do you <b>spell</b> that?</i> · Dos letras iguales: <i><b>double</b> L</i>.</p>
+W spell=deletrear; letter=letra; alphabet=alfabeto; email=correo electrónico; at=arroba; dot=punto; phone number=número de teléfono; last name=apellido
+W first name=nombre de pila; double=doble; capital letter=mayúscula; dash=guion; underscore=guion bajo; address=dirección; form=formulario; zero=cero
+Q How do you ___ your name?|spell|spells|spelling
+Q My email is ana ___ mail dot com. (@)|at|in|dot
+Q "Lee" has a ___ E.|double|two|twice
+Q Write your name in ___ letters.|capital|big|double
+Q What's your last ___? — Gómez.|name|letter|number
+Q My phone ___ is 555 0193.|number|letter|address
+Q Please complete this ___.|form|letter|dot
+Q The letter after A is ___.|B|C|E
+Q How ___ you spell "Smith"? — S-M-I-T-H.|do|does|are
+Q "Anna" is spelled with a ___ N.|double|second|two times
+Q What's your email ___?|address|form|letter
+Q The website is pico ___ com. (.)|dot|at|dash
+F ¿Cómo se deletrea?|How do you spell it
+F Mi apellido es Ramírez|My last name is Ramirez
+F Mi correo es ana arroba mail punto com|My email is ana at mail dot com
+F Con doble ele|With double L
+F Escribe tu nombre en mayúsculas|Write your name in capital letters
+F ¿Cuál es tu número de teléfono?|What is your phone number
+F Llena este formulario|Complete this form
+F Mi nombre es Ximena|My first name is Ximena
+D Can I have your last name, please?|It's Herrera.|How do you spell that?|H-E-double R-E-R-A.|Thank you. And your email?
+DQ ¿Qué letra se repite en Herrera?|La R|La E|La H
+D What's your email address?|It's luis underscore perez at mail dot com.|Is that Perez with a Z?|Yes, P-E-R-E-Z.
+DQ ¿Qué símbolo hay entre luis y perez?|Guion bajo|Punto|Guion
+
+#N ¡Vamos!|Let's do it|Let's + verbo|spark
+G Sugerencias con Let's|<p><b>Let's</b> (let us) + verbo base = "vamos a…", para proponer algo al grupo.</p><p class="ex"><b>Let's</b> play! · <b>Let's</b> go to the park. · <b>Let's not</b> wait.</p><p>Respuestas: <i>OK! · Good idea! · Sorry, I can't.</i></p>
+W let's=vamos a; play=jugar; game=juego; turn=turno; win=ganar; lose=perder; start=empezar; finish=terminar
+W rule=regla; team=equipo; card=carta; dice=dados; ready=listo; your turn=tu turno; again=otra vez; idea=idea
+Q ___ play cards!|Let's|Lets to|Let us to
+Q Let's ___ to the park.|go|goes|going
+Q Let's ___ wait. We're late!|not|don't|no
+Q It's your ___. Throw the dice.|turn|game|rule
+Q Are you ___? Let's start!|ready|readies|turn
+Q I ___ the game! I'm the winner.|won|win|wins
+Q Let's play ___. One more time!|again|turn|ready
+Q Let's ___ the game now. It's late.|finish|finishes|finishing
+Q We need four people for each ___.|team|turn|dice
+Q Good ___! Let's do it.|idea|rule|card
+Q Oh no, I ___ again!|lost|lose|losed
+Q Let's ___ a pizza tonight.|order|orders|ordering
+F Juguemos cartas|Let's play cards
+F Es tu turno|It is your turn
+F ¿Estás listo?|Are you ready
+F Juguemos otra vez|Let's play again
+F Buena idea|Good idea
+F Gané el juego|I won the game
+F Vamos al parque|Let's go to the park
+F No esperemos|Let's not wait
+D I'm bored. Let's play a game!|OK. Cards or dice?|Let's play cards. Are you ready?|Yes! You start. It's your turn.
+DQ ¿A qué deciden jugar?|A las cartas|A los dados|A un videojuego
+D I won again!|That's three times! Let's play something else.|OK, let's watch a movie.|Good idea. Let's make popcorn too.
+DQ ¿Qué van a hacer después?|Ver una película|Jugar otra vez|Dormir
+
+#N Países y nacionalidades|Countries and nationalities|be from|globe
+G Países y nacionalidades|<p class="ex">Mexico → <b>Mexican</b> · Spain → <b>Spanish</b> · the USA → <b>American</b> · Brazil → <b>Brazilian</b> · Japan → <b>Japanese</b> · France → <b>French</b> · Canada → <b>Canadian</b></p><p>En inglés las nacionalidades e idiomas van con <b>mayúscula</b>: <i>She's <b>Brazilian</b>. She speaks <b>Portuguese</b>.</i></p>
+W Mexican=mexicano; Spanish=español; American=estadounidense; Canadian=canadiense; Brazilian=brasileño; Japanese=japonés; French=francés; German=alemán
+W Italian=italiano; Chinese=chino; English=inglés; Portuguese=portugués; language=idioma; nationality=nacionalidad; capital=capital; city=ciudad
+Q She's from Brazil. She's ___.|Brazilian|Brazil|brazilian
+Q They speak ___ in Brazil.|Portuguese|Brazilian|Spanish
+Q I'm from Mexico. I'm ___.|Mexican|Mexico|mexican
+Q He's from Japan. He's ___.|Japanese|Japan|Japanish
+Q What's your ___? — I'm Canadian.|nationality|language|capital
+Q Where ___ you from?|are|do|is
+Q Paris is the ___ of France.|capital|city of|nationality
+Q People in Germany speak ___.|German|Germany|Germanish
+Q Is she ___? — No, she's Italian.|Spanish|Spain|spanish
+Q We're ___ the United States.|from|of|in from
+Q He speaks three ___.|languages|language|languagees
+Q New York is a big ___.|city|capital|country city
+F Soy mexicano|I am Mexican
+F Ella habla francés y alemán|She speaks French and German
+F ¿De dónde eres?|Where are you from
+F Él es de Brasil|He is from Brazil
+F Madrid es la capital de España|Madrid is the capital of Spain
+F Hablo dos idiomas|I speak two languages
+F Mi amiga es japonesa|My friend is Japanese
+F ¿Cuál es tu nacionalidad?|What is your nationality
+D Where are you from?|I'm from Canada, from Toronto.|So you speak English and French?|Yes, and a little Spanish. My mother is Mexican.
+DQ ¿De dónde es la mamá?|De México|De Canadá|De Francia
+D Is your teacher English?|No, she's American, but she lives in London.|How many languages does she speak?|Three: English, Italian and Chinese.
+DQ ¿Dónde vive la maestra?|En Londres|En Estados Unidos|En Italia
+
+#N La rutina de mi papá|My dad's routine|he / she + -s, -es, -ies|clock
+G Tercera persona: ortografía|<p>Con he / she / it el verbo cambia:</p><p class="ex">la mayoría: work → work<b>s</b> · -o, -s, -sh, -ch, -x: go → go<b>es</b>, watch → watch<b>es</b> · consonante + y: study → stud<b>ies</b> · <b>have → has</b></p><p>Vocal + y no cambia: play → play<b>s</b>.</p>
+W leave=salir; arrive=llegar; drive=manejar; fix=arreglar; wash=lavar; carry=cargar; try=intentar; finish=terminar
+W read the news=leer las noticias; catch=tomar (transporte); teach=enseñar; boss=jefe; meeting=junta; tired=cansado; busy=ocupado; relax=relajarse
+Q My dad ___ the bus at 7.|catches|catchs|catch
+Q She ___ math at a school.|teaches|teachs|teach
+Q He ___ hard every night.|studies|studys|study
+Q My mom ___ to work at 8.|goes|gos|go
+Q He ___ football on Saturdays.|plays|plaies|play
+Q My brother ___ the car on Sundays.|washes|washs|wash
+Q She ___ two meetings today.|has|haves|have
+Q The class ___ at noon.|finishes|finishs|finish
+Q He always ___ his best.|tries|trys|try
+Q My dad ___ the news on his phone.|reads|readies|read
+Q Mom ___ the dishes. (lavar)|washes|washs|wash
+Q He's very ___. He has no free time.|busy|relax|boss
+F Mi papá sale a las siete|My dad leaves at seven
+F Él toma el autobús|He catches the bus
+F Ella enseña inglés|She teaches English
+F Mi hermano estudia de noche|My brother studies at night
+F Él arregla coches|He fixes cars
+F Mi mamá tiene una junta|My mom has a meeting
+F Él lee las noticias|He reads the news
+F Ella llega a las seis|She arrives at six
+D What does your dad do?|He's a mechanic. He fixes cars.|What time does he leave home?|At seven. He catches the bus and arrives at eight.
+DQ ¿Qué hace el papá?|Arregla coches|Enseña inglés|Maneja un autobús
+D Your mom is always busy!|Yes, she teaches in the morning and studies at night.|When does she relax?|On Sundays. She watches movies and sleeps a lot.
+DQ ¿Qué hace la mamá en la noche?|Estudia|Enseña|Ve películas
+
+#N En el parque|At the park|Preguntas en presente continuo|beach
+G Preguntas en presente continuo|<p class="ex"><b>Is</b> he running? — Yes, he <b>is</b>. / No, he <b>isn't</b>.<br><b>Are</b> they playing? — Yes, they <b>are</b>.<br>What <b>are</b> you <b>doing</b>?</p>
+W run=correr; ride a bike=andar en bici; fly a kite=volar un papalote; feed=dar de comer; ducks=patos; picnic=día de campo; grass=pasto; bench=banca
+W tree=árbol; swing=columpio; slide=resbaladilla; laugh=reírse; cry=llorar; shout=gritar; smile=sonreír; throw=lanzar
+Q ___ the children playing?|Are|Is|Do
+Q Is she ___ a bike?|riding|ride|rides
+Q What ___ he doing?|is|are|does
+Q Are they eating? — Yes, they ___.|are|do|is
+Q Is the baby crying? — No, he ___.|isn't|doesn't|aren't
+Q Why ___ you laughing?|are|is|do
+Q The kids are ___ the ducks.|feeding|feed|feeds
+Q ___ your dog running?|Is|Are|Does
+Q Look! They're ___ a kite.|flying|fly|flies
+Q We are sitting on a ___.|bench|tree|grass
+Q Is he ___? — Yes, he's very happy.|smiling|smile|smiles
+Q The children are on the ___ and the slide.|swings|benches|kites
+F ¿Qué están haciendo?|What are they doing
+F Los niños están volando un papalote|The children are flying a kite
+F ¿Está llorando el bebé?|Is the baby crying
+F Estamos haciendo un día de campo|We are having a picnic
+F Ella está dando de comer a los patos|She is feeding the ducks
+F ¿Por qué te ríes?|Why are you laughing
+F Él está corriendo en el parque|He is running in the park
+F Estoy sentado en una banca|I am sitting on a bench
+D Where are you?|At the park. We're having a picnic.|Are the kids with you?|Yes, they're playing on the swings. And my husband is flying a kite.
+DQ ¿Qué está haciendo el esposo?|Volando un papalote|Jugando en los columpios|Comiendo
+D Why is your son crying?|He isn't crying. He's laughing!|Oh, what is he laughing at?|The ducks. They're following him.
+DQ ¿De qué se ríe el niño?|De los patos que lo siguen|De su papá|De un perro
+
+#N Mi mascota|My pet|a / an / the|hi
+G a / an o the|<p><b>a / an</b>: algo nuevo, uno cualquiera → <i>I have <b>a</b> dog.</i><br><b>the</b>: algo ya mencionado o único → <i><b>The</b> dog is black. · <b>the</b> sun</i></p><p class="ex">I saw <b>a</b> cat. <b>The</b> cat was hungry.</p>
+W pet=mascota; puppy=cachorro; kitten=gatito; parrot=perico; turtle=tortuga; hamster=hámster; vet=veterinario; food bowl=plato de comida
+W tail=cola; fur=pelaje; cage=jaula; leash=correa; bark=ladrar; bite=morder; cute=lindo; feed=alimentar
+Q I have a puppy. ___ puppy is white.|The|A|An
+Q Look at ___ moon!|the|a|an
+Q We have ___ old cat.|an|a|the
+Q ___ parrot in my house talks a lot.|The|A|An
+Q My dog has ___ long tail.|a|an|the a
+Q I need to take him to ___ vet. (el de siempre)|the|a|an
+Q She wants ___ hamster for her birthday.|a|an|the
+Q The kitten has soft ___.|fur|tail|cage
+Q Put the ___ on the dog. We're going for a walk.|leash|cage|bowl
+Q Dogs ___ at strangers.|bark|bite at|barks
+Q ___ turtle is in the garden. (la nuestra)|The|A|An
+Q Is your dog friendly? Does it ___?|bite|bites|biting
+F Tengo un cachorro|I have a puppy
+F El gato tiene hambre|The cat is hungry
+F Mi perico habla|My parrot talks
+F Llevo al perro al veterinario|I take the dog to the vet
+F La tortuga es muy lenta|The turtle is very slow
+F ¿Tu perro muerde?|Does your dog bite
+F Es un gatito muy lindo|It is a very cute kitten
+F Pon la correa al perro|Put the leash on the dog
+D Do you have a pet?|Yes, I have a dog and a parrot.|What's the dog's name?|Bruno. The parrot is called Kiwi, and it says hello!
+DQ ¿Cómo se llama el perico?|Kiwi|Bruno|Hello
+D Is your puppy OK?|He's sick, so I'm taking him to the vet.|Oh no! What's wrong?|He doesn't eat his food. Maybe it's his stomach.
+DQ ¿Por qué lo lleva al veterinario?|No come su comida|Se lastimó la cola|Le toca vacuna
+
+#N El fin de semana|My weekend|go + -ing|bolt
+G go + actividad -ing|<p>Muchas actividades se dicen con <b>go + -ing</b>, sin "to":</p><p class="ex">go <b>shopping</b> · go <b>swimming</b> · go <b>dancing</b> · go <b>camping</b> · go <b>fishing</b> · go <b>running</b></p><p><i>We <b>go swimming</b> on Saturdays.</i> (nunca "go to swimming")</p>
+W go shopping=ir de compras; go swimming=ir a nadar; go dancing=ir a bailar; go camping=ir de campamento; go fishing=ir de pesca; go running=ir a correr; go hiking=ir de excursión; go out=salir
+W tent=tienda de campaña; lake=lago; mall=centro comercial; pool=alberca; club=club; trail=sendero; fun=divertido; plans=planes
+Q We go ___ on Saturdays. (nadar)|swimming|to swim|swim
+Q Let's go ___ at the mall!|shopping|to shopping|shop
+Q Do you want to go ___ tonight? (bailar)|dancing|to dance|dance
+Q They go ___ in the lake.|fishing|to fish|fish
+Q I go ___ every morning in the park.|running|to running|run
+Q We need a ___ to go camping.|tent|pool|mall
+Q Do you have ___ this weekend?|plans|plan to|plannings
+Q She goes ___ with her friends on Friday. (sale)|out|outing|to out
+Q We go ___ in the mountains. (excursión)|hiking|to hike|hike
+Q The swimming ___ is very big.|pool|lake|trail
+Q The party was very ___!|fun|funs|plans
+Q He ___ fishing with his grandfather.|goes|go|going
+F Vamos a nadar los sábados|We go swimming on Saturdays
+F Me encanta ir de compras|I love going shopping
+F ¿Quieres ir a bailar?|Do you want to go dancing
+F Fuimos de campamento|We went camping
+F Mi abuelo va de pesca|My grandfather goes fishing
+F ¿Tienes planes?|Do you have plans
+F Salgo con mis amigos|I go out with my friends
+F Vamos de excursión a la montaña|We go hiking in the mountains
+D Do you have plans for the weekend?|Yes! We're going camping near the lake.|Fun! Do you go fishing too?|My dad does. I go swimming and hiking.
+DQ ¿Dónde van a acampar?|Cerca del lago|En la playa|En el centro comercial
+D Let's go shopping on Saturday.|Sorry, I go running on Saturday mornings.|What about the afternoon?|OK, let's go to the mall at four.
+DQ ¿A qué hora van al centro comercial?|A las cuatro|En la mañana|A las doce
+
+#N Mi horario|My schedule|What time does…?|clock
+G Preguntar horarios|<p class="ex"><b>What time does</b> the class <b>start</b>? — It starts <b>at</b> nine.<br><b>When does</b> the store <b>close</b>? — <b>At</b> 8 p.m.<br>The class is <b>from</b> 9 <b>to</b> 11.</p><p>a.m. = de la mañana · p.m. = de la tarde y noche · noon = mediodía · midnight = medianoche</p>
+W schedule=horario; start=empezar; end=terminar; open=abrir; close=cerrar; noon=mediodía; midnight=medianoche; break=descanso
+W class=clase; subject=materia; math=matemáticas; science=ciencias; history=historia; art=arte; P.E.=educación física; lunch break=hora de comida
+Q What time ___ the class start?|does|do|is
+Q The store ___ at 9 a.m.|opens|open|opening
+Q When ___ the museum close?|does|do|is
+Q The movie ends ___ midnight.|at|in|on
+Q The class is from 8 ___ 10.|to|at|in
+Q My favorite ___ is history.|subject|class time|schedule
+Q We have a ___ at 11. We eat a snack.|break|noon|subject
+Q 12:00 p.m. is ___.|noon|midnight|morning
+Q What time does the bank ___?|close|closes|closing
+Q The concert ___ at nine.|starts|start|starting
+Q Do you have ___ today? (educación física)|P.E.|sports class of|gym of
+Q We have math ___ Mondays.|on|at|in
+F ¿A qué hora empieza la clase?|What time does the class start
+F La tienda abre a las nueve|The store opens at nine
+F Tengo descanso a las once|I have a break at eleven
+F Mi materia favorita es ciencias|My favorite subject is science
+F La clase es de ocho a diez|The class is from eight to ten
+F ¿Cuándo cierra el banco?|When does the bank close
+F Comemos al mediodía|We have lunch at noon
+F Tenemos historia los lunes|We have history on Mondays
+D What time does school start?|At seven thirty. My first class is math.|When does it finish?|At two. We have a break from ten to ten thirty.
+DQ ¿A qué hora termina la escuela?|A las dos|A las siete y media|A las diez
+D When does the library close?|At eight p.m. on weekdays.|And on Saturdays?|It opens at ten and closes at two.
+DQ ¿A qué hora cierra la biblioteca los sábados?|A las dos|A las ocho|A las diez
+
+#N Deseos|What I want|want / want to|spark
+G want y want to|<p><b>want</b> + sustantivo: <i>I <b>want</b> a new phone.</i><br><b>want to</b> + verbo: <i>I <b>want to</b> travel.</i></p><p class="ex">She <b>wants to</b> learn English. · Do you <b>want</b> coffee? · He <b>doesn't want to</b> go.</p>
+W want=querer; travel=viajar; learn=aprender; visit=visitar; buy=comprar; become=llegar a ser; dream=sueño; future=futuro
+W world=mundo; job=trabajo; house=casa; money=dinero; famous=famoso; actor=actor; pilot=piloto; one day=algún día
+Q I want ___ to Japan.|to travel|travel|traveling
+Q She ___ a new phone.|wants|want|wanting
+Q Do you want ___ coffee?|some|to|a some
+Q He doesn't want ___ home.|to go|go|going
+Q They want to ___ English.|learn|learns|learning
+Q ___ she want to come?|Does|Do|Is
+Q I want to ___ a pilot one day.|become|becomes|became
+Q My ___ is to visit Paris.|dream|want|future to
+Q We want ___ house with a garden.|a|to|an
+Q What do you want to do in the ___?|future|dream|world
+Q He wants to be ___. He loves movies.|an actor|actor|a actor
+Q I don't want ___. I'm full.|dessert|to dessert|desserts to
+F Quiero viajar por el mundo|I want to travel around the world
+F Ella quiere un trabajo nuevo|She wants a new job
+F Algún día quiero ser piloto|One day I want to be a pilot
+F No quiero ir|I don't want to go
+F ¿Qué quieres hacer?|What do you want to do
+F Mi sueño es visitar Japón|My dream is to visit Japan
+F Queremos una casa con jardín|We want a house with a garden
+F Él quiere aprender inglés|He wants to learn English
+D What do you want to be in the future?|I want to be a pilot. I love planes.|Cool! Do you want to travel around the world?|Yes! I want to visit every continent.
+DQ ¿Qué quiere ser?|Piloto|Actor|Doctor
+D Do you want to go to the movies tonight?|I don't want to go out. I'm tired.|OK. Do you want pizza at home?|Yes! That's a great idea.
+DQ ¿Qué deciden hacer?|Comer pizza en casa|Ir al cine|Salir a cenar
+
+#N Repaso: preséntate|Review: about me|Repaso del nivel A1|medal
+G Repaso del A1|<p>Para presentarte combina todo lo del nivel:</p><p class="ex">My name <b>is</b> Ana. I'<b>m</b> 25. I'<b>m from</b> Mexico. I <b>live in</b> Puebla. I <b>have</b> a brother. I <b>work</b> in an office. I <b>like</b> music, <b>but</b> I <b>don't like</b> rain. I <b>can</b> swim. On weekends I <b>go</b> hiking.</p>
+W introduce=presentar; myself=yo mismo; years old=años de edad; live=vivir; work as=trabajar como; hobby=pasatiempo; free time=tiempo libre; nice to meet you=mucho gusto
+W student=estudiante; engineer=ingeniero; nurse=enfermero; hometown=ciudad natal; married=casado; kids=hijos; about me=sobre mí; goodbye=adiós
+Q I ___ 30 years old.|am|have|is
+Q She ___ in Puebla.|lives|live|living
+Q I work ___ a nurse.|as|like|for a
+Q ___ you have kids?|Do|Are|Have
+Q He ___ swim very well.|can|cans|can to
+Q I like football, ___ I don't like tennis.|but|because|or
+Q My ___ is Guadalajara. I was born there.|hometown|address|country
+Q What do you do in your ___ time?|free|hobby|own
+Q She ___ two brothers.|has|have|is
+Q I'm an ___.|engineer|engineers|engineer man
+Q We ___ going hiking now.|are|do|have
+Q Let me introduce ___. I'm Pedro.|myself|me|my
+F Me llamo Pedro y tengo treinta años|My name is Pedro and I am thirty years old
+F Trabajo como ingeniero|I work as an engineer
+F Vivo en Monterrey|I live in Monterrey
+F Mi pasatiempo es leer|My hobby is reading
+F Tengo dos hijos|I have two kids
+F Estoy casado|I am married
+F Mucho gusto en conocerte|Nice to meet you
+F En mi tiempo libre corro|In my free time I run
+D Hi, let me introduce myself. I'm Carla.|Nice to meet you, Carla. Where are you from?|I'm from Oaxaca, but I live in Mexico City. I'm a nurse.|Do you like your job?|I love it, but I work a lot.
+DQ ¿Dónde vive Carla?|En la Ciudad de México|En Oaxaca|En Puebla
+D Tell me about yourself.|I'm Leo. I'm 19 and I'm a student. I study engineering.|What do you do in your free time?|I play the guitar and I go running every morning.
+DQ ¿Qué estudia Leo?|Ingeniería|Música|Medicina

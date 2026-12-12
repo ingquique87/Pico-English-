@@ -1,0 +1,340 @@
+#X 0
+W moreover=asimismo; nonetheless=aun así; conversely=a la inversa; notwithstanding=no obstante; insofar as=en la medida en que; given that=dado que; provided that=siempre que; by contrast=en cambio
+Q The policy is costly; ___, it is necessary.|nonetheless|whereas|provided that
+Q ___ that we have little time, let's focus on the key issues.|Given|Despite|Albeit
+Q Exports rose. ___, imports fell sharply.|Conversely|Moreover|Hence
+Q ___ the risks, the board approved the plan.|Notwithstanding|Although|Whereas
+Q I agree, ___ as the data supports your view.|insofar|inasmuch of|so far
+Q We'll invest, ___ that the figures are confirmed.|provided|given|despite
+Q The city is crowded. ___, the countryside is empty.|By contrast|Moreover|Hence
+Q The plan is cheap and, ___, easy to implement.|moreover|conversely|notwithstanding
+F Dado que el tiempo es limitado seamos breves|Given that time is limited let's be brief
+F No obstante los riesgos aprobaron el plan|Notwithstanding the risks they approved the plan
+F Además es fácil de implementar|Moreover it is easy to implement
+F Invertiremos siempre que se confirmen las cifras|We will invest provided that the figures are confirmed
+F En cambio el campo está vacío|By contrast the countryside is empty
+D The proposal is expensive; nonetheless, I'd support it.|Why?|Given that our competitors are investing heavily, we can't afford to fall behind. Moreover, the long-term savings are significant.|Fair enough, provided that we review the budget quarterly.
+DQ ¿Qué condición pone la segunda persona?|Revisar el presupuesto cada trimestre|Reducir el costo|Esperar un año
+#X 1
+W only then=solo entonces; at no time=en ningún momento; on no account=bajo ningún concepto; scarcely=a duras penas; nowhere=en ningún lugar; only after=solo después; not until=no hasta que; such was=tal fue
+Q At no time ___ the risks.|did they mention|they mentioned|they did mention
+Q Not until the end ___ the truth.|did I realize|I realized|realized I
+Q Scarcely had we arrived ___ it started to rain.|when|than|that
+Q On no account ___ this door.|should you open|you should open|open you
+Q Only after the meeting ___ the problem.|did she understand|she understood|understood she
+Q Such ___ the demand that tickets sold out in minutes.|was|is it|were it
+Q Nowhere ___ such beautiful beaches.|have I seen|I have seen|I saw
+Q Only then ___ how serious it was.|did we realize|we realized|realized we
+F En ningún momento lo mencionaron|At no time did they mention it
+F Solo entonces entendí el problema|Only then did I understand the problem
+F Bajo ningún concepto abras esa puerta|On no account should you open that door
+F En ningún lugar he visto algo igual|Nowhere have I seen anything like it
+F Tal fue la demanda que se agotó|Such was the demand that it sold out
+D How did the launch go?|Such was the demand that the website crashed.|Did anyone expect that?|At no time did we imagine so many orders. Only after we added servers did it work again.
+DQ ¿Qué pasó con el sitio web?|Se cayó por la demanda|Funcionó perfecto|Lo cerraron a propósito
+#X 2
+W could have=pudo haber; would have=habría; may have=quizá haya; shouldn't have=no debió; ought to have=tendría que haber; speculation=especulación; hindsight=retrospectiva; regret=lamentar
+Q You ___ have called me! I was worried all night.|could|can't|must
+Q They ___ have left already. Their car is gone.|must|should|can't
+Q I ___ have eaten so much. I feel sick.|shouldn't|mustn't|couldn't
+Q She ___ have got lost. She doesn't know the area.|may|must not|ought
+Q He ___ have finished the report. He only started an hour ago.|can't|must|should
+Q We ought ___ booked earlier.|to have|have|to had
+Q I ___ have helped you if you'd asked.|would|must|ought
+Q This is just ___. We don't know what happened.|speculation|hindsight|regret
+F Pudiste haberme llamado|You could have called me
+F No debí comer tanto|I shouldn't have eaten so much
+F Puede que se haya perdido|She may have got lost
+F Deberíamos haber reservado antes|We ought to have booked earlier
+F Te habría ayudado|I would have helped you
+D The client never received the package.|It may have been sent to the wrong address.|We should have double-checked.|True. In hindsight, we ought to have used tracking.
+DQ ¿Qué debieron haber usado?|Rastreo|Otro servicio|Un correo
+#X 3
+W spill the beans=revelar el secreto; cost an arm and a leg=costar un ojo de la cara; let the cat out of the bag=soltar la sopa; bite the bullet=hacer de tripas corazón; in hot water=en problemas; the ball is in your court=te toca a ti; sit on the fence=no tomar partido; call it a day=dar por terminado
+Q That car cost an arm and ___ leg.|a|the|one
+Q We're tired. Let's call it a ___.|day|night|time
+Q Who let the cat out of the ___? It was a surprise!|bag|box|house
+Q I hate the dentist, but I'll bite the ___ and go.|bullet|bone|tongue
+Q He's in hot ___ after missing the deadline.|water|soup|fire
+Q I've made my offer. The ball is in your ___.|court|field|hands
+Q Stop sitting on the ___ and decide!|fence|wall|chair
+Q Don't spill the ___ about the party!|beans|milk|tea
+F Costó un ojo de la cara|It cost an arm and a leg
+F Demos por terminado el día|Let's call it a day
+F No sueltes la sopa|Don't spill the beans
+F Está en problemas|He is in hot water
+F Te toca decidir|The ball is in your court
+D Have you told Mark about the surprise party?|No! I almost spilled the beans yesterday.|Good thing you didn't. The venue cost an arm and a leg.|Don't worry. I won't let the cat out of the bag.
+DQ ¿Qué casi hace ayer?|Revelar el secreto|Cancelar la fiesta|Pagar el lugar
+#X 4
+W tentatively=tentativamente; it could be argued=se podría argumentar; to a certain extent=hasta cierto punto; relatively=relativamente; potentially=potencialmente; suggest=sugerir; indicate=indicar; plausible=plausible
+Q The results ___ that the treatment may be effective.|suggest|prove|confirm absolutely
+Q It ___ be argued that the policy has failed.|could|must|will
+Q This is ___ the most important finding.|potentially|potential|potent
+Q To a certain ___, the critics are right.|extent|degree of|point of
+Q The explanation seems ___, but we need more data.|plausible|plausibly|plausibility
+Q The data ___ a link between sleep and memory.|indicate|indicates to|prove to
+Q We can ___ conclude that prices will rise.|tentatively|tentative|absolutely certainly
+Q The cost is ___ low compared to the benefits.|relatively|relative|relation
+F Se podría argumentar que falló|It could be argued that it failed
+F Hasta cierto punto tienen razón|To a certain extent they are right
+F Los datos indican una relación|The data indicate a relationship
+F Es una explicación plausible|It is a plausible explanation
+F Es relativamente barato|It is relatively cheap
+D Can we say the app improves productivity?|The data suggest so, but only to a certain extent.|Why so careful?|The sample was relatively small. It could be argued that other factors played a role.
+DQ ¿Por qué son cautelosos?|La muestra era pequeña|Los datos eran falsos|No hubo resultados
+#X 5
+W crossroads=encrucijada; second thoughts=dudas; leap of faith=acto de fe; settle down=establecerse; career change=cambio de carrera; trade-off=compensación; gamble=apuesta; pay off=dar frutos
+Q If I hadn't changed careers, I ___ so happy now.|wouldn't be|won't be|hadn't been
+Q If she were more organized, she ___ the deadline last week.|wouldn't have missed|won't miss|didn't miss
+Q If we had invested then, we ___ rich today.|would be|will be|would have been
+Q If he weren't so stubborn, he ___ our advice.|would have taken|will take|takes
+Q I'm at a ___ in my career. I don't know which way to go.|crossroads|trade-off|gamble
+Q Moving abroad was a ___ of faith.|leap|jump|step
+Q The risk ___ off. The business is thriving.|paid|payed|pays out
+Q I'm having second ___ about the move.|thoughts|ideas|doubts of
+F Si no hubiera cambiado de carrera no sería feliz|If I hadn't changed careers I wouldn't be happy
+F Estoy en una encrucijada|I am at a crossroads
+F Fue un acto de fe|It was a leap of faith
+F El riesgo dio frutos|The risk paid off
+F Tengo mis dudas|I am having second thoughts
+D Do you regret leaving law to become a chef?|Not at all. If I hadn't taken that leap of faith, I'd be miserable now.|Wasn't it a gamble?|Definitely. But it paid off. The trade-off was a lower salary for a few years.
+DQ ¿Cuál fue la compensación?|Ganar menos por unos años|Trabajar más horas|Mudarse lejos
+#X 6
+W as though=como si (formal); would sooner=más bien preferiría; rather than=en lugar de; it's about time=ya es hora; wish=desear; imagine=imaginar; hypothetically=hipotéticamente; act=actuar
+Q It's about time you ___ a decision.|made|make|will make
+Q I'd sooner you ___ tell her yet.|didn't|don't|won't
+Q She talks as though she ___ the boss.|were|is being|be
+Q Suppose you ___ the lottery. What would you do?|won|win|had win
+Q I wish you ___ stop interrupting me.|would|will|are
+Q ___, if money weren't an issue, would you quit?|Hypothetically|Suppose|As though
+Q It's high time we ___ home.|went|go|going
+Q He acts as if nothing ___ happened.|had|has|have
+F Ya es hora de que decidas|It is about time you decided
+F Habla como si fuera el jefe|She talks as though she were the boss
+F Supongamos que ganas|Suppose you won
+F Preferiría que no se lo dijeras|I would sooner you didn't tell her
+F Actúa como si nada hubiera pasado|He acts as if nothing had happened
+D It's about time we discussed the budget cuts.|I'd sooner we waited for the final figures.|But the director acts as though there were no problem.|Hypothetically, if we cut ten percent, could we survive?
+DQ ¿Qué prefiere esperar la segunda persona?|Las cifras finales|Al director|Al próximo año
+#X 7
+W launch an investigation=abrir una investigación; strike a balance=encontrar un equilibrio; bridge the gap=cerrar la brecha; shed light on=arrojar luz sobre; draw attention to=llamar la atención sobre; come to terms with=aceptar; make headway=avanzar; pay tribute to=rendir homenaje
+Q We need to ___ a balance between work and life.|strike|hit|make
+Q The report ___ light on the causes of the crisis.|sheds|throws|casts out
+Q The program aims to ___ the gap between rich and poor.|bridge|close up|fill up
+Q The police have ___ an investigation.|launched|thrown|started up
+Q She finally came to ___ with the loss.|terms|accept|peace of
+Q We're making ___ on the project at last.|headway|progress of|steps
+Q The campaign ___ attention to child poverty.|draws|pulls|takes
+Q They paid ___ to the victims.|tribute|homage of|honor of
+F Hay que encontrar un equilibrio|We need to strike a balance
+F El informe arroja luz sobre el problema|The report sheds light on the problem
+F Abrieron una investigación|They launched an investigation
+F Por fin estamos avanzando|We are finally making headway
+F Rindieron homenaje a las víctimas|They paid tribute to the victims
+D What's the aim of the new program?|To bridge the gap between urban and rural schools.|Is it making headway?|Slowly. A recent study shed light on the main obstacles.
+DQ ¿Qué busca el programa?|Cerrar la brecha entre escuelas urbanas y rurales|Construir escuelas|Capacitar maestros
+#X 8
+W hypothesis=hipótesis; methodology=metodología; analysis=análisis; significance=relevancia; limitation=limitación; framework=marco; correlation=correlación; interpretation=interpretación
+Q The study's main ___ is its small sample size.|limitation|limit|limited
+Q There is a strong ___ between income and health.|correlation|correlate|correlated
+Q The ___ of the data took three months.|analysis|analyze|analytical
+Q We used a mixed-methods ___.|methodology|method of|methodical
+Q The ___ of the results is open to debate.|interpretation|interpret|interpreter
+Q Our ___ was that sleep improves memory.|hypothesis|hypothesize|hypothetical
+Q The findings are of great ___ for policymakers.|significance|significant|signify
+Q We built a theoretical ___ for the study.|framework|frame work|frame
+F La principal limitación es la muestra|The main limitation is the sample
+F Hay una fuerte correlación|There is a strong correlation
+F El análisis tomó tres meses|The analysis took three months
+F Los hallazgos son de gran relevancia|The findings are of great significance
+F Nuestra hipótesis fue confirmada|Our hypothesis was confirmed
+D Your thesis is excellent, but what are its limitations?|The main limitation is the sample size: only forty participants.|And the correlation you found?|It's strong, but correlation doesn't imply causation, so the interpretation must be careful.
+DQ ¿Cuántos participantes hubo?|Cuarenta|Cuatrocientos|Cuatro
+#X 9
+W having said that=dicho esto; on reflection=pensándolo bien; at first glance=a primera vista; in retrospect=en retrospectiva; broadly speaking=en términos generales; that said=dicho eso; strictly speaking=estrictamente hablando; to cut a long story short=en pocas palabras
+Q ___ the door, she walked in. (Habiendo abierto)|Having opened|Opened|Opening having
+Q ___ in 1850, the building is now a museum.|Built|Building|Having building
+Q ___ to the hospital, he was treated immediately.|Taken|Taking|Having take
+Q Not ___ what to say, I stayed quiet.|knowing|known|know
+Q ___ his keys, he couldn't get in.|Having lost|Lost|Losing having
+Q At first ___, the plan seemed perfect.|glance|look|view
+Q ___ a long story short, we missed the flight.|To cut|Cutting|Cut
+Q On ___, I think you were right.|reflection|reflect|reflecting
+F Dicho esto me gusta la idea|Having said that I like the idea
+F A primera vista parecía perfecto|At first glance it seemed perfect
+F Pensándolo bien tenías razón|On reflection you were right
+F En pocas palabras perdimos el vuelo|To cut a long story short we missed the flight
+F Sin saber qué decir me callé|Not knowing what to say I stayed quiet
+D How was the trip?|To cut a long story short, having missed our connection, we spent a night in Panama.|That sounds awful.|At first glance, yes. On reflection, it was the best part of the trip.
+DQ ¿Dónde pasaron la noche?|En Panamá|En el aeropuerto de destino|En casa
+#X 10
+W polarized=polarizado; grassroots=de base; lobby=hacer cabildeo; mandate=mandato; coalition=coalición; referendum=referéndum; opposition=oposición; incumbent=en funciones
+Q The minister is believed ___ about the deal.|to have known|having known|to know had
+Q It ___ reported that talks have collapsed.|has been|have been|is being report
+Q The party is expected ___ the election.|to win|winning|win
+Q ___ is thought that turnout will be low.|It|There|This
+Q The ___ formed a coalition to block the law.|opposition|incumbent|mandate
+Q The country is deeply ___ on this issue.|polarized|polarizing|polar
+Q A ___ will be held on independence.|referendum|mandate|lobby
+Q The ___ president is running for a second term.|incumbent|opposition|grassroots
+F Se cree que sabía del acuerdo|He is believed to have known about the deal
+F Se espera que gane|The party is expected to win
+F El país está polarizado|The country is polarized
+F Habrá un referéndum|There will be a referendum
+F La oposición formó una coalición|The opposition formed a coalition
+D What's the latest on the election?|The incumbent is expected to win, although the opposition has formed a coalition.|Is the country divided?|Deeply polarized. It is thought that turnout will be record-breaking.
+DQ ¿Quién se espera que gane?|El presidente en funciones|La oposición|La coalición
+#X 11
+W walk away=retirarse; win-win=beneficio mutuo; common ground=terreno común; red line=línea roja; ballpark figure=cifra aproximada; meet halfway=llegar a un punto medio; sweeten the deal=mejorar la oferta; non-negotiable=innegociable
+Q ___ we're looking for is a long-term partner.|What|That|Which
+Q It's the deadline ___ concerns us most.|that|what|who it
+Q We ___ want to reach an agreement. Truly.|do|are|have
+Q ___ I'd suggest is a phased approach.|What|Which|That
+Q It was only when they offered a discount ___ we agreed.|that|what|when then
+Q Let's meet ___ on the price.|halfway|half|middle
+Q The delivery date is ___. We can't change it.|non-negotiable|win-win|common ground
+Q Can you give me a ___ figure? Just an estimate.|ballpark|common|red
+F Lo que buscamos es un socio a largo plazo|What we are looking for is a long-term partner
+F Lleguemos a un punto medio|Let's meet halfway
+F La fecha es innegociable|The date is non-negotiable
+F Es un acuerdo de beneficio mutuo|It is a win-win deal
+F Busquemos un terreno común|Let's find common ground
+D What I'd like to understand is your red line on price.|Our red line is a ten percent discount. Beyond that, we'll walk away.|Could we meet halfway at seven percent if we sweeten the deal with faster delivery?|That could be a win-win. Let me check with my team.
+DQ ¿Qué ofrecen para mejorar el trato?|Entrega más rápida|Más descuento|Un contrato más largo
+#X 12
+W whistleblower=denunciante; integrity=integridad; conflict of interest=conflicto de interés; disclose=revelar; breach=violación (de una norma); compliance=cumplimiento; misconduct=mala conducta; due diligence=debida diligencia
+Q The law requires that companies ___ all risks.|disclose|disclosed|discloses
+Q It is crucial that the investigation ___ independent.|be|is|will be
+Q The board demanded that he ___ immediately.|resign|resigns|resigned
+Q They proposed that the rule ___ changed.|be|is|was
+Q I suggest that she ___ a lawyer.|consult|consults|consulted
+Q A ___ revealed the fraud to the press.|whistleblower|compliance|breach
+Q Sharing patient data was a ___ of privacy rules.|breach|disclose|integrity
+Q He has a ___ of interest; he owns shares in the company.|conflict|breach|compliance
+F Es crucial que la investigación sea independiente|It is crucial that the investigation be independent
+F Exigieron que renunciara|They demanded that he resign
+F Fue una violación de las reglas|It was a breach of the rules
+F Tiene un conflicto de interés|He has a conflict of interest
+F Un denunciante reveló el fraude|A whistleblower revealed the fraud
+D Did you read about the whistleblower at the bank?|Yes. She revealed serious misconduct by two directors.|What happens now?|The regulator has demanded that the bank disclose all documents and that the directors be suspended.
+DQ ¿Qué exigió el regulador?|Revelar documentos y suspender a los directores|Cerrar el banco|Despedir a la denunciante
+#X 13
+W absolutely=absolutamente; totally=totalmente; remarkably=notablemente; exceptionally=excepcionalmente; terribly=terriblemente; perfectly=perfectamente; incredibly=increíblemente; extremely=extremadamente
+Q I'm ___ sorry for the delay.|terribly|utterly|perfectly
+Q Your explanation was ___ clear.|perfectly|bitterly|deeply
+Q It's ___ impossible to finish today.|absolutely|very|highly
+Q She's an ___ talented musician.|exceptionally|bitterly|utterly
+Q The results were ___ similar to last year's.|remarkably|bitterly|fully
+Q I ___ agree with you.|totally|highly|deeply much
+Q This decision is ___ important.|extremely|utterly|absolutely very
+Q It's ___ difficult to get tickets.|incredibly|fully|bitterly
+F Lo siento muchísimo|I am terribly sorry
+F Fue perfectamente claro|It was perfectly clear
+F Es absolutamente imposible|It is absolutely impossible
+F Es excepcionalmente talentosa|She is exceptionally talented
+F Estoy totalmente de acuerdo|I totally agree
+D I'm terribly sorry I missed your concert.|No problem. It was remarkably well attended.|I heard your solo was exceptionally good.|Thanks! I was incredibly nervous, but it went perfectly.
+DQ ¿Cómo se sintió antes del solo?|Increíblemente nerviosa|Tranquila|Cansada
+#X 14
+W stock market=bolsa de valores; supply chain=cadena de suministro; GDP=PIB; deficit=déficit; subsidy=subsidio; tariff=arancel; fiscal=fiscal; stimulus=estímulo
+Q The government was going ___ taxes, but changed its mind.|to raise|raising|raise
+Q Analysts predicted that the economy ___ grow by 2%.|would|will|is going
+Q The bank was about ___ when the government stepped in.|to collapse|collapsing|collapse
+Q We were to ___ the deal on Monday, but it fell through.|sign|signing|signed
+Q I thought prices ___ fall, but they rose.|would|will|are
+Q New ___ on imports made cars more expensive.|tariffs|subsidies|deficits
+Q Farmers receive a ___ to keep prices low.|subsidy|tariff|deficit
+Q Problems in the ___ chain delayed production.|supply|stock|fiscal
+F Iban a subir los impuestos|They were going to raise taxes
+F Predijeron que la economía crecería|They predicted the economy would grow
+F El banco estaba a punto de quebrar|The bank was about to collapse
+F Los aranceles encarecieron los coches|Tariffs made cars more expensive
+F Hubo problemas en la cadena de suministro|There were supply chain problems
+D The government was going to cut subsidies this year.|What changed?|Analysts warned that GDP would fall and the deficit would grow.|So they launched a stimulus package instead.
+DQ ¿Qué hizo el gobierno en lugar de recortar subsidios?|Lanzó un paquete de estímulo|Subió aranceles|Nada
+#X 15
+W neither can I=yo tampoco puedo; so am I=yo también (estoy); I'm afraid so=me temo que sí; I hope not=espero que no; I'd rather not=prefiero no; me neither=yo tampoco (informal); the former=el primero; the latter=el último
+Q "I'm exhausted." — "So ___ I."|am|do|have
+Q "I can't stand this heat." — "Neither ___ I."|can|do|am
+Q "Will it rain?" — "I hope ___."|not|no|don't
+Q "Is the shop closed?" — "I'm afraid ___."|so|yes|it
+Q "Do you want to talk about it?" — "I'd rather ___."|not|no|don't
+Q Tea or coffee? I'll have the ___, coffee. (el segundo)|latter|former|later
+Q Between Paris and Rome, I prefer the ___: Paris. (el primero)|former|latter|first one of
+Q "She didn't like the film." — "Neither ___ I."|did|do|was
+F Yo también estoy cansado|So am I
+F Espero que no|I hope not
+F Me temo que sí|I am afraid so
+F Prefiero no hablar de eso|I would rather not talk about it
+F Prefiero el último|I prefer the latter
+D I'm not going to the party tonight.|Neither am I. I'm exhausted.|Will Laura be upset?|I hope not. She invited a lot of people, so I doubt she'll notice.
+DQ ¿Por qué no irá la segunda persona?|Está agotada|Está enferma|No la invitaron
+#X 16
+W spin=sesgo informativo; sensationalism=sensacionalismo; clickbait=cebo de clics; echo chamber=cámara de eco; fact-check=verificar datos; bias=sesgo; narrative=narrativa; misleading=engañoso
+Q The article tried to play ___ the scandal.|down|up|off
+Q Researchers came ___ an unexpected result.|across|about|along
+Q The CEO put ___ a bold new plan.|forward|up|out
+Q The new law brought ___ major changes.|about|out|on
+Q They tried to cover ___ the mistake.|up|over|out
+Q Always ___ claims before you share them.|fact-check|spin|clickbait
+Q That headline is pure ___. The story is boring.|clickbait|bias|narrative
+Q On social media you can end up in an ___ chamber.|echo|sound|bias
+F Verifica los datos antes de compartir|Fact-check before you share
+F Ese titular es cebo de clics|That headline is clickbait
+F El artículo es engañoso|The article is misleading
+F Intentaron encubrir el error|They tried to cover up the mistake
+F La ley provocó grandes cambios|The law brought about major changes
+D Did you see the headline about the new vaccine?|Yes, but it's clickbait. The study came across as much more dramatic than it is.|So it's misleading?|A bit. Always fact-check before you share. The real study is far more cautious.
+DQ ¿Qué recomienda antes de compartir?|Verificar los datos|Leer solo el titular|Esperar un día
+#X 17
+W assert=afirmar; maintain=mantener (una postura); refute=refutar; endorse=respaldar; question=cuestionar; reiterate=reiterar; speculate=especular; imply=insinuar
+Q She refuted the claim ___ it was false.|that|as|to
+Q The minister reiterated ___ the plan would go ahead.|that|to|as
+Q Experts cautioned investors ___ too much.|not to spend|not spend|to not spending
+Q He implied ___ he knew more than he said.|that|to|as
+Q The union endorsed the agreement ___ fair.|as|like|that it
+Q Scientists ___ the validity of the study. They had doubts.|questioned|endorsed|reiterated
+Q I won't ___ about the reasons. Let's wait for facts.|speculate|refute|assert
+Q She ___ that she was innocent throughout the trial.|maintained|endorsed|speculated
+F Refutó la afirmación|She refuted the claim
+F Reiteró que el plan seguiría|He reiterated that the plan would go ahead
+F Insinuó que sabía más|He implied that he knew more
+F No quiero especular|I don't want to speculate
+F Sostuvo su inocencia|She maintained her innocence
+D What did the spokesperson say?|She reiterated that the company had done nothing wrong and refuted every allegation.|Did she speculate about the cause?|No, she declined to speculate, but she implied that a supplier was responsible.
+DQ ¿A quién insinuó como responsable?|A un proveedor|A un empleado|Al gobierno
+#X 18
+W counterproductive=contraproducente; outnumber=superar en número; undo=deshacer; irreversible=irreversible; oversimplify=simplificar demasiado; underestimate=subestimar; misinterpret=interpretar mal; outgrow=quedar chico
+Q Don't ___ the competition. They're strong.|underestimate|overestimate|misestimate
+Q Shouting at kids is often ___.|counterproductive|productive|counterproduct
+Q Women now ___ men at university.|outnumber|overnumber|upnumber
+Q Some damage to the environment is ___.|irreversible|unreversible|disreversible
+Q You're ___ a complex problem.|oversimplifying|undersimplifying|missimplifying
+Q He ___ my silence as agreement.|misinterpreted|disinterpreted|overinterpreted
+Q My son has ___ all his clothes. He's grown so much.|outgrown|overgrown|undergrown
+Q Can I ___ my last action? I deleted something.|undo|redo|misdo
+F No subestimes a la competencia|Don't underestimate the competition
+F Gritar es contraproducente|Shouting is counterproductive
+F El daño es irreversible|The damage is irreversible
+F Estás simplificando demasiado|You are oversimplifying
+F Malinterpretó mi silencio|He misinterpreted my silence
+D Why did the project fail?|We underestimated the costs and oversimplified the problem.|Can we undo the damage?|Some of it is irreversible, but cutting staff now would be counterproductive.
+DQ ¿Qué sería contraproducente?|Recortar personal|Pedir más dinero|Cancelar el proyecto
+#X 19
+W straw man=falacia del hombre de paja; slippery slope=pendiente resbaladiza; ad hominem=ataque personal; cherry-pick=seleccionar a conveniencia; correlation=correlación; causation=causalidad; premise=premisa; sound=sólido (argumento)
+Q ___ as it may seem, the theory is wrong.|Convincing|Convinced|Convince
+Q ___ much as I'd like to help, I can't.|As|So|How
+Q ___ hard you argue, the data won't change.|However|Whatever|Whichever
+Q ___ the outcome, we'll learn something.|Whatever|However|Whoever
+Q Attacking the person, not the argument, is an ___ fallacy.|ad hominem|straw man|slippery slope
+Q He ___ only the data that supported his view.|cherry-picked|straw-manned|premised
+Q Correlation does not imply ___.|causation|correlation|premise
+Q The argument is logically ___. The premises support the conclusion.|sound|flawed|biased
+F Por convincente que parezca está mal|Convincing as it may seem it is wrong
+F Sea cual sea el resultado aprenderemos|Whatever the outcome we will learn
+F Correlación no implica causalidad|Correlation does not imply causation
+F Eso es un ataque personal|That is an ad hominem attack
+F Solo eligió los datos que le convenían|He cherry-picked the data
+D His argument sounded convincing.|Persuasive as it was, it relied on a slippery slope: if we allow this, everything will collapse.|And the statistics?|He cherry-picked them. Whatever his intentions, the reasoning isn't sound.
+DQ ¿Qué hizo con las estadísticas?|Eligió solo las que le convenían|Las inventó|No las usó
