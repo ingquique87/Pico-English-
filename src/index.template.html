@@ -1167,8 +1167,12 @@ let voice=null,voice2=null;
 const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/google|samantha|natural/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null;voice2=v.find(x=>/^en/i.test(x.lang)&&x!==voice&&!/female|samantha/i.test(x.name))||null}catch(e){}};
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 const AND=/Android/i.test(navigator.userAgent);const HAS_TTS='speechSynthesis' in window;
-let ttsOK=false,ttsShown=false;const UQ=[];
-function mkU(t,slow,v){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(v&&(!AND||v.localService))u.voice=v;u.rate=slow?.7:.92;u.volume=1;
+let ttsOK=false,ttsShown=false,NOVOICE=false;const UQ=[],TTSLOG={err:'',n:0};
+const WV=/; wv\)|Version\/[\d.]+ Chrome\//.test(navigator.userAgent);
+function ttsDiag(){let v=[];try{v=speechSynthesis.getVoices()}catch(e){}const en=v.filter(x=>/^en/i.test(x.lang));
+  return `Diagnóstico: ${HAS_TTS?'voz disponible':'sin voz en este navegador'} · voces ${v.length} (inglés ${en.length}) · ${WV?'vista web (WebView)':'Chrome'}${TTSLOG.err?' · error: '+TTSLOG.err:''}${ttsOK?' · la voz sí arrancó':''}`}
+function mkU(t,slow,v){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(v&&!NOVOICE&&(!AND||v.localService))u.voice=v;
+  u.addEventListener('error',e=>{const c=e&&e.error||'error';if(c==='interrupted'||c==='canceled')return;TTSLOG.err=c;TTSLOG.n++;if(u.voice)NOVOICE=true;if(c==='not-allowed')ttsShown=false});u.rate=slow?.7:.92;u.volume=1;
   u.addEventListener('start',()=>{ttsOK=true;hideTts()});UQ.push(u);if(UQ.length>60)UQ.shift();return u}
 function speakU(list){if(!HAS_TTS){ttsHelp();return}try{const sy=speechSynthesis;sy.cancel();clearTimeout(speakU.t);
   speakU.t=setTimeout(()=>{try{sy.resume();list.forEach(u=>sy.speak(u))}catch(e){}if(!ttsOK&&!speakU.w)speakU.w=setTimeout(()=>{speakU.w=0;if(!ttsOK&&!sy.speaking)ttsHelp()},3500)},AND?140:40)}catch(e){ttsHelp()}}
@@ -1176,9 +1180,9 @@ function say(t,slow){try{speakU([mkU(t,slow,voice)])}catch(e){}}
 function sayAll(lines,slow,mark){try{speakU(lines.map((t,i)=>{const u=mkU(t,0,i%2?voice2||voice:voice);u.pitch=i%2?.8:1.1;u.rate=slow?.72:.92;if(mark)u.onstart=()=>mark(i);return u}))}catch(e){}}
 function hideTts(){const b=document.getElementById('ttsHelp');if(b)b.remove()}
 function ttsHelp(force){if(ttsOK&&!force)return;if(ttsShown&&!force)return;ttsShown=true;hideTts();const b=document.createElement('div');b.id='ttsHelp';b.className='tts';b.setAttribute('role','alert');
-  b.innerHTML=`<b>No se oye la voz en inglés</b>${HAS_TTS?`Sube el <b style="display:inline">volumen multimedia</b> y revisa que el teléfono no esté en silencio. Si sigue sin sonar, falta la voz en inglés de tu teléfono:<br>Android: <i>Ajustes → Sistema → Idiomas → Salida de texto a voz</i> → elige <b style="display:inline">Servicios de voz de Google</b> → ⚙️ → <i>Instalar datos de voz</i> → <b style="display:inline">Inglés (Estados Unidos)</b>. Si no aparece, instala o actualiza “Servicios de voz de Google” en Play Store.`:'Este navegador no tiene voz. Abre Pico English en Chrome.'}<div class="row"><button class="btn main" id="ttsTry">Probar voz</button><button class="btn" id="ttsX">Cerrar</button></div>`;
-  document.body.appendChild(b);b.querySelector('#ttsX').onclick=hideTts;b.querySelector('#ttsTry').onclick=()=>{ttsOK=false;ttsShown=true;pickVoice();say('Hello! I am Pico. Can you hear me?')}}
-document.addEventListener('pointerdown',function un(){document.removeEventListener('pointerdown',un,true);try{if(HAS_TTS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;UQ.push(u);speechSynthesis.speak(u)}}catch(e){}try{sfxCtx()}catch(e){}},true);
+  b.innerHTML=`<b>No se oye la voz en inglés</b>${HAS_TTS?`Sube el <b style="display:inline">volumen multimedia</b> y revisa que el teléfono no esté en silencio. Si sigue sin sonar, falta la voz en inglés de tu teléfono:<br>Android: <i>Ajustes → Sistema → Idiomas → Salida de texto a voz</i> → elige <b style="display:inline">Servicios de voz de Google</b> → ⚙️ → <i>Instalar datos de voz</i> → <b style="display:inline">Inglés (Estados Unidos)</b>. Si no aparece, instala o actualiza “Servicios de voz de Google” en Play Store.`:'Este navegador no tiene voz. Abre Pico English en Chrome.'}${WV?'<br><b style="display:inline">La app se abrió en una vista web que no tiene voz.</b> Ábrela en Chrome con el botón de abajo o actualiza Google Chrome en Play Store.':''}<p class="small" style="margin:8px 0 0">${ttsDiag()}</p><div class="row"><button class="btn main" id="ttsTry">Probar voz</button>${WV?'<a class="btn" href="intent://picoenglish.github.io/Pico-English-/#Intent;scheme=https;package=com.android.chrome;end">Abrir en Chrome</a>':''}<button class="btn" id="ttsX">Cerrar</button></div>`;
+  document.body.appendChild(b);b.querySelector('#ttsX').onclick=hideTts;b.querySelector('#ttsTry').onclick=()=>{ttsOK=false;ttsShown=true;pickVoice();say('Hello! I am Pico. Can you hear me?');setTimeout(()=>{const d=b.querySelector('.small');if(d)d.textContent=ttsDiag()},2500)}}
+document.addEventListener('click',function un(){document.removeEventListener('click',un,true);try{if(HAS_TTS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;UQ.push(u);speechSynthesis.speak(u)}}catch(e){}try{sfxCtx()}catch(e){}},true);
 /* efectos de sonido (WebAudio, sin archivos) */
 let AC=null;function sfxCtx(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=AC||new C();if(AC.state==='suspended')AC.resume();return AC}
 const SFX={tap:[[520,.045,'triangle',.12]],ok:[[660,.09,'triangle',.2],[880,.09,'triangle',.2],[1320,.18,'triangle',.18]],bad:[[196,.12,'sawtooth',.09],[147,.22,'sawtooth',.09]],win:[[523,.11,'triangle',.2],[659,.11,'triangle',.2],[784,.11,'triangle',.2],[1047,.32,'triangle',.2]]};
@@ -1186,7 +1190,7 @@ function sfx(k){try{if(typeof S!=='undefined'&&S&&S.sfx===false)return;const c=s
   (SFX[k]||[]).forEach(([f,d,ty,v])=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02);t+=d*.85})}catch(e){}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.opt,.tile,.chip,#sfxT,#ttsT');if(!t||t.disabled)return;
   if(t.id==='sfxT'){S.sfx=S.sfx===false;save();t.textContent='Efectos al tocar y responder: '+(S.sfx?'Sí':'No');t.setAttribute('aria-pressed',S.sfx);if(S.sfx)sfx('ok');return}
-  if(t.id==='ttsT'){ttsOK=false;ttsShown=false;pickVoice();say('Hello! I am Pico. Can you hear me?');return}
+  if(t.id==='ttsT'){ttsOK=false;ttsShown=false;pickVoice();say('Hello! I am Pico. Can you hear me?');setTimeout(()=>{const d=document.getElementById('ttsDg');if(d)d.textContent=ttsDiag()},2500);return}
   if(!(typeof G!=='undefined'&&G))sfx('tap')},true);
 let selfMode=false;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1681,7 +1685,7 @@ const BADGES=[
 function awards(){const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&b.ok());nb.forEach(b=>S.badges.push(b.id));return nb}
 const nbHTML=nb=>nb.length?`<div class="newb">${nb.map(b=>`<span>${art('medal')} Nuevo logro: <b>${esc(b.name)}</b></span>`).join('')}</div>`:'';
 function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();const v=$('v-logros');
-  v.innerHTML=`${acctHTML()}<h2 class="vt">Sonido</h2><div class="sndc"><button class="btn" id="sfxT" aria-pressed="${S.sfx!==false}">Efectos al tocar y responder: ${S.sfx===false?'No':'Sí'}</button><button class="btn" id="ttsT">Probar voz en inglés</button></div><h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo'],[S.stats.vocab||0,'prácticas de vocabulario']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
+  v.innerHTML=`${acctHTML()}<h2 class="vt">Sonido</h2><div class="sndc"><button class="btn" id="sfxT" aria-pressed="${S.sfx!==false}">Efectos al tocar y responder: ${S.sfx===false?'No':'Sí'}</button><button class="btn" id="ttsT">Probar voz en inglés</button></div><p class="small" id="ttsDg">${ttsDiag()}</p><h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo'],[S.stats.vocab||0,'prácticas de vocabulario']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
   <p class="small">${S.badges.length} de ${BADGES.length} logros desbloqueados</p>
   <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges.includes(b.id)?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join('')}</div>`;bindAcct()}
 
