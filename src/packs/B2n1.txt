@@ -1,0 +1,280 @@
+#N Más te vale|You'd better|had better|bolt
+G had better|<p><b>had better ('d better) + verbo base</b>: consejo fuerte o advertencia, con consecuencia si no se hace.</p><p class="ex">You<b>'d better</b> leave now or you'll miss the train. · We<b>'d better not</b> be late.</p><p>Es más fuerte que <i>should</i> y se refiere al presente o futuro, aunque use "had".</p>
+W had better=más vale que; warning=advertencia; consequence=consecuencia; or else=o si no; just in case=por si acaso; urgent=urgente; risky=arriesgado; strict=estricto
+W hurry=apurarse; book ahead=reservar con anticipación; back up=respaldar; double-check=verificar dos veces; wrap up=abrigarse; slippery=resbaloso; expire=vencer; overdue=atrasado
+Q You'd better ___ now. The store closes at nine.|go|to go|going
+Q We'd better ___ be late again.|not|don't|no
+Q It's going to rain. You'd ___ take an umbrella.|better|best|rather
+Q He'd better ___ his work, or he'll lose it all.|back up|backs up|backing up
+Q You'd better ___ ahead. It's always full.|book|to book|booking
+Q Your passport ___ next month. Renew it!|expires|expire|expiring
+Q The rent is ___. Pay it today.|overdue|urgent|strict
+Q Careful, the floor is ___.|slippery|risky|strict
+Q You'd better ___ up. It's freezing outside.|wrap|wraps|wrapped
+Q ___ the figures before you send the report.|Double-check|Double-checks|Double-checking
+Q Pay the fine, or ___ you'll have to go to court.|else|then|otherwise or
+Q The teacher is very ___. Don't be late.|strict|risky|slippery
+F Más vale que te apures|You had better hurry
+F Más vale que no lleguemos tarde|We had better not be late
+F Verifica dos veces los datos|Double-check the data
+F Tu pasaporte vence pronto|Your passport expires soon
+F Abrígate hace frío|Wrap up it is cold
+F El piso está resbaloso|The floor is slippery
+F Reserva con anticipación|Book ahead
+F Es urgente|It is urgent
+D The concert tickets go on sale tomorrow at nine.|We'd better be online at 8:55. They always sell out in minutes.|Should we use two laptops just in case?|Good idea. And we'd better double-check our card details tonight.
+DQ ¿Qué van a revisar esta noche?|Los datos de la tarjeta|El horario del concierto|Las laptops
+D Your library book is overdue.|Oh no. How much is the fine?|Two dollars a day. You'd better return it today.|I will. I'd better not forget again.
+DQ ¿Cuánto es la multa por día?|Dos dólares|Un dólar|Diez dólares
+#N Adjetivos compuestos|Compound adjectives|well-known, long-term…|abc
+G Adjetivos compuestos|<p>Se forman con dos palabras unidas por guion:</p><p class="ex"><b>well-known</b> · <b>long-term</b> · <b>part-time</b> · <b>open-minded</b> · <b>time-consuming</b> · <b>user-friendly</b> · <b>last-minute</b> · <b>self-employed</b></p><p>Con números, el sustantivo va en singular: <i>a <b>ten-minute</b> walk</i> (no "ten-minutes").</p>
+W well-known=muy conocido; long-term=a largo plazo; short-term=a corto plazo; time-consuming=que consume tiempo; user-friendly=fácil de usar; last-minute=de última hora; self-employed=independiente; open-minded=de mente abierta
+W eco-friendly=ecológico; old-fashioned=anticuado; hard-working=trabajador; full-time=tiempo completo; world-famous=mundialmente famoso; high-quality=de alta calidad; good-looking=atractivo; home-made=hecho en casa
+Q It's a ___ walk from here.|ten-minute|ten-minutes|ten minute's
+Q This app is very ___. Even my grandma uses it.|user-friendly|user-friend|friendly-user
+Q She's a ___ writer. Everyone knows her.|well-known|good-known|well-knew
+Q Filling in these forms is so ___.|time-consuming|time-consumed|consuming-time
+Q He's ___. He works for himself.|self-employed|self-employer|employed-self
+Q We need a ___ solution, not a quick fix.|long-term|long-time|term-long
+Q I hate ___ changes to the plan.|last-minute|last-minutes|minute-last
+Q These bags are ___. They're made from recycled paper.|eco-friendly|eco-friend|friendly-eco
+Q She has a ___ job, 40 hours a week.|full-time|full-times|time-full
+Q This jam is ___. My mom made it.|home-made|home-making|made-home
+Q They sell ___ products at fair prices.|high-quality|high-qualities|quality-high
+Q My grandparents are a bit ___. They don't use phones.|old-fashioned|old-fashion|fashioned-old
+F Es una caminata de diez minutos|It is a ten-minute walk
+F La aplicación es fácil de usar|The app is user-friendly
+F Es una autora muy conocida|She is a well-known author
+F Soy independiente|I am self-employed
+F Odio los cambios de última hora|I hate last-minute changes
+F Es una solución a largo plazo|It is a long-term solution
+F Compramos productos ecológicos|We buy eco-friendly products
+F La mermelada es hecha en casa|The jam is home-made
+D Why did you choose this hotel?|It's eco-friendly and it's a five-minute walk from the beach.|And the booking app?|Very user-friendly. I booked it at the last minute with no problems.
+DQ ¿Qué tan lejos está de la playa?|A cinco minutos caminando|A diez minutos en coche|En la playa
+D How's working for yourself?|Being self-employed is great, but invoicing is so time-consuming.|Have you tried an accounting app?|Yes, a well-known one. It's saved me hours.
+DQ ¿Qué le quita mucho tiempo?|Hacer facturas|Buscar clientes|Viajar
+#N Lenguaje formal|Formal relative clauses|Relativas con preposición|briefcase
+G Preposición + whom / which|<p>En registro formal, la preposición va antes del relativo:</p><p class="ex">the person <b>to whom</b> I spoke (= the person I spoke to)<br>the company <b>for which</b> she works · the reason <b>for which</b>…</p><p>Después de preposición: <b>whom</b> para personas y <b>which</b> para cosas, nunca "who" ni "that".</p>
+W whom=quien (formal); which=el cual; to whom it may concern=a quien corresponda; recipient=destinatario; applicant=solicitante; committee=comité; regulation=reglamento; terms=condiciones
+W hereby=por medio de la presente; accordingly=en consecuencia; enclosed=adjunto; behalf=nombre (en nombre de); formally=formalmente; addressee=persona a quien va dirigido; on which=en el cual; in which=en el que
+Q The person to ___ I spoke was very helpful.|whom|who|which
+Q The company for ___ she works is in Berlin.|which|that|whom
+Q This is the house in ___ I was born.|which|that|where
+Q The committee, ___ whom the decision was made, met on Monday.|by|for|to
+Q The day on ___ we met was rainy.|which|that|when
+Q "To whom it may ___" (inicio de carta formal)|concern|consider|matter
+Q Each ___ must submit two references.|applicant|recipient|committee
+Q I am writing on ___ of my company.|behalf|benefit|part
+Q Please read the terms and ___ carefully.|conditions|regulations of|recipients
+Q The ___ documents include my diploma.|enclosed|accordingly|hereby
+Q The rules have changed, and we have acted ___.|accordingly|hereby|formally
+Q The letter was returned. The ___ had moved.|addressee|applicant|committee
+F A quien corresponda|To whom it may concern
+F La persona con quien hablé fue muy amable|The person to whom I spoke was very kind
+F Escribo en nombre de mi empresa|I am writing on behalf of my company
+F Lea las condiciones con atención|Read the terms carefully
+F Los documentos adjuntos incluyen mi diploma|The enclosed documents include my diploma
+F Es la empresa para la cual trabajo|It is the company for which I work
+F Cada solicitante debe enviar referencias|Each applicant must send references
+F Actuamos en consecuencia|We acted accordingly
+D Who should I address the letter to?|If you don't know the name, write "To whom it may concern".|And the person with whom I had the interview?|Then address it to her directly, and mention the position for which you applied.
+DQ ¿Cuándo usa "To whom it may concern"?|Cuando no sabe el nombre|Siempre|Nunca
+D The committee to which we sent the proposal has replied.|What did they say?|They approved it, subject to the terms in the enclosed document.|Great. We'll proceed accordingly.
+DQ ¿Cuál fue la respuesta del comité?|Aprobó la propuesta con condiciones|La rechazó|Pidió más tiempo
+#N Mientras que|Whereas and while|Contraste: whereas, while|scale
+G whereas, while, on the contrary|<p class="ex"><b>whereas / while</b> unen dos ideas opuestas en una oración: <i>My sister loves sport, <b>whereas</b> I hate it.</i><br><b>On the contrary</b> corrige lo anterior: <i>It wasn't boring. <b>On the contrary</b>, it was fascinating.</i><br><b>In contrast</b> compara dos cosas: <i>Sales fell in May. <b>In contrast</b>, June was excellent.</i></p>
+W whereas=mientras que; while=mientras; on the contrary=al contrario; in contrast=en contraste; unlike=a diferencia de; similarly=de forma similar; likewise=asimismo; difference=diferencia
+W compare=comparar; contrast=contrastar; opposite=opuesto; similarity=similitud; urban=urbano; rural=rural; introvert=introvertido; extrovert=extrovertido
+Q I'm an introvert, ___ my brother is an extrovert.|whereas|on the contrary|similarly
+Q It wasn't expensive. ___, it was very cheap.|On the contrary|Whereas|Similarly
+Q ___ my sister, I love spicy food.|Unlike|Whereas|While
+Q ___ some people prefer cities, others love the countryside.|While|On the contrary|Unlike
+Q Urban areas grew. ___, rural areas lost population.|In contrast|Unlike|Whereas
+Q She studied hard. ___, her brother worked every day.|Likewise|Unlike|Whereas
+Q What's the main ___ between them?|difference|contrast of|compare
+Q Life in ___ areas is quieter.|rural|urban|opposite
+Q There's a strong ___ between the two cousins. They look alike.|similarity|difference|contrast
+Q Let's ___ the two offers before deciding.|compare|contrast with|similarity
+Q He's the ___ of his brother: loud and confident.|opposite|similarity|unlike
+Q ___, the second study found no effect.|Similarly|Unlike|Whereas
+F Yo soy introvertido mientras que mi hermano es extrovertido|I am an introvert whereas my brother is an extrovert
+F Al contrario fue muy barato|On the contrary it was very cheap
+F A diferencia de mi hermana me gusta el picante|Unlike my sister I like spicy food
+F Comparemos las dos ofertas|Let's compare the two offers
+F La vida rural es más tranquila|Rural life is quieter
+F Son completamente opuestos|They are complete opposites
+F Hay muchas similitudes|There are many similarities
+F En contraste junio fue excelente|In contrast June was excellent
+D Are you and your twin similar?|Not at all. I'm quiet and organized, whereas she's loud and messy.|So you don't get along?|On the contrary, we're best friends. Unlike most siblings, we never argue.
+DQ ¿Cómo se llevan las gemelas?|Son mejores amigas|Discuten mucho|Casi no se hablan
+D Which job offer will you take?|The first pays more, while the second is closer to home.|What about the hours?|The first one is very strict. In contrast, the second offers flexible hours.
+DQ ¿Qué ventaja tiene la segunda oferta?|Está más cerca y tiene horario flexible|Paga más|Tiene más vacaciones
+#N Manías|Annoying habits|will / would / keep + -ing|quote
+G Hábitos con will, would y keep|<p class="ex"><b>will</b>: hábito típico en presente → He<b>'ll</b> sit there for hours.<br><b>would</b>: hábito en el pasado → When I was a kid, I<b>'d</b> read every night.<br><b>keep + -ing</b> / <b>be always + -ing</b>: hábito molesto → She <b>keeps interrupting</b> me. · He'<b>s always losing</b> his keys.</p>
+W habit=hábito; annoying=molesto; keep=seguir (haciendo); interrupt=interrumpir; complain=quejarse; borrow=pedir prestado; chew=masticar; tap=golpetear
+W leave around=dejar tirado; forget=olvidar; be late=llegar tarde; snore=roncar; show off=presumir; nag=dar lata; tease=molestar en broma; bite nails=morderse las uñas
+Q He ___ interrupting me. It drives me crazy!|keeps|keep|is keep
+Q She's always ___ her phone at home.|forgetting|forget|forgets
+Q When I was a child, I ___ play outside for hours.|would|will|used
+Q My dad ___ fall asleep in front of the TV every night.|will|would to|keeps
+Q Stop ___ your nails!|biting|bite|to bite
+Q My roommate keeps ___ his clothes around.|leaving|leave|to leave
+Q My brother ___ at night. I can't sleep.|snores|snore|snoring
+Q He's always ___ off about his new car.|showing|show|shown
+Q My mom keeps ___ me to clean my room.|nagging|nag|to nag
+Q Please stop ___ the table. It's annoying.|tapping|tap|taps
+Q We would ___ to the beach every summer as kids.|go|went|going
+Q My sister loves to ___ me about my accent.|tease|nag|snore
+F Sigue interrumpiéndome|He keeps interrupting me
+F Siempre olvida sus llaves|She is always forgetting her keys
+F De niño jugaba afuera por horas|As a child I would play outside for hours
+F Deja de morderte las uñas|Stop biting your nails
+F Mi hermano ronca|My brother snores
+F Siempre está presumiendo|He is always showing off
+F Mi mamá me da lata para que limpie|My mom keeps nagging me to clean
+F Deja de golpetear la mesa|Stop tapping the table
+D How's living with your new roommate?|He's nice, but he keeps leaving dirty dishes everywhere.|Have you told him?|Yes, but he'll say sorry and then do it again the next day.
+DQ ¿Qué hace el compañero?|Deja trastes sucios por todos lados|Ronca|Llega tarde
+D Do you have any bad habits?|I'm always checking my phone during meals.|My dad used to say that too. He'd hide our phones at dinner.|Maybe I should try that!
+DQ ¿Qué hacía el papá?|Escondía los teléfonos en la cena|Apagaba el wifi|Se enojaba
+#N No vale la pena|There's no point|It's no use / There's no point + -ing|swap
+G Expresiones con -ing|<p class="ex"><b>It's no use</b> crying. · <b>There's no point (in)</b> waiting. · <b>It's (not) worth</b> visiting. · <b>Can't help</b> laughing. · <b>Feel like</b> going out? · <b>Have trouble</b> sleeping.</p><p>Todas van seguidas de <b>-ing</b>.</p>
+W no point=no tiene sentido; no use=no sirve de nada; worth=vale la pena; can't help=no poder evitar; feel like=tener ganas de; have trouble=tener problemas para; spend time=pasar tiempo; waste time=perder tiempo
+W regret=arrepentirse; worry=preocuparse; insist=insistir; argue=discutir; apologize=disculparse; complain=quejarse; deny=negar; consider=considerar
+Q There's no point ___. The bus has gone.|waiting|to wait|wait
+Q It's no use ___ about it now.|worrying|to worry|worry
+Q The museum is worth ___.|visiting|to visit|visit
+Q I can't help ___ when he tells that story.|laughing|to laugh|laugh
+Q Do you feel like ___ out tonight?|going|to go|go
+Q I have trouble ___ at night.|sleeping|to sleep|sleep
+Q Don't waste time ___ with him.|arguing|to argue|argue
+Q I spent the weekend ___ my room.|painting|to paint|paint
+Q Is it worth ___ the car or should I buy a new one?|repairing|to repair|repair
+Q She denied ___ the money.|taking|to take|take
+Q Have you considered ___ abroad?|studying|to study|study
+Q He insisted on ___ for dinner.|paying|to pay|pay
+F No tiene sentido esperar|There is no point waiting
+F No sirve de nada preocuparse|It is no use worrying
+F Vale la pena visitarlo|It is worth visiting
+F No pude evitar reírme|I couldn't help laughing
+F ¿Tienes ganas de salir?|Do you feel like going out
+F Tengo problemas para dormir|I have trouble sleeping
+F No pierdas el tiempo discutiendo|Don't waste time arguing
+F Insistió en pagar la cena|He insisted on paying for dinner
+D Is it worth going to that new restaurant?|Definitely. But there's no point going on Saturday. The line is huge.|Do you feel like going on Tuesday?|Sure. And don't worry about paying. I insist on inviting you.
+DQ ¿Por qué no ir el sábado?|Porque la fila es enorme|Porque está cerrado|Porque es caro
+D I failed the driving test again.|It's no use getting upset. You'll pass next time.|I have trouble parking.|Then spend time practicing parking. It's worth it.
+DQ ¿Con qué tiene problemas?|Con estacionarse|Con la velocidad|Con las señales
+#N Recomendaciones|Recommendations|suggest / recommend that|bulb
+G suggest y recommend|<p class="ex"><b>suggest / recommend + -ing</b>: I <b>suggest taking</b> a taxi.<br><b>suggest / recommend that + sujeto + verbo base</b>: I <b>recommend that</b> you <b>book</b> early.<br>Nunca "suggest you to…".</p>
+W suggest=sugerir; recommend=recomendar; propose=proponer; advise=aconsejar; option=opción; worth trying=vale la pena probar; alternatively=como alternativa; ideally=idealmente
+W itinerary=itinerario; guidebook=guía de viaje; must-see=imprescindible; off the beaten track=fuera de lo turístico; tourist trap=trampa para turistas; local tip=consejo local; peak season=temporada alta; low season=temporada baja
+Q I suggest ___ the train. It's faster.|taking|to take|take
+Q She recommended that I ___ early.|book|booked|to book
+Q He suggested we ___ a different hotel.|try|tried|to try
+Q They advised us ___ the main square at night.|to avoid|avoiding|avoid
+Q I'd recommend ___ the museum on Monday. It's free.|visiting|to visit|visit
+Q The doctor recommended that she ___ more rest.|get|gets|to get
+Q That restaurant is a ___. Overpriced and bad food.|tourist trap|must-see|local tip
+Q The old town is a ___. Don't miss it!|must-see|tourist trap|low season
+Q Prices double in ___ season.|peak|low|high-peak
+Q We prefer places off the beaten ___.|track|road|way
+Q ___, you should stay three nights.|Ideally|Alternatively|Worth trying
+Q Buy a ___ with maps and tips.|guidebook|itinerary|tourist trap
+F Sugiero tomar el tren|I suggest taking the train
+F Te recomiendo reservar temprano|I recommend that you book early
+F El casco antiguo es imprescindible|The old town is a must-see
+F Ese restaurante es una trampa para turistas|That restaurant is a tourist trap
+F Viaja en temporada baja|Travel in low season
+F Me aconsejaron evitar esa zona|They advised me to avoid that area
+F Idealmente quédate tres noches|Ideally stay three nights
+F Vale la pena probarlo|It is worth trying
+D Any recommendations for Lisbon?|I'd suggest staying in Alfama. It's a must-see neighborhood.|What about restaurants?|Avoid the ones on the main square; they're tourist traps. I recommend that you ask locals.
+DQ ¿Qué restaurantes debe evitar?|Los de la plaza principal|Los del barrio Alfama|Los de mariscos
+D When should we travel to Peru?|I recommend going in low season, in April or May.|Is it worth visiting places off the beaten track?|Absolutely. I suggest spending at least two days in the Sacred Valley.
+DQ ¿Cuántos días sugiere en el Valle Sagrado?|Al menos dos|Uno|Una semana
+#N Anécdotas|Anecdotes|Tiempos narrativos|news
+G Combinar tiempos al narrar|<p class="ex"><b>Pasado continuo</b>: el fondo → It <b>was raining</b> and I <b>was waiting</b> for the bus…<br><b>Pasado simple</b>: acciones principales → when a car <b>stopped</b>.<br><b>Pasado perfecto</b>: algo anterior → I realized I <b>had seen</b> the driver before.<br><b>Pasado perfecto continuo</b>: duración anterior → I <b>had been waiting</b> for an hour.</p>
+W anecdote=anécdota; coincidence=coincidencia; recognize=reconocer; turn out=resultar; it turned out=resultó que; meanwhile=mientras tanto; all of a sudden=de repente; eventually=finalmente
+W embarrassing=vergonzoso; hilarious=muy gracioso; unbelievable=increíble; bump into=encontrarse con; realize=darse cuenta; at that moment=en ese momento; awkward=incómodo; flashback=recuerdo repentino
+Q I ___ along the street when I saw her.|was walking|walked|had walked
+Q When I got home, someone ___ into the house.|had broken|was breaking|breaks
+Q We ___ for an hour when the bus finally came.|had been waiting|were waiting|waited
+Q She ___ the phone while I was cooking.|answered|was answering|had been answering
+Q It ___ out that he was my cousin's husband!|turned|came|resulted
+Q I ___ into my old teacher at the airport.|bumped|met into|run
+Q What a ___! We were born on the same day.|coincidence|anecdote|flashback
+Q I didn't ___ him at first. He had a beard.|recognize|realize|bump
+Q All of a ___, the lights went out.|sudden|suddenly|sudden way
+Q ___, the police arrived and everything was fine.|Eventually|Meanwhile|At that moment
+Q It was so ___. I called my boss "Mom".|embarrassing|hilarious|unbelievable
+Q I told a joke, and nobody laughed. Very ___.|awkward|hilarious|unbelievable
+F Iba caminando cuando la vi|I was walking when I saw her
+F Resultó que era su primo|It turned out he was her cousin
+F Me encontré con mi maestro|I bumped into my teacher
+F Qué coincidencia|What a coincidence
+F No lo reconocí|I didn't recognize him
+F De repente se fue la luz|All of a sudden the lights went out
+F Fue muy vergonzoso|It was very embarrassing
+F Finalmente llegó la policía|Eventually the police arrived
+D Tell me a funny anecdote.|Once I was waiting for a date at a restaurant. I'd been sitting there for half an hour.|What happened?|A man sat down and started talking. It turned out he was waiting for someone else with my name!
+DQ ¿Quién era el hombre?|Esperaba a otra persona con su mismo nombre|Su cita|Un mesero
+D I bumped into Carla at the airport yesterday!|What a coincidence! Where was she going?|To Rome. Meanwhile, I was flying to Madrid.|Unbelievable. You hadn't seen each other in years.
+DQ ¿A dónde volaba Carla?|A Roma|A Madrid|A Lima
+#N Una palabra, dos sentidos|Countable or not?|Sustantivos que cambian de sentido|cards
+G Contable o incontable|<p>Algunos sustantivos cambian de significado:</p><p class="ex"><b>glass</b> (vidrio) / <b>a glass</b> (un vaso) · <b>paper</b> (papel) / <b>a paper</b> (un periódico / artículo) · <b>time</b> (tiempo) / <b>a time</b> (una vez) · <b>experience</b> (experiencia) / <b>an experience</b> (una vivencia) · <b>hair</b> (cabello) / <b>a hair</b> (un pelo) · <b>room</b> (espacio) / <b>a room</b> (un cuarto)</p>
+W glass=vidrio; a glass=un vaso; paper=papel; a paper=un periódico; a time=una vez; an experience=una vivencia; room=espacio; a room=un cuarto
+W iron=hierro; an iron=una plancha; business=negocios; a business=un negocio; light=luz; a light=una lámpara; chicken=pollo (carne); a chicken=una gallina
+Q Can I have ___ glass of water?|a|(sin artículo)|some
+Q The window is made of ___.|glass|a glass|glasses
+Q I need some ___ to write on.|paper|a paper|papers
+Q Did you read ___ paper this morning? (periódico)|the|(sin artículo)|some
+Q There isn't enough ___ in the car for five people.|room|a room|rooms
+Q We had ___ amazing experience in Japan.|an|(sin artículo)|some
+Q She has five years of ___ in marketing.|experience|an experience|experiences
+Q I've been there three ___.|times|time|timing
+Q There's ___ hair in my soup!|a|(sin artículo)|some
+Q He started ___ business selling coffee.|a|(sin artículo)|some
+Q We're having ___ chicken for dinner. (carne)|(sin artículo)|a|chickens
+Q Turn on ___ light, please. It's dark.|the|(sin artículo)|some
+F ¿Me da un vaso de agua?|Can I have a glass of water
+F La ventana es de vidrio|The window is made of glass
+F Necesito papel|I need some paper
+F No hay espacio en el coche|There is no room in the car
+F Fue una experiencia increíble|It was an amazing experience
+F He estado ahí tres veces|I have been there three times
+F Hay un pelo en mi sopa|There is a hair in my soup
+F Abrió un negocio|She started a business
+D Do you have experience in sales?|Yes, five years. I also had a great experience working abroad.|Interesting. Have you ever run a business?|Once. I opened a small coffee business, but there wasn't enough room to grow.
+DQ ¿Por qué no creció el negocio?|No había suficiente espacio|Faltaba dinero|No tenía clientes
+D Waiter, there's a hair in my salad!|I'm so sorry. I'll bring you another one.|And could I have a glass of water, please?|Of course. And dessert is on the house.
+DQ ¿Qué le ofrecen como disculpa?|El postre gratis|Descuento en la cuenta|Una bebida
+#N Expresiones con get|Expressions with get|get + adjetivo / partícula|puzzle
+G Los usos de get|<p class="ex"><b>get + adjetivo</b> (volverse): get angry, get tired, get married, get lost<br><b>get + participio</b>: get dressed, get fired, get hurt<br><b>get + partícula</b>: get on (llevarse bien / subir), get over (superar), get rid of (deshacerse de), get by (arreglárselas), get away with (salirse con la suya)</p>
+W get ready=prepararse; get rid of=deshacerse de; get by=arreglárselas; get away with=salirse con la suya; get on with=llevarse bien con; get over=superar; get fired=ser despedido; get lost=perderse
+W get dressed=vestirse; get worse=empeorar; get better=mejorar; get the hang of=agarrarle la onda; get in touch=ponerse en contacto; get on=subirse; get off=bajarse; get around=moverse por
+Q I need to get ___ of these old clothes.|rid|ride|free
+Q How do you get ___ with your colleagues?|on|over|by
+Q I don't earn much, but I get ___.|by|on|over
+Q It took me months to get ___ the flu.|over|by|on
+Q He was late every day and got ___.|fired|firing|fire
+Q We got ___ in the old town. We had no map.|lost|lose|losing
+Q Hurry up and get ___! We're leaving in five minutes.|ready|readied|prepared up
+Q I'm finally getting the ___ of this new software.|hang|hand|handle
+Q He cheated and got ___ with it.|away|off|out
+Q Get ___ the bus at the third stop.|off|out|down of
+Q It's easy to get ___ the city by bike.|around|about of|by
+Q I'll get in ___ with you next week.|touch|contact of|call
+F Tengo que deshacerme de esta ropa|I have to get rid of these clothes
+F ¿Cómo te llevas con tus compañeros?|How do you get on with your colleagues
+F Apenas me alcanza pero me las arreglo|I don't earn much but I get by
+F Me perdí en el centro|I got lost downtown
+F Ya le estoy agarrando la onda|I am getting the hang of it
+F Bájate en la tercera parada|Get off at the third stop
+F Me pondré en contacto contigo|I will get in touch with you
+F Se salió con la suya|He got away with it
+D How are you getting on in your new job?|Well! I'm getting the hang of the software, and I get on with my team.|What about the commute?|I get the bus at seven and get off right in front of the office.
+DQ ¿Dónde se baja del autobús?|Frente a la oficina|En el centro|En la tercera parada
+D Are you moving to a smaller place?|Yes, so I need to get rid of half my furniture.|Do you need help getting ready for the move?|That would be great. I'll get in touch this weekend.
+DQ ¿Qué necesita hacer?|Deshacerse de la mitad de sus muebles|Comprar muebles|Pintar la casa

@@ -1,0 +1,280 @@
+#N Lo logré|I managed it|could, was able to, managed to|trophy
+G Habilidad en pasado|<p class="ex"><b>could</b>: habilidad general en el pasado → I <b>could</b> swim at five.<br><b>was able to / managed to</b>: lograr algo concreto, con esfuerzo → I <b>was able to</b> fix it. · She <b>managed to</b> catch the train.</p><p>En negativo todas sirven: <i>I <b>couldn't / wasn't able to</b> open it.</i></p>
+W manage=lograr; able=capaz; succeed=tener éxito; achieve=conseguir; effort=esfuerzo; attempt=intento; finally=por fin; luckily=por suerte
+W escape=escapar; rescue=rescatar; climb=escalar; solve=resolver; reach=alcanzar; finish line=meta; challenge=reto; give up=rendirse
+Q When I was ten, I ___ play the piano.|could|managed to|was able
+Q The door was locked, but we ___ open it.|managed to|could|can
+Q She ___ to finish the marathon despite the pain.|managed|could|was able
+Q I wasn't able ___ the problem.|to solve|solve|solving
+Q They ___ reach the top. The weather was too bad.|couldn't|managed|weren't able
+Q He was ___ to fix the car himself.|able|capable|managed
+Q After three ___, I passed my driving test.|attempts|efforts|challenges
+Q Don't ___ up! You're almost there.|give|get|take
+Q The firefighters ___ the cat from the tree.|rescued|escaped|reached
+Q We ___ reached the finish line after six hours.|finally|luckily that|lucky
+Q It took a lot of ___, but I did it.|effort|attempt|challenge of
+Q Did you manage ___ tickets?|to get|getting|get
+F Logré terminar a tiempo|I managed to finish on time
+F No pude abrir la puerta|I couldn't open the door
+F Por fin llegamos a la cima|We finally reached the top
+F No te rindas|Don't give up
+F Fue un gran reto|It was a big challenge
+F Pudo arreglar el coche|He was able to fix the car
+F Lo logré al tercer intento|I did it on the third attempt
+F Requirió mucho esfuerzo|It took a lot of effort
+D Did you manage to climb the volcano?|Yes! It was really hard, but we managed to reach the top at sunrise.|Amazing. Could you see the city?|Not really, there were clouds. But we were able to take great photos.
+DQ ¿A qué hora llegaron a la cima?|Al amanecer|Al mediodía|En la noche
+D I couldn't finish my first marathon.|What happened?|I hurt my knee at kilometer thirty. But last year I managed to finish one.|Congratulations! You didn't give up.
+DQ ¿Qué le pasó en su primer maratón?|Se lastimó la rodilla|Se perdió|Se cansó al inicio
+#N Consejos y noticias|Advice and news|Sustantivos incontables|news
+G Incontables que confunden|<p>En inglés son <b>incontables</b> (sin plural ni "a/an"):</p><p class="ex">advice · information · news · furniture · luggage · homework · equipment · research · money · traffic</p><p>Para contarlos: <i>a piece of advice · two pieces of furniture</i>. Verbo en singular: <i>The news <b>is</b> good.</i></p>
+W advice=consejo; information=información; news=noticias; furniture=muebles; luggage=equipaje; equipment=equipo; research=investigación; knowledge=conocimiento
+W piece=pieza; suggestion=sugerencia; tip=tip; fact=dato; report=informe; detail=detalle; update=actualización; headline=titular
+Q Can you give me some ___?|advice|advices|an advice
+Q The news ___ very good today.|is|are|were
+Q We need more ___ about the course.|information|informations|an information
+Q I bought two new pieces of ___.|furniture|furnitures|furniture pieces of
+Q How much ___ do you have? (equipaje)|luggage|luggages|many luggage
+Q Let me give you a ___ of advice.|piece|bit of a|part
+Q She did a lot of ___ for her thesis.|research|researches|a research
+Q Here's a useful ___: book early. (contable)|tip|advice|information
+Q The ___ says the president is resigning.|headline|furniture|knowledge
+Q There ___ a lot of traffic this morning.|was|were|are
+Q I have some good news: my exam results ___ excellent.|are|is|be
+Q Do you have any ___ on the project? (actualización)|updates|update of|news of
+F Te doy un consejo|Let me give you a piece of advice
+F Las noticias son buenas|The news is good
+F Necesito más información|I need more information
+F ¿Cuánto equipaje llevas?|How much luggage do you have
+F Compramos muebles nuevos|We bought new furniture
+F Hice mucha investigación|I did a lot of research
+F Tengo una sugerencia|I have a suggestion
+F ¿Hay alguna actualización?|Are there any updates
+D I need some advice. I'm moving to a new apartment.|Do you need any furniture?|Yes, but I don't have much money. Any suggestions?|Here's a tip: check second-hand websites. You can find great furniture there.
+DQ ¿Qué le recomienda?|Buscar muebles en sitios de segunda mano|Comprar muebles nuevos|No mudarse
+D Have you heard the news?|No, what is it?|The company is opening an office in Lima. They need people with knowledge of the market.|That's great information. I'd like to apply.
+DQ ¿Qué abrirá la empresa?|Una oficina en Lima|Una tienda|Una escuela
+#N Pedir favores|Asking for favors|want / ask / tell + persona + to|hi
+G verbo + persona + to + verbo|<p class="ex">I <b>want you to</b> come. · She <b>asked me to</b> help. · He <b>told us to</b> wait. · They <b>expect him to</b> win. · I'd <b>like you to</b> meet my wife.</p><p>Nunca "I want that you come".</p>
+W favor=favor; ask=pedir; expect=esperar (que); remind=recordar a alguien; allow=permitir; encourage=animar; invite=invitar; advise=aconsejar
+W borrow=pedir prestado; lend=prestar; water the plants=regar las plantas; feed=alimentar; drive=llevar en coche; carry=cargar; check=revisar; deliver=entregar
+Q I want ___ with me.|you to come|that you come|you come
+Q She asked me ___ her plants.|to water|water|watering
+Q My boss told us ___ early.|to arrive|arrive|arriving
+Q Can you remind me ___ milk?|to buy|buy|buying
+Q They don't allow us ___ photos.|to take|take|taking
+Q My parents encouraged me ___ abroad.|to study|study|studying
+Q I'd like you ___ my sister.|to meet|meet|meeting
+Q Can I ___ your pen? (pedir prestado)|borrow|lend|give back
+Q Can you ___ me ten dollars? (prestar)|lend|borrow|loan of
+Q The doctor advised him ___ smoking.|to stop|stop|stopping
+Q We expect them ___ soon.|to arrive|arrive|arriving
+Q Could you ___ me to the airport?|drive|carry|deliver
+F Quiero que vengas|I want you to come
+F Me pidió que la ayudara|She asked me to help her
+F Recuérdame comprar leche|Remind me to buy milk
+F ¿Me prestas tu pluma?|Can I borrow your pen
+F ¿Me prestas diez dólares?|Can you lend me ten dollars
+F Mis padres me animaron a estudiar|My parents encouraged me to study
+F El doctor le aconsejó dejar de fumar|The doctor advised him to stop smoking
+F ¿Me llevas al aeropuerto?|Could you drive me to the airport
+D Can I ask you a favor? I'm going away this weekend.|Sure. What do you want me to do?|Could you water my plants and feed my cat?|No problem. Just remind me to pick up your keys.
+DQ ¿Qué le pide?|Regar las plantas y alimentar al gato|Llevarla al aeropuerto|Prestarle dinero
+D My teacher asked me to give a presentation.|That's great! Are you nervous?|A bit. She encouraged me to practice in front of my family.|Good advice. I'd like you to practice with me too.
+DQ ¿Qué le recomendó la maestra?|Practicar frente a su familia|No ponerse nerviosa|Leer el texto
+#N Todavía, ya y ya no|Still, yet, already, anymore|still, yet, already, anymore|clock
+G still, yet, already, anymore|<p class="ex"><b>still</b> (todavía, continúa): I <b>still</b> live here.<br><b>yet</b> (todavía no / ya, en negativas y preguntas, al final): Have you eaten <b>yet</b>? · Not <b>yet</b>.<br><b>already</b> (ya, antes de lo esperado): I've <b>already</b> paid.<br><b>not … anymore</b> (ya no): I don't smoke <b>anymore</b>.</p>
+W still=todavía; yet=aún; already=ya; anymore=ya no; no longer=ya no (formal); so far=hasta ahora; by now=a estas alturas; just=acabar de
+W waiting=esperando; finished=terminado; arrived=llegado; ready=listo; decided=decidido; replied=respondido; working=funcionando; changed=cambiado
+Q I ___ live with my parents. I haven't moved.|still|yet|already
+Q Have you finished ___?|yet|still|already
+Q She's ___ left. You just missed her.|already|yet|still
+Q I don't eat meat ___.|anymore|yet|still
+Q He ___ hasn't replied to my email.|still|yet|already
+Q We haven't decided ___.|yet|already|still
+Q The printer is no ___ working.|longer|more|anymore
+Q They should be here by ___.|now|then|yet
+Q I've ___ arrived. Where are you? (acabo de)|just|yet|still
+Q Are you ___ waiting? It's been an hour!|still|yet|already
+Q Is dinner ready ___?|yet|already|still
+Q I've read 50 pages so ___.|far|now|long
+F Todavía vivo aquí|I still live here
+F ¿Ya terminaste?|Have you finished yet
+F Ya pagué|I have already paid
+F Ya no fumo|I don't smoke anymore
+F Todavía no decidimos|We haven't decided yet
+F Acabo de llegar|I have just arrived
+F Él todavía no contesta|He still hasn't answered
+F Hasta ahora todo bien|So far so good
+D Have you booked the hotel yet?|Not yet. I'm still comparing prices.|I've already booked my flight.|Great. I'll book the hotel tonight. Do you still want to share a room?
+DQ ¿Qué ya reservó la segunda persona?|Su vuelo|El hotel|Nada
+D Do you still play the guitar?|No, I don't play anymore. I don't have time.|That's a shame. You were very good.|Thanks. I've just started taking piano lessons, though.
+DQ ¿Qué empezó a estudiar?|Piano|Guitarra otra vez|Canto
+#N ¿Con quién hablas?|Who are you talking to?|Preposición al final de la pregunta|phone
+G Preposición al final|<p>En inglés la preposición suele ir <b>al final</b> de la pregunta:</p><p class="ex">Who are you talking <b>to</b>? · What are you looking <b>at</b>? · Where are you <b>from</b>? · What is it <b>for</b>? · Who did you go <b>with</b>?</p><p>Igual en relativas: <i>the person I work <b>with</b></i>.</p>
+W talk to=hablar con; look at=mirar; wait for=esperar a; listen to=escuchar; think about=pensar en; worry about=preocuparse por; laugh at=reírse de; belong to=pertenecer a
+W go with=ir con; work for=trabajar para; pay for=pagar por; apply for=solicitar; depend on=depender de; dream about=soñar con; be for=servir para; come from=venir de
+Q Who are you talking ___?|to|with to|at
+Q What are you looking ___?|at|to|for at
+Q Who are you waiting ___?|for|to|at
+Q Where does this tradition come ___?|from|of|out
+Q What is this tool ___?|for|to|by
+Q Who did you go to the party ___?|with|to|for
+Q What are you worried ___?|about|of|for
+Q Who does this bag belong ___?|to|for|of
+Q Which company do you work ___?|for|to|at for
+Q What are you laughing ___?|at|of|to
+Q What are you thinking ___?|about|in|on about
+Q That's the job I applied ___.|for|to|at
+F ¿Con quién hablas?|Who are you talking to
+F ¿Qué estás mirando?|What are you looking at
+F ¿A quién esperas?|Who are you waiting for
+F ¿Para qué sirve esto?|What is this for
+F ¿De qué te ríes?|What are you laughing at
+F ¿De quién es esta bolsa?|Who does this bag belong to
+F ¿Para qué empresa trabajas?|Which company do you work for
+F ¿En qué piensas?|What are you thinking about
+D Who were you talking to on the phone?|My sister. She's worried about her new job.|What is she worried about?|She doesn't know the people she works with yet.
+DQ ¿Por qué está preocupada la hermana?|No conoce a sus compañeros|Gana poco|Está lejos
+D What's this button for?|It's for the alarm. Don't touch it!|What are you laughing at?|Your face! You looked so scared.
+DQ ¿Para qué es el botón?|Para la alarma|Para la luz|Para abrir la puerta
+#N Preferencias|Preferences|would rather / prefer|swap
+G Expresar preferencias|<p class="ex"><b>prefer</b> A <b>to</b> B: I <b>prefer</b> tea <b>to</b> coffee. · I <b>prefer</b> walking <b>to</b> driving.<br><b>would rather</b> + verbo base (<b>than</b>): I'<b>d rather</b> stay home <b>than</b> go out.<br><b>would prefer to</b> + verbo: I'<b>d prefer to</b> wait.</p>
+W prefer=preferir; would rather=preferiría; than=que; instead=en cambio; option=opción; choice=elección; either=cualquiera; rather not=preferiría no
+W stay in=quedarse en casa; go out=salir; cook=cocinar; eat out=comer fuera; walk=caminar; drive=manejar; city=ciudad; countryside=campo
+Q I prefer tea ___ coffee.|to|than|that
+Q I'd rather ___ home tonight.|stay|to stay|staying
+Q She'd rather walk ___ take the bus.|than|to|that
+Q Would you rather eat in or ___ out?|eat|to eat|eating
+Q I'd prefer ___ alone.|to go|go|going
+Q He prefers living in the city ___ living in the countryside.|to|than|for
+Q I'd rather ___ talk about it.|not|don't|no
+Q Let's not go out. Let's stay ___ and watch a movie.|in|on|home in
+Q Either ___ is fine for me.|option|choice of|instead
+Q Do you prefer cooking ___ eating out?|or|to|than
+Q I don't want pizza. Can we have sushi ___?|instead|rather|either
+Q It's your ___. I'm happy with anything.|choice|option of|prefer
+F Prefiero el té al café|I prefer tea to coffee
+F Preferiría quedarme en casa|I'd rather stay home
+F Prefiero caminar que manejar|I prefer walking to driving
+F Preferiría no hablar de eso|I'd rather not talk about it
+F ¿Prefieres la ciudad o el campo?|Do you prefer the city or the countryside
+F Cualquiera de las dos opciones está bien|Either option is fine
+F Comamos sushi en cambio|Let's have sushi instead
+F Tú eliges|It is your choice
+D Would you rather go out or stay in tonight?|I'd rather stay in. I'm really tired.|OK. Do you prefer cooking or ordering food?|I'd prefer to order. Let's get Thai food.
+DQ ¿Qué comida piden?|Tailandesa|Pizza|Sushi
+D Do you prefer living in the city or the countryside?|I prefer the countryside to the city. It's much quieter.|But isn't it boring?|I'd rather be a bit bored than stressed all the time.
+DQ ¿Por qué prefiere el campo?|Es más tranquilo|Es más barato|Tiene más trabajo
+#N Ciencia cotidiana|Everyday science|Condicional cero|flask
+G Condicional cero|<p>Para verdades generales y hechos científicos: <b>if / when + presente, presente</b>.</p><p class="ex">If you <b>heat</b> ice, it <b>melts</b>. · Plants <b>die</b> if they <b>don't get</b> water. · When I <b>drink</b> coffee late, I <b>can't</b> sleep.</p>
+W heat=calentar; melt=derretirse; freeze=congelarse; boil=hervir; float=flotar; sink=hundirse; mix=mezclar; react=reaccionar
+W temperature=temperatura; degrees=grados; liquid=líquido; solid=sólido; gas=gas; oxygen=oxígeno; sunlight=luz solar; grow=crecer
+Q If you heat ice, it ___.|melts|will melt|melted
+Q Water ___ at 100 degrees.|boils|is boiling|boil
+Q If you don't water plants, they ___.|die|will die|died
+Q Wood ___ on water.|floats|float|is float
+Q When you mix red and yellow, you ___ orange.|get|will get|got
+Q If it ___ below zero, water freezes.|gets|will get|got
+Q Plants need ___ to grow.|sunlight|oxygen of|liquid
+Q A stone ___ in water.|sinks|floats|melts
+Q Ice is water in ___ form.|solid|liquid|gas
+Q We need ___ to breathe.|oxygen|sunlight|gas of
+Q If I eat too much sugar, I ___ a headache.|get|will got|getting
+Q Metal ___ when it gets hot.|expands|expand|is expand
+F Si calientas el hielo se derrite|If you heat ice it melts
+F El agua hierve a cien grados|Water boils at one hundred degrees
+F Las plantas necesitan luz solar|Plants need sunlight
+F La madera flota en el agua|Wood floats on water
+F Si mezclas azul y amarillo obtienes verde|If you mix blue and yellow you get green
+F Si tomo café tarde no duermo|If I drink coffee late I can't sleep
+F El hielo es agua sólida|Ice is solid water
+F Necesitamos oxígeno para respirar|We need oxygen to breathe
+D Why does ice float?|Because when water freezes, it becomes lighter than liquid water.|Really? Most things sink when they become solid.|Water is special. If it didn't float, lakes would freeze completely.
+DQ ¿Por qué flota el hielo?|Es más ligero que el agua líquida|Tiene aire adentro|Es más pesado
+D When I drink coffee after six, I can't sleep.|Me too. If I drink tea instead, I sleep fine.|Does green tea have caffeine?|Yes, a little. If you want no caffeine, drink herbal tea.
+DQ ¿Qué recomienda si no quieres cafeína?|Té de hierbas|Té verde|Café descafeinado
+#N Viajes seguros|Safe travels|unless, as long as, in case|suitcase
+G Más condiciones|<p class="ex"><b>unless</b> = if not: You'll miss the bus <b>unless</b> you hurry.<br><b>as long as</b> = solo si: You can go <b>as long as</b> you call me.<br><b>in case</b> = por si acaso: Take an umbrella <b>in case</b> it rains.</p>
+W unless=a menos que; as long as=siempre y cuando; in case=por si acaso; insurance=seguro; copy=copia; emergency number=número de emergencia; pickpocket=carterista; valuables=objetos de valor
+W safe=caja fuerte; embassy=embajada; travel alert=alerta de viaje; vaccine=vacuna; first-aid kit=botiquín; charger=cargador; cash=efectivo; crowded=concurrido
+Q Take some cash ___ the card doesn't work.|in case|unless|as long as
+Q You can borrow my car ___ you drive carefully.|as long as|unless|in case
+Q We'll miss the flight ___ we leave now.|unless|in case|as long as
+Q Don't go out at night ___ you're with a friend.|unless|in case|as long as
+Q Bring a first-aid kit ___ someone gets hurt.|in case|unless|as long as
+Q I'll go ___ you come with me.|as long as|unless|in case
+Q Watch out for ___ in crowded places.|pickpockets|valuables|embassies
+Q Leave your ___ in the hotel safe.|valuables|vaccines|alerts
+Q Do you have travel ___? It's important.|insurance|alert|embassy
+Q If you lose your passport, go to the ___.|embassy|safe|first-aid kit
+Q Keep a ___ of your passport on your phone.|copy|safe|cash
+Q You need a ___ to travel to that country.|vaccine|charger|safe
+F Lleva efectivo por si acaso|Take cash just in case
+F Puedes ir siempre y cuando me llames|You can go as long as you call me
+F Cuidado con los carteristas|Watch out for pickpockets
+F Deja tus objetos de valor en la caja fuerte|Leave your valuables in the safe
+F ¿Tienes seguro de viaje?|Do you have travel insurance
+F Guarda una copia del pasaporte|Keep a copy of your passport
+F Si pierdes el pasaporte ve a la embajada|If you lose your passport go to the embassy
+F No salgas sola a menos que vayas con alguien|Don't go out alone unless you are with someone
+D Any tips for my trip to Europe?|Get travel insurance in case you get sick.|Good idea. What about money?|Carry a little cash, and watch out for pickpockets in crowded places.
+DQ ¿Por qué debe contratar un seguro?|Por si se enferma|Por si pierde el vuelo|Es obligatorio
+D Can I go to the concert with my friends, Mom?|You can go as long as you're home by midnight.|And if the concert finishes late?|Then call me, and I'll pick you up. Take your charger in case your phone dies.
+DQ ¿A qué hora debe llegar a casa?|A medianoche|A las diez|Cuando termine el concierto
+#N Cuidadoso o descuidado|Careful or careless|Sufijos -ful y -less|abc
+G Sufijos -ful y -less|<p><b>-ful</b> = con · <b>-less</b> = sin:</p><p class="ex">care → care<b>ful</b> / care<b>less</b> · help → help<b>ful</b> / help<b>less</b> · use → use<b>ful</b> / use<b>less</b> · hope → hope<b>ful</b> / hope<b>less</b> · pain → pain<b>ful</b> / pain<b>less</b></p>
+W careful=cuidadoso; careless=descuidado; helpful=útil (persona); helpless=indefenso; useful=útil; useless=inútil; hopeful=esperanzado; hopeless=sin esperanza
+W painful=doloroso; painless=sin dolor; harmful=dañino; harmless=inofensivo; colorful=colorido; homeless=sin hogar; thoughtful=considerado; wireless=inalámbrico
+Q Be ___ with that glass. It's fragile.|careful|careless|careing
+Q This old phone is ___. It doesn't work.|useless|useful|useable
+Q The nurse was very ___. She explained everything.|helpful|helpless|helping
+Q The injection was ___. I didn't feel anything.|painless|painful|painfull
+Q Don't worry, the spider is ___.|harmless|harmful|harmed
+Q Smoking is ___ to your health.|harmful|harmless|harming
+Q He made a ___ mistake because he didn't check.|careless|careful|caring
+Q The market is full of ___ fruit.|colorful|colorless|coloring
+Q It's ___. We'll never win. (sin esperanza)|hopeless|hopeful|hoping
+Q It was very ___ of you to bring flowers.|thoughtful|thoughtless|thinking
+Q There are many ___ people in big cities.|homeless|homeful|houseless
+Q I bought ___ headphones. No cables!|wireless|wireful|wired less
+F Ten cuidado|Be careful
+F Fue un error descuidado|It was a careless mistake
+F La enfermera fue muy útil|The nurse was very helpful
+F Este teléfono es inútil|This phone is useless
+F La araña es inofensiva|The spider is harmless
+F Fumar es dañino|Smoking is harmful
+F Qué detalle tan considerado|That was very thoughtful
+F Compré audífonos inalámbricos|I bought wireless headphones
+D How was the dentist?|Actually, it was painless! The dentist was really careful.|Lucky you. My last visit was so painful.|You should try mine. She's very helpful and explains everything.
+DQ ¿Cómo fue la visita al dentista?|Sin dolor|Muy dolorosa|Larga
+D This app is useless. It keeps crashing.|Try this one. It's really useful for learning vocabulary.|Is it free?|Yes, and it works with wireless headphones for listening practice.
+DQ ¿Qué dice de la primera aplicación?|Que es inútil porque falla|Que es cara|Que es útil
+#N Repaso: correo formal|Review: a formal email|Correo formal|briefcase
+G Escribir un correo formal|<p class="ex">Saludo: <b>Dear</b> Mr. Brown, · Motivo: <b>I am writing to</b> ask about… · Pedir: <b>Could you please</b>… / <b>I would be grateful if</b>… · Adjuntar: <b>Please find attached</b>… · Cierre: <b>I look forward to hearing from you.</b> · Despedida: <b>Kind regards</b>, / <b>Sincerely</b>,</p><p>Sin contracciones: <i>I am</i>, no <i>I'm</i>.</p>
+W dear=estimado; regarding=en relación con; inquire=consultar; attached=adjunto; grateful=agradecido; sincerely=atentamente; kind regards=saludos cordiales; look forward to=esperar con interés
+W application=solicitud; position=puesto; available=disponible; confirm=confirmar; request=solicitar; further=adicional; convenient=conveniente; response=respuesta
+Q ___ Ms. Lopez, (saludo formal)|Dear|Hi|Hey
+Q I am writing ___ ask about the course.|to|for|that
+Q Please find ___ my resume.|attached|attach|attaching
+Q I would be ___ if you could reply soon.|grateful|thanks|glad of
+Q I look forward to ___ from you.|hearing|hear|heard
+Q ___ regards, Ana Ruiz|Kind|Kindly|Best of
+Q I am writing ___ your advertisement.|regarding|regard|regards
+Q I would like to apply for the ___ of assistant.|position|application|request
+Q Could you ___ the date of the interview?|confirm|request|inquire
+Q Please let me know if you need ___ information.|further|farther|more of
+Q When would be ___ for you?|convenient|available of|confirm
+Q I am ___ for an interview next week.|available|convenient|grateful
+F Estimado señor Brown|Dear Mr Brown
+F Le escribo para solicitar información|I am writing to request information
+F Adjunto mi currículum|Please find attached my resume
+F Le agradecería una respuesta pronto|I would be grateful for a quick response
+F Quedo atento a su respuesta|I look forward to hearing from you
+F Saludos cordiales|Kind regards
+F Estoy disponible la próxima semana|I am available next week
+F ¿Podría confirmar la fecha?|Could you confirm the date
+D Can you check my email before I send it?|Sure. Hmm, don't write "Hi". Write "Dear Mr. Brown".|OK. And at the end?|Write "I look forward to hearing from you" and "Kind regards". And don't use contractions.
+DQ ¿Qué no debe usar en el correo?|Contracciones|Saludo formal|Su nombre
+D I received a reply to my application!|What does it say?|They thank me for my interest and ask if I am available for an interview on Monday.|Great! Reply today and confirm a convenient time.
+DQ ¿Para qué día es la entrevista?|El lunes|Hoy|El viernes

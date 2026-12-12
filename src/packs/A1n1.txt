@@ -1,0 +1,289 @@
+#N Mi cuarto|My room|in, on, under, next to|key
+G Preposiciones de lugar|<p class="ex"><b>in</b> (dentro) · <b>on</b> (sobre) · <b>under</b> (debajo) · <b>next to</b> (al lado) · <b>behind</b> (detrás) · <b>in front of</b> (enfrente) · <b>between</b> (entre)</p><p><i>The cat is <b>under</b> the bed. · My phone is <b>on</b> the desk.</i></p>
+W desk=escritorio; shelf=repisa; closet=clóset; mirror=espejo; pillow=almohada; blanket=cobija; carpet=alfombra; drawer=cajón
+W under=debajo de; behind=detrás de; in front of=enfrente de; between=entre; computer=computadora; poster=póster; plant=planta; box=caja
+Q The cat is ___ the bed. (debajo)|under|on|in
+Q My clothes are ___ the closet.|in|on|under
+Q The lamp is ___ the desk. (sobre)|on|in|under
+Q The plant is ___ the window. (al lado)|next to|next|near of
+Q The chair is ___ the desk and the bed.|between|behind|in
+Q My bag is ___ the door. (detrás)|behind|front|between of
+Q The poster is ___ the wall.|on|in|under
+Q The car is ___ of the house. (enfrente)|in front|front|before
+Q Where ___ my keys? — In the drawer.|are|is|am
+Q Where ___ the remote? — On the sofa.|is|are|be
+Q There's a mirror ___ the bathroom.|in|on|under
+Q The shoes are ___ the bed, on the floor.|under|on|between
+F El gato está debajo de la cama|The cat is under the bed
+F Mi ropa está en el clóset|My clothes are in the closet
+F La planta está al lado de la ventana|The plant is next to the window
+F Hay un espejo en la pared|There is a mirror on the wall
+F La silla está entre la cama y el escritorio|The chair is between the bed and the desk
+F Mis libros están en la repisa|My books are on the shelf
+F ¿Dónde está mi teléfono?|Where is my phone
+F Las llaves están en el cajón|The keys are in the drawer
+D Mom, where is my phone?|Is it on your desk?|No, it isn't.|Look under your pillow. You always put it there.|Yes! Here it is. Thanks!
+DQ ¿Dónde estaba el teléfono?|Debajo de la almohada|Sobre el escritorio|En el cajón
+D I love your room! Is that a new poster?|Yes, it's on the wall next to the window.|And where do you keep your books?|On the shelf behind the door.
+DQ ¿Dónde guarda sus libros?|En la repisa detrás de la puerta|En el escritorio|Debajo de la cama
+
+#N Mis cosas|My things|have / has|bag
+G have y has|<p>Para decir lo que tienes: I / you / we / they <b>have</b> · he / she / it <b>has</b>.</p><p class="ex">I <b>have</b> a laptop. · She <b>has</b> two phones. · Do you <b>have</b> a pen? · He <b>doesn't have</b> a car.</p>
+W laptop=laptop; headphones=audífonos; wallet=cartera; keys=llaves; watch=reloj; umbrella=paraguas; charger=cargador; backpack=mochila
+W pencil=lápiz; camera=cámara; bottle=botella; tablet=tableta; sunglasses=lentes de sol; ring=anillo; necklace=collar; scarf=bufanda
+Q She ___ a new laptop.|has|have|haves
+Q We ___ two cats.|have|has|having
+Q ___ you have a pen?|Do|Does|Are
+Q He ___ have a car.|doesn't|don't|isn't
+Q My brother ___ nice sunglasses.|has|have|is
+Q I don't ___ my keys!|have|has|having
+Q ___ she have an umbrella?|Does|Do|Has
+Q They ___ a big backpack.|have|has|haves
+Q My phone ___ a good camera.|has|have|is
+Q Do you have a ___ for my phone?|charger|ring|scarf
+Q I ___ my wallet. I can't pay.|don't have|doesn't have|haven't got any
+Q Does he have a watch? — Yes, he ___.|does|has|is
+F Tengo una laptop nueva|I have a new laptop
+F ¿Tienes un cargador?|Do you have a charger
+F Ella tiene un collar bonito|She has a beautiful necklace
+F No tengo mis llaves|I don't have my keys
+F Mi mochila es azul|My backpack is blue
+F Él tiene lentes de sol|He has sunglasses
+F ¿Tu teléfono tiene buena cámara?|Does your phone have a good camera
+F Tenemos dos tabletas|We have two tablets
+D Do you have a charger? My phone is dead.|Yes, I have one in my backpack.|Thanks! Do you have headphones too?|Sorry, I don't. My sister has them today.
+DQ ¿Quién tiene hoy los audífonos?|Su hermana|Su mamá|Nadie
+D I can't find my wallet!|Is it in your backpack?|No. I have my keys and my phone, but no wallet.|Look, it's on the table next to your sunglasses.
+DQ ¿Dónde estaba la cartera?|En la mesa junto a los lentes de sol|En la mochila|En el coche
+
+#N La familia de Ana|Ana's family|Posesivo con 's|family
+G El genitivo sajón ('s)|<p>Para decir de quién es algo: nombre + <b>'s</b> + cosa.</p><p class="ex">Ana<b>'s</b> car (el coche de Ana) · my mother<b>'s</b> name · the dog<b>'s</b> bed</p><p>Con plurales en -s solo se añade <b>'</b>: my parents<b>'</b> house.</p>
+W stepmother=madrastra; stepfather=padrastro; nephew=sobrino; niece=sobrina; grandson=nieto; granddaughter=nieta; twins=gemelos; relatives=parientes
+W only child=hijo único; married=casado; single=soltero; divorced=divorciado; older=mayor; younger=menor; brother-in-law=cuñado; sister-in-law=cuñada
+Q This is ___ car. (de Ana)|Ana's|Anas|Ana
+Q My ___ house is big. (de mis padres)|parents'|parent's|parents
+Q What is your ___ name? (de tu mamá)|mother's|mothers|mother
+Q The ___ toys are everywhere. (de los niños)|children's|childrens'|childrens
+Q My sister's son is my ___.|nephew|niece|cousin
+Q My brother's wife is my ___.|sister-in-law|stepmother|niece
+Q I don't have brothers or sisters. I'm an ___.|only child|twins|single
+Q Luis is ___. He has a wife.|married|single|divorced
+Q Is this ___ bag? (de Pedro)|Pedro's|Pedros|Pedro
+Q My grandmother's daughter is my ___ or my mother.|aunt|niece|nephew
+Q Sara is my ___ sister. She's 20 and I'm 15.|older|younger|old
+Q The ___ name is Rex. (del perro)|dog's|dogs|dog
+F El coche de Ana es rojo|Ana's car is red
+F Mi sobrina tiene cinco años|My niece is five years old
+F Soy hijo único|I am an only child
+F La casa de mis abuelos es vieja|My grandparents' house is old
+F Mi hermana menor es soltera|My younger sister is single
+F Ellos son gemelos|They are twins
+F Este es el cuarto de mi hermano|This is my brother's room
+F Mi cuñado es muy amable|My brother-in-law is very kind
+D Whose car is that?|It's Ana's. She's my sister-in-law.|Is she married to your brother?|Yes, and they have twins, a boy and a girl.
+DQ ¿Qué tienen Ana y su esposo?|Gemelos|Un solo hijo|Ningún hijo
+D Are you an only child?|No, I have an older brother and a younger sister.|Do they live with your parents?|My sister does. My brother lives in his wife's city.
+DQ ¿Quién vive con los padres?|La hermana menor|El hermano mayor|Nadie
+
+#N Mis hábitos|My habits|sometimes, often, rarely|coffee
+G Adverbios de frecuencia|<p class="ex">always (100%) · usually · <b>often</b> · <b>sometimes</b> · <b>rarely</b> · never (0%)</p><p>Van <b>antes</b> del verbo principal, pero <b>después</b> de be: <i>I <b>often</b> cook. · She is <b>never</b> late.</i></p>
+W often=a menudo; rarely=rara vez; hardly ever=casi nunca; once=una vez; habit=hábito; exercise=hacer ejercicio; snack=botana; healthy=sano
+W junk food=comida chatarra; fruit=fruta; vegetables=verduras; walk the dog=pasear al perro; clean=limpiar; check=revisar; social media=redes sociales; nap=siesta
+Q I ___ eat junk food. Maybe once a month. (rara vez)|rarely|often|always
+Q She is ___ late. (nunca)|never|ever|no
+Q We ___ go to the gym. (a menudo)|often|oftenly|often times
+Q He ___ takes a nap after lunch. (a veces)|sometimes|sometime|some times
+Q They ___ late. (siempre)|are always|always are|always is
+Q I ___ check social media in the morning. (normalmente)|usually|usual|use
+Q How often ___ you exercise?|do|does|are
+Q She ___ eats vegetables. She loves them.|always|never|hardly
+Q I hardly ___ watch TV.|ever|never|always
+Q My dad ___ walks the dog at night.|often|is often|often is
+Q Fruit is a ___ snack.|healthy|junk|nap
+Q We ___ clean the house on Saturdays.|usually|are usually|usually are
+F A veces tomo una siesta|I sometimes take a nap
+F Casi nunca como comida chatarra|I hardly ever eat junk food
+F Ella siempre hace ejercicio|She always exercises
+F Rara vez reviso las redes sociales|I rarely check social media
+F Él nunca llega tarde|He is never late
+F Comemos verduras a menudo|We often eat vegetables
+F Paseo al perro todos los días|I walk the dog every day
+F ¿Con qué frecuencia limpias?|How often do you clean
+D Do you have healthy habits?|I think so. I always eat fruit and I often walk the dog.|Do you eat junk food?|Hardly ever. Maybe once a month with friends.
+DQ ¿Con qué frecuencia come comida chatarra?|Casi nunca, una vez al mes|Todos los días|Nunca
+D How often do you check social media?|Too often! I usually check it ten times a day.|That's a lot.|I know. I want to change that habit.
+DQ ¿Cuántas veces al día la revisa?|Diez veces|Una vez|Nunca
+
+#N Lo que no hago|What I don't do|don't / doesn't|scale
+G Negativo en presente simple|<p>I / you / we / they <b>don't</b> + verbo · he / she / it <b>doesn't</b> + verbo base.</p><p class="ex">I <b>don't</b> smoke. · She <b>doesn't</b> eat meat. (nunca "doesn't eats")</p>
+W meat=carne; smoke=fumar; drink=beber; alcohol=alcohol; vegetarian=vegetariano; wear=usar (ropa); like=gustar; understand=entender
+W know=saber; need=necesitar; live=vivir; speak=hablar; watch TV=ver televisión; play video games=jugar videojuegos; get up early=levantarse temprano; rules=reglas
+Q I ___ eat meat. I'm vegetarian.|don't|doesn't|not
+Q She ___ like coffee.|doesn't|don't|isn't
+Q We ___ live in the city.|don't|doesn't|aren't
+Q He doesn't ___ French.|speak|speaks|speaking
+Q My parents ___ watch TV.|don't|doesn't|not
+Q It ___ rain much here.|doesn't|don't|isn't
+Q I don't ___ the question.|understand|understands|understanding
+Q Tom doesn't ___ glasses.|wear|wears|wearing
+Q They ___ need help.|don't|doesn't|aren't
+Q My sister ___ play video games.|doesn't|don't|isn't
+Q You don't ___ to come.|need|needs|needing
+Q He ___ drink alcohol.|doesn't|don't|not
+F No como carne|I don't eat meat
+F Ella no habla francés|She doesn't speak French
+F No entiendo|I don't understand
+F Él no fuma|He doesn't smoke
+F No vivimos aquí|We don't live here
+F Mis papás no ven televisión|My parents don't watch TV
+F No necesito ayuda|I don't need help
+F Mi hermano no se levanta temprano|My brother doesn't get up early
+D Do you want a burger?|No, thanks. I don't eat meat. I'm vegetarian.|Oh, sorry! Does your husband eat meat?|No, he doesn't. We both eat vegetables and fish.
+DQ ¿Qué come el esposo?|Verduras y pescado|Hamburguesas|Solo carne
+D My son doesn't get up early on weekends.|Mine doesn't either. He plays video games all night.|Do you have rules at home?|Yes. No video games after ten on school days.
+DQ ¿Cuál es la regla en casa?|No videojuegos después de las diez en días de escuela|No ver televisión|Levantarse temprano
+
+#N Gustos|Likes and dislikes|like, love, hate|heart
+G Hablar de gustos|<p class="ex">I <b>love</b> pizza ❤ · I <b>like</b> music · I <b>don't like</b> rain · I <b>hate</b> spiders</p><p>Con he / she: <i>She <b>likes</b> cats. · He <b>doesn't like</b> dogs.</i> Pregunta: <i><b>Do</b> you <b>like</b> jazz?</i></p>
+W love=amar / encantar; hate=odiar; music=música; rock=rock; spiders=arañas; rain=lluvia; snow=nieve; vegetables=verduras
+W chocolate=chocolate; cats=gatos; football=fútbol; dancing=bailar; books=libros; horror movies=películas de terror; spicy food=comida picante; classical music=música clásica
+Q She ___ cats.|likes|like|liking
+Q I ___ spiders. They're scary.|hate|love|likes
+Q Do you ___ rock music?|like|likes|liking
+Q He doesn't ___ football.|like|likes|liked
+Q We ___ chocolate! (nos encanta)|love|loves|lovely
+Q ___ your brother like horror movies?|Does|Do|Is
+Q My mom ___ classical music.|loves|love|loving
+Q They don't like spicy ___.|food|foods|foody
+Q I like ___. It's beautiful in winter.|snow|spiders|hate
+Q What music ___ you like?|do|does|are
+Q My dad ___ rain. He likes sunny days.|hates|hate|is hate
+Q Does she like books? — Yes, she ___.|does|likes|is
+F Me encanta el chocolate|I love chocolate
+F No me gusta la lluvia|I don't like rain
+F Ella odia las arañas|She hates spiders
+F ¿Te gusta bailar?|Do you like dancing
+F A mi papá le gusta el fútbol|My dad likes football
+F No nos gusta la comida picante|We don't like spicy food
+F ¿Qué música te gusta?|What music do you like
+F Me gustan los libros de terror|I like horror books
+D What kind of music do you like?|I love rock. What about you?|I like classical music, but I hate rock!|Really? Then we can't go to concerts together.
+DQ ¿Qué música odia la segunda persona?|El rock|La música clásica|El jazz
+D Does your sister like spicy food?|No, she hates it. She loves sweet things.|Like chocolate?|Yes! She eats chocolate every day.
+DQ ¿Qué come la hermana todos los días?|Chocolate|Comida picante|Verduras
+
+#N El edificio|The building|first, second, third|sign
+G Números ordinales|<p class="ex">1st <b>first</b> · 2nd <b>second</b> · 3rd <b>third</b> · 4th fourth · 5th <b>fifth</b> · 9th ninth · 12th twelfth · 20th twentieth · 21st twenty-first</p><p>Se usan para pisos, fechas y orden: <i>on the <b>third</b> floor · June <b>first</b></i>.</p>
+W building=edificio; elevator=elevador; ground floor=planta baja; first=primero; second=segundo; third=tercero; fifth=quinto; last=último
+W office=oficina; reception=recepción; parking lot=estacionamiento; roof=azotea; next=siguiente; upstairs=arriba; downstairs=abajo; tenth=décimo
+Q My office is on the ___ floor. (3.º)|third|three|thirth
+Q Take the elevator to the ___ floor. (5.º)|fifth|five|fiveth
+Q Today is May ___. (1.º)|first|one|oneth
+Q She's the ___ person in line. (2.ª)|second|two|twoth
+Q The reception is on the ___ floor.|ground|first ground|down
+Q Our apartment is on the ___ floor. (10.º)|tenth|ten|tenst
+Q He was ___ in the race. (1.º)|first|one|the one
+Q The bathroom is ___. Go up the stairs.|upstairs|downstairs|ground
+Q The ___ is under the building. Park there.|parking lot|roof|elevator
+Q December is the ___ month of the year. (12.º)|twelfth|twelve|twelveth
+Q This is my ___ time in London. (primera)|first|one|once
+Q The ___ train leaves at 11 p.m. (último)|last|next|second
+F Vivo en el tercer piso|I live on the third floor
+F La recepción está en planta baja|The reception is on the ground floor
+F Toma el elevador|Take the elevator
+F Es mi primera vez aquí|It is my first time here
+F La oficina está arriba|The office is upstairs
+F El baño está en el segundo piso|The bathroom is on the second floor
+F El estacionamiento está abajo|The parking lot is downstairs
+F Es la quinta puerta|It is the fifth door
+D Excuse me, where is Dr. Lee's office?|It's on the fifth floor. Take the elevator.|Is it the first door?|No, it's the third door on the left.
+DQ ¿En qué piso está el consultorio?|En el quinto|En el tercero|En planta baja
+D Is this your first time in this building?|Yes, I'm here for a job interview.|Good luck! The company is on the tenth floor.|Thanks! Where is the elevator?|Next to the reception.
+DQ ¿Dónde está el elevador?|Junto a la recepción|En el décimo piso|Detrás del edificio
+
+#N En la tienda|At the store|Can I…? (permiso)|bag
+G Pedir permiso con Can I|<p class="ex"><b>Can I</b> try it on? · <b>Can I</b> pay by card? · <b>Can I</b> help you?</p><p>Respuestas: <i>Yes, of course. · Sure. · Sorry, you can't.</i> <b>Could I…?</b> es todavía más amable.</p>
+W try on=probarse; fitting room=probador; size=talla; color=color; help=ayudar; look for=buscar; just looking=solo viendo; sale=oferta
+W cashier=cajero; bag=bolsa; return=devolver; open=abierto; closed=cerrado; customer=cliente; buy=comprar; discount=descuento
+Q ___ I try on this jacket?|Can|Do|Am
+Q Can I ___ by card?|pay|pays|paying
+Q ___ I help you? — No, thanks. I'm just looking.|Can|Do|Am
+Q Sorry, you ___ take photos here.|can't|don't|aren't
+Q Can I have a ___, please? For my things.|bag|size|sale
+Q I'm looking ___ a red dress.|for|at|to
+Q Where is the ___ room?|fitting|try|change on
+Q Can I ___ these shoes? They're too small.|return|returns|returning
+Q Is the store ___ on Sundays?|open|opens|opening
+Q ___ I use the bathroom, please?|Could|Do|Am
+Q Excuse me, what ___ is this? — Medium.|size|color|sale
+Q Everything is 20% off. It's on ___.|sale|discount on|closed
+F ¿Me lo puedo probar?|Can I try it on
+F ¿Dónde están los probadores?|Where are the fitting rooms
+F Solo estoy viendo|I am just looking
+F ¿Tienen descuento?|Do you have a discount
+F Busco una talla mediana|I am looking for a medium size
+F ¿Puedo devolverlo?|Can I return it
+F ¿Me da una bolsa?|Can I have a bag
+F La tienda está cerrada|The store is closed
+D Hi, can I help you?|Yes, I'm looking for a black jacket, size medium.|Here you are. It's on sale today.|Great! Can I try it on?|Of course. The fitting room is over there.
+DQ ¿Qué talla busca?|Mediana|Chica|Grande
+D Can I pay by card?|Sorry, our card machine isn't working. Can you pay in cash?|OK. Can I return it if it's too small?|Yes, you can return it in thirty days.
+DQ ¿Cuántos días tiene para devolverlo?|Treinta|Siete|Ninguno
+
+#N Opuestos|Opposites|Adjetivos opuestos|swap
+G Adjetivos opuestos|<p class="ex">big ↔ small · hot ↔ cold · old ↔ new / young · fast ↔ slow · easy ↔ difficult · clean ↔ dirty · full ↔ empty · rich ↔ poor</p><p>El adjetivo va antes del sustantivo o después de be: <i>an <b>easy</b> test · The test is <b>easy</b>.</i></p>
+W easy=fácil; difficult=difícil; clean=limpio; dirty=sucio; full=lleno; empty=vacío; rich=rico; poor=pobre
+W heavy=pesado; light=ligero; loud=ruidoso; quiet=silencioso; wet=mojado; dry=seco; open=abierto; closed=cerrado
+Q The test is not difficult. It's ___.|easy|hard|heavy
+Q My shoes are ___. I walked in the mud.|dirty|clean|dry
+Q The bottle is ___. There's no water.|empty|full|heavy
+Q This box is very ___. I can't carry it.|heavy|light|empty
+Q The library is ___. Nobody talks.|quiet|loud|dirty
+Q It's raining. My hair is ___.|wet|dry|full
+Q The opposite of rich is ___.|poor|cheap|empty
+Q The store is ___. It opens at nine.|closed|open|full
+Q It's an ___ exercise.|easy|easily|easy one
+Q The bus is ___. There are no seats.|full|empty|light
+Q This bag is ___. I can carry it with one hand.|light|heavy|loud
+Q The music is too ___. Turn it down!|loud|quiet|light
+F El examen fue fácil|The test was easy
+F La botella está vacía|The bottle is empty
+F Mis zapatos están sucios|My shoes are dirty
+F Esta caja es pesada|This box is heavy
+F La biblioteca es silenciosa|The library is quiet
+F El autobús está lleno|The bus is full
+F Mi cabello está mojado|My hair is wet
+F La tienda está abierta|The store is open
+D Is your new apartment big?|No, it's small, but it's very clean and quiet.|And the old one?|The old one was big, but it was dirty and loud.
+DQ ¿Cómo es el departamento nuevo?|Chico, limpio y silencioso|Grande y ruidoso|Sucio
+D This exercise is so difficult!|Really? I think it's easy.|Can you help me?|Sure. Look, the answer is simple.
+DQ ¿Qué opina la segunda persona del ejercicio?|Que es fácil|Que es difícil|Que es largo
+
+#N El tiempo hoy|Today's weather|It's + clima|globe
+G Hablar del clima|<p class="ex">What's the weather like? — <b>It's</b> sunny / cloudy / windy / cold / hot.<br><b>It's raining.</b> · <b>It's snowing.</b> (en este momento)</p><p>En inglés el clima usa <b>it</b>: <i>It's hot</i>, nunca "Is hot" ni "Makes hot".</p>
+W sunny=soleado; cloudy=nublado; windy=con viento; foggy=con niebla; warm=templado; cool=fresco; degrees=grados; storm=tormenta
+W raining=lloviendo; snowing=nevando; sky=cielo; sun=sol; cloud=nube; wind=viento; weather=clima; temperature=temperatura
+Q ___ hot today.|It's|Is|It
+Q It's ___ now. Take an umbrella.|raining|rain|rains
+Q What's the weather ___?|like|as|how
+Q The sky is gray. It's ___.|cloudy|sunny|warm
+Q It's 35 ___. Very hot!|degrees|grades|degree
+Q I can't see the street. It's ___.|foggy|sunny|warm
+Q Close the window. It's very ___.|windy|wind|winding
+Q Look! It's ___. Everything is white.|snowing|snow|snows
+Q It isn't cold. It's ___.|warm|cool|cold
+Q There's a big ___ tonight. Stay home.|storm|sky|sun
+Q The ___ is 20 degrees.|temperature|weather like|sky
+Q Is it ___ today? — Yes, it is.|sunny|sun|suns
+F Hace calor hoy|It is hot today
+F Está lloviendo|It is raining
+F Hace mucho viento|It is very windy
+F El cielo está nublado|The sky is cloudy
+F Hay tormenta esta noche|There is a storm tonight
+F Estamos a veinte grados|It is twenty degrees
+F ¿Qué tiempo hace en Cancún?|What is the weather like in Cancun
+F Está nevando en la montaña|It is snowing in the mountains
+D What's the weather like in Toronto?|It's very cold. It's snowing right now.|Wow! Here it's sunny and warm.|Lucky you! It's minus five degrees here.
+DQ ¿Qué temperatura hace en Toronto?|Menos cinco grados|Cinco grados|Treinta grados
+D Do we need umbrellas today?|Yes, it's cloudy and windy. There's a storm this afternoon.|Then let's go to the museum, not the park.|Good idea.
+DQ ¿A dónde deciden ir?|Al museo|Al parque|A la playa

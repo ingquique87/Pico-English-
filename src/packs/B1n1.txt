@@ -1,0 +1,280 @@
+#N Si ganara la lotería|If I won the lottery|Segundo condicional|spark
+G Segundo condicional|<p>Situaciones imaginarias o poco probables: <b>if + pasado simple, would + verbo</b>.</p><p class="ex">If I <b>won</b> the lottery, I <b>would</b> travel the world. · What <b>would</b> you do if you <b>had</b> more time?</p><p>Con be se prefiere <b>were</b>: <i>If I <b>were</b> you, I'd accept.</i></p>
+W lottery=lotería; millionaire=millonario; mansion=mansión; charity=beneficencia; quit=renunciar; afford=costear; imagine=imaginar; dream house=casa de ensueño
+W island=isla; yacht=yate; donate=donar; luxury=lujo; private jet=jet privado; spend=gastar; share=compartir; wish=deseo
+Q If I ___ the lottery, I'd buy a house.|won|win|would win
+Q What ___ you do if you were rich?|would|will|did
+Q If I ___ you, I'd save the money.|were|am|would be
+Q She would travel more if she ___ more time.|had|has|would have
+Q If they had a yacht, they ___ sail every weekend.|would|will|did
+Q I ___ quit my job if I won a million dollars.|would|will|wouldn't to
+Q If he ___ so busy, he'd help you.|weren't|isn't|wouldn't be
+Q Would you ___ money to charity?|donate|donated|donating
+Q If I were a ___, I'd buy an island.|millionaire|charity|luxury
+Q We can't ___ a car right now.|afford|donate|share
+Q ___ you lived anywhere, where would you go?|If|When|Would
+Q I'd ___ my money with my family.|share|shared|sharing
+F Si ganara la lotería viajaría por el mundo|If I won the lottery I would travel the world
+F ¿Qué harías si fueras rico?|What would you do if you were rich
+F Yo que tú ahorraría|If I were you I would save
+F Donaría dinero a la beneficencia|I would donate money to charity
+F No podemos costear un coche|We can't afford a car
+F Renunciaría a mi trabajo|I would quit my job
+F Compartiría con mi familia|I would share with my family
+F Imagina tu casa de ensueño|Imagine your dream house
+D What would you do if you won the lottery?|I'd buy a house for my parents and donate some to charity.|Would you quit your job?|Probably not. I like my job. But I'd take a long holiday.
+DQ ¿Qué haría primero?|Comprar una casa a sus padres|Renunciar|Comprar un yate
+D If you could live anywhere, where would you live?|On an island in the Caribbean.|Wouldn't you get bored?|Maybe, but if I had a boat, I'd visit other islands.
+DQ ¿Qué haría para no aburrirse?|Visitar otras islas en barco|Volver a la ciudad|Trabajar
+#N ¿Cómo se hace?|How is it made?|Voz pasiva (presente y pasado)|flask
+G Introducción a la voz pasiva|<p><b>be + participio</b> cuando importa la acción, no quién la hace:</p><p class="ex">Coffee <b>is grown</b> in Colombia. · Paper <b>is made</b> from trees. · This bridge <b>was built</b> in 1900.</p><p>Quién lo hizo va con <b>by</b>: <i>The book was written <b>by</b> a teenager.</i></p>
+W grown=cultivado; made=hecho; built=construido; invented=inventado; produced=producido; sold=vendido; exported=exportado; factory=fábrica
+W cotton=algodón; glass=vidrio; recycled=reciclado; designed=diseñado; discovered=descubierto; translated=traducido; process=proceso; worldwide=en todo el mundo
+Q Coffee ___ grown in Brazil.|is|are|was grown
+Q These phones ___ made in China.|are|is|were make
+Q The telephone ___ invented by Bell.|was|is|were
+Q This house ___ built in 1950.|was|were|is build
+Q Paper is ___ from wood.|made|make|making
+Q The pyramids were ___ thousands of years ago.|built|build|builded
+Q Her books ___ translated into 20 languages.|have been|has been|was
+Q This shirt is made of ___.|cotton|glass|factory
+Q Bottles are made of ___ or plastic.|glass|cotton|process
+Q The new car was ___ by an Italian company.|designed|discovered|grown
+Q America ___ discovered by Europeans in 1492.|was|is|were
+Q Our products are sold ___.|worldwide|world|all world
+F El café se cultiva en Colombia|Coffee is grown in Colombia
+F Este puente fue construido en 1900|This bridge was built in 1900
+F Está hecho de vidrio reciclado|It is made of recycled glass
+F Se vende en todo el mundo|It is sold worldwide
+F El libro fue traducido al español|The book was translated into Spanish
+F ¿Dónde se hacen estos zapatos?|Where are these shoes made
+F Fue diseñado por un arquitecto famoso|It was designed by a famous architect
+F La penicilina fue descubierta por accidente|Penicillin was discovered by accident
+D Where are these bags made?|They're made in a small factory in Oaxaca.|What are they made of?|Recycled plastic. Each bag is made by hand, and they're sold worldwide.
+DQ ¿De qué están hechas las bolsas?|De plástico reciclado|De algodón|De piel
+D Who was this building designed by?|A famous architect. It was built in 1930.|It looks modern.|It was restored ten years ago.
+DQ ¿Cuándo fue restaurado?|Hace diez años|En 1930|El año pasado
+#N Decir o contar|Say or tell|say vs tell|quote
+G say y tell|<p><b>tell</b> + persona: <i>She <b>told me</b> the truth.</i><br><b>say</b> + algo (sin persona) o <b>say to</b> + persona: <i>He <b>said</b> hello. · He said it <b>to me</b>.</i></p><p class="ex">Expresiones: tell a story / a joke / a lie / the truth / the time · say yes / no / sorry / goodbye</p>
+W say=decir; tell=decir / contar; told=dijo (a alguien); said=dijo; joke=chiste; lie=mentira; truth=verdad; secret=secreto
+W story=historia; promise=promesa; whisper=susurrar; shout=gritar; repeat=repetir; mention=mencionar; explain=explicar; rumor=rumor
+Q She ___ me a secret.|told|said|say
+Q He ___ he was tired.|said|told|tell
+Q Can you ___ me the time, please?|tell|say|said
+Q Don't ___ lies!|tell|say|speak
+Q I ___ goodbye and left.|said|told|tell
+Q She ___ to me that she was leaving.|said|told|tell
+Q My grandfather ___ us a funny story.|told|said|speak
+Q Did he ___ you about the party?|tell|say|said
+Q Can you ___ the question? I didn't hear.|repeat|whisper|mention
+Q Please ___ how it works.|explain|tell|say me
+Q I heard a ___ about the boss. Is it true?|rumor|joke|promise
+Q Always tell the ___.|truth|lie|secret
+F Me dijo la verdad|She told me the truth
+F Dijo que estaba cansado|He said he was tired
+F Cuéntame un chiste|Tell me a joke
+F No digas mentiras|Don't tell lies
+F ¿Me puedes decir la hora?|Can you tell me the time
+F Te prometo que no diré nada|I promise I won't say anything
+F ¿Puedes explicarlo?|Can you explain it
+F Me contó una historia|He told me a story
+D What did Laura say?|She said she was moving to Madrid.|Really? She didn't tell me anything!|She told me it was a secret. Don't tell anyone.
+DQ ¿A dónde se muda Laura?|A Madrid|A Londres|A Lima
+D Can you tell me what happened?|Pedro told a joke during the meeting and the boss laughed.|What did the boss say?|He said it was the best meeting of the year.
+DQ ¿Qué dijo el jefe?|Que fue la mejor junta del año|Que Pedro debía disculparse|Nada
+#N Make o do|Make or do|make vs do|puzzle
+G make y do|<p><b>make</b>: crear o producir algo · <b>do</b>: actividades, tareas y trabajo en general.</p><p class="ex">make: a cake, a mistake, a decision, money, noise, friends, a phone call, the bed<br>do: homework, the dishes, exercise, your best, business, a favor, the shopping</p>
+W make a mistake=cometer un error; make a decision=tomar una decisión; make money=ganar dinero; make noise=hacer ruido; make friends=hacer amigos; make the bed=tender la cama; do homework=hacer la tarea; do the dishes=lavar los trastes
+W do exercise=hacer ejercicio; do your best=dar lo mejor; do a favor=hacer un favor; do business=hacer negocios; do the laundry=lavar la ropa; make a phone call=hacer una llamada; make plans=hacer planes; make an effort=esforzarse
+Q I ___ a mistake in the test.|made|did|had
+Q Can you ___ me a favor?|do|make|give
+Q She ___ her homework every night.|does|makes|takes
+Q Don't ___ so much noise!|make|do|have
+Q We need to ___ a decision today.|make|do|take on
+Q I ___ the dishes after dinner.|do|make|clean of
+Q He ___ a lot of money in his business.|makes|does|earns of
+Q Just ___ your best.|do|make|give of
+Q I need to ___ a phone call.|make|do|take
+Q It's easy to ___ friends at university.|make|do|have of
+Q Who ___ the laundry in your house?|does|makes|washes of
+Q I ___ exercise three times a week.|do|make|play
+F Cometí un error|I made a mistake
+F ¿Me haces un favor?|Can you do me a favor
+F Tengo que hacer la tarea|I have to do my homework
+F Tomé una decisión|I made a decision
+F No hagas ruido|Don't make noise
+F Lavo los trastes cada noche|I do the dishes every night
+F Da lo mejor de ti|Do your best
+F Hice una llamada|I made a phone call
+D Can you do me a favor? I have to make an important phone call.|Sure. What do you need?|Can you do the dishes? I made dinner, but I don't have time.|No problem. Good luck with your call!
+DQ ¿Qué favor le pide?|Lavar los trastes|Hacer la cena|Hacer una llamada
+D I made so many mistakes in my exam.|Did you do your best?|Yes, I did.|Then don't worry. Next time, make a study plan.
+DQ ¿Qué le aconseja para la próxima vez?|Hacer un plan de estudio|Hacer ejercicio|Tomar una decisión
+#N Phrasal verbs del día a día|Everyday phrasal verbs|Verbos frasales básicos|bolt
+G Phrasal verbs comunes|<p class="ex"><b>get up</b> (levantarse) · <b>turn on / off</b> (encender / apagar) · <b>look for</b> (buscar) · <b>pick up</b> (recoger) · <b>put on</b> (ponerse) · <b>take off</b> (quitarse) · <b>give back</b> (devolver) · <b>find out</b> (averiguar)</p><p>Si el objeto es pronombre, va en medio: <i>turn <b>it</b> off</i>, nunca "turn off it".</p>
+W get up=levantarse; turn on=encender; turn off=apagar; look for=buscar; pick up=recoger; put on=ponerse; take off=quitarse; give back=devolver
+W find out=averiguar; wake up=despertarse; sit down=sentarse; come back=regresar; go out=salir; throw away=tirar; fill in=llenar; look after=cuidar
+Q Please turn ___ the lights when you leave.|off|out|down
+Q I'm looking ___ my keys.|for|at|after
+Q Can you pick me ___ at six?|up|on|in
+Q Put ___ your coat. It's cold.|on|in|up
+Q Turn it ___. (no "turn off it")|off|off it|it off
+Q Who looks ___ your kids when you work?|after|for|at
+Q I need to find ___ the train times.|out|up|on
+Q Don't throw ___ those bottles. Recycle them.|away|off|out of
+Q Please ___ down. The class is starting.|sit|sits|seat
+Q When are you coming ___ from your trip?|back|again|return
+Q Can you give me ___ my book?|back|again|return
+Q Please fill ___ this form.|in|on|up of
+F Apaga la luz|Turn off the light
+F Estoy buscando mis llaves|I am looking for my keys
+F Te recojo a las seis|I will pick you up at six
+F Ponte el abrigo|Put on your coat
+F ¿Quién cuida a tus hijos?|Who looks after your kids
+F No tires eso|Don't throw that away
+F Averigua a qué hora sale el tren|Find out what time the train leaves
+F Devuélveme mi libro|Give me back my book
+D What time do you get up?|At six. I turn off the alarm, put on my running shoes and go out for a run.|Who looks after the kids in the morning?|My husband. He picks them up from school too.
+DQ ¿Quién recoge a los niños?|El esposo|Ella|La abuela
+D I'm looking for my phone. Have you seen it?|Did you take it off the charger?|Yes… oh wait, I think I threw it away with the newspapers!|Let's look in the recycling bin.
+DQ ¿Dónde creen que está el teléfono?|En el bote de reciclaje|En el cargador|En el coche
+#N Fácil de aprender|Easy to learn|Adjetivo + to + verbo|abc
+G Adjetivo + infinitivo|<p>Muchos adjetivos van seguidos de <b>to + verbo</b>:</p><p class="ex">English is <b>easy to learn</b>. · It's <b>hard to understand</b>. · I was <b>happy to help</b>. · <b>Nice to meet</b> you.</p><p>Con <b>It's</b>: <i>It's important <b>to sleep</b> well.</i></p>
+W easy to learn=fácil de aprender; hard to understand=difícil de entender; nice to meet=gusto conocer; happy to help=feliz de ayudar; important=importante; necessary=necesario; possible=posible; impossible=imposible
+W ready=listo; surprised=sorprendido; afraid=con miedo; lucky=afortunado; glad=contento; sorry=apenado; dangerous=peligroso; safe=seguro
+Q This book is easy ___.|to read|reading|read
+Q It's important ___ water every day.|to drink|drinking|drink
+Q I was surprised ___ him there.|to see|seeing|see
+Q She's ready ___ the exam.|to take|taking|take
+Q Is it safe ___ the water here?|to drink|drinking|drink
+Q We were lucky ___ tickets.|to get|getting|get
+Q I'm glad ___ you're OK.|to hear|hearing|hear
+Q It's impossible ___ everything in one day.|to do|doing|do
+Q It's dangerous ___ alone at night.|to walk|walking|walk
+Q Nice ___ you!|to meet|meeting|meet
+Q I'm sorry ___ that.|to hear|hearing|hear
+Q This machine is hard ___.|to use|using|use
+F Es fácil de usar|It is easy to use
+F Me dio gusto ayudarte|I was happy to help you
+F Es importante dormir bien|It is important to sleep well
+F Me sorprendió verlo|I was surprised to see him
+F Tuvimos suerte de encontrar boletos|We were lucky to find tickets
+F ¿Es seguro nadar aquí?|Is it safe to swim here
+F Siento escuchar eso|I am sorry to hear that
+F Es imposible terminar hoy|It is impossible to finish today
+D Is English hard to learn?|It's easy to start, but it's hard to understand native speakers.|What helps you?|It's important to listen every day. Podcasts are easy to use on the bus.
+DQ ¿Qué le resulta difícil?|Entender a hablantes nativos|Empezar|Usar podcasts
+D I was so surprised to see you at the concert!|I was lucky to get a ticket. It was sold out.|Is it safe to go home by subway this late?|Yes, but I'm happy to drive you if you want.
+DQ ¿Qué le ofrece?|Llevarla a casa en coche|Pagar un taxi|Acompañarla en metro
+#N Cuanto más, mejor|The more, the better|Comparativos avanzados|chart
+G Comparativos avanzados|<p class="ex"><b>much / a lot / far</b> + comparativo: <i>much cheaper</i> · <b>a bit / slightly</b>: <i>a bit faster</i><br><b>the + comparativo…, the + comparativo</b>: <i><b>The more</b> you practice, <b>the better</b> you get.</i><br><b>-er and -er</b>: <i>It's getting <b>colder and colder</b>.</i></p>
+W the more=cuanto más; the better=mejor; much=mucho; slightly=ligeramente; far=mucho más; getting=volviéndose; increasingly=cada vez más; compared to=comparado con
+W improve=mejorar; practice=practicar; fluent=fluido; confident=seguro; mistakes=errores; progress=progreso; level=nivel; skill=habilidad
+Q The more you practice, the ___ you get.|better|best|good
+Q This hotel is ___ cheaper than the other one.|much|very|more
+Q It's getting ___ and colder.|colder|cold|coldest
+Q The ___ you read, the more you learn.|more|most|much
+Q My English is ___ better than last year.|a lot|very|more
+Q This phone is ___ more expensive. Only $5 more.|slightly|far|much
+Q The sooner we leave, the ___ we'll arrive.|earlier|early|earliest
+Q English is becoming ___ important.|increasingly|increase|more and more of
+Q The more mistakes you make, the more you ___.|learn|learns|learning
+Q She speaks ___ English. She sounds like a native.|fluent|fluently|confident
+Q I've made a lot of ___ this year.|progress|progresses|improve
+Q Compared ___ my brother, I'm very tall.|to|than|as
+F Cuanto más practicas mejor hablas|The more you practice the better you speak
+F Es mucho más barato|It is much cheaper
+F Hace cada vez más frío|It is getting colder and colder
+F Mi nivel ha mejorado|My level has improved
+F Hablo con más seguridad|I speak more confidently
+F He hecho mucho progreso|I have made a lot of progress
+F Es ligeramente más caro|It is slightly more expensive
+F Cuanto antes mejor|The sooner the better
+D Your English is much better than last year!|Thanks! The more I practice, the more confident I feel.|What do you do?|I watch series in English. At first it was hard, but it's getting easier and easier.
+DQ ¿Qué hace para practicar?|Ver series en inglés|Tomar clases privadas|Leer el periódico
+D Which laptop should I buy?|This one is slightly more expensive, but it's much faster.|Is it lighter?|Yes, far lighter. The lighter, the better for traveling.
+DQ ¿Qué ventaja tiene la laptop más cara?|Es mucho más rápida y ligera|Es más barata|Tiene más memoria
+#N ¿Va a pasar?|Will it happen?|will o going to para predicciones|bulb
+G Predicciones: will o going to|<p class="ex"><b>going to</b>: hay evidencia ahora → Look at those clouds! It<b>'s going to</b> rain.<br><b>will</b>: opinión o creencia → I think it <b>will</b> rain tomorrow.</p><p>Con <b>I think / probably / I'm sure</b> se suele usar <b>will</b>.</p>
+W evidence=evidencia; clouds=nubes; fall=caerse; crash=chocar; win=ganar; lose=perder; I'm sure=estoy seguro; I doubt=lo dudo
+W look out=¡aguas!; careful=cuidadoso; score=marcador; election=elección; result=resultado; predict=predecir; guess=adivinar; certain=seguro
+Q Look at those clouds! It ___ rain.|'s going to|will|is raining to
+Q I think our team ___ win the match.|will|is going|going to
+Q Be careful! You're ___ fall!|going to|will|go to
+Q I'm sure you ___ pass the exam.|'ll|are going|are
+Q She's pregnant. She's going ___ a baby.|to have|have|having
+Q I doubt he ___ come. He's always busy.|'ll|is going|going to
+Q The score is 4–0. They're ___ win.|going to|will|go to
+Q Who do you think ___ win the election?|will|is going|going
+Q Look ___! That car is going to crash!|out|at|after
+Q I can't ___ the result. It's too close.|predict|certain|evidence
+Q Are you ___ about that? — Yes, 100%.|certain|guess|sure of it
+Q I ___ it will be sunny tomorrow.|guess|evidence|certain
+F Va a llover|It is going to rain
+F Creo que ganaremos|I think we will win
+F ¡Cuidado! Te vas a caer|Look out you are going to fall
+F Estoy seguro de que aprobarás|I am sure you will pass
+F Dudo que venga|I doubt he will come
+F No puedo predecir el resultado|I can't predict the result
+F Van a ganar|They are going to win
+F ¿Quién crees que ganará?|Who do you think will win
+D Who do you think will win the final?|I think Brazil will win. They have the best players.|Look at the score! It's 3–0 for Argentina.|OK, Argentina is going to win this one.
+DQ ¿Cómo va el marcador?|3 a 0 a favor de Argentina|Empate|Gana Brasil
+D Look at the sky. It's going to storm.|I don't think it will last long.|Should we cancel the picnic?|No, I'm sure it'll stop by noon.
+DQ ¿Qué piensan hacer con el día de campo?|No cancelarlo|Cancelarlo|Hacerlo en casa
+#N Uno al otro|Each other|each other vs themselves|family
+G each other o themselves|<p><b>each other</b> = uno al otro (acción recíproca) · <b>themselves</b> = a sí mismos.</p><p class="ex">Ana and Luis love <b>each other</b>. (él a ella y ella a él)<br>They looked at <b>themselves</b> in the mirror. (cada uno a sí mismo)</p>
+W each other=uno al otro; one another=unos a otros; hug=abrazar; help=ayudar; trust=confiar; respect=respetar; miss=extrañar; text=mandar mensajes
+W argue=discutir; forgive=perdonar; understand=entender; support=apoyar; compete=competir; care about=preocuparse por; get to know=conocer mejor; apart=separados
+Q They love ___. They're a happy couple.|each other|themselves|theirselves
+Q The kids hurt ___ while playing alone.|themselves|each other|theirselves
+Q We text ___ every day.|each other|ourselves|us
+Q My brother and I help ___ with homework.|each other|ourselves|us each
+Q They introduced ___ to the group. (cada uno se presentó)|themselves|each other|them
+Q The two teams respect ___.|each other|themselves|theirs
+Q We've known ___ since we were kids.|each other|ourselves|us
+Q They ___ a lot when they were apart.|missed each other|missed themselves|missed them
+Q Friends should ___ each other.|support|argue|compete
+Q It's important to ___ and forget.|forgive|argue|compete
+Q They're getting to ___ each other.|know|known|knowing
+Q The players ___ against each other.|compete|support|trust
+F Nos queremos mucho|We love each other a lot
+F Nos mandamos mensajes diario|We text each other every day
+F Se ayudan mutuamente|They help each other
+F Se extrañaron mucho|They missed each other a lot
+F Nos conocemos desde niños|We have known each other since we were kids
+F Hay que perdonar|You have to forgive
+F Se presentaron ellos mismos|They introduced themselves
+F Debemos apoyarnos|We should support each other
+D How long have you and Marta known each other?|Since we were six! We grew up on the same street.|Do you still see each other?|Not often. She lives in Spain, but we text each other every day.
+DQ ¿Desde cuándo se conocen?|Desde los seis años|Desde la universidad|Desde el año pasado
+D My kids argue all the time.|Mine too. But they also help each other a lot.|That's true. They really care about each other.|And they always forgive each other quickly.
+DQ ¿Qué dicen de los niños además de que discuten?|Se ayudan y se perdonan rápido|Nunca se hablan|Compiten en todo
+#N ¿Hace cuánto?|How long ago?|for, since, ago|clock
+G for, since y ago|<p class="ex"><b>for</b> + duración: for ten years · <b>since</b> + punto de inicio: since 2015 · <b>ago</b> + pasado: two years ago</p><p><i>I've lived here <b>for</b> five years / <b>since</b> 2019. · I moved here five years <b>ago</b>.</i> Pregunta: <i><b>How long</b> have you…?</i></p>
+W how long=cuánto tiempo; since=desde; ago=hace; for=durante; lately=últimamente; recently=recientemente; ever since=desde entonces; at least=por lo menos
+W decade=década; century=siglo; childhood=infancia; last=durar; known=conocido; married=casado; moved=mudado; started=empezado
+Q I've lived here ___ 2018.|since|for|ago
+Q She moved to Lima three years ___.|ago|since|for
+Q We've been married ___ ten years.|for|since|ago
+Q How ___ have you known her?|long|much|time
+Q I haven't seen him ___ last summer.|since|for|ago
+Q They started the company a decade ___.|ago|since|before of
+Q He's worked here ___ at least five years.|for|since|ago
+Q I met her in 2010 and we've been friends ever ___.|since|ago|for
+Q The movie ___ three hours. Too long!|lasted|last|lasting
+Q A ___ is one hundred years.|century|decade|childhood
+Q I haven't slept well ___.|lately|ago|since
+Q We've known ___ other since childhood.|each|us|our
+F Vivo aquí desde 2018|I have lived here since 2018
+F Me mudé hace tres años|I moved three years ago
+F Llevamos diez años casados|We have been married for ten years
+F ¿Desde hace cuánto la conoces?|How long have you known her
+F No lo veo desde el verano|I haven't seen him since the summer
+F Desde entonces somos amigos|We have been friends ever since
+F Últimamente no duermo bien|I haven't slept well lately
+F Duró tres horas|It lasted three hours
+D How long have you worked at the hospital?|For eight years. I started two weeks after I graduated.|Wow. And you've lived in this city since then?|Yes, ever since. I moved here about nine years ago.
+DQ ¿Cuántos años lleva en el hospital?|Ocho|Nueve|Dos
+D When did you last see your grandparents?|A month ago, but I haven't called them since then.|You should call them!|You're right. I'll call them tonight.
+DQ ¿Cuándo los vio por última vez?|Hace un mes|Ayer|Hace un año

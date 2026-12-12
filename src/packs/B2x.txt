@@ -1,0 +1,340 @@
+#X 0
+W hindsight=retrospectiva; outcome=resultado; turn down=rechazar; take the risk=arriesgarse; better off=en mejor situación; what if=qué pasaría si; supposing=suponiendo que; alternatively=alternativamente
+Q If I ___ known, I would have helped.|had|have|would have
+Q If she ___ harder, she would have passed.|had studied|studied|would study
+Q What would you do if you ___ in my position?|were|are|had been
+Q I ___ have gone if I'd had the money.|would|will|had
+Q If we hadn't missed the bus, we ___ late.|wouldn't have been|won't be|hadn't been
+Q ___ you won a trip, where would you go?|Supposing|Unless|Provided
+Q I turned ___ the offer, and now I regret it.|down|off|out
+Q In ___, it was the right decision.|hindsight|outcome|alternatively
+F Si lo hubiera sabido te habría ayudado|If I had known I would have helped you
+F Rechacé la oferta|I turned down the offer
+F Estaríamos mejor si nos mudáramos|We would be better off if we moved
+F ¿Qué pasaría si lloviera?|What if it rained
+F Decidí arriesgarme|I decided to take the risk
+D Do you ever wonder what would have happened if you'd taken that job in London?|Sometimes. If I had accepted, I'd have earned more.|But would you have been happier?|Probably not. In hindsight, turning it down was the right choice.
+DQ ¿Qué piensa ahora de su decisión?|Que rechazarlo fue lo correcto|Que fue un error|Que no importa
+#X 1
+W press release=comunicado de prensa; journalist=periodista; coverage=cobertura; breaking news=última hora; source=fuente; headline=titular; reportedly=según se informa; spokesperson=vocero
+Q The results ___ announced tomorrow.|will be|will|are being announce
+Q The new law ___ passed last week.|was|is|has
+Q Thousands of jobs ___ created since 2020.|have been|has been|were been
+Q The museum is ___ renovated at the moment.|being|been|be
+Q The suspect ___ questioned by police yesterday.|was|has|is being
+Q The ___ confirmed the news at a press conference.|spokesperson|headline|coverage
+Q This is ___ news: the airport is closed.|breaking|broken|break
+Q A reliable ___ told the journalist about the deal.|source|coverage|headline
+F La noticia fue confirmada por el vocero|The news was confirmed by the spokesperson
+F Esto es de última hora|This is breaking news
+F El museo está siendo renovado|The museum is being renovated
+F Se han creado miles de empleos|Thousands of jobs have been created
+F Según se informa fue cancelado|It was reportedly cancelled
+D Did you see the headline about the bridge?|Yes, it was closed after cracks were found.|Has it been repaired yet?|Not yet. A spokesperson said it will be reopened next month.
+DQ ¿Cuándo reabrirán el puente?|El próximo mes|Mañana|No se sabe
+#X 2
+W announce=anunciar; complain=quejarse; reply=responder; recommend=recomendar; threaten=amenazar; refuse=negarse; agree=aceptar; remind=recordar a alguien
+Q "I'm leaving tomorrow." → She said she ___ the next day.|was leaving|is leaving|left tomorrow
+Q "I've finished." → He said he ___.|had finished|has finished|finished now
+Q She refused ___ the document.|to sign|signing|sign
+Q He reminded me ___ the door.|to lock|locking|lock
+Q They threatened ___ the police.|to call|calling|call
+Q She recommended ___ the train.|taking|to take|take
+Q He agreed ___ me.|to help|helping|help
+Q "We will call you." → They said they ___ call us.|would|will|could will
+F Dijo que se iba al día siguiente|She said she was leaving the next day
+F Se negó a firmar|He refused to sign
+F Me recordó cerrar la puerta|She reminded me to lock the door
+F Recomendó tomar el tren|He recommended taking the train
+F Aceptaron ayudarnos|They agreed to help us
+D What did the landlord say?|He said he would raise the rent next month.|Did you complain?|Yes, and he finally agreed to wait until January.
+DQ ¿Qué aceptó el casero?|Esperar hasta enero|Bajar la renta|No subirla nunca
+#X 3
+W carry on=continuar; turn up=aparecer; set up=establecer; bring up=mencionar / criar; look up to=admirar; put up with=tolerar; cut down on=reducir; get over=superar
+Q I can't put up ___ the noise anymore.|with|for|on
+Q She set ___ her own company at 25.|up|on|off
+Q I'm trying to cut down ___ sugar.|on|off|with
+Q It took him months to get ___ the breakup.|over|out|through of
+Q Please carry ___. Don't stop because of me.|on|out|over
+Q He didn't turn ___ to the meeting.|up|in|on up
+Q I really look up ___ my grandmother.|to|at|for
+Q Don't bring ___ politics at dinner.|up|out|over
+F Ya no tolero el ruido|I can't put up with the noise anymore
+F Fundó su empresa|She set up her company
+F Estoy reduciendo el azúcar|I am cutting down on sugar
+F Admiro mucho a mi abuela|I really look up to my grandmother
+F Tardó meses en superarlo|It took him months to get over it
+D How's your new year's resolution going?|I'm trying to cut down on coffee, but it's hard.|Carry on! You'll get used to it.|I hope so. I can't put up with these headaches much longer.
+DQ ¿Qué está intentando reducir?|El café|El azúcar|El tiempo en el teléfono
+#X 4
+W algorithm=algoritmo; viral=viral; hashtag=hashtag; notification=notificación; addictive=adictivo; online presence=presencia en línea; content creator=creador de contenido; screen time=tiempo en pantalla
+Q I'll never forget ___ my first viral post.|seeing|to see|see
+Q Try ___ off notifications. It helps.|turning|to turn|turn
+Q I tried ___ my screen time, but it was hard.|to reduce|reducing|reduce
+Q Remember ___ your phone before the exam.|to switch off|switching off|switch off
+Q He stopped ___ to read a comment.|to stop|stopping|stop
+Q Social media can be very ___.|addictive|addict|addicted
+Q Her video went ___ overnight.|viral|algorithm|presence
+Q The ___ decides what you see in your feed.|algorithm|hashtag|notification
+F Su video se volvió viral|Her video went viral
+F Desactiva las notificaciones|Turn off notifications
+F Las redes son adictivas|Social media is addictive
+F Intenté reducir mi tiempo en pantalla|I tried to reduce my screen time
+F Es creadora de contenido|She is a content creator
+D How did your video go viral?|I don't know! I remember posting it at midnight, and in the morning it had a million views.|The algorithm must have liked it.|Probably. I've stopped checking notifications, though. It's too much.
+DQ ¿Cuándo publicó el video?|A medianoche|En la mañana|En la tarde
+#X 5
+W networking=hacer contactos; mentor=mentor; internship=prácticas; career path=trayectoria profesional; skills gap=falta de habilidades; reskill=reconvertirse; ambitious=ambicioso; long-term=a largo plazo
+Q By 2030, I ___ my own business.|will have started|will be starting|start
+Q This time tomorrow, I ___ my presentation.|'ll be giving|'ll have given|give
+Q By the end of the year, she ___ here for a decade.|will have worked|will work|works
+Q Will you ___ working when I call at six?|be|have|been
+Q They ___ finished the project by Friday.|will have|will be|have will
+Q Doing an ___ is a great way to start your career.|internship|mentor|networking
+Q She's very ___. She wants to be CEO.|ambitious|long-term|mentor
+Q My ___ gives me great career advice.|mentor|internship|skills gap
+F Para 2030 habré empezado mi negocio|By 2030 I will have started my business
+F Mañana a esta hora estaré presentando|This time tomorrow I will be presenting
+F Hice prácticas en un banco|I did an internship at a bank
+F Tengo un mentor|I have a mentor
+F Es un plan a largo plazo|It is a long-term plan
+D What's your long-term plan?|By the time I'm 35, I'll have become a manager.|That's ambitious. How will you get there?|I'm networking a lot and my mentor is helping me reskill in data analysis.
+DQ ¿En qué se está reconvirtiendo?|Análisis de datos|Ventas|Diseño
+#X 6
+W gentrification=gentrificación; affordable=asequible; overcrowded=sobrepoblado; infrastructure=infraestructura; council=ayuntamiento; resident=residente; protest=protesta; funding=financiamiento
+Q Lima, ___ is the capital of Peru, has great food.|which|that|who
+Q My neighbor, ___ dog barks all night, never apologizes.|whose|who|which
+Q The council, ___ met yesterday, approved the plan.|which|that|what
+Q The city center, ___ I grew up, has changed a lot.|where|which|that
+Q Rents doubled, ___ forced many residents to move.|which|that|what
+Q There's a lack of ___ housing.|affordable|overcrowded|funding
+Q Residents organized a ___ against the new building.|protest|council|funding
+Q The new park needs more ___.|funding|resident|protest
+F La vivienda asequible es escasa|Affordable housing is scarce
+F Los residentes protestaron|The residents protested
+F La gentrificación cambió el barrio|Gentrification changed the neighborhood
+F El ayuntamiento aprobó el plan|The council approved the plan
+F La ciudad está sobrepoblada|The city is overcrowded
+D Have you noticed how expensive the old town has become?|Yes, gentrification has pushed out many residents, which is sad.|My aunt, who lived there for forty years, had to move.|The council should invest in affordable housing.
+DQ ¿Qué le pasó a la tía?|Tuvo que mudarse|Compró una casa|Abrió un negocio
+#X 7
+W thrilled=encantado; devastated=destrozado; furious=furioso; disappointed=decepcionado; disappointing=decepcionante; amazed=asombrado; amazing=asombroso; exhausting=agotador
+Q The results were ___. We expected more.|disappointing|disappointed|disappoint
+Q I was ___ when I heard the news. I couldn't believe it.|amazed|amazing|amaze
+Q The trip was ___. I slept for twelve hours.|exhausting|exhausted|exhaust
+Q She was ___ when her team lost the final.|devastated|devastating|devastate
+Q He was ___ that someone had scratched his car.|furious|furiously|fury
+Q We're ___ about the new baby!|thrilled|thrilling|thrill
+Q It was an ___ performance.|amazing|amazed|amaze
+Q I'm ___ in you. You promised to come.|disappointed|disappointing|disappoint
+F Estoy encantado con la noticia|I am thrilled with the news
+F Fue un día agotador|It was an exhausting day
+F Estaba furioso|He was furious
+F Me decepcionaste|I am disappointed in you
+F Fue una actuación asombrosa|It was an amazing performance
+D How was the job interview?|Exhausting! Three hours of questions.|Do you think you got it?|I hope so. I'll be devastated if I don't. It's my dream job.
+DQ ¿Cómo fue la entrevista?|Agotadora|Corta|Decepcionante
+#X 8
+W diagnosis=diagnóstico; symptom=síntoma; contagious=contagioso; immune system=sistema inmunológico; outbreak=brote; placebo=placebo; peer-reviewed=revisado por pares; sample=muestra
+Q He has a high fever. It ___ be the flu.|could|can't|mustn't
+Q The lab is closed. They ___ be working today.|can't|must|might
+Q She's sneezing a lot. She ___ have an allergy.|might|can't|mustn't
+Q The results are perfect. There ___ be a mistake.|must|can|mustn't
+Q It ___ be contagious, so stay home just in case.|might|must not|can
+Q The doctor gave a clear ___ after the tests.|diagnosis|symptom|placebo
+Q Exercise strengthens your ___ system.|immune|immunity|outbreak
+Q There was an ___ of measles in the city.|outbreak|diagnosis|sample
+F Podría ser contagioso|It could be contagious
+F El diagnóstico fue claro|The diagnosis was clear
+F Hubo un brote en la ciudad|There was an outbreak in the city
+F Debe de haber un error|There must be a mistake
+F Toma muestras de sangre|Take blood samples
+D The patient has a rash and a fever. What do you think?|It might be measles. There's an outbreak in the area.|It can't be measles. She was vaccinated.|Then it could be an allergy. Let's take a sample.
+DQ ¿Por qué dicen que no puede ser sarampión?|Estaba vacunada|No tiene fiebre|No hay brote
+#X 9
+W renovate=renovar; painter=pintor; electrician=electricista; quote=presupuesto; estimate=cálculo; dry-clean=lavar en seco; tailor=sastre; alter=ajustar (ropa)
+Q I'm having my suit ___ by a tailor.|altered|alter|altering
+Q We got the kitchen ___ last year.|renovated|renovate|renovating
+Q You should get your eyes ___.|tested|test|testing
+Q She had her dress ___.|dry-cleaned|dry-clean|dry-cleaning
+Q Where do you get your hair ___?|cut|cutting|to cut
+Q Call an ___ to check the wiring.|electrician|painter|tailor
+Q Ask for a ___ before they start the work.|quote|tailor|alter
+Q The ___ will come to paint the walls tomorrow.|painter|electrician|plumber
+F Voy a mandar ajustar mi traje|I am having my suit altered
+F Renovamos la cocina|We had the kitchen renovated
+F Pide un presupuesto|Ask for a quote
+F Necesito un electricista|I need an electrician
+F Mandé lavar en seco el vestido|I had my dress dry-cleaned
+D Your house looks different!|We had the walls painted and the kitchen renovated.|Did you do it yourselves?|No, we got a painter and an electrician. We asked for three quotes first.
+DQ ¿Cuántos presupuestos pidieron?|Tres|Uno|Ninguno
+#X 10
+W burglary=robo a casa; theft=robo; fraud=fraude; vandalism=vandalismo; lawyer=abogado; court=tribunal; jury=jurado; prison=prisión
+Q The thieves ___ caught yet.|haven't been|hasn't been|weren't been
+Q The case will ___ heard in court next month.|be|been|being
+Q He should have ___ arrested earlier.|been|be|being
+Q The building ___ vandalized last night.|was|has|is being
+Q Criminals must ___ punished.|be|been|being
+Q He was sent to ___ for five years.|prison|court|jury
+Q The ___ found the man not guilty.|jury|lawyer|prison
+Q She was the victim of online ___.|fraud|burglary|vandalism
+F Los ladrones no han sido atrapados|The thieves haven't been caught
+F El caso irá a juicio|The case will go to court
+F Fue enviado a prisión|He was sent to prison
+F Fue víctima de fraude|She was a victim of fraud
+F Hubo un robo en mi calle|There was a burglary on my street
+D There was a burglary next door last night.|Really? Was anything taken?|A laptop and some jewelry. The police have been called.|I hope the thieves are caught soon.
+DQ ¿Qué se llevaron?|Una laptop y joyas|Un coche|Nada
+#X 11
+W campervan=autocaravana; highway=autopista; gas station=gasolinera; toll=caseta de cobro; tow truck=grúa; mileage=kilometraje; viewpoint=mirador; overnight=durante la noche
+Q We ___ been driving for hours when the engine failed.|had|have|were
+Q She was tired because she had been ___ all night.|driving|drove|drive
+Q How long ___ they been waiting when the tow truck came?|had|have|were
+Q They had been ___ for a gas station when they saw one.|looking|looked|look
+Q He had been ___ to sleep, but the noise woke him.|trying|tried|try
+Q We had to pay a ___ on the highway.|toll|mileage|viewpoint
+Q We called a ___ when the car broke down.|tow truck|campervan|toll
+Q We stopped at a ___ to take photos.|viewpoint|gas station|toll
+F Llevábamos horas manejando|We had been driving for hours
+F Llamamos a una grúa|We called a tow truck
+F Pagamos la caseta|We paid the toll
+F Paramos en un mirador|We stopped at a viewpoint
+F Viajamos en autocaravana|We traveled in a campervan
+D How was the trip in the campervan?|Amazing, until it broke down. We'd been driving for eight hours.|What did you do?|We waited for a tow truck for two hours. Luckily there was a viewpoint nearby.
+DQ ¿Cuánto esperaron la grúa?|Dos horas|Ocho horas|Media hora
+#X 12
+W gossip=chisme; interrupt=interrumpir; tidy=ordenado; messy=desordenado; punctual=puntual; considerate=considerado; selfish=egoísta; grumpy=gruñón
+Q I wish you ___ interrupt me all the time.|wouldn't|won't|don't
+Q I wish I ___ more punctual.|were|am|would be
+Q I wish I ___ to the party. It sounds fun.|had gone|went|would go
+Q If only my roommate ___ tidier!|were|is|would be being
+Q I wish it ___ raining. I want to go out.|would stop|stops|stopped to
+Q He's so ___ in the mornings. He doesn't talk to anyone.|grumpy|tidy|punctual
+Q Her desk is always ___. Papers everywhere.|messy|tidy|considerate
+Q Stop spreading ___ about your coworkers.|gossip|messy|grumpy
+F Ojalá no me interrumpieras|I wish you wouldn't interrupt me
+F Ojalá fuera más puntual|I wish I were more punctual
+F Mi compañero es muy desordenado|My roommate is very messy
+F Deja de esparcir chismes|Stop spreading gossip
+F Es gruñón en las mañanas|He is grumpy in the mornings
+D How's your new roommate?|Messy and grumpy. I wish he would wash the dishes.|Have you talked to him?|Yes. I wish I had chosen someone more considerate.
+DQ ¿Qué desearía que hiciera el compañero?|Lavar los trastes|Llegar puntual|Hablar más
+#X 13
+W exhibition=exposición; contemporary=contemporáneo; abstract=abstracto; critic=crítico; review=reseña; playwright=dramaturgo; opera=ópera; ballet=ballet
+Q ___ Prado Museum is in Madrid.|The|A|(sin artículo)
+Q I don't like ___ abstract art.|(sin artículo)|the|an
+Q ___ critics loved the new play. (los críticos del estreno)|The|A|(sin artículo)
+Q She's ___ playwright from Chile.|a|the|(sin artículo)
+Q We went to ___ opera last night. It was Carmen.|the|a|(sin artículo)
+Q This ___ is about modern Mexican painters.|exhibition|critic|ballet
+Q The ___ gave the film five stars.|critic|playwright|opera
+Q I read a great ___ of the book.|review|critic|exhibition
+F Me encanta el arte contemporáneo|I love contemporary art
+F El crítico escribió una buena reseña|The critic wrote a good review
+F Fuimos a la ópera|We went to the opera
+F Es una exposición de pintores mexicanos|It is an exhibition of Mexican painters
+F El Prado está en Madrid|The Prado is in Madrid
+D Did you read the review of the new exhibition?|Yes, the critics loved it. It's mostly abstract art.|I'm not a fan of abstract art.|Then come to the ballet with me instead.
+DQ ¿Qué propone en lugar de la exposición?|Ir al ballet|Ir a la ópera|Leer reseñas
+#X 14
+W alternative=alternativa; pick=escoger; decide=decidir; neither of=ninguno de; both of=ambos de; none of=ninguno (de varios); all of=todos de; deal=trato
+Q ___ of the two hotels has a pool. Both are cheap, though.|Neither|Either|None
+Q You can choose ___ of these three options.|any|either|both
+Q ___ of my brothers are married. Both!|Both|Either|Neither
+Q ___ of the five candidates was suitable.|None|Neither|Either
+Q I don't like ___ of them. (de los dos)|either|neither|both
+Q ___ team will win. They're equally good.|Either|Both|Neither of
+Q ___ of us agreed. Everyone said yes.|All|Both|Each
+Q We need an ___. This plan won't work.|alternative|deal|pick
+F Ninguno de los dos me gusta|I don't like either of them
+F Ambos están casados|Both of them are married
+F Ninguno de los candidatos era adecuado|None of the candidates was suitable
+F Necesitamos una alternativa|We need an alternative
+F Todos estuvimos de acuerdo|All of us agreed
+D Have you chosen a laptop?|Not yet. Neither of the two models is perfect.|What about the third one?|None of them has enough memory. I'll look for an alternative.
+DQ ¿Qué problema tienen todos los modelos?|No tienen suficiente memoria|Son caros|Son pesados
+#X 15
+W taste=probar; hear=oír; watch=observar (algo en curso); see=ver; spot=detectar; observe=estudiar con atención; scent=aroma; sound=sonido
+Q I watched them ___ the house. (acción completa)|leave|leaving|to leave
+Q We could hear the neighbors ___ all night. (en progreso)|arguing|argue|to argue
+Q I felt something ___ my leg.|touch|to touch|touched
+Q Did you see her ___ the cake? (acción completa)|eat|to eat|eaten
+Q I can smell something ___.|burning|burn|to burn
+Q I ___ a mistake in the report. (detectar)|spotted|scented|tasted
+Q The ___ of coffee woke me up.|scent|sound|taste
+Q Scientists ___ the birds for six months.|observed|spotted at|sensed
+F Huelo algo quemándose|I can smell something burning
+F Los vi salir de la casa|I watched them leave the house
+F Detecté un error|I spotted a mistake
+F El aroma del café me despertó|The scent of coffee woke me up
+F Sentí algo tocar mi pierna|I felt something touch my leg
+D Can you smell something burning?|Yes! I think it's coming from the kitchen.|I saw your brother cooking earlier.|Oh no, he left the pan on the stove!
+DQ ¿De dónde viene el olor?|De la cocina|Del jardín|Del coche
+#X 16
+W recruiter=reclutador; shortlist=lista final; reference=referencia; probation=período de prueba; contract=contrato; benefits=prestaciones; negotiate=negociar; offer=oferta
+Q She asked me ___ I had any questions.|if|that|what
+Q He asked me why I ___ my last job.|had left|left had|did leave
+Q They wanted to know when I ___ start.|could|can I|could I
+Q The recruiter asked how much I ___ earning.|was|am|were I
+Q She asked whether I ___ willing to travel.|was|am|were I
+Q I'm on the ___ for the job! Final interview next week.|shortlist|reference|probation
+Q The first three months are a ___ period.|probation|benefit|contract
+Q Don't accept the first ___. Negotiate!|offer|benefit|reference
+F Me preguntó si tenía preguntas|She asked if I had any questions
+F Estoy en la lista final|I am on the shortlist
+F Necesito una carta de referencia|I need a reference letter
+F Negocié mi sueldo|I negotiated my salary
+F Tiene buenas prestaciones|It has good benefits
+D The recruiter called me!|What did she ask?|She asked why I wanted to change jobs and whether I could start in May.|Great. Did you negotiate the offer?|Not yet. I'll ask about benefits first.
+DQ ¿Qué preguntará primero?|Sobre las prestaciones|Sobre el horario|Sobre el contrato
+#X 17
+W deadline=fecha límite; postpone=posponer; announcement=anuncio; rollout=implementación; on track=en curso; behind schedule=atrasado; milestone=hito; countdown=cuenta regresiva
+Q The concert is ___ to start. Find your seats!|about|likely|due to
+Q The report is ___ on Friday.|due|about|likely
+Q It's ___ to snow tonight, so drive carefully.|likely|about|due
+Q The project is ___ schedule. We're two weeks late.|behind|on|due
+Q We're on ___ to finish by June.|track|time to|schedule
+Q The ___ of the new system starts in March.|rollout|countdown|milestone
+Q Launching the app was a big ___ for us.|milestone|deadline|countdown
+Q The ___ has started: ten days to the launch!|countdown|rollout|milestone
+F El concierto está a punto de empezar|The concert is about to start
+F El informe vence el viernes|The report is due on Friday
+F Vamos atrasados|We are behind schedule
+F Vamos en tiempo|We are on track
+F Fue un gran hito|It was a big milestone
+D Is the new website on track?|Not really. We're a bit behind schedule.|The launch is due next week!|I know. We're about to finish the last tests. It's likely to be ready on time.
+DQ ¿Cómo va el proyecto?|Un poco atrasado|Adelantado|Cancelado
+#X 18
+W expat=expatriado; local=local; customs=costumbres; integrate=integrarse; isolated=aislado; language barrier=barrera del idioma; open-minded=de mente abierta; belong=pertenecer
+Q It took me a year to get used ___ the food.|to|with|for
+Q I'm not used to ___ in the cold.|living|live|lived
+Q She ___ to live in Spain before she moved here.|used|was used|got used
+Q Are you getting used to ___ on the left?|driving|drive|drove
+Q He'll soon ___ used to the new routine.|get|be getting|gets
+Q At first I felt ___. I had no friends.|isolated|open-minded|local
+Q The ___ was hard at first. Nobody spoke English.|language barrier|customs|expat
+Q You need to be ___ to live abroad.|open-minded|isolated|homesick
+F Ya me acostumbré a la comida|I have got used to the food
+F Al principio me sentí aislado|At first I felt isolated
+F La barrera del idioma fue difícil|The language barrier was difficult
+F Hay que ser de mente abierta|You have to be open-minded
+F Me costó integrarme|It was hard to integrate
+D How long did it take you to feel at home in Japan?|About a year. The language barrier was hard, and I felt isolated.|And now?|Now I'm used to the customs, and I have local friends. I feel I belong.
+DQ ¿Cuánto tardó en sentirse en casa?|Un año|Un mes|Cinco años
+#X 19
+W anxiety=ansiedad; routine=rutina; journal=diario; unplug=desconectarse; boundaries=límites; overwork=trabajar en exceso; recharge=recargar energía; gratitude=gratitud
+Q I write in a journal ___ order to reduce anxiety.|in|so|for
+Q She turned off her phone so ___ she could rest.|that|as|to
+Q We left early so as not ___ the traffic.|to hit|hit|hitting
+Q I exercise ___ stay healthy.|to|for|so that
+Q He set boundaries so that he ___ overwork.|wouldn't|won't|doesn't to
+Q I need a weekend to ___ my batteries.|recharge|unplug|journal
+Q It's important to set ___ at work.|boundaries|anxiety|gratitude
+Q Writing three things you're grateful for is a ___ practice.|gratitude|boundaries|overwork
+F Escribo un diario para reducir la ansiedad|I write a journal to reduce anxiety
+F Necesito desconectarme|I need to unplug
+F Pon límites en el trabajo|Set boundaries at work
+F Salí temprano para no toparme con el tráfico|I left early so as not to hit traffic
+F Necesito recargar energía|I need to recharge
+D You look much calmer lately.|I've set some boundaries. I don't answer emails after seven so that I can unplug.|Does it help with anxiety?|A lot. I also keep a gratitude journal in order to end the day on a positive note.
+DQ ¿Qué no hace después de las siete?|Contestar correos|Hacer ejercicio|Escribir en su diario

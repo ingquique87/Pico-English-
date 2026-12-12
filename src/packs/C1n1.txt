@@ -1,0 +1,280 @@
+#N Condicionales invertidos|Inverted conditionals|Had I known… / Should you…|scale
+G Condicionales sin if|<p>En registro formal se omite <b>if</b> y se invierte el auxiliar:</p><p class="ex"><b>Had I known</b>, I would have called. (= If I had known)<br><b>Should you need</b> help, call us. (= If you should need)<br><b>Were I</b> in your position, I'd resign. (= If I were)<br><b>Were we to</b> lose, we'd appeal.</p>
+W had I known=de haberlo sabido; should you need=si necesitara; were I=si yo fuera; were we to=si llegáramos a; assistance=asistencia; inconvenience=molestia; hesitate=dudar; queries=consultas
+W regardless=independientemente; appeal=apelar; position=posición; foreseen=previsto; contact=contactar; otherwise=de lo contrario; arise=surgir; promptly=con prontitud
+Q ___ I known, I would have helped.|Had|If|Have
+Q ___ you need assistance, please contact us.|Should|Would|Were
+Q ___ I in your position, I'd accept.|Were|Was|Had
+Q ___ we to lose the case, we would appeal.|Were|Should|Had
+Q Had they ___ earlier, they'd have caught the train.|left|leave|leaving
+Q Should any problems ___, call me.|arise|arises|arisen
+Q Please do not ___ to contact us.|hesitate|appeal|arise
+Q We apologize for any ___ caused.|inconvenience|assistance|queries
+Q Had it not ___ for you, I'd have failed.|been|be|being
+Q Should you have any ___, write to us.|queries|appeals|positions
+Q We'll go ahead ___ of the weather.|regardless|otherwise|promptly
+Q Were she ___ the truth, she'd be upset.|to know|know|knowing
+F De haberlo sabido te habría llamado|Had I known I would have called you
+F Si necesita ayuda contáctenos|Should you need help contact us
+F Si yo estuviera en tu lugar aceptaría|Were I in your position I would accept
+F No dude en contactarnos|Do not hesitate to contact us
+F Disculpe las molestias|We apologize for any inconvenience
+F De no ser por ti habría fallado|Had it not been for you I would have failed
+F Si surgen problemas llámame|Should problems arise call me
+F Seguiremos independientemente del clima|We will continue regardless of the weather
+D Had I known the meeting was cancelled, I wouldn't have flown in.|I'm so sorry. Should anything like this happen again, we'll inform you promptly.|Were it not for the delay, I'd have stayed home.|Please accept our apologies for the inconvenience.
+DQ ¿Qué promete la segunda persona?|Avisar con prontitud la próxima vez|Pagar el vuelo|Reprogramar la junta
+D Should you have any queries about your order, don't hesitate to call.|Thank you. Were the item to arrive damaged, could I return it?|Of course, regardless of the reason, within thirty days.|Perfect. That's reassuring.
+DQ ¿Cuántos días tiene para devolver el producto?|Treinta|Quince|Sesenta
+#N Lo que debió hacerse|What should have been done|Pasiva con modal perfecto|news
+G Pasiva + modal perfecto|<p><b>modal + have been + participio</b> para juzgar acciones pasadas sin decir quién las hizo:</p><p class="ex">The problem <b>should have been reported</b>. · It <b>could have been avoided</b>. · The file <b>must have been deleted</b>. · They <b>might have been warned</b>.</p>
+W avoided=evitado; prevented=prevenido; reported=reportado; warned=advertido; handled=manejado; overlooked=pasado por alto; addressed=atendido; anticipated=anticipado
+W negligence=negligencia; oversight=descuido; inquiry=investigación; accountability=rendición de cuentas; flaw=defecto; preventable=prevenible; lessons learned=lecciones aprendidas; investigation=pesquisa
+Q The accident could ___ avoided.|have been|be|had been
+Q The problem should have been ___ earlier.|reported|report|reporting
+Q The data must have been ___ by mistake.|deleted|delete|deleting
+Q Residents ought to have ___ warned.|been|be|being
+Q The crisis might have been ___ with better planning.|prevented|prevent|preventing
+Q The error was ___. Nobody noticed it.|overlooked|anticipated|addressed
+Q An ___ will examine what went wrong.|inquiry|oversight|flaw
+Q It was a small ___, but it caused a big problem.|oversight|inquiry|accountability
+Q The tragedy was ___. It should never have happened.|preventable|negligence|anticipated
+Q There must be ___ for those responsible.|accountability|oversight|flaw
+Q The complaint wasn't ___ properly.|handled|handle|handling
+Q The design had a serious ___.|flaw|inquiry|accountability
+F Pudo haberse evitado|It could have been avoided
+F Debió haberse reportado antes|It should have been reported earlier
+F Fue un descuido|It was an oversight
+F Habrá una investigación|There will be an inquiry
+F Era prevenible|It was preventable
+F Debe haber rendición de cuentas|There must be accountability
+F La queja no se manejó bien|The complaint was not handled well
+F El diseño tenía un defecto|The design had a flaw
+D The report says the outage could have been prevented.|How?|The warning signs should have been addressed months ago. They were simply overlooked.|Will there be an inquiry?|Yes, and those responsible will be held accountable.
+DQ ¿Qué pasó con las señales de alerta?|Se pasaron por alto|Se atendieron|No existían
+D The client's complaint wasn't handled well.|What should have been done?|She should have been called back the same day and offered a refund.|Lessons learned. Let's update the procedure.
+DQ ¿Qué debió ofrecerse a la clienta?|Un reembolso|Un descuento|Nada
+#N Estilo y énfasis|Fronting for style|Anteposición|quote
+G Fronting (anteposición)|<p>Mover un elemento al inicio da énfasis o estilo literario:</p><p class="ex"><b>Gone are</b> the days when… · <b>Into the room walked</b> a stranger. · <b>Strange as it may seem</b>, … · <b>So tired was she</b> that she fell asleep. · <b>This</b> I cannot accept.</p>
+W gone are the days=atrás quedaron los días; strange as it may seem=por extraño que parezca; so tired was she=tan cansada estaba; little by little=poco a poco; down came=bajó; in came=entró; such was=tal era; then came=entonces llegó
+W emphasis=énfasis; dramatic=dramático; literary=literario; narrative=narrativa; reader=lector; style=estilo; tension=tensión; climax=clímax
+Q ___ are the days when phones had buttons.|Gone|Went|Going
+Q Strange ___ it may seem, I enjoy exams.|as|though|so
+Q So tired ___ she that she fell asleep at dinner.|was|is|did
+Q Into the room ___ a tall stranger.|walked|walk|walking
+Q Such ___ the noise that nobody could sleep.|was|were it|is it
+Q Down ___ the rain, and everyone ran inside.|came|come|coming
+Q Then ___ the news we had all feared.|came|come|comes it
+Q This I simply ___ accept. (énfasis)|cannot|can|cannot to
+Q Fronting adds ___ to a sentence.|emphasis|reader|climax
+Q The story builds ___ until the final chapter.|tension|emphasis|reader
+Q The ___ of the film is the courtroom scene.|climax|narrative|style
+Q Her writing ___ is elegant and precise.|style|tension|climax
+F Atrás quedaron los días de las cartas|Gone are the days of letters
+F Por extraño que parezca me gusta|Strange as it may seem I like it
+F Tan cansada estaba que se durmió|So tired was she that she fell asleep
+F Entró un desconocido|In came a stranger
+F Tal era el ruido que nadie durmió|Such was the noise that nobody slept
+F Esto no lo puedo aceptar|This I cannot accept
+F Poco a poco mejoró|Little by little it improved
+F La tensión crece hasta el clímax|The tension builds until the climax
+D How does the novel begin?|"Gone were the days of peace in the village. Into the square rode a stranger."|Very dramatic!|Yes. Such was the tension that I read it in one night.
+DQ ¿Quién llega a la plaza en el inicio?|Un desconocido a caballo|El alcalde|Una niña
+D Strange as it may seem, I miss writing letters.|So do I. Gone are the days of waiting for the mail.|Little by little, everything became digital.|True, but this I can say: emails will never feel the same.
+DQ ¿Qué extrañan?|Escribir cartas|Los teléfonos fijos|Los libros
+#N Marcadores del habla|Spoken discourse markers|mind you, as it happens…|hi
+G Marcadores en conversación|<p class="ex"><b>Mind you</b> (aunque, ojo) · <b>As it happens</b> (da la casualidad) · <b>Come to think of it</b> (ahora que lo pienso) · <b>Having said that</b> (dicho eso) · <b>At the end of the day</b> (al fin y al cabo) · <b>The thing is</b> (el asunto es) · <b>Anyway</b> (en fin) · <b>I mean</b> (o sea)</p>
+W mind you=aunque ojo; as it happens=da la casualidad; come to think of it=ahora que lo pienso; at the end of the day=al fin y al cabo; the thing is=el asunto es; I mean=o sea; by the way=por cierto; to be honest=para ser honesto
+W as I was saying=como decía; speaking of which=hablando de eso; if you ask me=si me preguntas; all in all=en general; you know what=sabes qué; in any case=en todo caso; funnily enough=curiosamente; let's face it=seamos realistas
+Q The hotel was cheap. ___, the rooms were tiny.|Mind you|As it happens|Speaking of which
+Q ___, I know the manager. She's my cousin.|As it happens|Mind you|Let's face it
+Q ___, I haven't seen Tom in weeks.|Come to think of it|At the end of the day|In any case
+Q ___, it's your decision, not mine.|At the end of the day|Funnily enough|By the way
+Q I'd love to come. ___, I have to work.|The thing is|As it happens|Speaking of which
+Q ___, we need more staff. That's obvious.|Let's face it|Mind you|As I was saying
+Q ___ weekends, are you free on Saturday?|Speaking of|Mind|As it happens
+Q ___, it was a good trip despite the rain.|All in all|The thing is|By the way
+Q ___, I bumped into your ex yesterday.|Funnily enough|All in all|At the end of the day
+Q ___, the movie was too long. That's my opinion.|If you ask me|As it happens|Speaking of which
+Q He's nice. ___, he's a bit lazy.|Mind you|As it happens|Come to think
+Q ___, did you get my email?|By the way|Mind you|All in all
+F Ahora que lo pienso no lo he visto|Come to think of it I haven't seen him
+F Al fin y al cabo es tu decisión|At the end of the day it is your decision
+F El asunto es que tengo que trabajar|The thing is I have to work
+F Da la casualidad que conozco al gerente|As it happens I know the manager
+F Seamos realistas necesitamos más gente|Let's face it we need more people
+F En general fue un buen viaje|All in all it was a good trip
+F Si me preguntas fue muy larga|If you ask me it was too long
+F Por cierto ¿recibiste mi correo?|By the way did you get my email
+D Are you coming to the reunion?|I'd love to. The thing is, it's on my daughter's birthday.|Oh. Mind you, it might finish early.|Come to think of it, I could drop by after the party.
+DQ ¿Por qué no puede ir al inicio?|Es el cumpleaños de su hija|Tiene que trabajar|Está enferma
+D How was the conference?|All in all, very useful. Funnily enough, I met an old classmate there.|Speaking of which, have you heard from Ana?|As it happens, she's moving back to the city next month.
+DQ ¿Qué noticia tiene de Ana?|Regresa a la ciudad el próximo mes|Se casó|Cambió de trabajo
+#N Registro formal e informal|Formal vs informal register|Registro|briefcase
+G Elegir el registro|<p>Muchas ideas tienen una versión informal (con phrasal verbs) y otra formal (con verbos latinos):</p><p class="ex">ask for → <b>request</b> · buy → <b>purchase</b> · get → <b>obtain / receive</b> · find out → <b>discover</b> · put off → <b>postpone</b> · go up → <b>increase</b> · help → <b>assist</b> · need → <b>require</b></p>
+W request=solicitar; purchase=adquirir; obtain=obtener; postpone=aplazar; increase=aumentar; assist=asistir; require=requerir; inform=informar
+W commence=comenzar; terminate=terminar; reside=residir; sufficient=suficiente; numerous=numerosos; regarding=respecto a; prior to=antes de; subsequently=posteriormente
+Q Formal for "buy": ___|purchase|get|pick up
+Q Formal for "put off": ___|postpone|cancel off|delay up
+Q Formal for "ask for": ___|request|demand for|inquire for
+Q Formal for "help": ___|assist|aid up|support with
+Q Formal for "need": ___|require|want|lack of
+Q Formal for "before": ___|prior to|earlier than|ahead
+Q Formal for "enough": ___|sufficient|plenty|adequately
+Q Formal for "start": ___|commence|initiate up|kick off
+Q Formal for "live": ___|reside|stay|dwell up
+Q Formal for "many": ___|numerous|loads of|lots
+Q Formal for "about" (tema): ___|regarding|around|on about
+Q Formal for "later": ___|subsequently|afterwards of|next up
+F Solicito información|I request information
+F La reunión se aplazó|The meeting was postponed
+F Se requiere identificación|Identification is required
+F Antes del vuelo|Prior to the flight
+F Respecto a su solicitud|Regarding your application
+F Fondos suficientes|Sufficient funds
+F La ceremonia comenzará a las diez|The ceremony will commence at ten
+F Posteriormente fue despedido|He was subsequently dismissed
+D How should I phrase this email to the bank?|Instead of "I want to find out about loans", write "I would like to request information regarding loans".|And "I need it soon"?|"I would be grateful for a prompt reply, as I require the funds prior to March."
+DQ ¿Para cuándo necesita los fondos?|Antes de marzo|En marzo|Después de marzo
+D The memo says the event will commence at 9 and attendees are required to register prior to arrival.|In plain English?|It starts at nine, and you need to sign up before you come.|Thanks! Formal English is so different.
+DQ ¿Qué deben hacer los asistentes antes de llegar?|Registrarse|Pagar|Imprimir el boleto
+#N Para que no|Lest and for fear that|lest, for fear that, so as to|bolt
+G Propósito negativo formal|<p class="ex"><b>lest</b> + (should) + verbo base: Speak quietly <b>lest</b> you <b>wake</b> the baby.<br><b>for fear that / of</b>: She didn't speak <b>for fear of</b> making mistakes.<br><b>so as (not) to / in order (not) to</b>: We left early <b>so as not to</b> miss the flight.<br><b>in case</b>: Take a coat <b>in case</b> it gets cold.</p>
+W lest=no sea que; for fear of=por miedo a; for fear that=por temor a que; so as not to=para no; in order not to=con el fin de no; in case=por si; precaution=precaución; safeguard=salvaguardar
+W offend=ofender; embarrass=avergonzar; overlook=pasar por alto; disturb=molestar; jeopardize=poner en riesgo; compromise=comprometer; expose=exponer; alert=alertar
+Q He spoke quietly ___ he wake the children.|lest|in case|so as
+Q She didn't ask ___ fear of looking foolish.|for|of|by
+Q We left early so ___ not to miss the train.|as|that|to
+Q Back up your files in ___ the system crashes.|case|lest|fear
+Q They kept it secret for fear ___ the press would find out.|that|of|lest
+Q I won't mention it, so as not ___ her.|to offend|offend|offending
+Q Don't share the code lest it ___ exposed.|be|is|will be
+Q Wear a mask as a ___.|precaution|safeguard|alert
+Q One mistake could ___ the whole project.|jeopardize|safeguard|alert
+Q Please don't ___ the patients. They're sleeping.|disturb|expose|alert
+Q We must ___ customer data.|safeguard|jeopardize|expose
+Q Call security to ___ them about the intruder.|alert|disturb|offend
+F Habla bajo no sea que despiertes al bebé|Speak quietly lest you wake the baby
+F No preguntó por miedo a equivocarse|She didn't ask for fear of making mistakes
+F Salimos temprano para no perder el tren|We left early so as not to miss the train
+F Respalda tus archivos por si acaso|Back up your files in case
+F Como precaución usa casco|As a precaution wear a helmet
+F Podría poner en riesgo el proyecto|It could jeopardize the project
+F Debemos salvaguardar los datos|We must safeguard the data
+F No molestes a los pacientes|Don't disturb the patients
+D Why didn't you tell your boss about the error?|For fear that she would blame me.|But keeping quiet could jeopardize the whole project.|You're right. I'll tell her today, lest it gets worse.
+DQ ¿Por qué no le dijo a su jefa?|Por miedo a que lo culpara|Porque no era importante|Porque ella lo sabía
+D Why are you encrypting these files?|As a precaution, so as not to expose client data.|Do we really need to?|Yes. One leak could compromise our reputation.
+DQ ¿Por qué cifran los archivos?|Para no exponer datos de clientes|Porque lo pide el jefe|Para ahorrar espacio
+#N Sustantivos compuestos|Noun phrases|Sustantivos compuestos|cards
+G Frases nominales largas|<p>En inglés formal se encadenan sustantivos; el último es el principal y los anteriores lo describen:</p><p class="ex">a <b>data protection policy</b> (una política de protección de datos) · <b>customer satisfaction survey</b> · <b>climate change mitigation strategy</b></p><p>Los modificadores van en singular: <i>a <b>three-year</b> plan · a <b>car</b> park</i>.</p>
+W data protection=protección de datos; customer satisfaction=satisfacción del cliente; risk assessment=evaluación de riesgos; decision-making=toma de decisiones; cost reduction=reducción de costos; quality control=control de calidad; market research=estudio de mercado; staff training=capacitación del personal
+W policy=política; survey=encuesta; strategy=estrategia; framework=marco; initiative=iniciativa; guidelines=lineamientos; workshop=taller; scheme=programa
+Q A policy about data protection is a data protection ___.|policy|policies|policy of
+Q A survey about customer satisfaction is a ___ survey.|customer satisfaction|customers satisfaction|satisfaction customer
+Q A plan that lasts three years is a ___ plan.|three-year|three-years|three year's
+Q We need a ___ assessment before the trip.|risk|risks|risky
+Q The company invested in ___ training.|staff|staffs|staff's
+Q Our ___ research shows demand is growing.|market|markets|marketing of
+Q The ___ process was slow and complicated.|decision-making|decisions making|making-decision
+Q Follow the safety ___ at all times.|guidelines|scheme|survey
+Q They launched a new recycling ___.|initiative|guideline|survey
+Q We attended a two-day ___ on leadership.|workshop|scheme|framework
+Q A strategy to reduce costs is a cost ___ strategy.|reduction|reduce|reducing
+Q The ___ team checks every product.|quality control|control quality|qualities control
+F Es una política de protección de datos|It is a data protection policy
+F Hicimos una encuesta de satisfacción del cliente|We did a customer satisfaction survey
+F Es un plan de tres años|It is a three-year plan
+F Necesitamos una evaluación de riesgos|We need a risk assessment
+F Invirtieron en capacitación del personal|They invested in staff training
+F Sigue los lineamientos de seguridad|Follow the safety guidelines
+F Asistimos a un taller|We attended a workshop
+F El estudio de mercado muestra crecimiento|The market research shows growth
+D What did the board approve?|A three-year cost reduction strategy and a new staff training scheme.|Any changes to data protection?|Yes, an updated data protection policy based on the latest risk assessment.
+DQ ¿Cuánto dura la estrategia aprobada?|Tres años|Un año|Cinco años
+D How did the customer satisfaction survey go?|Results were mixed. Quality control was praised, but delivery times were criticized.|What's the next step?|A workshop with the logistics team to review the guidelines.
+DQ ¿Qué criticaron los clientes?|Los tiempos de entrega|El control de calidad|El precio
+#N Dudar si…|Doubt whether…|Verbos de opinión + that / whether|magnifier
+G Verbos de cognición|<p class="ex"><b>doubt whether / if</b>: I <b>doubt whether</b> he'll agree.<br><b>wonder whether</b>: I <b>wonder whether</b> it's true.<br><b>question whether</b>: Critics <b>question whether</b> it works.<br><b>be convinced that</b> · <b>suspect that</b> · <b>gather that</b> (deducir) · <b>reckon that</b> (informal)</p>
+W doubt whether=dudar si; question whether=cuestionar si; suspect=sospechar; gather=deducir; reckon=calcular / creer; be convinced=estar convencido; assume=suponer; presume=presumir
+W skeptical=escéptico; certain=seguro; uncertain=incierto; unconvinced=no convencido; conclusion=conclusión; inference=inferencia; hunch=corazonada; intuition=intuición
+Q I doubt ___ he'll accept the offer.|whether|that if|what
+Q Experts question whether the plan ___ work.|will|would to|is will
+Q I ___ that she's hiding something. I have a feeling.|suspect|doubt|question
+Q From what you said, I ___ you're leaving.|gather|wonder|question
+Q I'm ___ that it was the right decision. 100% sure.|convinced|skeptical|uncertain
+Q I ___ we'll need about ten chairs. (informal: creo)|reckon|doubt|question
+Q Many scientists remain ___ about the claim.|skeptical|convinced|certain
+Q I have a ___ that it'll rain.|hunch|inference|conclusion
+Q The future of the project is ___.|uncertain|unconvinced|skeptical
+Q I ___ you've already eaten. (presumo)|presume|doubt|question
+Q The jury was ___ by the evidence. They had doubts.|unconvinced|convinced|certain
+Q Trust your ___. It's usually right.|intuition|inference|conclusion
+F Dudo que acepte|I doubt whether he will accept
+F Sospecho que oculta algo|I suspect she is hiding something
+F Por lo que dices deduzco que te vas|From what you say I gather you are leaving
+F Estoy convencido de que fue lo correcto|I am convinced it was the right decision
+F Muchos siguen escépticos|Many remain skeptical
+F Tengo una corazonada|I have a hunch
+F El futuro es incierto|The future is uncertain
+F Confía en tu intuición|Trust your intuition
+D Do you think the merger will go ahead?|I doubt whether the regulators will approve it.|Really? The CEO seems convinced.|I gather the competition authority has serious concerns. Many analysts remain skeptical.
+DQ ¿Quién tiene preocupaciones serias?|La autoridad de competencia|El director general|Los empleados
+D I have a hunch that Leo is planning to quit.|What makes you think so?|He's been taking long lunches, and I gather he's had interviews.|I suspect you're right, but let's not assume anything yet.
+DQ ¿Qué sospecha la primera persona?|Que Leo planea renunciar|Que Leo está enfermo|Que Leo tendrá un ascenso
+#N Would para criticar|Would for criticism|would / wouldn't con matiz|quote
+G Usos expresivos de would|<p class="ex">Crítica de algo típico: "He said it was my fault." — "He <b>would</b> say that!" (es típico de él)<br>Negativa obstinada: The door <b>wouldn't</b> open. · She <b>wouldn't</b> listen.<br>Hábito pasado: Every summer we <b>would</b> visit Grandma.<br>Cortesía: <b>Would</b> you mind…? · I <b>would</b> think so.</p>
+W stubborn=terco; refuse=negarse; typical=típico; criticize=criticar; insist=insistir; politely=cortésmente; would you mind=le importaría; I would think=diría yo
+W jammed=atascado; budge=moverse; unreasonable=irrazonable; predictable=predecible; excuse=excusa; blame=culpar; tactful=con tacto; persistent=persistente
+Q "Tom blamed the traffic." — "He ___ say that! He's always late."|would|will|did
+Q The car ___ start, so we took a taxi.|wouldn't|didn't would|won't to
+Q I asked her to stop, but she ___ listen.|wouldn't|won't|doesn't
+Q When we were kids, we ___ spend hours at the beach.|would|will|are
+Q ___ you mind closing the window?|Would|Will|Do would
+Q The window is ___. It won't open.|jammed|stubborn|predictable
+Q I pushed the door, but it wouldn't ___.|budge|jam|refuse
+Q That's so ___ of him. He always does that.|typical|tactful|persistent
+Q He's so ___. He never changes his mind.|stubborn|tactful|predictable
+Q Be ___ when you give feedback.|tactful|stubborn|jammed
+Q "Is it expensive?" — "I ___ think so. It's a luxury brand."|would|will|wouldn't to
+Q Stop making ___ and finish your work!|excuses|blames|budges
+F Típico que diga eso|He would say that
+F El coche no quiso arrancar|The car wouldn't start
+F Se negó a escuchar|She wouldn't listen
+F ¿Le importaría cerrar la ventana?|Would you mind closing the window
+F La puerta no se movía|The door wouldn't budge
+F Es muy terco|He is very stubborn
+F Sé diplomático con los comentarios|Be tactful with your feedback
+F Deja de poner excusas|Stop making excuses
+D My brother says the movie was boring.|He would say that. He hates anything without explosions.|I tried to convince him to watch it again, but he wouldn't.|Typical. He's so stubborn.
+DQ ¿Qué dicen del hermano?|Que es terco|Que es muy paciente|Que tiene razón
+D The printer wouldn't work again this morning.|Did you check the paper?|Yes, it was jammed. I pulled, but it wouldn't budge.|Would you mind calling IT? I'm in a meeting.
+DQ ¿Cuál era el problema de la impresora?|El papel estaba atascado|No tenía tinta|Estaba apagada
+#N Eufemismos y diplomacia|Euphemisms and diplomacy|Lenguaje diplomático|heart
+G Suavizar mensajes difíciles|<p class="ex">fired → <b>let go</b> · old → <b>elderly</b> · died → <b>passed away</b> · bad → <b>not ideal / less than satisfactory</b> · cheap → <b>affordable</b> · problem → <b>challenge / issue</b> · lie → <b>be economical with the truth</b></p><p>Para criticar con tacto: <i>It <b>might be worth</b> reconsidering… · I'm <b>not entirely sure</b> that…</i></p>
+W let go=despedir (eufemismo); passed away=falleció; elderly=de edad avanzada; not ideal=no ideal; challenging=desafiante; downsizing=reducción de personal; affordable=asequible; between jobs=entre empleos
+W pre-owned=seminuevo; economical with the truth=no del todo sincero; underperforming=con bajo rendimiento; tactful=diplomático; sensitive=delicado; reconsider=reconsiderar; soften=suavizar; constructive=constructivo
+Q Instead of "fired", say "___".|let go|kicked|dropped off
+Q Instead of "died", say "___".|passed away|went off|ended
+Q Instead of "unemployed", say "___".|between jobs|jobless people|off work forever
+Q Instead of "used car", say "___ car".|pre-owned|before-owned|old-owned
+Q Instead of "this is bad", say "this is not ___".|ideal|good bad|perfectly
+Q Instead of "cheap", say "___".|affordable|cheaply|low-cost-ish
+Q The company is ___, so 200 people will lose their jobs.|downsizing|upsizing|underperforming
+Q He was a bit ___ with the truth. (no del todo sincero)|economical|cheap|tactful
+Q It ___ be worth reconsidering the deadline.|might|must|will
+Q Please give ___ feedback, not just criticism.|constructive|economical|sensitive
+Q This is a ___ topic. Be careful what you say.|sensitive|tactful|constructive
+Q The team has been ___ this quarter. (bajo rendimiento)|underperforming|downsizing|between jobs
+F Lo despidieron|He was let go
+F Su abuelo falleció|Her grandfather passed away
+F Estoy entre empleos|I am between jobs
+F No es lo ideal|It is not ideal
+F Quizás valga la pena reconsiderarlo|It might be worth reconsidering
+F Es un tema delicado|It is a sensitive topic
+F Da comentarios constructivos|Give constructive feedback
+F La empresa está reduciendo personal|The company is downsizing
+D How did the manager announce the layoffs?|She said the company was "restructuring" and some roles would be "let go".|That's very diplomatic.|Yes. She was tactful, but people still felt it was not ideal.
+DQ ¿Qué palabra usó la gerente para la empresa?|Restructuring (reestructuración)|Firing|Closing
+D Your report has some issues.|What kind of issues?|Nothing serious. It might be worth reconsidering the conclusion. The data is a bit challenging to follow.|Thanks for the constructive feedback. I'll revise it.
+DQ ¿Qué le sugiere reconsiderar?|La conclusión|El título|Los datos

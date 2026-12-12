@@ -1,0 +1,288 @@
+#N Lo que no pasó|What didn't happen|didn't + verbo|swap
+G Negativo en pasado|<p><b>didn't</b> + verbo base, para todas las personas:</p><p class="ex">I <b>didn't go</b> to work. · She <b>didn't call</b> me. · They <b>didn't see</b> the film.</p><p>Con <b>be</b>: <i>I <b>wasn't</b> tired. · They <b>weren't</b> at home.</i></p>
+W didn't=no (pasado); call=llamar; answer=contestar; arrive=llegar; happen=pasar; plan=plan; expect=esperar; change=cambiar
+W remember=recordar; notice=notar; understand=entender; finish=terminar; show up=presentarse; reply=responder; on purpose=a propósito; by mistake=por error
+Q I ___ go to the party.|didn't|don't|wasn't
+Q She didn't ___ me back.|call|called|calls
+Q We ___ at home yesterday.|weren't|didn't|wasn't
+Q They didn't ___ the movie. It was too long.|finish|finished|finishing
+Q He ___ tired after the trip.|wasn't|didn't|weren't
+Q I didn't ___ your message. Sorry!|see|saw|seen
+Q Why ___ you come to class?|didn't|weren't|don't
+Q The guests didn't ___ up. Nobody came!|show|showed|shows
+Q I deleted the photo by ___.|mistake|purpose|error of
+Q He didn't do it on ___. It was an accident.|purpose|mistake|plan
+Q It ___ rain on Saturday. It was sunny.|didn't|wasn't|don't
+Q I didn't ___ the question.|understand|understood|understands
+F No fui a la fiesta|I didn't go to the party
+F Ella no me contestó|She didn't answer me
+F No lo hice a propósito|I didn't do it on purpose
+F No vimos la película|We didn't see the movie
+F No estaba cansado|I wasn't tired
+F Lo borré por error|I deleted it by mistake
+F Nadie se presentó|Nobody showed up
+F No entendí la pregunta|I didn't understand the question
+D Why didn't you come to my party?|Sorry! I didn't remember. I was very busy.|You didn't answer my messages either.|My phone broke. I didn't see them. I'm really sorry.
+DQ ¿Por qué no vio los mensajes?|Se le rompió el teléfono|No quiso|Estaba dormido
+D Did the plan work?|No, it didn't. The bus didn't arrive on time.|Did you call the client?|I did, but he didn't answer.
+DQ ¿Qué no llegó a tiempo?|El autobús|El cliente|El tren
+
+#N El verano pasado|Last summer|for, during, until|beach
+G for, during, until|<p class="ex"><b>for</b> + tiempo (duración): for two weeks<br><b>during</b> + sustantivo (en el transcurso de): during the summer<br><b>until</b> + momento (hasta): until August</p><p><i>I worked there <b>for</b> three months, <b>during</b> the holidays, <b>until</b> September.</i></p>
+W summer job=trabajo de verano; during=durante; until=hasta; for=por (tiempo); camp=campamento; volunteer=voluntario; lifeguard=salvavidas; earn=ganar
+W save=ahorrar; holidays=vacaciones; whole=entero; season=temporada; weeks=semanas; months=meses; shift=turno; experience=experiencia
+Q I worked there ___ two months.|for|during|until
+Q We stayed ___ the end of August.|until|for|during
+Q I slept ___ the movie.|during|for|until
+Q She was a lifeguard ___ the summer.|during|for|until
+Q They waited ___ an hour.|for|during|until
+Q The store is open ___ 10 p.m.|until|for|during
+Q I ___ 500 dollars last summer.|earned|earn|winned
+Q He worked as a ___ at the pool.|lifeguard|camp|season
+Q I ___ money to buy a laptop.|saved|save of|saving
+Q We worked the ___ summer.|whole|all of|during
+Q Did you go to a summer ___?|camp|job of|season
+Q I was a ___ at a hospital.|volunteer|lifeguard|earn
+F Trabajé ahí por dos meses|I worked there for two months
+F Me quedé hasta septiembre|I stayed until September
+F Durante el verano fui salvavidas|During the summer I was a lifeguard
+F Ahorré dinero para un viaje|I saved money for a trip
+F Fui voluntario en un hospital|I was a volunteer at a hospital
+F Esperamos una hora|We waited for an hour
+F Trabajé todo el verano|I worked the whole summer
+F Gané buen dinero|I earned good money
+D What did you do last summer?|I worked as a lifeguard for two months.|Did you like it?|Yes! I worked until the end of August and saved money for a new phone.
+DQ ¿Para qué ahorró dinero?|Para un teléfono nuevo|Para un viaje|Para la universidad
+D Did you go on holiday?|Only for a week. During July I was a volunteer at a summer camp.|What did you do there?|I taught swimming to kids.
+DQ ¿Qué enseñaba en el campamento?|Natación|Inglés|Música
+
+#N Emergencias|Emergencies|must / mustn't|bolt
+G must y mustn't|<p class="ex"><b>must</b> + verbo: es obligatorio o muy importante → You <b>must</b> call 911.<br><b>mustn't</b>: está prohibido → You <b>mustn't</b> use the elevator in a fire.</p><p>Ojo: <b>mustn't</b> (prohibido) ≠ <b>don't have to</b> (no es necesario).</p>
+W emergency=emergencia; fire=incendio; ambulance=ambulancia; exit=salida; alarm=alarma; earthquake=sismo; injured=herido; safe=seguro
+W stairs=escaleras; calm=tranquilo; run=correr; push=empujar; stay=quedarse; outside=afuera; help=ayuda; meeting point=punto de reunión
+Q In a fire, you ___ use the elevator.|mustn't|must|don't have
+Q You ___ stay calm.|must|mustn't|musts
+Q You ___ run during an earthquake. Walk.|mustn't|must|have
+Q We must ___ the building now.|leave|leaves|to leave
+Q She ___ call an ambulance. He's injured!|must|mustn't|musted
+Q You mustn't ___ people on the stairs.|push|pushes|pushing
+Q Go to the ___ point outside.|meeting|exit|alarm
+Q When you hear the ___, leave the building.|alarm|exit|fire
+Q Use the ___. Don't use the elevator.|stairs|alarm|exit door to
+Q Is everybody ___? — Yes, nobody is injured.|safe|calm|emergency
+Q Call 911! It's an ___!|emergency|alarm|exit
+Q There's a man ___. Call an ambulance!|injured|safe|calm
+F Hay un incendio|There is a fire
+F Llama a una ambulancia|Call an ambulance
+F No uses el elevador|You mustn't use the elevator
+F Mantén la calma|Stay calm
+F Usa las escaleras|Use the stairs
+F Vamos al punto de reunión|Let's go to the meeting point
+F ¿Todos están a salvo?|Is everyone safe
+F Hay una persona herida|There is an injured person
+D What must we do if the alarm rings?|You must leave the building by the stairs.|Can we use the elevator?|No, you mustn't. And you must go to the meeting point in the parking lot.
+DQ ¿Dónde está el punto de reunión?|En el estacionamiento|En el lobby|En la azotea
+D Help! There's a fire in the kitchen!|Stay calm. Leave the house now. I'm calling 911.|Is anybody inside?|No, everybody is outside. We're safe.
+DQ ¿Hay alguien adentro?|No, todos están afuera|Sí, un niño|No lo saben
+
+#N Sabores del mundo|Flavors of the world|taste, smell, look + adjetivo|plate
+G Verbos de los sentidos|<p>Con <b>taste, smell, look, sound, feel</b> se usa un <b>adjetivo</b> (no adverbio):</p><p class="ex">It <b>tastes</b> sweet. · It <b>smells</b> delicious. · You <b>look</b> tired. · That <b>sounds</b> great!</p><p>Con sustantivo: <i>It tastes <b>like</b> chicken.</i></p>
+W sweet=dulce; salty=salado; sour=agrio; bitter=amargo; spicy=picante; tasty=sabroso; smell=oler; taste=saber (sabor)
+W fresh=fresco; raw=crudo; cooked=cocido; sauce=salsa; flavor=sabor; dish=platillo; try=probar; recipe=receta
+Q This soup ___ delicious.|smells|smell|smelling
+Q The lemon tastes ___.|sour|sourly|sweetly
+Q You look ___. Are you OK?|tired|tiredly|tire
+Q This tastes ___ chicken.|like|as|to
+Q That ___ great! Let's do it.|sounds|sound|is sound
+Q Sushi has ___ fish.|raw|cooked|bitter
+Q Coffee without sugar is ___.|bitter|sweet|salty
+Q Can I ___ your dish?|try|taste of|tasting
+Q This sauce is too ___. I need water!|spicy|sweet|fresh
+Q The bread smells ___. It's from this morning.|fresh|freshly|raw
+Q What ___ is this ice cream? — Mango.|flavor|taste of|smell
+Q Chips are very ___.|salty|sour|raw
+F Huele delicioso|It smells delicious
+F Sabe a pollo|It tastes like chicken
+F Está muy picante|It is very spicy
+F ¿Puedo probar?|Can I try it
+F El limón es agrio|Lemon is sour
+F Te ves cansado|You look tired
+F ¿De qué sabor es?|What flavor is it
+F Suena genial|That sounds great
+D Mmm, something smells delicious!|It's my grandmother's mole recipe.|Can I try it?|Sure. Careful, it's a bit spicy.|Wow, it tastes amazing. Sweet and spicy at the same time!
+DQ ¿Cómo sabe el mole?|Dulce y picante|Agrio|Salado
+D Have you ever tried raw fish?|Yes, in Japan. It tasted very fresh.|I don't like it. It looks strange to me.|You should try ceviche. It's cooked with lemon.
+DQ ¿Con qué se "cocina" el ceviche?|Con limón|Con fuego|Con salsa
+
+#N El planeta|Our planet|all, most, some, none|globe
+G Cuantificadores: all, most, some, none|<p class="ex"><b>all</b> (todos) · <b>most</b> (la mayoría) · <b>some</b> (algunos) · <b>none</b> (ninguno)</p><p><i><b>Most</b> people recycle. · <b>All of</b> the students came. · <b>None of</b> my friends smoke.</i></p>
+W planet=planeta; nature=naturaleza; species=especie; protect=proteger; endangered=en peligro; pollution=contaminación; trash=basura; recycle=reciclar
+W most=la mayoría; none=ninguno; all=todos; plastic=plástico; ocean=océano; save=salvar; energy=energía; tree=árbol
+Q ___ of my friends recycle. Every one of them!|All|None|Most of
+Q ___ people use plastic bags. Almost everyone.|Most|None|All of the
+Q ___ of the animals were sick. They were all healthy.|None|All|Most
+Q ___ animals are endangered, but not all.|Some|None|Every
+Q We must ___ the oceans.|protect|protects|protection
+Q There's too much ___ in the river.|trash|planet|nature
+Q Pandas are an ___ species.|endangered|pollution|recycle
+Q ___ of the students came to class. Not one!|None|All|Some
+Q Planting ___ helps the planet.|trees|tree|a trees
+Q Turn off the lights to save ___.|energy|trash|ocean
+Q Most ___ is in the ocean.|plastic|plastics are|a plastic
+Q All ___ the people agreed.|of|from|for
+F La mayoría de la gente recicla|Most people recycle
+F Ninguno de mis amigos fuma|None of my friends smoke
+F Debemos proteger los océanos|We must protect the oceans
+F Hay mucha basura en la playa|There is a lot of trash on the beach
+F El panda es una especie en peligro|The panda is an endangered species
+F Apaga la luz para ahorrar energía|Turn off the light to save energy
+F Todos los niños plantaron un árbol|All the children planted a tree
+F Algunos animales están en peligro|Some animals are endangered
+D Do most people recycle in your city?|Some do, but not all. There's a lot of trash in the streets.|That's sad.|Yes. None of the parks have recycling bins.
+DQ ¿Qué no tienen los parques?|Botes de reciclaje|Árboles|Bancas
+D What did your class do for Earth Day?|All of us planted trees in the school garden.|That's great!|And most of the students promised to use less plastic.
+DQ ¿Qué prometieron la mayoría de los alumnos?|Usar menos plástico|Plantar más árboles|Reciclar papel
+
+#N Tecnología diaria|Everyday technology|to + verbo (propósito)|phone
+G Infinitivo de propósito|<p>Para decir <b>para qué</b> haces algo, usa <b>to</b> + verbo:</p><p class="ex">I use my phone <b>to take</b> photos. · She went to the store <b>to buy</b> a charger.</p><p>Nunca "for take": <i>for</i> va con sustantivos → <i>for photos</i>.</p>
+W app=aplicación; download=descargar; upload=subir; screen=pantalla; online=en línea; website=sitio web; password=contraseña; delete=borrar
+W search=buscar; video call=videollamada; message=mensaje; laptop=laptop; printer=impresora; wifi=wifi; update=actualizar; save=guardar
+Q I use this app ___ English.|to learn|for learn|learning
+Q She went online ___ a hotel.|to book|for book|booking
+Q I need a password ___ the wifi.|to use|for use|use
+Q We use video calls ___ to my family.|to talk|for talk|talking
+Q He bought a printer ___ his homework.|to print|for print|printing
+Q I ___ the file. Now it's gone.|deleted|downloaded|saved
+Q Don't forget to ___ your work!|save|saves|saving
+Q ___ the app. It's free.|Download|Upload|Delete to
+Q I'm ___ my photos to the cloud.|uploading|downloading|searching
+Q You need to ___ your phone. There's a new version.|update|delete|search
+Q Can you ___ for the address on the website?|search|upload|save
+Q My laptop ___ is broken.|screen|password|wifi
+F Uso esta aplicación para aprender inglés|I use this app to learn English
+F Olvidé mi contraseña|I forgot my password
+F Descarga la aplicación|Download the app
+F Guarda el archivo|Save the file
+F Hago videollamadas con mi familia|I make video calls with my family
+F Necesito actualizar mi teléfono|I need to update my phone
+F Busca la dirección en internet|Search for the address online
+F Borré la foto por error|I deleted the photo by mistake
+D What do you use your phone for?|To talk to my family and to learn English with an app.|Which app?|Pico English! I use it every day to practice.
+DQ ¿Para qué usa la aplicación?|Para practicar inglés|Para hablar con su familia|Para tomar fotos
+D I can't connect to the wifi.|You need a password to use it.|What is it?|It's on the card next to the printer.
+DQ ¿Dónde está la contraseña?|En una tarjeta junto a la impresora|En la pantalla|No la saben
+
+#N En el aeropuerto|At the airport|into, out of, through, across|plane
+G Preposiciones de movimiento|<p class="ex"><b>into</b> (hacia dentro) · <b>out of</b> (hacia fuera) · <b>through</b> (a través de) · <b>across</b> (de un lado a otro) · <b>along</b> (a lo largo de) · <b>up / down</b> (arriba / abajo) · <b>past</b> (pasando por)</p><p><i>Walk <b>through</b> security and go <b>up</b> the stairs.</i></p>
+W security=seguridad; gate=puerta de embarque; boarding=abordaje; departures=salidas; arrivals=llegadas; check-in desk=mostrador; escalator=escalera eléctrica; corridor=pasillo
+W into=hacia dentro; out of=fuera de; through=a través de; across=de un lado a otro; along=a lo largo de; past=pasando por; up=hacia arriba; down=hacia abajo
+Q Walk ___ security and turn left.|through|across|into of
+Q Go ___ the escalator to the second floor.|up|into|through
+Q She got ___ the taxi and ran to the airport.|out of|out|of
+Q Walk ___ the corridor to gate 9.|along|into|out of
+Q The passengers went ___ the plane.|into|out|along of
+Q Walk ___ the café without going in; the gate is just after it.|past|into|out of
+Q We walked ___ the street to the hotel.|across|through of|into
+Q Go ___ the stairs to arrivals.|down|out|past of
+Q ___ starts at 7:30. Be at the gate.|Boarding|Security|Arrivals
+Q Check the screen for ___. Our flight leaves at 8.|departures|arrivals|security
+Q Leave your bag at the check-in ___.|desk|gate|corridor
+Q My family is waiting in ___.|arrivals|departures|boarding
+F Pasa por seguridad|Go through security
+F Sube por la escalera eléctrica|Go up the escalator
+F El abordaje empieza a las siete|Boarding starts at seven
+F Camina por el pasillo hasta la puerta nueve|Walk along the corridor to gate nine
+F Te espero en llegadas|I will wait for you in arrivals
+F Bajamos del avión|We got out of the plane
+F Pasa la cafetería|Go past the café
+F ¿Dónde está el mostrador?|Where is the check-in desk
+D Excuse me, how do I get to gate 22?|Go through security, then up the escalator.|And then?|Walk along the corridor, past the shops. Gate 22 is at the end.
+DQ ¿Qué pasa antes de llegar a la puerta?|Las tiendas|La seguridad otra vez|Llegadas
+D Where are you?|I just got out of the plane. I'm walking through passport control.|OK, I'm waiting in arrivals, next to the café.|Great, see you in ten minutes.
+DQ ¿Dónde espera la segunda persona?|En llegadas, junto al café|En la puerta|Afuera del aeropuerto
+
+#N Vida sana|Healthy living|Gerundio como sujeto|heart
+G El gerundio como sujeto|<p>Para hablar de una actividad como tema de la oración se usa <b>-ing</b>:</p><p class="ex"><b>Swimming</b> is good for you. · <b>Eating</b> late is bad for sleep. · <b>Walking</b> helps me relax.</p><p>El verbo va en singular: <i>Running <b>is</b> fun.</i></p>
+W healthy=saludable; unhealthy=poco saludable; sleep=dormir; stretch=estirarse; diet=dieta; stress=estrés; relax=relajarse; habit=hábito
+W meditation=meditación; yoga=yoga; water=agua; screen time=tiempo frente a pantallas; breakfast=desayuno; energy=energía; body=cuerpo; mind=mente
+Q ___ is good for your heart.|Running|Run|To running
+Q ___ too much sugar is unhealthy.|Eating|Eat|Eats
+Q Sleeping eight hours ___ important.|is|are|be
+Q ___ helps me relax. (meditar)|Meditating|Meditate|Meditates
+Q ___ before bed is bad for sleep. (ver pantallas)|Using screens|Use screens|Uses screens
+Q Drinking water ___ you energy.|gives|give|giving
+Q ___ is my favorite exercise. (nadar)|Swimming|Swim|Swiming
+Q Yoga is good for the body and the ___.|mind|stress|habit
+Q Too much ___ time is bad for your eyes.|screen|stress|mind
+Q I always ___ before I run.|stretch|stretches|stretching
+Q ___ breakfast gives you energy. (comer)|Eating|Eat|Ate
+Q Smoking is a bad ___.|habit|diet|energy
+F Nadar es bueno para la salud|Swimming is good for your health
+F Dormir bien es importante|Sleeping well is important
+F Comer tarde es malo|Eating late is bad
+F Meditar me ayuda a relajarme|Meditating helps me relax
+F Me estiro antes de correr|I stretch before I run
+F Tomar agua te da energía|Drinking water gives you energy
+F El estrés afecta tu cuerpo|Stress affects your body
+F Quiero hábitos más sanos|I want healthier habits
+D You look full of energy!|I changed my habits. Running in the morning really helps me.|What else?|Sleeping eight hours and drinking more water. And less screen time at night.
+DQ ¿Qué hace en la mañana?|Correr|Meditar|Nadar
+D I'm so stressed lately.|Have you tried yoga? Stretching helps me a lot.|Is it difficult?|Not at all. Doing just ten minutes a day makes a difference.
+DQ ¿Cuántos minutos al día recomienda?|Diez|Treinta|Una hora
+
+#N Predicciones|Predictions|will probably / definitely|bulb
+G Grado de certeza|<p class="ex">will <b>definitely</b> (seguro que sí) · will <b>probably</b> (probablemente) · <b>might</b> (quizás) · <b>probably won't</b> · <b>definitely won't</b></p><p>Orden: <i>It will <b>probably</b> rain.</i> pero <i>It <b>probably won't</b> rain.</i></p>
+W future=futuro; predict=predecir; probably=probablemente; definitely=definitivamente; might=podría; robot=robot; flying car=coche volador; space=espacio
+W technology=tecnología; change=cambiar; disappear=desaparecer; cure=curar; live longer=vivir más; electric=eléctrico; in ten years=en diez años; maybe=tal vez
+Q I'll ___ see you tomorrow. I'm not sure.|probably|definitely sure|maybe will
+Q It ___ won't rain today. The sky is clear.|probably|will probably|probable
+Q Robots will ___ do many jobs. I'm sure.|definitely|probable|maybe
+Q I ___ go out tonight. I don't know yet.|might|will definitely|definitely
+Q People will probably ___ longer.|live|living|lives
+Q Most cars will be ___ in the future.|electric|electricity|electrics
+Q Do you think we'll live in ___?|space|robot|future
+Q Paper books will ___ disappear. People love them.|probably not|not probably|won't probably
+Q Scientists will ___ cure many diseases.|probably|probable|maybe will
+Q ___ in ten years we'll have flying cars.|Maybe|Might|Definitely won't
+Q Technology ___ change our lives.|will|wills|is will
+Q I definitely ___ forget this day!|won't|will not to|don't
+F Probablemente llueva mañana|It will probably rain tomorrow
+F Definitivamente no voy a ir|I definitely won't go
+F Tal vez vivamos en el espacio|Maybe we will live in space
+F Los robots harán muchos trabajos|Robots will do many jobs
+F Los coches serán eléctricos|Cars will be electric
+F Viviremos más años|We will live longer
+F Podría llegar tarde|I might be late
+F La tecnología cambiará todo|Technology will change everything
+D What will life be like in fifty years?|Robots will definitely do most housework.|Will we have flying cars?|Probably. And people will probably live to a hundred.
+DQ ¿Qué harán los robots seguramente?|La mayoría de las tareas de la casa|Manejar aviones|Enseñar en escuelas
+D Are you coming to the party?|I might go, but I'll probably be tired after work.|Come on! It'll definitely be fun.|OK, maybe for an hour.
+DQ ¿Cuánto tiempo irá a la fiesta?|Tal vez una hora|Toda la noche|No irá
+#N Repaso: cuenta una historia|Review: tell a story|then, suddenly, finally|medal
+G Contar una historia en pasado|<p class="ex"><b>One day</b>… · <b>First</b>… · <b>Then</b>… · <b>After that</b>… · <b>Suddenly</b>… (de repente) · <b>In the end / Finally</b>…</p><p>Combina pasado simple con conectores: <i>Last summer we went to the beach. <b>Suddenly</b>, it started to rain. <b>In the end</b>, we went home.</i></p>
+W one day=un día; suddenly=de repente; in the end=al final; after that=después de eso; story=historia; happen=suceder; scary=aterrador; strange=extraño
+W noise=ruido; dark=oscuro; door=puerta; run away=huir; scream=gritar; surprise=sorpresa; laugh=reír; finally=finalmente
+Q ___, the lights went off. (de repente)|Suddenly|Finally|First
+Q ___ the end, everything was OK.|In|At|On
+Q We heard a strange ___ in the kitchen.|noise|story|dark
+Q ___ day, I found an old letter.|One|A|Some
+Q First we ate, and ___ that we went dancing.|after|then|later
+Q She ___ when she saw the spider.|screamed|scream|screams
+Q It was very ___. I couldn't see anything.|dark|noise|scary noise
+Q What ___? Tell me everything!|happened|happen|happens
+Q The dog ran ___ and we never saw it again.|away|out|off of
+Q It wasn't a ghost. It was a ___ party!|surprise|scary|strange
+Q We waited for hours. ___, the bus arrived.|Finally|Suddenly|One day
+Q Everyone ___ when they saw his costume.|laughed|laugh|laughing
+F De repente se fue la luz|Suddenly the lights went off
+F Al final todo salió bien|In the end everything was fine
+F Escuchamos un ruido extraño|We heard a strange noise
+F Un día encontré una carta|One day I found a letter
+F Después de eso fuimos a cenar|After that we went to dinner
+F Era una fiesta sorpresa|It was a surprise party
+F ¿Qué pasó?|What happened
+F Ella gritó y salió corriendo|She screamed and ran away
+D What happened last night?|I was alone at home when suddenly I heard a noise.|That's scary! What was it?|I opened the door and… it was my brother with a cake. It was a surprise party!
+DQ ¿Qué era el ruido?|Su hermano con un pastel|Un ladrón|El perro
+D Tell me about your worst trip.|One day our car broke down in the desert.|What did you do?|First we waited for help. After that we walked to a town. Finally, a mechanic fixed it.
+DQ ¿Quién arregló el coche?|Un mecánico|Ellos mismos|Un policía

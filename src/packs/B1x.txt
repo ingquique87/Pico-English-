@@ -1,0 +1,340 @@
+#X 0
+W bungee jumping=salto en bungee; abroad=en el extranjero; once=una vez; twice=dos veces; so far=hasta ahora; recently=recientemente; lately=últimamente; in my life=en mi vida
+Q Have you ever ___ sushi?|eaten|ate|eat
+Q I've ___ been to Asia.|never|ever|yet
+Q She has lived here ___ ten years.|for|since|ago
+Q Have they arrived ___?|yet|already|just
+Q I've been to Paris ___. (dos veces)|twice|two|second
+Q We ___ seen that film. Let's watch another.|have already|already have been|has already
+Q He ___ just finished his exam.|has|have|is
+Q How many countries have you visited so ___?|far|long|now
+F Nunca he hecho salto en bungee|I have never done bungee jumping
+F He estado en Japón dos veces|I have been to Japan twice
+F Hasta ahora todo bien|So far so good
+F ¿Ya terminaste?|Have you finished yet
+F Últimamente he estado muy ocupado|I have been very busy lately
+D What's the craziest thing you've ever done?|I've been bungee jumping in New Zealand.|Wow! Have you ever been scared like that before?|Never in my life. But I'd do it again!
+DQ ¿Dónde hizo salto en bungee?|En Nueva Zelanda|En México|En Canadá
+#X 1
+W resume=currículum; cover letter=carta de presentación; full-time=tiempo completo; part-time=medio tiempo; employer=empleador; employee=empleado; promotion=ascenso; experience=experiencia
+Q You ___ send a cover letter with your resume.|should|should to|must to
+Q Employees ___ wear an ID card. It's the rule.|have to|has to|should to
+Q You ___ work late tomorrow. It's optional.|don't have to|mustn't|haven't to
+Q You ___ tell anyone the password. It's secret.|mustn't|don't have to|shouldn't to
+Q She has a ___ job, only mornings.|part-time|full-time|employer
+Q He got a ___. Now he's the manager.|promotion|resume|employee
+Q Do I ___ have experience for this job?|have to|must to|should to
+Q My ___ pays me every two weeks.|employer|employee|promotion
+F Envía tu currículum|Send your resume
+F Es un trabajo de tiempo completo|It is a full-time job
+F Le dieron un ascenso|She got a promotion
+F No tienes que quedarte tarde|You don't have to stay late
+F No debes compartir la contraseña|You mustn't share the password
+D I'm applying for a job at a bank.|You should write a good cover letter.|Do I have to include photos?|No, you don't have to. But you must include your experience.
+DQ ¿Qué no es necesario incluir?|Fotos|La experiencia|El currículum
+#X 2
+W painkiller=analgésico; cough syrup=jarabe para la tos; allergic=alérgico; rash=sarpullido; sprain=torcedura; swollen=hinchado; X-ray=radiografía; emergency room=sala de urgencias
+Q If you take a painkiller, you ___ better.|will feel|feel will|would feel
+Q If your ankle ___ swollen tomorrow, go to the doctor.|is|will be|would be
+Q You'll get sick ___ you wear a coat.|unless|if|when not
+Q If I ___ time, I'll go to the gym.|have|will have|had
+Q She'll need an X-ray if the pain ___.|continues|will continue|continue
+Q I'm ___ to penicillin.|allergic|swollen|rash
+Q He went to the emergency ___ after the accident.|room|hall|desk
+Q Take this cough ___ twice a day.|syrup|pill of|rash
+F Si tomas esto te sentirás mejor|If you take this you will feel better
+F Tengo el tobillo hinchado|My ankle is swollen
+F Soy alérgico a la penicilina|I am allergic to penicillin
+F Necesitas una radiografía|You need an X-ray
+F Me salió un sarpullido|I have a rash
+D I think I sprained my ankle playing football.|Is it swollen?|Yes, a little.|If it doesn't get better tomorrow, you'll need an X-ray.
+DQ ¿Qué necesitará si no mejora?|Una radiografía|Una operación|Un jarabe
+#X 3
+W crash=fallar (programa); freeze=congelarse; restart=reiniciar; virus=virus; backup=respaldo; file=archivo; Wi-Fi=wifi; charger=cargador
+Q I ___ typing when the computer crashed.|was|were|did
+Q What ___ you doing when the lights went out?|were|was|did
+Q While she ___ working, her phone rang.|was|were|is
+Q The screen ___ while I was watching a video.|froze|was freezing|freezed
+Q They ___ playing online when the Wi-Fi stopped.|were|was|did
+Q ___ your computer. It sometimes helps.|Restart|Crash|Freeze
+Q Always make a ___ of important files.|backup|virus|crash
+Q My laptop got a ___ from an email.|virus|backup|charger
+F La computadora se trabó|The computer froze
+F Estaba trabajando cuando se fue la luz|I was working when the power went out
+F Reinicia el teléfono|Restart the phone
+F Haz un respaldo de tus archivos|Make a backup of your files
+F Perdí el archivo|I lost the file
+D What were you doing when the system crashed?|I was writing a report. I lost two hours of work!|Didn't you make a backup?|No. From now on I'll save everything twice.
+DQ ¿Qué estaba haciendo?|Escribiendo un informe|Viendo un video|Jugando en línea
+#X 4
+W reusable=reutilizable; carbon footprint=huella de carbono; solar panels=paneles solares; drought=sequía; flood=inundación; global warming=calentamiento global; compost=composta; wildlife=fauna
+Q There aren't ___ trees in the city.|enough|too|too much
+Q It's ___ hot to go outside.|too|enough|too much
+Q We produce ___ waste.|too much|too many|enough of
+Q The water isn't clean ___ to drink.|enough|too|so
+Q There are ___ cars and not enough buses.|too many|too much|enough
+Q Use ___ bags instead of plastic ones.|reusable|reuse|reused
+Q The ___ destroyed many crops this year.|drought|compost|wildlife
+Q Our house has ___ panels on the roof.|solar|sun|carbon
+F Usa bolsas reutilizables|Use reusable bags
+F Hay demasiados coches|There are too many cars
+F El agua no está lo bastante limpia|The water is not clean enough
+F Hago composta en casa|I make compost at home
+F El calentamiento global es real|Global warming is real
+D What are you doing to reduce your carbon footprint?|I installed solar panels and I use my bike more.|That's great. We still use too much plastic at home.|Start with reusable bags. It's easy.
+DQ ¿Qué instaló en su casa?|Paneles solares|Una composta|Un coche eléctrico
+#X 5
+W fiancé=prometido; engaged=comprometido; ex=ex; date=salir con; get along=llevarse bien; fall in love=enamorarse; jealous=celoso; anniversary=aniversario
+Q That's the man ___ I told you about.|who|which|where
+Q The restaurant ___ we had our first date closed.|where|which|who
+Q She's the friend ___ sister is a singer.|whose|who|which
+Q The gift ___ he gave me was a book.|that|who|where
+Q They got ___ last month. The wedding is in May.|engaged|married to|fiancé
+Q We ___ along very well.|get|gets|got on
+Q He's ___ when she talks to other men.|jealous|engaged|ex
+Q They fell in ___ in Paris.|love|loves|loved
+F Nos llevamos muy bien|We get along very well
+F Se comprometieron el mes pasado|They got engaged last month
+F Es el lugar donde nos conocimos|It is the place where we met
+F Hoy es nuestro aniversario|Today is our anniversary
+F Él es el chico que me gusta|He is the guy who I like
+D How did you meet your fiancé?|At the café where I worked. He was the customer who always ordered tea.|Was it love at first sight?|Not really. We were friends first, and then we fell in love.
+DQ ¿Dónde se conocieron?|En el café donde trabajaba|En la universidad|En una boda
+#X 6
+W lecture=conferencia (clase); essay=ensayo; course=curso; enroll=inscribirse; online course=curso en línea; certificate=certificado; tuition=colegiatura; semester=semestre
+Q I ___ to study with music, but now I can't.|used|use|was use
+Q Did you ___ to like math?|use|used|using
+Q She ___ use to wear glasses.|didn't|doesn't|wasn't
+Q My dad used ___ in a factory.|to work|work|working
+Q We used to ___ in a small house.|live|lived|living
+Q I need to write an ___ for my history class.|essay|lecture|tuition
+Q I ___ in an online course last month.|enrolled|enroll|enrolling
+Q The ___ is very expensive at private universities.|tuition|semester|certificate
+F Antes estudiaba con música|I used to study with music
+F Me inscribí en un curso en línea|I enrolled in an online course
+F Tengo que escribir un ensayo|I have to write an essay
+F La colegiatura es cara|The tuition is expensive
+F Recibí mi certificado|I got my certificate
+D Did you use to like school?|Not really. I used to hate exams, but I loved the lectures.|And now?|Now I'm taking an online course and I love it. I get a certificate at the end.
+DQ ¿Qué recibe al final del curso?|Un certificado|Una beca|Un título universitario
+#X 7
+W reschedule=reprogramar; available=disponible; reminder=recordatorio; conflict=choque de horarios; weekday=día entre semana; booked=ocupado (agenda); slot=espacio (horario); in advance=con anticipación
+Q The film ___ at 8:30, so let's meet at 8.|starts|is starting|will start
+Q I ___ my cousin tomorrow. It's all arranged.|'m meeting|will meet|meet
+Q I think I ___ the blue one. It's nicer.|'ll take|'m taking|take
+Q She's going ___ study medicine next year.|to|for|will
+Q Can we ___ the meeting for Thursday?|reschedule|remind|book
+Q I'm fully ___ on Monday. No free time.|booked|available|reminder
+Q I'll send you a ___ the day before.|reminder|slot|conflict
+Q Book your tickets in ___.|advance|before|available
+F ¿Podemos reprogramar la junta?|Can we reschedule the meeting
+F Estoy disponible el jueves|I am available on Thursday
+F Te mando un recordatorio|I will send you a reminder
+F Reserva con anticipación|Book in advance
+F Tengo un choque de horarios|I have a schedule conflict
+D Can we reschedule our meeting? I have a conflict on Tuesday.|Sure. Are you available on Wednesday morning?|I'm booked until eleven. Is there a slot after that?|Yes, at eleven thirty. I'll send you a reminder.
+DQ ¿A qué hora será la junta?|A las once y media|A las once|El martes
+#X 8
+W thriller=thriller; documentary=documental; streaming=plataforma de streaming; binge-watch=ver de corrido; spoiler=spoiler; season=temporada; cast=reparto; director=director
+Q I avoid ___ spoilers online.|reading|to read|read
+Q We planned ___ the whole season this weekend.|to watch|watching|watch
+Q Would you mind ___ the volume?|lowering|to lower|lower
+Q She refused ___ the ending.|to tell|telling|tell
+Q I enjoy ___ documentaries about nature.|watching|to watch|watch
+Q Don't tell me! No ___!|spoilers|cast|seasons
+Q The ___ of this series is amazing. Great actors.|cast|director|season
+Q We ___ the whole series in two days.|binge-watched|binge|binging
+F No me hagas spoiler|Don't give me spoilers
+F Vimos toda la temporada de corrido|We binge-watched the whole season
+F Me gustan los documentales|I like documentaries
+F El reparto es excelente|The cast is excellent
+F Decidimos ver un thriller|We decided to watch a thriller
+D Have you finished the new season?|Almost. I've avoided reading anything online because of spoilers.|Good idea. The ending is shocking.|Don't say anything! I'm planning to finish it tonight.
+DQ ¿Qué ha evitado hacer?|Leer cosas en internet|Ver la serie|Hablar con amigos
+#X 9
+W savings=ahorros; budget=presupuesto; invest=invertir; withdraw=retirar; transfer=transferencia; ATM=cajero automático; bill=cuenta (recibo); interest=intereses
+Q I ___ 200 dollars from the ATM yesterday.|withdrew|have withdrawn|withdraw
+Q We ___ our budget three times this year.|have changed|changed yesterday|change
+Q Have you ever ___ money in stocks?|invested|invest|investing
+Q She ___ the electricity bill last week.|paid|has paid|pays
+Q I've ___ saved enough for a car.|already|yet|ago
+Q The bank pays 5% ___ on savings.|interest|budget|transfer
+Q I made a ___ to my brother's account.|transfer|withdraw|budget
+Q We need a monthly ___ to control spending.|budget|interest|savings
+F Saqué dinero del cajero|I withdrew money from the ATM
+F Ya pagué la cuenta de luz|I have already paid the electricity bill
+F Necesitamos un presupuesto|We need a budget
+F Hice una transferencia|I made a transfer
+F Tengo algunos ahorros|I have some savings
+D Have you paid the rent yet?|Yes, I made the transfer yesterday.|Great. I've spent too much this month.|Let's make a budget together. It really helps.
+DQ ¿Qué proponen hacer juntos?|Un presupuesto|Una transferencia|Un préstamo
+#X 10
+W layover=escala; boarding pass=pase de abordar; customs=aduana; jet lag=jet lag; backpacking=viajar de mochilero; hostel=hostal; itinerary=itinerario; delayed=retrasado
+Q When we reached the gate, the plane ___ already.|had left|has left|left already had
+Q I ___ never seen snow before that trip.|had|have|was
+Q By the time we arrived, the hostel ___ our room.|had given away|has given away|gives away
+Q She realized she ___ her boarding pass at the hotel.|had left|has left|leaves
+Q They ___ backpacking for a month before they got sick.|had been|have been|were been
+Q We had a long ___ in Madrid: six hours.|layover|customs|hostel
+Q I always plan my ___ before I travel.|itinerary|layover|jet lag
+Q After the long flight I had terrible ___.|jet lag|customs|layover
+F Habíamos perdido el vuelo|We had missed the flight
+F Tuvimos una escala en Madrid|We had a layover in Madrid
+F Pasamos por la aduana|We went through customs
+F Me quedé en un hostal|I stayed in a hostel
+F Nunca había visto nieve|I had never seen snow
+D How was your backpacking trip?|Amazing, but the start was a mess. When I got to customs, I realized I had lost my itinerary.|Was that a problem?|Not really. I had saved a copy on my phone.
+DQ ¿Por qué no fue un problema?|Tenía una copia en el teléfono|Encontró el papel|No necesitaba itinerario
+#X 11
+W customer=cliente; manager=gerente; apologize=disculparse; replacement=reemplazo; faulty=defectuoso; out of stock=agotado; tracking number=número de rastreo; voucher=vale
+Q Could you tell me ___?|what time the store closes|what time does the store close|what time closes the store
+Q Do you know ___ the manager is?|where|where is|is where
+Q I'd like to know ___ you have this in blue.|whether|that|what
+Q Can you tell me how much ___?|it costs|does it cost|costs it
+Q The product is ___. We'll have more next week.|out of stock|faulty|voucher
+Q We ___ for the delay.|apologize|apologies|apologizing
+Q The charger was ___, so they sent a replacement.|faulty|out of stock|tracking
+Q Here's your tracking ___.|number|code of|voucher
+F ¿Me podría decir dónde está el gerente?|Could you tell me where the manager is
+F El producto está agotado|The product is out of stock
+F Le enviaremos un reemplazo|We will send you a replacement
+F Nos disculpamos por el retraso|We apologize for the delay
+F ¿Sabe si tienen esto en azul?|Do you know if you have this in blue
+D Could you tell me where my order is? It's three days late.|Let me check. Do you have the tracking number?|Yes, it's 7 7 2 1.|It was delayed at the warehouse. I apologize. We'll give you a voucher for your next purchase.
+DQ ¿Qué le darán al cliente?|Un vale para su próxima compra|Un reembolso completo|Otro producto
+#X 12
+W stamina=resistencia; warm up=calentar; cool down=enfriar; personal trainer=entrenador personal; injury=lesión; workout=rutina de ejercicio; sore=adolorido; progress=progreso
+Q I've ___ running for two years.|been|being|be
+Q How long ___ she been taking yoga classes?|has|have|is
+Q My legs are sore because I've been ___ all morning.|cycling|cycled|cycle
+Q They've been ___ hard since January.|training|trained|train
+Q He ___ been working out a lot lately.|has|have|is
+Q Always ___ up before you run.|warm|cool|heat
+Q I'm very ___ after yesterday's workout.|sore|stamina|progress
+Q My personal ___ helps me with my workouts.|trainer|coach of|injury
+F He estado corriendo dos años|I have been running for two years
+F Siempre caliento antes de entrenar|I always warm up before training
+F Estoy adolorido|I am sore
+F Mi resistencia ha mejorado|My stamina has improved
+F Tengo entrenador personal|I have a personal trainer
+D You've been going to the gym a lot!|Yes, I've been training for a race. My stamina has improved a lot.|Any injuries?|No, my personal trainer makes me warm up and cool down every time.
+DQ ¿Qué le hace hacer su entrenador?|Calentar y enfriar|Correr más|Descansar
+#X 13
+W artist=artista; portrait=retrato; landscape=paisaje; sculpture=escultura; museum guide=guía de museo; brilliant=brillante; terrible=terrible; fascinating=fascinante
+Q The view was ___ beautiful.|absolutely|very|a little
+Q The food was ___ terrible. (realmente)|really|very|a bit
+Q It was a ___ good film.|very|absolutely|totally
+Q The palace is ___ enormous.|absolutely|very much|so much
+Q The painting is ___ small. You need to get close.|tiny|huge|brilliant
+Q The guide's talk was ___. I learned a lot.|fascinating|terrible|tiny
+Q She painted a ___ of her grandmother.|portrait|landscape|sculpture
+Q His idea was ___! Everyone loved it.|brilliant|awful|tiny
+F La vista fue absolutamente hermosa|The view was absolutely beautiful
+F Es un retrato de su madre|It is a portrait of his mother
+F La charla fue fascinante|The talk was fascinating
+F Me encantan los paisajes|I love landscapes
+F La escultura es enorme|The sculpture is huge
+D Did you like the museum?|It was absolutely fascinating. The guide was brilliant.|What was your favorite piece?|A huge sculpture of a horse. Absolutely amazing.
+DQ ¿Qué obra le gustó más?|Una escultura de un caballo|Un retrato|Un paisaje
+#X 14
+W chat=platicar; nice to see you=qué gusto verte; how's it going=cómo te va; long time no see=cuánto tiempo sin vernos; keep in touch=mantenerse en contacto; neighborhood=vecindario; definitely=definitivamente; take care=cuídate
+Q You're from Peru, ___?|aren't you|don't you|isn't it
+Q She hasn't called, ___?|has she|hasn't she|did she
+Q Let's get coffee, ___?|shall we|will we|don't we
+Q He's coming tonight, ___?|isn't he|doesn't he|is he
+Q You haven't met Tom, ___?|have you|haven't you|did you
+Q Long time no ___!|see|seen|saw
+Q Let's keep in ___!|touch|contact of|chat
+Q Take ___! See you soon.|care|cares|caring
+F Cuánto tiempo sin vernos|Long time no see
+F ¿Cómo te va?|How is it going
+F Mantengámonos en contacto|Let's keep in touch
+F Cuídate mucho|Take care
+F Qué gusto verte|Nice to see you
+D Long time no see! How's it going?|Great, thanks! You moved to Monterrey, didn't you?|Yes, last year. We should keep in touch.|Definitely. Let's have coffee next time you're here.
+DQ ¿A dónde se mudó?|A Monterrey|A la capital|Al extranjero
+#X 15
+W fiber=fibra; calories=calorías; carbohydrates=carbohidratos; whole grain=integral; dairy=lácteos; homemade=casero; processed=procesado; nutrients=nutrientes
+Q There are only ___ cookies left. Do you want one?|a few|a little|little
+Q I have ___ time. Let's have a quick snack.|a little|a few|few
+Q ___ people know how much sugar is in soda. Very few!|Few|A few|Little
+Q There's ___ fiber in white bread.|little|few|a few
+Q Can I have ___ more milk?|a little|a few|few
+Q ___ food has too much salt.|Processed|Homemade|Whole grain
+Q Eat ___ bread instead of white bread.|whole grain|processed|dairy
+Q Milk, cheese and yogurt are ___.|dairy|fiber|nutrients
+F Como pan integral|I eat whole grain bread
+F Prefiero la comida casera|I prefer homemade food
+F La comida procesada tiene mucha sal|Processed food has a lot of salt
+F Necesito un poco más de fibra|I need a little more fiber
+F Pocos saben eso|Few people know that
+D Do you count calories?|Not really. I just try to eat less processed food.|Good idea. I eat a few vegetables every day, but very little fiber.|Try whole grain bread. It has a lot of nutrients.
+DQ ¿Qué le recomienda?|Pan integral|Contar calorías|Comer más lácteos
+#X 16
+W leader=líder; feedback=retroalimentación; meeting notes=minuta; delegate=delegar; progress report=informe de avance; collaborate=colaborar; conflict=conflicto; goal=objetivo
+Q The client ___ call later. Keep your phone on.|might|must|should to
+Q We ___ not have enough time. Let's start now.|may|can|could to
+Q It ___ be a good idea to ask for feedback.|could|must|should to
+Q She may ___ the team next year.|lead|leads|leading
+Q They ___ not agree with the plan. Let's see.|might|must|can
+Q A good ___ listens to the team.|leader|goal|conflict
+Q You should ___ some tasks to others.|delegate|collaborate|feedback
+Q Can you send the ___ from today's meeting?|meeting notes|progress|leader
+F Quizás no tengamos suficiente tiempo|We might not have enough time
+F Necesito tu retroalimentación|I need your feedback
+F Debes delegar algunas tareas|You should delegate some tasks
+F Envíame la minuta|Send me the meeting notes
+F Colaboramos en el proyecto|We collaborated on the project
+D How is the project going?|We might finish early, but there's a small conflict in the team.|What happened?|Two people want to lead the design. I may need to talk to both of them.
+DQ ¿Cuál es el conflicto?|Dos personas quieren dirigir el diseño|Falta dinero|El cliente canceló
+#X 17
+W public transport=transporte público; skyscraper=rascacielos; downtown=centro; pedestrian=peatón; cyclist=ciclista; traffic jam=embotellamiento; pollution=contaminación; neighborhood=colonia
+Q It was ___ a long traffic jam that we missed the start.|such|so|such a
+Q The subway is ___ fast. I love it.|so|such|such a
+Q It's ___ expensive neighborhood.|such an|so an|such
+Q There were ___ many people that we couldn't move.|so|such|such a
+Q They are ___ friendly cyclists.|such|so|such a
+Q Downtown is full of ___. Some are 60 floors high.|skyscrapers|pedestrians|traffic jams
+Q Be careful with ___ when you drive.|cyclists|skyscrapers|downtown
+Q I use public ___ every day.|transport|transports|transportation of
+F Había un embotellamiento terrible|There was a terrible traffic jam
+F Uso el transporte público|I use public transport
+F Es una colonia tan tranquila|It is such a quiet neighborhood
+F Hay tantos rascacielos|There are so many skyscrapers
+F Respeta a los peatones|Respect pedestrians
+D Why do you live so far from downtown?|The rent downtown is so expensive, and the traffic jams are terrible.|Do you drive to work?|No, public transport is so fast here. I take the subway.
+DQ ¿Cómo va al trabajo?|En metro|En coche|En bicicleta
+#X 18
+W keen on=aficionado a; fond of=encariñado con; tired of=harto de; proud of=orgulloso de; capable of=capaz de; aware of=consciente de; responsible for=responsable de; similar to=parecido a
+Q I'm really keen ___ photography.|on|of|in
+Q She's tired ___ waiting.|of|from|with
+Q He's proud ___ his daughter.|of|for|on
+Q Your bag is similar ___ mine.|to|with|as
+Q Are you aware ___ the risks?|of|about to|on
+Q Who is responsible ___ this project?|for|of|to
+Q I'm fond ___ my old car.|of|with|to
+Q She's capable ___ doing it alone.|of|to|for
+F Estoy harto de esperar|I am tired of waiting
+F Estoy orgulloso de ti|I am proud of you
+F Soy responsable de este proyecto|I am responsible for this project
+F Tu idea es parecida a la mía|Your idea is similar to mine
+F Le tengo cariño a mi barrio|I am fond of my neighborhood
+D Are you still keen on painting?|Yes, but I'm tired of painting landscapes.|Why don't you try portraits?|Good idea. I'm not sure I'm capable of it, but I'll try.
+DQ ¿De qué está harto?|De pintar paisajes|De pintar retratos|De pintar
+#X 19
+W persuade=persuadir; claim=afirmar; evidence=evidencia; pros and cons=pros y contras; on the other hand=por otro lado; as a result=como resultado; despite=a pesar de; nevertheless=no obstante
+Q ___ the rain, the match continued.|Despite|Although|However
+Q It's cheap. ___, the quality is poor.|However|Despite|Although
+Q ___ he studied, he failed the test.|Although|Despite|However
+Q The road was closed. As a ___, we arrived late.|result|consequence of|cause
+Q On the one hand it's fast; on the other ___, it's expensive.|hand|side|way
+Q Let's look at the pros and ___.|cons|against|negatives
+Q You need ___ to support your claim.|evidence|persuade|cons
+Q She tried to ___ me to change my mind.|persuade|claim|evidence
+F A pesar de la lluvia salimos|Despite the rain we went out
+F Por otro lado es caro|On the other hand it is expensive
+F Veamos los pros y contras|Let's look at the pros and cons
+F Como resultado llegamos tarde|As a result we arrived late
+F No hay evidencia|There is no evidence
+D Should we buy a car or keep using the bus?|Let's look at the pros and cons. A car is comfortable.|On the other hand, it's expensive. Despite the traffic, the bus is cheap.|True. As a result, we save money every month.
+DQ ¿Qué ventaja tiene el autobús?|Es barato|Es cómodo|Es rápido

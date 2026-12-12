@@ -1,0 +1,289 @@
+#N En el hotel|At the hotel|will para ofrecer y decidir|key
+G will para ofrecimientos y decisiones|<p>Usamos <b>will</b> ('ll) cuando decidimos algo en el momento u ofrecemos ayuda:</p><p class="ex">I<b>'ll</b> carry your bag. · I<b>'ll</b> have the soup. · <b>Shall I</b> call a taxi?</p><p>Promesas: <i>I<b>'ll</b> call you tomorrow. · I <b>won't</b> forget.</i></p>
+W receptionist=recepcionista; single room=habitación sencilla; double room=habitación doble; view=vista; wake-up call=llamada para despertar; room service=servicio a la habitación; towel=toalla; floor=piso
+W check in=registrarse; check out=salir del hotel; key card=tarjeta llave; luggage=equipaje; breakfast included=desayuno incluido; elevator=elevador; complain=quejarse; noisy=ruidoso
+Q It's raining. I ___ lend you my umbrella.|'ll|am|do
+Q I'm hungry. I think I ___ order room service.|'ll|am|was
+Q ___ I carry your luggage, sir?|Shall|Will|Do
+Q Don't worry, I ___ forget your wake-up call.|won't|will|don't
+Q I'd like a ___ room for me and my wife.|double|single|view
+Q Is breakfast ___?|included|include|including
+Q What time do we have to ___?|check out|check|out check
+Q The room is very ___. Can I change it?|noisy|view|included
+Q Your key ___ doesn't work? I'll give you a new one.|card|room|floor
+Q We need more ___. There's only one.|towels|views|floors
+Q I ___ call reception and ask.|'ll|am|was going
+Q Room 405 is on the fourth ___.|floor|view|elevator
+F Quisiera una habitación doble|I would like a double room
+F ¿El desayuno está incluido?|Is breakfast included
+F Le subo el equipaje|I'll carry your luggage
+F Necesito más toallas|I need more towels
+F La habitación es muy ruidosa|The room is very noisy
+F ¿A qué hora es la salida?|What time is check out
+F Quiero una llamada a las seis|I want a wake-up call at six
+F Mi tarjeta llave no funciona|My key card doesn't work
+D Good evening. I'd like to check in. I have a reservation.|Of course. A double room with a sea view for three nights.|Is breakfast included?|Yes, from seven to ten. I'll call someone to carry your luggage.
+DQ ¿Qué vista tiene la habitación?|Al mar|A la ciudad|A la alberca
+D Hello, reception? My room is very noisy.|I'm sorry. I'll give you a room on the tenth floor.|Thank you. Can I also have a wake-up call at six?|Of course. We won't forget.
+DQ ¿Qué le ofrecen?|Una habitación en el décimo piso|Un descuento|Desayuno gratis
+
+#N En el médico|At the doctor's|should / shouldn't|heart
+G Consejos con should|<p><b>should / shouldn't</b> + verbo base para dar o pedir consejo:</p><p class="ex">You <b>should</b> rest. · You <b>shouldn't</b> eat so much sugar. · <b>Should</b> I take this medicine?</p>
+W medicine=medicina; pill=pastilla; rest=descansar; appointment=cita; temperature=temperatura; sore=adolorido; allergy=alergia; flu=gripe
+W prescription=receta; pharmacy=farmacia; dizzy=mareado; sneeze=estornudar; checkup=chequeo; patient=paciente; nurse=enfermera; get better=mejorarse
+Q You have a fever. You ___ stay in bed.|should|shouldn't|should to
+Q You ___ go to school today. You're sick.|shouldn't|should|don't should
+Q ___ I take this pill with food?|Should|Do should|Am
+Q He should ___ more water.|drink|drinks|to drink
+Q I have the ___. I feel terrible.|flu|pill|patient
+Q You need a ___ for this medicine.|prescription|pharmacy|checkup
+Q I feel ___. Everything is moving.|dizzy|sore|allergy
+Q I have an ___ to cats.|allergy|flu|appointment
+Q She has an ___ with the doctor at 4.|appointment|appoint|prescription
+Q You should have a ___ every year.|checkup|sneeze|patient
+Q I hope you get ___ soon!|better|good|best
+Q You ___ smoke. It's bad for you.|shouldn't|should|not should
+F Deberías descansar|You should rest
+F No deberías salir hoy|You shouldn't go out today
+F Tengo cita con el doctor|I have an appointment with the doctor
+F Me siento mareado|I feel dizzy
+F Tengo gripe|I have the flu
+F ¿Debo tomar esta pastilla?|Should I take this pill
+F Soy alérgico a los gatos|I am allergic to cats
+F Que te mejores pronto|Get better soon
+D What's the problem?|I have a sore throat and a fever.|You have the flu. You should rest and drink a lot of water.|Should I take any medicine?|Take one of these pills every eight hours.
+DQ ¿Cada cuánto debe tomar las pastillas?|Cada ocho horas|Una vez al día|Cada cuatro horas
+D I sneeze all the time in spring.|You probably have an allergy. You should see a doctor.|Do I need a prescription?|Maybe. Make an appointment for a checkup.
+DQ ¿Qué le recomienda?|Hacer una cita para un chequeo|Comprar pastillas|Quedarse en casa
+
+#N Mi biografía|My life story|was born, moved, started|quote
+G Contar tu historia|<p class="ex">I <b>was born</b> in 1995 in Puebla. · We <b>moved</b> to Monterrey when I was ten. · I <b>started</b> school in 2001. · I <b>graduated</b> in 2017. · I <b>got</b> my first job in 2018.</p><p>Se dice <b>was / were born</b> (nunca "I born").</p>
+W born=nacido; move=mudarse; graduate=graduarse; university=universidad; degree=título; get married=casarse; first job=primer trabajo; retire=jubilarse
+W primary school=primaria; high school=preparatoria; grow up=crecer; life=vida; then=después; later=más tarde; year=año; experience=experiencia
+Q I ___ born in 1990.|was|were|am
+Q Where ___ you born?|were|was|did
+Q We ___ to Canada in 2010.|moved|move|moving
+Q She ___ from university in 2015.|graduated|graduate|graduates
+Q He ___ his first job at 18.|got|get|getted
+Q They ___ married in June.|got|get|gotten
+Q I ___ up in a small town.|grew|grow|growed
+Q My grandfather ___ last year. He doesn't work now.|retired|retire|retires
+Q When ___ she start high school?|did|does|was
+Q I have a ___ in engineering.|degree|graduate|university
+Q I lived in Lima. ___ I moved to Quito.|Then|Before|Ago
+Q My parents ___ born in Oaxaca.|were|was|are
+F Nací en Puebla|I was born in Puebla
+F Nos mudamos a la ciudad|We moved to the city
+F Me gradué en 2018|I graduated in 2018
+F Ellos se casaron en junio|They got married in June
+F Crecí en un pueblo|I grew up in a village
+F Mi abuelo se jubiló|My grandfather retired
+F Conseguí mi primer trabajo a los veinte|I got my first job at twenty
+F ¿Dónde naciste?|Where were you born
+D Where were you born?|In Veracruz, but we moved to Mexico City when I was eight.|When did you start university?|In 2014. I graduated four years later and got my first job.
+DQ ¿A qué edad se mudó?|A los ocho años|A los dieciocho|Al graduarse
+D My grandmother had an interesting life.|Really? Tell me about her.|She was born in Spain and moved to Mexico at twenty. She worked as a teacher and retired at sixty.|Wow, that's a great story.
+DQ ¿Dónde nació la abuela?|En España|En México|En Francia
+
+#N Reglas|Rules|have to / don't have to|sign
+G Obligación con have to|<p class="ex"><b>have to / has to</b>: es necesario → I <b>have to</b> wear a uniform.<br><b>don't / doesn't have to</b>: no es necesario → You <b>don't have to</b> pay. It's free.</p><p>Pasado: <b>had to</b> → <i>I <b>had to</b> work yesterday.</i></p>
+W rule=regla; uniform=uniforme; allowed=permitido; on time=a tiempo; sign=firmar; pay=pagar; free=gratis; wear=usar
+W helmet=casco; ID=identificación; fill in=llenar; turn off=apagar; quiet=silencio; seatbelt=cinturón; permission=permiso; fine=multa
+Q You ___ wear a helmet on a motorbike.|have to|has to|having to
+Q She ___ work on Sundays.|has to|have to|haves to
+Q You ___ pay. The museum is free.|don't have to|have to|doesn't have to
+Q He doesn't ___ get up early tomorrow.|have to|has to|had
+Q Do I ___ show my ID?|have to|has to|having to
+Q Yesterday I ___ stay late at work.|had to|have to|has to
+Q Does she ___ wear a uniform?|have to|has to|had to
+Q You have to ___ this form.|fill in|fills in|filling
+Q You can get a ___ for parking here.|fine|rule|permission
+Q Phones are not ___ in the exam.|allowed|allow|allowing
+Q You have to arrive ___.|on time|in time to|at time
+Q We have to ___ our phones in the cinema.|turn off|turns off|turned off
+F Tengo que usar uniforme|I have to wear a uniform
+F No tienes que pagar|You don't have to pay
+F ¿Tengo que firmar aquí?|Do I have to sign here
+F Ayer tuve que trabajar|Yesterday I had to work
+F Hay que llegar a tiempo|You have to arrive on time
+F No está permitido fumar|Smoking is not allowed
+F Llena este formulario|Fill in this form
+F Te pueden poner una multa|You can get a fine
+D What are the rules at your new job?|I have to wear a uniform and arrive at eight.|Do you have to work weekends?|No, I don't have to work on Saturdays or Sundays.
+DQ ¿A qué hora tiene que llegar?|A las ocho|A las nueve|Los sábados
+D Excuse me, do I have to pay to enter?|No, you don't. It's free on Sundays.|Do I have to show my ID?|Yes, and you have to leave your bag at the entrance.
+DQ ¿Qué debe dejar en la entrada?|Su bolsa|Su identificación|Su teléfono
+
+#N Récords|Records|Superlativos|trophy
+G Superlativos|<p class="ex">corto: tall → the tall<b>est</b> · big → the bi<b>ggest</b> · happy → the happ<b>iest</b><br>largo: <b>the most</b> beautiful · <b>the most</b> expensive<br>irregulares: good → <b>the best</b> · bad → <b>the worst</b> · far → <b>the farthest</b></p><p>Siempre con <b>the</b>: <i>the highest mountain <b>in</b> the world</i>.</p>
+W tallest=el más alto; longest=el más largo; biggest=el más grande; oldest=el más viejo; fastest=el más rápido; most famous=el más famoso; record=récord; world=mundo
+W highest=el más alto (montaña); deepest=el más profundo; smallest=el más pequeño; richest=el más rico; heaviest=el más pesado; most popular=el más popular; country=país; ocean=océano
+Q Everest is the ___ mountain in the world.|highest|higher|most high
+Q It's the ___ movie of the year. (la peor)|worst|baddest|worse
+Q Who is the ___ person in your family? (alto)|tallest|most tall|taller
+Q The Pacific is the ___ ocean.|biggest|bigest|most big
+Q She's the ___ singer in Mexico. (famosa)|most famous|famousest|more famous
+Q This is the ___ day of my life! (feliz)|happiest|happyest|most happy
+Q He's the ___ runner on the team. (rápido)|fastest|most fast|fastiest
+Q It's the ___ restaurant in town. (el mejor)|best|goodest|better
+Q The blue whale is the ___ animal.|heaviest|most heavy|heavyest
+Q Russia is the biggest country ___ the world.|in|of|on
+Q What's the ___ app right now? (popular)|most popular|popularest|more popular
+Q This is the ___ hotel in the city. (caro)|most expensive|expensivest|more expensive
+F Es la montaña más alta del mundo|It is the highest mountain in the world
+F Es el mejor día de mi vida|It is the best day of my life
+F Él es el más rápido del equipo|He is the fastest on the team
+F Es la ciudad más grande del país|It is the biggest city in the country
+F Es el restaurante más caro|It is the most expensive restaurant
+F Rompió un récord mundial|He broke a world record
+F Es la canción más popular|It is the most popular song
+F Mi abuelo es el más viejo de la familia|My grandfather is the oldest in the family
+D What's the longest river in the world?|Some people say the Nile, others say the Amazon.|And the deepest ocean?|The Pacific. It's also the biggest.
+DQ ¿Cuál es el océano más profundo?|El Pacífico|El Atlántico|El Índico
+D Who is the best player on your team?|Marco. He's the fastest and he scores the most goals.|Is he the oldest too?|No, he's the youngest! He's only sixteen.
+DQ ¿Cuántos años tiene Marco?|Dieciséis|Veinte|No lo dicen
+
+#N Accidentes en casa|Accidents at home|myself, yourself|puzzle
+G Pronombres reflexivos|<p>Cuando el sujeto y el objeto son la misma persona:</p><p class="ex">myself · yourself · himself · herself · itself · ourselves · yourselves · themselves</p><p><i>I cut <b>myself</b>. · She taught <b>herself</b> English. · Enjoy <b>yourselves</b>!</i> <b>by myself</b> = solo, sin ayuda.</p>
+W cut=cortar; burn=quemar; fall=caerse; break=romper; hurt=lastimar; careful=cuidadoso; bandage=venda; first aid=primeros auxilios
+W slip=resbalar; ladder=escalera de mano; sharp=filoso; floor=piso; knee=rodilla; finger=dedo; bleed=sangrar; ice pack=bolsa de hielo
+Q I cut ___ with a knife.|myself|me|mine
+Q She burned ___ while cooking.|herself|her|hers
+Q Did you hurt ___?|yourself|you|yours
+Q They built the house ___. (ellos mismos)|themselves|theirs|them
+Q He fell and hurt ___ knee.|his|himself|him
+Q We enjoyed ___ at the party.|ourselves|us|ours
+Q Be ___! The knife is sharp.|careful|sharp|hurt
+Q I slipped on the wet ___.|floor|ladder|knee
+Q Put an ___ on your knee.|ice pack|bandage on|first aid
+Q My finger is ___. I need a bandage.|bleeding|bleed|bleeds
+Q He fell off a ___ and broke his arm.|ladder|floor|knee
+Q I live by ___. (solo)|myself|me|my own
+F Me corté el dedo|I cut my finger
+F Ten cuidado|Be careful
+F Se quemó cocinando|She burned herself cooking
+F Me resbalé en el piso mojado|I slipped on the wet floor
+F Ponte una bolsa de hielo|Put an ice pack on it
+F Vivo solo|I live by myself
+F ¿Te lastimaste?|Did you hurt yourself
+F Necesito una venda|I need a bandage
+D What happened to your hand?|I cut myself with a knife while cooking.|Ouch! Is it bleeding?|Not now. I put a bandage on it.
+DQ ¿Cómo se lastimó?|Se cortó con un cuchillo|Se quemó|Se cayó
+D Grandpa fell off the ladder yesterday!|Oh no! Did he hurt himself?|He hurt his knee, but he's OK.|He shouldn't use the ladder by himself.
+DQ ¿Qué se lastimó el abuelo?|La rodilla|El brazo|La cabeza
+
+#N Una mala semana|A bad week|Pasado irregular|news
+G Verbos irregulares frecuentes|<p class="ex">lose → <b>lost</b> · break → <b>broke</b> · forget → <b>forgot</b> · fall → <b>fell</b> · leave → <b>left</b> · find → <b>found</b> · pay → <b>paid</b> · spend → <b>spent</b> · tell → <b>told</b> · feel → <b>felt</b></p><p>En negativo y preguntas vuelven a su forma base: <i>I didn't <b>lose</b> it.</i></p>
+W lost=perdió; broke=rompió; forgot=olvidó; fell=se cayó; left=dejó; found=encontró; spent=gastó; told=dijo
+W felt=sintió; paid=pagó; stole=robó; missed=perdió (transporte); late=tarde; terrible=terrible; luckily=por suerte; unlucky=con mala suerte
+Q I ___ my keys on Monday.|lost|losed|lose
+Q She ___ her phone. The screen is broken.|broke|breaked|broken
+Q We ___ the bus and walked to work.|missed|lost|forgot
+Q He ___ his homework at home.|left|leaved|leave
+Q I ___ a lot of money last weekend.|spent|spended|spend
+Q Someone ___ my bike!|stole|stealed|steal
+Q I ___ terrible on Tuesday.|felt|feeled|fell
+Q She didn't ___ me the truth.|tell|told|telled
+Q ___, I found my wallet in the car.|Luckily|Unlucky|Terrible
+Q He ___ off his bike.|fell|felt|falled
+Q I ___ the bill, but I forgot the tip.|paid|payed|pay
+Q Did you ___ your passport? — Yes, it was in my bag.|find|found|finded
+F Perdí mis llaves|I lost my keys
+F Se me olvidó la cartera|I forgot my wallet
+F Perdimos el tren|We missed the train
+F Por suerte lo encontré|Luckily I found it
+F Me robaron la bici|Someone stole my bike
+F Gasté mucho dinero|I spent a lot of money
+F Me sentí mal el martes|I felt bad on Tuesday
+F Fue una semana terrible|It was a terrible week
+D How was your week?|Terrible! On Monday I lost my keys, and on Wednesday I broke my phone.|Oh no! Anything good?|Well, on Friday I found my keys in my jacket.
+DQ ¿Dónde encontró las llaves?|En su chamarra|En el coche|En la oficina
+D Why are you late?|I missed the bus and then it started raining.|Did you take a taxi?|No, I forgot my wallet, so I walked.
+DQ ¿Por qué no tomó un taxi?|Olvidó su cartera|No había taxis|Prefería caminar
+
+#N Mi agenda|My schedule this week|Presente continuo para planes|clock
+G Planes ya acordados|<p>Para planes con fecha, hora o personas ya confirmadas se usa el <b>presente continuo</b>:</p><p class="ex">I<b>'m meeting</b> Ana at six. · We<b>'re flying</b> to Lima on Friday. · <b>What are you doing</b> tonight?</p>
+W meeting=junta; dentist=dentista; dinner=cena; flight=vuelo; tonight=esta noche; this weekend=este fin de semana; free=libre; busy=ocupado
+W calendar=calendario; appointment=cita; lunch=comida; visit=visitar; concert=concierto; date=cita romántica; plan=plan; cancel=cancelar
+Q What ___ you doing tonight?|are|do|will
+Q I ___ meeting my boss at ten.|'m|do|will
+Q We're ___ to Cancun on Friday.|flying|fly|flew
+Q She ___ seeing the dentist tomorrow.|is|does|are
+Q Are you ___ this weekend? — No, I'm busy.|free|busy|plan
+Q They're ___ dinner with friends tonight.|having|have|has
+Q I'm sorry, I'm ___ on Saturday.|busy|free|cancel
+Q He's ___ his grandmother on Sunday.|visiting|visit|visits
+Q I have a ___ with the doctor at four.|appointment|calendar|concert
+Q Let me check my ___.|calendar|appointment|plan
+Q ___ are you meeting? — Laura.|Who|What|Where
+Q We have to ___ the meeting. The boss is sick.|cancel|cancels|cancelled
+F ¿Qué vas a hacer esta noche?|What are you doing tonight
+F Voy a ver a Ana a las seis|I am meeting Ana at six
+F Estoy ocupado el sábado|I am busy on Saturday
+F Tengo cita con el dentista|I have an appointment with the dentist
+F Volamos a Lima el viernes|We are flying to Lima on Friday
+F Déjame revisar mi calendario|Let me check my calendar
+F ¿Estás libre mañana?|Are you free tomorrow
+F Vamos a un concierto el domingo|We are going to a concert on Sunday
+D Are you free on Thursday?|Sorry, I'm seeing the dentist at four, and then I'm having dinner with my parents.|What about Friday?|I'm free on Friday after six.
+DQ ¿Cuándo está libre?|El viernes después de las seis|El jueves|El sábado
+D What are you doing this weekend?|I'm going to a concert on Saturday night.|Who are you going with?|With my sister. We're meeting at the stadium at eight.
+DQ ¿Dónde se van a ver?|En el estadio|En un restaurante|En casa
+
+#N Moda|Fashion|Orden de los adjetivos|bag
+G Orden de los adjetivos|<p>Cuando hay varios, el orden suele ser:</p><p class="ex">opinión → tamaño → edad → forma → color → origen → material + sustantivo</p><p><i>a <b>beautiful long red</b> dress · a <b>small old leather</b> bag · <b>nice Italian</b> shoes</i></p>
+W fashion=moda; style=estilo; leather=piel; cotton=algodón; wool=lana; silk=seda; striped=a rayas; spotted=de puntos
+W fashionable=a la moda; old-fashioned=pasado de moda; casual=casual; elegant=elegante; boots=botas; coat=abrigo; tie=corbata; suit=traje
+Q She bought a ___ dress.|beautiful long red|red long beautiful|long red beautiful
+Q I have ___ boots.|old black leather|leather black old|black leather old
+Q He wore a ___ suit.|nice grey wool|wool grey nice|grey nice wool
+Q That's a ___ bag.|small brown|brown small|small and brown that
+Q My shirt is made of ___.|cotton|leather boots|style
+Q That jacket is ___. Nobody wears it now.|old-fashioned|fashionable|elegant
+Q She has a ___ shirt with black and white lines.|striped|spotted|silk
+Q You need a ___ and tie for the wedding.|suit|coat|boots
+Q I prefer ___ clothes on weekends, like jeans.|casual|elegant|silk
+Q It's cold. Wear your ___.|coat|tie|silk
+Q ___ is very soft and expensive.|Silk|Wool|Leather boots
+Q She always looks ___. She follows the latest trends.|fashionable|old-fashioned|casual
+F Compré unas botas de piel negras|I bought black leather boots
+F Es un vestido rojo muy bonito|It is a very beautiful red dress
+F Prefiero ropa casual|I prefer casual clothes
+F Necesitas un traje y corbata|You need a suit and tie
+F Esa chamarra está pasada de moda|That jacket is old-fashioned
+F Mi abrigo es de lana|My coat is made of wool
+F Ella siempre está a la moda|She is always fashionable
+F Me gusta tu camisa a rayas|I like your striped shirt
+D What are you wearing to the wedding?|A long blue silk dress. And you?|A grey suit and a red tie.|Very elegant!
+DQ ¿De qué es el vestido?|De seda|De algodón|De lana
+D I love your boots! Are they new?|Yes, they're Italian leather.|They look expensive.|They were on sale, only fifty dollars.
+DQ ¿Cuánto costaron las botas?|Cincuenta dólares|Quinientos dólares|Fueron un regalo
+
+#N Música|Music|very, really, quite, a bit|video
+G Adverbios de grado|<p class="ex"><b>a bit</b> (un poco) · <b>quite</b> (bastante) · <b>very / really</b> (muy) · <b>extremely</b> (extremadamente)</p><p><i>The concert was <b>quite</b> good. · The music is <b>a bit</b> loud.</i> <b>a bit</b> suele usarse con cosas negativas.</p>
+W song=canción; singer=cantante; band=banda; album=álbum; lyrics=letra; guitar=guitarra; drums=batería; piano=piano
+W concert=concierto; stage=escenario; quite=bastante; a bit=un poco; extremely=extremadamente; catchy=pegajoso; volume=volumen; headphones=audífonos
+Q The concert was ___ good, but not amazing.|quite|extremely|a bit
+Q This song is ___ loud. Can you turn it down?|a bit|quite a|very much
+Q She's a ___ talented singer.|really|really much|a bit of
+Q The tickets were ___ expensive. 300 dollars!|extremely|a bit|quite a
+Q I love the ___ of this song. They're beautiful.|lyrics|drums|stage
+Q He plays the ___ in a rock band.|drums|lyrics|stage
+Q This song is so ___. I can't stop singing it.|catchy|quite|volume
+Q The band came onto the ___ at nine.|stage|album|volume
+Q Turn up the ___! I love this song.|volume|stage|lyrics
+Q Their new ___ has twelve songs.|album|band|stage
+Q I'm ___ tired after the concert. (un poco)|a bit|a bit of|quite a
+Q Who is your favorite ___?|singer|sing|singing
+F La canción es muy pegajosa|The song is very catchy
+F El concierto estuvo bastante bien|The concert was quite good
+F Toco la guitarra|I play the guitar
+F Sube el volumen|Turn up the volume
+F Me encanta la letra|I love the lyrics
+F Los boletos fueron carísimos|The tickets were extremely expensive
+F Mi banda favorita tiene un álbum nuevo|My favorite band has a new album
+F Está un poco fuerte|It is a bit loud
+D How was the concert?|Quite good. The singer was amazing, but the sound was a bit bad.|Did they play their new songs?|Yes, and some old ones too. Everybody sang the lyrics.
+DQ ¿Qué estuvo un poco mal?|El sonido|El cantante|Las canciones
+D What instrument do you play?|The piano, and a bit of guitar.|Are you in a band?|Yes, we play at a café on Fridays. It's really fun.
+DQ ¿Dónde toca la banda?|En un café los viernes|En un estadio|En la escuela
