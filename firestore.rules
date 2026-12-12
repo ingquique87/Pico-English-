@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Reglas de seguridad de Pico English.
+// Cópialas en Firebase → Firestore Database → Reglas, y toca "Publicar".
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isTeacher() {
+      return signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+    }
+
+    // Perfil de cada persona: solo la dueña lo lee y lo edita, y no puede cambiar su tipo de cuenta.
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role in ['student', 'teacher'];
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    // Grupos: cualquiera con sesión puede comprobar un código; solo los maestros crean grupos
+    // y cada maestro solo lista y modifica los suyos.
+    match /groups/{code} {
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.teacherUid == request.auth.uid;
+      allow create: if isTeacher() && request.resource.data.teacherUid == request.auth.uid;
+      allow update: if signedIn() && resource.data.teacherUid == request.auth.uid
+        && request.resource.data.teacherUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.teacherUid == request.auth.uid;
+    }
+
+    // Avance: cada alumno escribe el suyo; lo puede leer él mismo y el maestro de su grupo.
+    match /progress/{uid} {
+      allow read: if signedIn()
+        && (request.auth.uid == uid || resource.data.teacherUid == request.auth.uid);
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+  }
+}
