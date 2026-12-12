@@ -326,6 +326,40 @@ details.del{margin:18px 0 6px;border:2px solid color-mix(in srgb,var(--bad) 35%,
 details.del summary{cursor:pointer;font-weight:600;color:var(--bad);min-height:44px;display:flex;align-items:center}
 details.del[open]{padding-bottom:12px}
 .btn.danger{background:var(--bad);color:#fff;border-color:transparent;width:100%}
+#drive{position:fixed;inset:0;z-index:7;background:#0b1024;color:#eef0f8;overflow-y:auto;display:none}
+#drive.on{display:block}
+.drw{max-width:640px;margin:0 auto;padding:14px 18px 40px;min-height:100%}
+.drtop{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;color:#a6acc4}
+#drive .x{color:#eef0f8}
+.drh{font-size:32px;font-weight:800;margin:6px 0 12px;letter-spacing:-.02em;line-height:1.1}
+#drive .en2{color:#a6acc4}
+.drsafe{border:2px solid #f2a900;background:rgba(242,169,0,.12);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+#drive h3{font-size:17px;margin:20px 0 8px}
+.drsecs{display:grid;gap:10px}
+.drsec{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px;border-radius:16px;border:2px solid #262c45;background:#161b2f;color:#eef0f8;width:100%}
+.drsec.on{border-color:#3d5afe;background:rgba(61,90,254,.2)}
+.drsec .pic{width:52px;height:52px;background:rgba(159,176,255,.14);color:#9fb0ff}
+.drsec .pic svg{width:38px;height:38px}
+.drsec b{display:block}.drsec b i{font-weight:400;color:#a6acc4}.drsec span span{display:block;font-size:14px;color:#a6acc4}
+.drchips{display:flex;flex-wrap:wrap;gap:8px}
+.chipb{border:2px solid #262c45;background:#161b2f;color:#eef0f8;border-radius:99px;padding:8px 16px;min-height:44px;font-weight:600}
+.chipb.on{background:#3d5afe;border-color:#3d5afe;color:#fff}
+.drchk{display:flex;gap:10px;align-items:center;margin:12px 0;min-height:44px}
+.drchk input{width:22px;height:22px;accent-color:#3d5afe;flex:none}
+#drive .drgo{margin-top:20px;min-height:60px;font-size:20px;background:#3d5afe;color:#fff;border-color:transparent}
+.drtips{margin-top:26px;border-top:1px solid #262c45;padding-top:6px;color:#c9cde0}
+.drplay{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.drplay .drtop{width:100%}
+#drTime{font-variant-numeric:tabular-nums;font-size:20px;color:#eef0f8}
+.drbig{width:min(64vw,300px);height:min(64vw,300px);border-radius:50%;border:0;background:#3d5afe;color:#fff;display:grid;place-items:center;margin-top:24px;box-shadow:0 0 0 12px rgba(61,90,254,.22)}
+.drbig svg{width:45%;height:45%}
+.drrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+#drive .drrow .btn{min-height:72px;font-size:20px;background:#161b2f;border-color:#262c45;color:#eef0f8}
+.drtext{font-size:26px;line-height:1.3;font-weight:600;min-height:2.6em;margin:0}
+.drhint{color:#a6acc4;font-size:15px;margin:0}
+.drend{text-align:center;padding-top:40px}.drend h2{font-size:34px;margin:10px 0}
+.drend .acts{max-width:420px;margin:18px auto 0}
+.drivebtn{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -350,6 +384,7 @@ details.del[open]{padding-bottom:12px}
       <button class="btn main ib" id="spkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="bil">Habla<small>Speaking</small></span></button>
       <button class="btn" id="testBtn"><span class="bil">Test de nivel<small>Placement test</small></span></button>
       <button class="btn" id="revBtn">Repasar errores</button>
+      <button class="btn ib drivebtn" id="driveBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16v-5l-2.5-5h-11L4 12z"/><path d="M4 12h16"/><circle cx="8" cy="17" r="1.6" fill="currentColor"/><circle cx="16" cy="17" r="1.6" fill="currentColor"/></svg><span class="bil">Modo manejo<small>Drive mode: aprende mientras conduces</small></span></button>
     </div>
   </section>
   <ul class="units" id="units"></ul>
@@ -368,6 +403,7 @@ details.del[open]{padding-bottom:12px}
 <a href="#grupos" data-t="grupos" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg>Grupos</a>
 </nav>
 <div id="auth" role="dialog" aria-modal="true" aria-label="Iniciar sesión"></div>
+<div id="drive" role="dialog" aria-modal="true" aria-label="Modo manejo"></div>
 <div id="lesson" aria-live="polite">
   <div class="lbar"><button class="x" id="close" aria-label="Salir de la lección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><i id="lBar" style="width:0"></i></div></div>
   <div id="stage"></div>
@@ -1074,7 +1110,7 @@ TOP.forEach(t=>{const m=MORE_PH[t.id];if(!m)return;
 const K='ingles.pasoapaso.v1';
 const DEF={xp:0,streak:0,last:'',done:{},stg:{},miss:[],lvl:'A1',topic:'work',daily:'',maxStreak:0,badges:[],errs:{},test:null,uid:'',me:null,vc:{},unl:null,rj:{}};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S={...DEF}}
-S.stats=Object.assign({lessons:0,speak:0,listen:0,daily:0,games:0,bestTime:0,bestPairs:0,spell:0,calls:0,rooms:0},S.stats||{});if(!S.vc||typeof S.vc!=='object')S.vc={};if(!S.rj||typeof S.rj!=='object')S.rj={};if(!Array.isArray(S.badges))S.badges=[];if(!S.stg||typeof S.stg!=='object')S.stg={};if(!S.errs||typeof S.errs!=='object'||Array.isArray(S.errs))S.errs={};
+S.stats=Object.assign({lessons:0,speak:0,listen:0,daily:0,games:0,bestTime:0,bestPairs:0,spell:0,calls:0,rooms:0,drive:0},S.stats||{});if(!S.vc||typeof S.vc!=='object')S.vc={};if(!S.rj||typeof S.rj!=='object')S.rj={};if(!Array.isArray(S.badges))S.badges=[];if(!S.stg||typeof S.stg!=='object')S.stg={};if(!S.errs||typeof S.errs!=='object'||Array.isArray(S.errs))S.errs={};
 const markDay=()=>{if(S.last!==day()){S.streak=S.last===day(-1)?S.streak+1:1;S.last=day()}S.maxStreak=Math.max(S.maxStreak||0,S.streak)};
 let cloudPush=()=>{};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}cloudPush()};
@@ -1142,6 +1178,109 @@ function show(){let t=TABS.includes(location.hash.slice(1))?location.hash.slice(
   $('route').style.display=t==='aprender'?'':'none';$('streak').textContent=S.streak;$('xp').textContent=S.xp;
   if(t==='aprender')home();else if(t==='temas')temas();else if(t==='juegos')juegos();else if(t==='grupos')grupos();else if(t==='salas')salas();else logros();}
 window.addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+
+/* ---------- modo manejo (aprender mientras conduces, solo audio) ---------- */
+const DRIVE_SEC=[
+ {k:'shadow',n:'Escucha y repite',en:'Shadowing',d:'Oyes una frase, su traducción y la repites en voz alta imitando el ritmo.',art:'quote'},
+ {k:'vocab',n:'Vocabulario en audio',en:'Audio flashcards',d:'Palabra en inglés, un momento para pensar, su significado y la repites.',art:'abc'},
+ {k:'dialog',n:'Diálogos',en:'Podcast',d:'Conversaciones a dos voces, luego más lentas, y una pregunta para comprobar.',art:'video'},
+ {k:'talk',n:'Habla en voz alta',en:'Talk out loud',d:'Te damos una situación y hablas en inglés. Después oyes un ejemplo.',art:'phone'},
+ {k:'mix',n:'Mezcla',en:'Mix',d:'Un poco de todo, como una lista de reproducción.',art:'spark'}];
+const DRIVE_TALK={
+ A:[['Di de qué color es el coche de enfrente.','The car in front of me is red.'],['Di cómo está el clima.','It is sunny and hot today.'],['Di a dónde vas.','I am going to work.'],['Di qué vas a hacer hoy.','Today I am going to work, and then I am going to the gym.'],['Di qué desayunaste.','I had coffee and eggs for breakfast.'],['Describe la calle.','The street is busy. There are many cars and a small park.'],['Di cuánto tráfico hay.','There is a lot of traffic today.'],['Di qué música te gusta.','I like rock and pop music.'],['Habla de tu familia.','I have two brothers and a sister. My mother is a teacher.'],['Di qué vas a cenar.','I am going to have chicken and rice for dinner.'],['Di qué hiciste el fin de semana.','Last weekend I visited my parents and watched a movie.'],['Di qué hora es y a qué hora llegas.','It is eight o\'clock. I arrive at eight thirty.']],
+ B:[['Describe el tráfico y por qué crees que hay.','The traffic is heavy because it is raining and there was an accident.'],['Cuenta qué harás si llegas tarde.','If I arrive late, I will call my boss and explain the situation.'],['Habla de un viaje que quieras hacer.','I would love to travel to Japan because I am interested in its culture.'],['Describe tu trabajo a alguien nuevo.','I work in an office. I am responsible for customer service.'],['Da un consejo a alguien que empieza a manejar.','You should always check your mirrors and you should not use your phone.'],['Cuenta algo que te pasó esta semana.','This week I was driving to work when my car suddenly stopped.'],['Compara tu ciudad con otra.','My city is bigger than my hometown, but it is not as quiet.'],['Explica cómo llegar a tu casa.','Go straight for two kilometers, turn left at the gas station, and it is the third house.'],['Habla de lo que has aprendido este mes.','This month I have learned a lot of new vocabulary and I have practiced every day.'],['Di qué harías con un día libre.','If I had a free day, I would go to the beach and read a book.'],['Opina sobre el transporte público.','In my opinion, public transport should be cheaper and more frequent.'],['Describe a tu mejor amigo.','My best friend is funny and reliable. We have known each other since school.']],
+ C:[['Analiza las causas del tráfico en tu ciudad.','Traffic is largely caused by poor planning; however, the lack of reliable public transport makes it worse.'],['Argumenta a favor del trabajo remoto.','Working from home arguably improves productivity, provided that people set clear boundaries.'],['Habla de una decisión que cambiaría si pudieras.','If I had studied engineering, I would probably be working abroad now.'],['Propón una solución para la contaminación.','Were the government to invest in electric buses, pollution would drop considerably.'],['Explica una noticia reciente con prudencia.','It would appear that the new policy is working, although the data are still somewhat limited.'],['Describe un reto profesional y cómo lo superaste.','Faced with a tight deadline, I delegated tasks and we managed to deliver on time.'],['Opina sobre la inteligencia artificial en la educación.','Much as I value technology, I believe teachers play a role that cannot be replaced.'],['Resume tu semana con conectores formales.','The week was demanding; nevertheless, I made significant progress on my project.'],['Critica con diplomacia una mala idea.','I see the appeal of the idea, but it might be worth reconsidering the costs.'],['Especula sobre por qué alguien llega tarde.','He must have got stuck in traffic, or he might have overslept.'],['Habla del futuro de tu ciudad.','By 2040, the city will have expanded, and hopefully it will be far greener.'],['Da tu opinión sobre aprender idiomas de adulto.','Not only does learning a language keep your mind sharp, but it also opens professional doors.']]};
+const DR={on:false,paused:false,q:[],cur:null,item:[],timer:null,elapsed:0,t0:0,cfg:null,lock:null,audio:null,ac:null,label:'',text:'',done:0};
+const drBand=id=>id[0]==='A'?'A':id==='C1'?'C':'B';
+let esVoice=null;
+const pickEs=()=>{try{const v=speechSynthesis.getVoices();esVoice=v.find(x=>/es[-_](MX|US|419)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}catch(e){}};
+try{pickEs();speechSynthesis.addEventListener('voiceschanged',pickEs)}catch(e){}
+function drSilentUrl(){const sr=8000,n=sr*10,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function drBeep(){try{const a=DR.ac||(DR.ac=new (window.AudioContext||window.webkitAudioContext)()),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(.25,a.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.25);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.3)}catch(e){}}
+function drUnits(){const c=DR.cfg,l=lvOf(c.lvl);let us=l.units.map((u,i)=>({u,key:l.id+'-'+i}));
+  if(c.studied){const st=us.filter(x=>S.done[x.key]||(S.stg&&Array.isArray(S.stg[x.key])&&S.stg[x.key].some(Boolean)));if(st.length)us=st}
+  return us.map(x=>x.u)}
+const drPause=w=>{const f={s:.7,m:1,l:1.5}[DR.cfg.pause]||1;return Math.round((1500+String(w).split(' ').length*550)*f)};
+const SAY=(text,o={})=>({k:'say',text,...o}),WAIT=ms=>({k:'wait',ms}),BEEP={k:'beep'};
+function drItem(kind){const c=DR.cfg,us=drUnits(),u=us[Math.random()*us.length|0];if(!u)return [SAY('No hay contenido en este nivel.',{es:1})];
+  if(kind==='mix')kind=['shadow','shadow','vocab','dialog','talk'][Math.random()*5|0];
+  if(kind==='shadow'){const pool=[...u.f.map(f=>({en:f[1],es:f[0]})),...[...(u.d||[]),...(u.d2||[])].map(x=>({en:x}))],p=pool[Math.random()*pool.length|0];
+    return [SAY(p.en,{show:p.en}),WAIT(900),...(c.es&&p.es?[SAY(p.es,{es:1,show:p.es})]:[]),SAY(p.en,{slow:1,show:p.en}),BEEP,WAIT(drPause(p.en)),SAY(p.en,{show:p.en}),BEEP,WAIT(drPause(p.en))]}
+  if(kind==='vocab'){const w=u.w[Math.random()*u.w.length|0];
+    return [SAY(w.en,{show:w.en}),WAIT(1600),SAY(w.es,{es:1,show:w.es}),SAY(w.en,{slow:1,show:w.en}),BEEP,WAIT(drPause(w.en)+500)]}
+  if(kind==='dialog'){const two=u.d2&&Math.random()<.5,d=two?u.d2:u.d,dq=two?u.dq2:u.dq;if(!d)return drItem('shadow');
+    const lines=(slow)=>d.map((x,i)=>SAY(x,{alt:i%2,slow,show:x}));
+    return [SAY('Diálogo: '+u.t,{es:1,show:u.t}),WAIT(500),...lines(0),WAIT(1200),SAY('Otra vez, más lento.',{es:1}),...lines(1),...(dq?[WAIT(800),SAY(dq[0],{es:1,show:dq[0]}),WAIT(4500),SAY('Respuesta: '+dq[1],{es:1,show:dq[1]})]:[]),WAIT(1500)]}
+  const T=DRIVE_TALK[drBand(c.lvl)],t=T[Math.random()*T.length|0];
+  return [SAY('Tu turno. '+t[0],{es:1,show:t[0]}),BEEP,WAIT(Math.round(9000*({s:.7,m:1,l:1.4}[c.pause]||1))),SAY('Por ejemplo:',{es:1}),SAY(t[1],{slow:1,show:t[1]}),BEEP,WAIT(drPause(t[1])),WAIT(800)]}
+function drNow(){return DR.elapsed+(DR.on&&!DR.paused&&DR.t0?Date.now()-DR.t0:0)}
+function drStep(){if(!DR.on||DR.paused)return;
+  if(!DR.q.length){if(drNow()>=DR.cfg.min*60000)return drFinish();DR.item=drItem(DR.cfg.sec);DR.q=DR.item.slice()}
+  const s=DR.q.shift();DR.cur=s;drShow(s);
+  const next=()=>{if(DR.cur===s&&DR.on&&!DR.paused){DR.timer=setTimeout(drStep,s.k==='say'?280:0)}};
+  if(s.k==='say'){try{const u=new SpeechSynthesisUtterance(s.text);u.lang=s.es?'es-MX':'en-US';const v=s.es?esVoice:(s.alt?voice2||voice:voice);if(v)u.voice=v;if(!s.es&&s.alt)u.pitch=.85;
+      u.rate=s.es?1:(DR.cfg.speed==='slow'?.78:.92)*(s.slow?.78:1);u.onend=next;u.onerror=next;speechSynthesis.speak(u)}catch(e){next()}}
+  else if(s.k==='beep'){drBeep();DR.timer=setTimeout(next,350)}
+  else DR.timer=setTimeout(next,s.ms)}
+function drShow(s){if(s&&s.show)DR.text=s.show;const t=$('drText');if(t)t.textContent=DR.cfg.showText?(DR.text||''):'';
+  const left=Math.max(0,DR.cfg.min*60000-drNow()),m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);const tm=$('drTime');if(tm)tm.textContent=`${m}:${String(sec).padStart(2,'0')}`;
+  try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:DR.cfg.showText&&DR.text?DR.text:DR.label,artist:'Pico English · Modo manejo',album:DR.label})}catch(e){}}
+function drPlay(){if(!DR.on)return;if(!DR.paused&&DR.t0)return;DR.paused=false;DR.t0=Date.now();try{DR.audio&&DR.audio.play()}catch(e){}drBtn();if(DR.cur){DR.q.unshift(DR.cur);DR.cur=null}drStep()}
+function drPauseNow(){if(!DR.on||DR.paused)return;DR.elapsed=drNow();DR.t0=0;DR.paused=true;clearTimeout(DR.timer);const c=DR.cur;DR.cur=null;if(c)DR.q.unshift(c);try{speechSynthesis.cancel()}catch(e){}drBtn()}
+function drToggle(){DR.paused?drPlay():drPauseNow()}
+function drNext(){if(!DR.on)return;clearTimeout(DR.timer);DR.cur=null;DR.q=[];try{speechSynthesis.cancel()}catch(e){}if(DR.paused)drPlay();else drStep()}
+function drRepeat(){if(!DR.on)return;clearTimeout(DR.timer);DR.cur=null;DR.q=DR.item.slice();try{speechSynthesis.cancel()}catch(e){}if(DR.paused)drPlay();else drStep()}
+function drBtn(){const b=$('drPlay');if(!b)return;b.innerHTML=DR.paused?'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';b.setAttribute('aria-label',DR.paused?'Reproducir':'Pausar');
+  try{navigator.mediaSession.playbackState=DR.paused?'paused':'playing'}catch(e){}}
+async function drLock(){try{if('wakeLock' in navigator)DR.lock=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(DR.on&&document.visibilityState==='visible')drLock()});
+function drStop(){DR.on=false;clearTimeout(DR.timer);clearInterval(DR.tick);try{speechSynthesis.cancel()}catch(e){}try{DR.audio&&DR.audio.pause()}catch(e){}try{DR.lock&&DR.lock.release()}catch(e){}DR.lock=null;
+  try{['play','pause','nexttrack','previoustrack'].forEach(a=>navigator.mediaSession.setActionHandler(a,null))}catch(e){}}
+function drClose(){drStop();$('drive').classList.remove('on');$('drive').innerHTML='';document.body.style.overflow=''}
+function drFinish(){const mins=Math.max(1,Math.round(drNow()/60000));drStop();const xp=mins*2;S.xp+=xp;S.stats.drive=(S.stats.drive||0)+mins;markDay();save();
+  try{const u=new SpeechSynthesisUtterance('Great job! Session complete.');u.lang='en-US';if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}
+  $('drive').innerHTML=`<div class="drw"><div class="drend">${parrot(130)}<h2>¡Sesión terminada!</h2><p>${mins} ${mins===1?'minuto':'minutos'} de práctica · +${xp} puntos</p><p class="small">Llevas ${S.stats.drive} minutos en modo manejo.</p>
+  <div class="acts"><button class="btn main" id="drAgain">Otra sesión</button><button class="btn" id="drOut">Salir</button></div></div></div>`;
+  $('drAgain').onclick=openDrive;$('drOut').onclick=drClose}
+function drStart(){const c=DR.cfg;S.drive=c;save();const sec=DRIVE_SEC.find(x=>x.k===c.sec);DR.label=sec.n+' · '+c.lvl;
+  Object.assign(DR,{on:true,paused:false,q:[],cur:null,item:[],elapsed:0,t0:Date.now(),text:''});
+  try{if(!DR.audio){DR.audio=new Audio(drSilentUrl());DR.audio.loop=true}DR.audio.play().catch(()=>{})}catch(e){}
+  try{if(!DR.ac)DR.ac=new (window.AudioContext||window.webkitAudioContext)();DR.ac.resume()}catch(e){}
+  try{const ms=navigator.mediaSession;ms.setActionHandler('play',drPlay);ms.setActionHandler('pause',drPauseNow);ms.setActionHandler('nexttrack',drNext);ms.setActionHandler('previoustrack',drRepeat)}catch(e){}
+  drLock();
+  $('drive').innerHTML=`<div class="drw drplay"><div class="drtop"><span>${esc(sec.n)} · ${esc(c.lvl)}</span><span id="drTime" aria-live="off"></span><button class="x" id="drX" aria-label="Salir del modo manejo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <button class="drbig" id="drPlay" aria-label="Pausar"></button>
+  <div class="drrow"><button class="btn" id="drRep">Repetir</button><button class="btn" id="drNext">Siguiente</button></div>
+  <p class="drtext" id="drText" lang="en" aria-live="polite"></p>
+  ${c.showText?'':'<p class="drhint">Pantalla mínima para tu seguridad. Usa los botones del volante o del Bluetooth: ⏯ pausa · ⏭ siguiente · ⏮ repetir.</p>'}</div>`;
+  $('drPlay').onclick=drToggle;$('drNext').onclick=drNext;$('drRep').onclick=drRepeat;$('drX').onclick=()=>{if(confirm('¿Terminar la sesión?'))drFinish()};
+  DR.tick=setInterval(()=>{if(DR.on){drShow(null);if(!DR.paused&&!DR.cur&&!DR.q.length&&drNow()>=DR.cfg.min*60000)drFinish()}},1000);
+  drBtn();drStep()}
+function openDrive(){drStop();const prev=S.drive||{},c=DR.cfg={sec:prev.sec||'shadow',lvl:prev.lvl||S.lvl||'A1',min:prev.min||15,speed:prev.speed||'normal',pause:prev.pause||'m',es:prev.es!==false,showText:!!prev.showText,studied:!!prev.studied};
+  const d=$('drive');d.classList.add('on');document.body.style.overflow='hidden';
+  const chips=(name,opts,val)=>`<div class="drchips" role="radiogroup" aria-label="${name}">${opts.map(([v,t])=>`<button type="button" class="chipb${String(val)===String(v)?' on':''}" data-f="${name}" data-v="${v}" role="radio" aria-checked="${String(val)===String(v)}">${t}</button>`).join('')}</div>`;
+  const draw=()=>{d.innerHTML=`<div class="drw"><div class="drtop"><span></span><span></span><button class="x" id="drX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <h2 class="drh">Modo manejo<span class="en2" lang="en">Drive mode</span></h2>
+  <div class="drsafe"><b>Prepáralo antes de arrancar.</b> Mientras manejas no toques la pantalla: todo es con audio y puedes pausar o saltar con los botones del volante o del Bluetooth. Si el tráfico se complica, pausa.</div>
+  <h3>¿Qué quieres practicar?</h3>
+  <div class="drsecs">${DRIVE_SEC.map(s=>`<button type="button" class="drsec${c.sec===s.k?' on':''}" data-sec="${s.k}" aria-pressed="${c.sec===s.k}"><span class="pic">${art(s.art)}</span><span><b>${s.n} <i lang="en">· ${s.en}</i></b><span>${s.d}</span></span></button>`).join('')}</div>
+  <h3>Nivel</h3>${chips('lvl',LV.map(l=>[l.id,l.id]),c.lvl)}
+  <label class="drchk"><input type="checkbox" id="drStudied"${c.studied?' checked':''}> Solo unidades que ya estudié</label>
+  <h3>Duración</h3>${chips('min',[[10,'10 min'],[15,'15 min'],[20,'20 min'],[30,'30 min']],c.min)}
+  <h3>Velocidad de la voz</h3>${chips('speed',[['normal','Normal'],['slow','Lenta']],c.speed)}
+  <h3>Tiempo para repetir</h3>${chips('pause',[['s','Corto'],['m','Normal'],['l','Largo']],c.pause)}
+  <label class="drchk"><input type="checkbox" id="drEs"${c.es?' checked':''}> Decir la traducción al español</label>
+  <label class="drchk"><input type="checkbox" id="drShowT"${c.showText?' checked':''}> Mostrar el texto en pantalla (para acompañantes)</label>
+  <button class="btn main wide drgo" id="drGo">Empezar · Start</button>
+  <div class="drtips"><h3>Fuera de la app</h3><ul><li><b>Podcasts:</b> busca "inglés para hispanohablantes" y deja episodios descargados antes de salir.</li><li><b>Música:</b> elige 2 o 3 canciones por semana, lee la letra en casa y cántalas manejando.</li><li><b>Asistente de voz en inglés:</b> pide direcciones o música en inglés.</li><li><b>Repite el mismo audio 2 o 3 veces:</b> cada vez entenderás más.</li></ul></div></div>`;
+    $('drX').onclick=drClose;
+    d.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{c.sec=b.dataset.sec;draw()});
+    d.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;c[f]=f==='min'?+b.dataset.v:b.dataset.v;draw()});
+    $('drStudied').onchange=e=>c.studied=e.target.checked;$('drEs').onchange=e=>c.es=e.target.checked;$('drShowT').onchange=e=>c.showText=e.target.checked;
+    $('drGo').onclick=drStart};
+  draw();d.scrollTop=0}
 
 /* ---------- temas ---------- */
 function temas(){const t=TOP.find(x=>x.id===S.topic)||TOP[0],v=$('v-temas');setLc(t.col);
@@ -1424,7 +1563,7 @@ const BADGES=[
 function awards(){const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&b.ok());nb.forEach(b=>S.badges.push(b.id));return nb}
 const nbHTML=nb=>nb.length?`<div class="newb">${nb.map(b=>`<span>${art('medal')} Nuevo logro: <b>${esc(b.name)}</b></span>`).join('')}</div>`:'';
 function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();const v=$('v-logros');
-  v.innerHTML=`${acctHTML()}<h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
+  v.innerHTML=`${acctHTML()}<h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
   <p class="small">${S.badges.length} de ${BADGES.length} logros desbloqueados</p>
   <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges.includes(b.id)?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join('')}</div>`;bindAcct()}
 
@@ -1436,7 +1575,7 @@ let auth=null,db=null,ME=null,pendingSignup=null,pushT=null,authMode='login';
 const isTeacher=()=>!!(ME&&ME.role==='teacher');
 const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const ts=()=>firebase.firestore.FieldValue.serverTimestamp();
-const freshState=()=>{const s=JSON.parse(JSON.stringify(DEF));s.stats={lessons:0,speak:0,listen:0,daily:0,games:0,bestTime:0,bestPairs:0,spell:0,calls:0,rooms:0};return s};
+const freshState=()=>{const s=JSON.parse(JSON.stringify(DEF));s.stats={lessons:0,speak:0,listen:0,daily:0,games:0,bestTime:0,bestPairs:0,spell:0,calls:0,rooms:0,drive:0};return s};
 const AERR={'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No hay una cuenta con ese correo.','auth/invalid-email':'El correo no es válido.','auth/missing-email':'Escribe tu correo.','auth/email-already-in-use':'Ya existe una cuenta con ese correo. Inicia sesión.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/missing-password':'Escribe tu contraseña.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos.','auth/network-request-failed':'Sin conexión. Revisa tu internet.','auth/popup-closed-by-user':'Se cerró la ventana de Google antes de terminar.','auth/cancelled-popup-request':'Se cerró la ventana de Google antes de terminar.','auth/unauthorized-domain':'Este dominio no está autorizado en Firebase (Authentication → Configuración → Dominios autorizados).','auth/operation-not-allowed':'Este método de acceso no está activado en Firebase.','permission-denied':'No tienes permiso para esta acción. Revisa las reglas de Firestore.','unavailable':'Sin conexión. Revisa tu internet.','pico/code':'No encontramos ese código de grupo. Revísalo con tu maestro.','pico/name':'Escribe tu nombre.','pico/nocode':'Escribe el código de tu grupo o elige "Sin grupo".','pico/gname':'Escribe un nombre para el grupo.'};
 const msg=e=>AERR[e&&e.code]||('Algo salió mal'+(e&&e.code?` (${e.code})`:'')+'. Intenta de nuevo.');
 
@@ -1941,7 +2080,7 @@ function finish(){
   g.innerHTML=h;setFoot('','');ck.textContent='Volver al inicio';ck.disabled=false;ck.onclick=closeL;
 }
 $('close').onclick=closeL;
-$('testBtn').onclick=startTest;$('lisBtn').onclick=()=>startPractice('listen');$('spkBtn').onclick=()=>startPractice('speak');$('revBtn').onclick=startReview;
+$('driveBtn').onclick=openDrive;$('testBtn').onclick=startTest;$('lisBtn').onclick=()=>startPractice('listen');$('spkBtn').onclick=()=>startPractice('speak');$('revBtn').onclick=startReview;
 document.addEventListener('keydown',e=>{if(!L)return;if(e.key==='Escape')closeL();if(L.mode==='game'||L.mode==='sheet'||L.mode==='call')return;if(e.key==='Enter'&&!$('check').disabled&&document.activeElement.tagName!=='BUTTON')$('check').click();
   const st=L.steps[L.i];if(st&&/^[1-4]$/.test(e.key)){const b=$('stage').querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}});
 boot();

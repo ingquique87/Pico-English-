@@ -15,7 +15,7 @@ Responde al usuario en **español**.
 | `firebase-config.js` | Configuración real del proyecto Firebase `pico-english`. |
 | `firestore.rules` | Reglas de seguridad (copiar a Firebase → Firestore → Reglas). |
 | `privacidad.html`, `eliminar-cuenta.html` | Páginas estáticas (no se generan con build.py). |
-| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v12`) en cada cambio publicado.** |
+| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v13`) en cada cambio publicado.** |
 
 Para regenerar: `python3 src/build.py` (debe terminar con `problems 0`).
 
@@ -50,6 +50,7 @@ Claves de ilustración válidas: hi, family, clock, coffee, beach, bag, suitcase
 - **Salas de speaking** (pestaña Salas, visible para maestros y alumnos con grupo): `groups/{code}/rooms/{id}` con tema, enlace de Meet/Zoom, fecha, duración y preguntas guía; asistencia en `.../rooms/{id}/att/{uid}`.
 - Cuentas con Firebase: alumno/maestro, grupos con código u opción "sin grupo", panel del maestro con el avance (etapas, estrellas, errores, test de nivel, videollamadas).
 - Test de nivel adaptativo con gramática, vocabulario, escucha y habla.
+- **Modo manejo** (botón en Aprender, `openDrive` / `DR` en la plantilla): solo audio para practicar mientras se conduce. Secciones: Escucha y repite, Vocabulario en audio, Diálogos, Habla en voz alta (`DRIVE_TALK` por banda A/B/C) y Mezcla. Configuración (nivel, solo unidades estudiadas, duración, velocidad, pausas, traducción, mostrar texto) guardada en `S.drive`. Controles del volante/Bluetooth vía Media Session (audio silencioso en bucle) y Wake Lock. Minutos en `S.stats.drive` (+2 puntos por minuto).
 - **Eliminar cuenta** en Logros → Tu cuenta (`deleteAccount`): pide escribir ELIMINAR y reautenticar (contraseña o Google); borra `progress`, `users`, `unlocks`, asistencia a salas y, si es maestro, sus grupos y salas; luego borra el usuario de Firebase Auth.
 - **Páginas públicas** para Google Play: `privacidad.html` (política de privacidad) y `eliminar-cuenta.html` (solicitud de eliminación por correo). Correo de soporte: `siiv.tecnologias@gmail.com` (constante `SUPPORT` en la plantilla).
 - `firestore.rules` incluye las reglas de `unlocks` y `rooms`: **hay que publicarlas en Firebase** para que funcionen.
