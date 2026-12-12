@@ -15,6 +15,11 @@ for tp in ['work','travel','sci']:
     txt=open(f,encoding='utf-8').read()
     assert '`' not in txt and '${' not in txt and '\\' not in txt, tp
     packs.append(f"loadPack('{tp}',String.raw`{txt}`);")
+f=ROOT/'src/packs/DLG.txt'
+if f.exists():
+    txt=open(f,encoding='utf-8').read()
+    assert '`' not in txt and '${' not in txt and '\\' not in txt, 'DLG'
+    packs.append(f"loadDlg(String.raw`{txt}`);")
 f=ROOT/'src/packs/VOC.txt'
 if f.exists():
     txt=open(f,encoding='utf-8').read()

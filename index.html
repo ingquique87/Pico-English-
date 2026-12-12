@@ -141,6 +141,12 @@ header{background:var(--band);color:#fff;padding:14px 0 8px}
 .vten{border:2px solid var(--line);border-radius:14px;padding:4px 12px;margin:6px 0}.vten summary{cursor:pointer;padding:8px 0;list-style-position:inside}.vten summary i{color:var(--soft)}
 .vform{margin:6px 0;padding-left:0;list-style:none;font-size:15px}.vform li{margin:3px 0}.vform b{display:inline-block;width:18px;color:var(--lc)}
 .vsub{margin:-6px 0 12px}
+.sent{font-size:22px;line-height:1.5;margin:4px 0 2px;cursor:pointer}
+.tw{font:inherit;font-weight:700;color:inherit;background:none;border:0;border-bottom:2px dotted color-mix(in srgb,var(--lc) 60%,transparent);padding:0 1px;margin:0 1px;cursor:pointer;border-radius:4px}
+.tw.on{background:color-mix(in srgb,var(--lc) 20%,transparent)}
+.tapx{margin:2px 0 10px}
+.gloss{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.gloss p{margin:0 0 6px}.gloss .gwd{font-size:17px}.gall summary{cursor:pointer;color:var(--lc);font-weight:700}.gall ul{margin:6px 0 0;padding-left:18px}.gall li{margin:2px 0}
 .ims{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt.im{font-size:56px;line-height:1;min-height:112px;display:grid;place-items:center;text-align:center}
 .bigim{font-size:96px;line-height:1.1;text-align:center;margin:6px 0 12px}
@@ -1088,7 +1094,8 @@ function loadPack(id,txt){const l=LV.find(x=>x.id===id)||TOP.find(x=>x.id===id);
     else if(k==='D'){const L2=v.split('|').map(z=>z.trim());if(!u.d)u.d=L2;else u.d2=L2}
     else if(k==='DQ'){const L2=v.split('|').map(z=>z.trim());if(!u.dq)u.dq=L2;else u.dq2=L2}})}
 /* ---------- vocabulario (src/packs/VOC.txt) ---------- */
-const VOC=[];
+const VOC=[],DLG_ES=[];
+function loadDlg(txt){txt.split('\n').forEach(r=>{const i=r.indexOf('|');if(i>0)DLG_ES.push([r.slice(0,i).trim(),r.slice(i+1).trim()])})}
 function loadVoc(txt){let s=null,c=null;txt.split('\n').forEach(r=>{r=r.trim();if(!r)return;const x=r.slice(2).split('|').map(z=>z.trim());
   if(r.startsWith('#S ')){const [k,n,en,d,art,fl]=r.slice(3).split('|');s={k,n,en,d,art,same:fl==='same',cats:[],tenses:[],verbs:[]};VOC.push(s);c=null}
   else if(r.startsWith('T ')){const [k,n,en,use,af,ne,qu,mk]=x;s.tenses.push({k,n,en,use,af,ne,qu,mk})}
@@ -5673,6 +5680,1671 @@ F Hay que proteger la privacidad|We need to protect privacy
 D Do you think genetic engineering is ethical?|On the one hand, it could cure serious diseases.|And on the other hand?|There are risks, and patients must always give their consent.|So it should be strictly regulated.|Exactly. Whereas the science is exciting, the rules have to be clear.
 DQ ¿Qué debe dar siempre el paciente?|Su consentimiento|Su privacidad|Una cura
 `);
+loadDlg(String.raw`Hi! I'm Carlos. What's your name?|¡Hola! Soy Carlos. ¿Cómo te llamas?
+Hello Carlos, I'm Emma. Nice to meet you.|Hola Carlos, soy Emma. Mucho gusto.
+Nice to meet you too. Where are you from?|Mucho gusto también. ¿De dónde eres?
+I'm from Canada. And you?|Soy de Canadá. ¿Y tú?
+I'm from Mexico.|Soy de México.
+Good morning! Are you the new student?|¡Buenos días! ¿Eres el estudiante nuevo?
+Yes, I am. My name is Luis.|Sí, soy yo. Me llamo Luis.
+Welcome, Luis! I'm Mrs. Smith, your teacher.|¡Bienvenido, Luis! Soy la Sra. Smith, tu maestra.
+Nice to meet you, Mrs. Smith.|Mucho gusto, Sra. Smith.
+Who is that woman?|¿Quién es esa mujer?
+That's my sister, Lucy. She's a nurse.|Es mi hermana, Lucy. Es enfermera.
+And the man next to her?|¿Y el hombre que está junto a ella?
+That's her husband, Paul. He's a teacher.|Es su esposo, Paul. Es maestro.
+Is this a photo of your family?|¿Esta es una foto de tu familia?
+Yes! These are my parents, and this is my grandfather.|¡Sí! Estos son mis papás, y este es mi abuelo.
+Who is the baby?|¿Quién es el bebé?
+That's my cousin Sara. She's one year old now.|Es mi prima Sara. Ya tiene un año.
+Excuse me, what time is it?|Disculpa, ¿qué hora es?
+It's half past eight.|Son las ocho y media.
+Oh no! My class starts at nine.|¡Ay no! Mi clase empieza a las nueve.
+Don't worry, you have thirty minutes.|No te preocupes, tienes treinta minutos.
+Excuse me, do you have the time?|Disculpe, ¿tiene la hora?
+Yes, it's a quarter to eleven.|Sí, son cuarto para las once.
+Oh no, I'm late! My bus leaves at eleven.|¡Ay no, voy tarde! Mi autobús sale a las once.
+Hurry up! You have fifteen minutes.|¡Apúrate! Tienes quince minutos.
+What time do you usually wake up?|¿A qué hora te despiertas normalmente?
+I wake up at six. I always have a shower and eat breakfast.|Me despierto a las seis. Siempre me baño y desayuno.
+Do you work on Saturdays?|¿Trabajas los sábados?
+No, I never work on weekends.|No, nunca trabajo los fines de semana.
+What's your morning routine?|¿Cuál es tu rutina de la mañana?
+I get up at six thirty, take a shower and get dressed.|Me levanto a las seis y media, me baño y me visto.
+Do you have breakfast?|¿Desayunas?
+Usually just coffee. I have lunch at two with my colleagues.|Normalmente solo café. Como a las dos con mis compañeros de trabajo.
+Are you hungry?|¿Tienes hambre?
+Yes, very! Is there any bread?|¡Sí, mucha! ¿Hay pan?
+No, there isn't. But there are some eggs.|No, no hay. Pero hay unos huevos.
+Great. I'll make an omelette with cheese.|Genial. Voy a hacer un omelette con queso.
+What's for lunch today?|¿Qué hay de comer hoy?
+Chicken soup and rice.|Sopa de pollo y arroz.
+Great! Is there any orange juice?|¡Qué bien! ¿Hay jugo de naranja?
+No, there isn't any juice, but there's some water and tea.|No, no hay jugo, pero hay agua y té.
+Tell me about your new apartment.|Cuéntame de tu departamento nuevo.
+It's small but nice. There are two bedrooms and one bathroom.|Es pequeño pero bonito. Tiene dos recámaras y un baño.
+Is there a balcony?|¿Hay balcón?
+No, there isn't, but the living room has a big window.|No, no hay, pero la sala tiene una ventana grande.
+How many bedrooms are there in your apartment?|¿Cuántas recámaras hay en tu departamento?
+There are three, but they're small.|Hay tres, pero son pequeñas.
+Is there a garden?|¿Hay jardín?
+No, there isn't. But there's a nice balcony with plants.|No, no hay. Pero hay un balcón bonito con plantas.
+Do you like this jacket?|¿Te gusta esta chamarra?
+Yes, but I prefer the black one.|Sí, pero prefiero la negra.
+And these shoes?|¿Y estos zapatos?
+They're nice! Red shoes with a black jacket look great.|¡Están bonitos! Los zapatos rojos con una chamarra negra se ven muy bien.
+I need new clothes for the party.|Necesito ropa nueva para la fiesta.
+What about this pink dress?|¿Qué tal este vestido rosa?
+It's nice, but I prefer that green one.|Está bonito, pero prefiero ese verde.
+OK! And these white shoes?|¡Va! ¿Y estos zapatos blancos?
+Perfect!|¡Perfecto!
+Can you play any instruments?|¿Sabes tocar algún instrumento?
+Yes, I can play the piano. Can you?|Sí, sé tocar el piano. ¿Y tú?
+No, I can't. But I can sing!|No, no sé. ¡Pero sé cantar!
+Great, let's start a band.|Genial, hagamos una banda.
+Can you dance?|¿Sabes bailar?
+Not really. But I can sing and play the guitar.|La verdad no. Pero sé cantar y tocar la guitarra.
+Can you teach me the guitar?|¿Me puedes enseñar a tocar la guitarra?
+Sure! Can you come on Saturday morning?|¡Claro! ¿Puedes venir el sábado en la mañana?
+Yes, I can.|Sí, sí puedo.
+Hi Sara! What are you doing?|¡Hola Sara! ¿Qué estás haciendo?
+I'm waiting for the bus. And you?|Estoy esperando el autobús. ¿Y tú?
+I'm at home. I'm watching a movie with my brother.|Estoy en casa. Estoy viendo una película con mi hermano.
+Nice! Call me later.|¡Qué bien! Llámame más tarde.
+Hi Mom! What are you doing?|¡Hola mamá! ¿Qué estás haciendo?
+I'm cooking dinner. Are you doing your homework?|Estoy haciendo la cena. ¿Estás haciendo tu tarea?
+Yes, I'm doing my math homework now.|Sí, estoy haciendo mi tarea de matemáticas ahorita.
+Good! Dinner is at seven.|¡Bien! La cena es a las siete.
+When is your birthday?|¿Cuándo es tu cumpleaños?
+It's on July 15th. And yours?|Es el 15 de julio. ¿Y el tuyo?
+Mine is in December, on the 2nd.|El mío es en diciembre, el día 2.
+Cool! Let's have a party in July.|¡Qué padre! Hagamos una fiesta en julio.
+When is the school holiday?|¿Cuándo son las vacaciones de la escuela?
+It starts on Wednesday, December 20th.|Empiezan el miércoles 20 de diciembre.
+Are you going anywhere?|¿Vas a ir a algún lado?
+Yes, in January we visit my grandparents.|Sí, en enero visitamos a mis abuelos.
+Do you have any pets?|¿Tienes mascotas?
+Yes, I have a dog and two fish.|Sí, tengo un perro y dos peces.
+What's your dog's name?|¿Cómo se llama tu perro?
+His name is Max. He's very friendly.|Se llama Max. Es muy amigable.
+Let's go to the zoo on Sunday!|¡Vamos al zoológico el domingo!
+Great idea. I want to see the lions and elephants.|Buena idea. Quiero ver los leones y los elefantes.
+My little brother loves the monkeys.|A mi hermanito le encantan los monos.
+Then let's take him with us.|Entonces llevémoslo con nosotros.
+Good morning, class. Open your books, please.|Buenos días, clase. Abran sus libros, por favor.
+What page, teacher?|¿Qué página, maestra?
+Page twenty. Listen and repeat.|Página veinte. Escuchen y repitan.
+Can I borrow a pen, please?|¿Me prestas una pluma, por favor?
+Sure, here you are.|Claro, aquí tienes.
+OK everyone, quiet please. Turn off your phones.|Bueno, todos, silencio por favor. Apaguen sus celulares.
+Teacher, can I open the window?|Maestra, ¿puedo abrir la ventana?
+Yes, sure. Now look at page fifteen and read the text.|Sí, claro. Ahora vean la página quince y lean el texto.
+Should we write the answers?|¿Escribimos las respuestas?
+Yes, write them in your notebook.|Sí, escríbanlas en su cuaderno.
+Who is your English teacher?|¿Quién es tu maestro de inglés?
+Mr. Clark. He's from Canada.|El Sr. Clark. Es de Canadá.
+How old is he?|¿Cuántos años tiene?
+I think he's about forty.|Creo que tiene como cuarenta.
+Can I ask you some questions for my school project?|¿Puedo hacerte unas preguntas para mi proyecto de la escuela?
+Sure. What do you want to know?|Claro. ¿Qué quieres saber?
+Where do you work and how many hours a day?|¿Dónde trabajas y cuántas horas al día?
+I work in a hospital, eight hours a day.|Trabajo en un hospital, ocho horas al día.
+Who is your best friend?|¿Quién es tu mejor amiga?
+My best friend is Sofia. She's very funny.|Mi mejor amiga es Sofía. Es muy divertida.
+Is she tall?|¿Es alta?
+No, she's short, but she plays basketball very well.|No, es bajita, pero juega basquetbol muy bien.
+Who is the girl next to you in class?|¿Quién es la chica que se sienta junto a ti en clase?
+That's Emma, my new classmate.|Es Emma, mi compañera nueva.
+What is she like?|¿Cómo es ella?
+She's very smart and a little quiet, but she's really nice.|Es muy lista y un poco callada, pero es muy buena onda.
+How do you go to work?|¿Cómo te vas al trabajo?
+I usually go by subway. And you?|Normalmente me voy en metro. ¿Y tú?
+I ride my bike. It's only ten minutes.|Me voy en bici. Son solo diez minutos.
+That's healthy!|¡Qué sano!
+How does your mom go to work?|¿Cómo se va tu mamá al trabajo?
+She drives. Her office is far from home.|Maneja. Su oficina está lejos de la casa.
+Does she like driving?|¿Le gusta manejar?
+Not really. There is a lot of traffic, so she listens to music in the car.|La verdad no. Hay mucho tráfico, así que escucha música en el coche.
+Excuse me, how much is this T-shirt?|Disculpe, ¿cuánto cuesta esta playera?
+It's fifteen dollars.|Cuesta quince dólares.
+And how much are these shorts?|¿Y cuánto cuestan estos shorts?
+They're twenty. Both together are thirty-five.|Cuestan veinte. Los dos juntos son treinta y cinco.
+How much are these headphones?|¿Cuánto cuestan estos audífonos?
+They're sixty dollars.|Cuestan sesenta dólares.
+That's expensive. Do you have cheaper ones?|Están caros. ¿Tiene unos más baratos?
+Yes, these are twenty-five. Do you want to pay by card or cash?|Sí, estos cuestan veinticinco. ¿Quiere pagar con tarjeta o en efectivo?
+Card, please.|Con tarjeta, por favor.
+What does your new teacher look like?|¿Cómo es tu maestra nueva?
+She's got long, curly hair and green eyes.|Tiene el pelo largo y rizado y los ojos verdes.
+Has she got glasses?|¿Usa lentes?
+Yes, she has. Big red glasses!|Sí. ¡Unos lentes rojos grandes!
+Who's your favorite singer?|¿Quién es tu cantante favorita?
+Lila Moon. She's got short dark hair and big earrings.|Lila Moon. Tiene el pelo corto y oscuro y unos aretes grandes.
+Has she got blue eyes?|¿Tiene los ojos azules?
+No, brown. And she's got lots of freckles.|No, cafés. Y tiene muchas pecas.
+Are you OK? You look sad.|¿Estás bien? Te ves triste.
+I'm just tired. I didn't sleep well.|Solo estoy cansado. No dormí bien.
+Are you hungry? I have a sandwich.|¿Tienes hambre? Tengo un sándwich.
+Yes, thank you! Now I'm happy.|¡Sí, gracias! Ahora estoy feliz.
+You look worried. What's wrong?|Te ves preocupado. ¿Qué pasa?
+I have an exam tomorrow and I'm very nervous.|Tengo un examen mañana y estoy muy nervioso.
+Don't worry, you're a good student.|No te preocupes, eres buen estudiante.
+Thanks. I'm also tired. I want to go to bed early.|Gracias. También estoy cansado. Quiero dormirme temprano.
+Hi! What would you like?|¡Hola! ¿Qué le gustaría?
+I'd like a burger and small fries, please.|Quisiera una hamburguesa y papas chicas, por favor.
+Anything to drink?|¿Algo de tomar?
+Can I have an orange juice?|¿Me da un jugo de naranja?
+Sure. That's nine dollars.|Claro. Son nueve dólares.
+Hi! Can I have a cheese pizza, please?|¡Hola! ¿Me da una pizza de queso, por favor?
+Sure. For here or to go?|Claro. ¿Para comer aquí o para llevar?
+To go, please. And a bottle of water.|Para llevar, por favor. Y una botella de agua.
+With ice?|¿Con hielo?
+No ice, thanks.|Sin hielo, gracias.
+What's your favorite day of the week?|¿Cuál es tu día favorito de la semana?
+Sunday, because I don't work and I go to the park.|El domingo, porque no trabajo y voy al parque.
+Mine is Friday. I go to the movies with friends.|El mío es el viernes. Voy al cine con amigos.
+Nice, but Friday is a work day for me!|Qué bien, ¡pero el viernes es día de trabajo para mí!
+What do you do on weekends?|¿Qué haces los fines de semana?
+On Saturday I play football, and on Sunday I sleep late.|El sábado juego futbol y el domingo me levanto tarde.
+Do you go out?|¿Sales?
+Sometimes, but I prefer staying home because I'm tired.|A veces, pero prefiero quedarme en casa porque estoy cansado.
+Mom, where is my phone?|Mamá, ¿dónde está mi celular?
+Is it on your desk?|¿Está en tu escritorio?
+No, it isn't.|No, no está.
+Look under your pillow. You always put it there.|Busca debajo de tu almohada. Siempre lo pones ahí.
+Yes! Here it is. Thanks!|¡Sí! Aquí está. ¡Gracias!
+I love your room! Is that a new poster?|¡Me encanta tu cuarto! ¿Ese póster es nuevo?
+Yes, it's on the wall next to the window.|Sí, está en la pared junto a la ventana.
+And where do you keep your books?|¿Y dónde guardas tus libros?
+On the shelf behind the door.|En el librero detrás de la puerta.
+Do you have a charger? My phone is dead.|¿Tienes un cargador? Se me murió el celular.
+Yes, I have one in my backpack.|Sí, tengo uno en mi mochila.
+Thanks! Do you have headphones too?|¡Gracias! ¿También tienes audífonos?
+Sorry, I don't. My sister has them today.|Perdón, no tengo. Mi hermana los tiene hoy.
+I can't find my wallet!|¡No encuentro mi cartera!
+Is it in your backpack?|¿Está en tu mochila?
+No. I have my keys and my phone, but no wallet.|No. Tengo mis llaves y mi celular, pero no la cartera.
+Look, it's on the table next to your sunglasses.|Mira, está en la mesa junto a tus lentes de sol.
+Whose car is that?|¿De quién es ese coche?
+It's Ana's. She's my sister-in-law.|Es de Ana. Es mi cuñada.
+Is she married to your brother?|¿Está casada con tu hermano?
+Yes, and they have twins, a boy and a girl.|Sí, y tienen gemelos, un niño y una niña.
+Are you an only child?|¿Eres hijo único?
+No, I have an older brother and a younger sister.|No, tengo un hermano mayor y una hermana menor.
+Do they live with your parents?|¿Viven con tus papás?
+My sister does. My brother lives in his wife's city.|Mi hermana sí. Mi hermano vive en la ciudad de su esposa.
+Do you have healthy habits?|¿Tienes hábitos saludables?
+I think so. I always eat fruit and I often walk the dog.|Creo que sí. Siempre como fruta y seguido saco a pasear al perro.
+Do you eat junk food?|¿Comes comida chatarra?
+Hardly ever. Maybe once a month with friends.|Casi nunca. Tal vez una vez al mes con amigos.
+How often do you check social media?|¿Qué tan seguido revisas tus redes sociales?
+Too often! I usually check it ten times a day.|¡Demasiado! Normalmente las reviso diez veces al día.
+That's a lot.|Es mucho.
+I know. I want to change that habit.|Lo sé. Quiero cambiar ese hábito.
+Do you want a burger?|¿Quieres una hamburguesa?
+No, thanks. I don't eat meat. I'm vegetarian.|No, gracias. No como carne. Soy vegetariano.
+Oh, sorry! Does your husband eat meat?|¡Ay, perdón! ¿Tu esposo come carne?
+No, he doesn't. We both eat vegetables and fish.|No, no come. Los dos comemos verduras y pescado.
+My son doesn't get up early on weekends.|Mi hijo no se levanta temprano los fines de semana.
+Mine doesn't either. He plays video games all night.|El mío tampoco. Juega videojuegos toda la noche.
+Do you have rules at home?|¿Tienen reglas en casa?
+Yes. No video games after ten on school days.|Sí. Nada de videojuegos después de las diez en días de escuela.
+What kind of music do you like?|¿Qué tipo de música te gusta?
+I love rock. What about you?|Me encanta el rock. ¿Y a ti?
+I like classical music, but I hate rock!|Me gusta la música clásica, ¡pero odio el rock!
+Really? Then we can't go to concerts together.|¿En serio? Entonces no podemos ir juntos a conciertos.
+Does your sister like spicy food?|¿A tu hermana le gusta la comida picante?
+No, she hates it. She loves sweet things.|No, la odia. Le encantan las cosas dulces.
+Like chocolate?|¿Como el chocolate?
+Yes! She eats chocolate every day.|¡Sí! Come chocolate todos los días.
+Excuse me, where is Dr. Lee's office?|Disculpe, ¿dónde está el consultorio del Dr. Lee?
+It's on the fifth floor. Take the elevator.|Está en el quinto piso. Tome el elevador.
+Is it the first door?|¿Es la primera puerta?
+No, it's the third door on the left.|No, es la tercera puerta a la izquierda.
+Is this your first time in this building?|¿Es tu primera vez en este edificio?
+Yes, I'm here for a job interview.|Sí, vengo a una entrevista de trabajo.
+Good luck! The company is on the tenth floor.|¡Suerte! La empresa está en el décimo piso.
+Thanks! Where is the elevator?|¡Gracias! ¿Dónde está el elevador?
+Next to the reception.|Junto a la recepción.
+Hi, can I help you?|Hola, ¿le puedo ayudar?
+Yes, I'm looking for a black jacket, size medium.|Sí, busco una chamarra negra, talla mediana.
+Here you are. It's on sale today.|Aquí tiene. Hoy está en oferta.
+Great! Can I try it on?|¡Genial! ¿Me la puedo probar?
+Of course. The fitting room is over there.|Claro. El probador está por allá.
+Can I pay by card?|¿Puedo pagar con tarjeta?
+Sorry, our card machine isn't working. Can you pay in cash?|Perdón, la terminal no está funcionando. ¿Puede pagar en efectivo?
+OK. Can I return it if it's too small?|Está bien. ¿La puedo devolver si me queda chica?
+Yes, you can return it in thirty days.|Sí, la puede devolver en treinta días.
+Is your new apartment big?|¿Tu departamento nuevo es grande?
+No, it's small, but it's very clean and quiet.|No, es pequeño, pero es muy limpio y tranquilo.
+And the old one?|¿Y el anterior?
+The old one was big, but it was dirty and loud.|El anterior era grande, pero estaba sucio y era ruidoso.
+This exercise is so difficult!|¡Este ejercicio está muy difícil!
+Really? I think it's easy.|¿En serio? Yo creo que está fácil.
+Can you help me?|¿Me puedes ayudar?
+Sure. Look, the answer is simple.|Claro. Mira, la respuesta es sencilla.
+What's the weather like in Toronto?|¿Cómo está el clima en Toronto?
+It's very cold. It's snowing right now.|Hace mucho frío. Está nevando ahorita.
+Wow! Here it's sunny and warm.|¡Guau! Aquí está soleado y hace calor.
+Lucky you! It's minus five degrees here.|¡Qué suerte! Aquí estamos a cinco grados bajo cero.
+Do we need umbrellas today?|¿Necesitamos paraguas hoy?
+Yes, it's cloudy and windy. There's a storm this afternoon.|Sí, está nublado y hace viento. Hay una tormenta esta tarde.
+Then let's go to the museum, not the park.|Entonces vamos al museo, no al parque.
+Good idea.|Buena idea.
+Can I have your last name, please?|¿Me da su apellido, por favor?
+It's Herrera.|Es Herrera.
+How do you spell that?|¿Cómo se escribe?
+H-E-double R-E-R-A.|H-E-doble R-E-R-A.
+Thank you. And your email?|Gracias. ¿Y su correo?
+What's your email address?|¿Cuál es tu correo electrónico?
+It's luis underscore perez at mail dot com.|Es luis guion bajo perez arroba mail punto com.
+Is that Perez with a Z?|¿Es Pérez con Z?
+Yes, P-E-R-E-Z.|Sí, P-E-R-E-Z.
+I'm bored. Let's play a game!|Estoy aburrido. ¡Juguemos algo!
+OK. Cards or dice?|Va. ¿Cartas o dados?
+Let's play cards. Are you ready?|Juguemos cartas. ¿Estás listo?
+Yes! You start. It's your turn.|¡Sí! Empieza tú. Te toca.
+I won again!|¡Gané otra vez!
+That's three times! Let's play something else.|¡Ya van tres veces! Juguemos otra cosa.
+OK, let's watch a movie.|Bueno, veamos una película.
+Good idea. Let's make popcorn too.|Buena idea. Hagamos palomitas también.
+Where are you from?|¿De dónde eres?
+I'm from Canada, from Toronto.|Soy de Canadá, de Toronto.
+So you speak English and French?|¿Entonces hablas inglés y francés?
+Yes, and a little Spanish. My mother is Mexican.|Sí, y un poco de español. Mi mamá es mexicana.
+Is your teacher English?|¿Tu maestra es inglesa?
+No, she's American, but she lives in London.|No, es estadounidense, pero vive en Londres.
+How many languages does she speak?|¿Cuántos idiomas habla?
+Three: English, Italian and Chinese.|Tres: inglés, italiano y chino.
+What does your dad do?|¿A qué se dedica tu papá?
+He's a mechanic. He fixes cars.|Es mecánico. Arregla coches.
+What time does he leave home?|¿A qué hora sale de la casa?
+At seven. He catches the bus and arrives at eight.|A las siete. Toma el autobús y llega a las ocho.
+Your mom is always busy!|¡Tu mamá siempre está ocupada!
+Yes, she teaches in the morning and studies at night.|Sí, da clases en la mañana y estudia en la noche.
+When does she relax?|¿Cuándo descansa?
+On Sundays. She watches movies and sleeps a lot.|Los domingos. Ve películas y duerme mucho.
+Where are you?|¿Dónde estás?
+At the park. We're having a picnic.|En el parque. Estamos de picnic.
+Are the kids with you?|¿Los niños están contigo?
+Yes, they're playing on the swings. And my husband is flying a kite.|Sí, están jugando en los columpios. Y mi esposo está volando un papalote.
+Why is your son crying?|¿Por qué está llorando tu hijo?
+He isn't crying. He's laughing!|No está llorando. ¡Se está riendo!
+Oh, what is he laughing at?|Ah, ¿de qué se ríe?
+The ducks. They're following him.|De los patos. Lo están siguiendo.
+Do you have a pet?|¿Tienes mascota?
+Yes, I have a dog and a parrot.|Sí, tengo un perro y un perico.
+What's the dog's name?|¿Cómo se llama el perro?
+Bruno. The parrot is called Kiwi, and it says hello!|Bruno. El perico se llama Kiwi, ¡y dice hola!
+Is your puppy OK?|¿Tu cachorro está bien?
+He's sick, so I'm taking him to the vet.|Está enfermo, así que lo llevo al veterinario.
+Oh no! What's wrong?|¡Ay no! ¿Qué tiene?
+He doesn't eat his food. Maybe it's his stomach.|No se come su comida. Tal vez es el estómago.
+Do you have plans for the weekend?|¿Tienes planes para el fin de semana?
+Yes! We're going camping near the lake.|¡Sí! Vamos a acampar cerca del lago.
+Fun! Do you go fishing too?|¡Qué divertido! ¿También van de pesca?
+My dad does. I go swimming and hiking.|Mi papá sí. Yo voy a nadar y de excursión.
+Let's go shopping on Saturday.|Vamos de compras el sábado.
+Sorry, I go running on Saturday mornings.|Perdón, los sábados en la mañana salgo a correr.
+What about the afternoon?|¿Y en la tarde?
+OK, let's go to the mall at four.|Va, vamos al centro comercial a las cuatro.
+What time does school start?|¿A qué hora empieza la escuela?
+At seven thirty. My first class is math.|A las siete y media. Mi primera clase es matemáticas.
+When does it finish?|¿A qué hora termina?
+At two. We have a break from ten to ten thirty.|A las dos. Tenemos un descanso de diez a diez y media.
+When does the library close?|¿A qué hora cierra la biblioteca?
+At eight p.m. on weekdays.|A las ocho de la noche entre semana.
+And on Saturdays?|¿Y los sábados?
+It opens at ten and closes at two.|Abre a las diez y cierra a las dos.
+What do you want to be in the future?|¿Qué quieres ser en el futuro?
+I want to be a pilot. I love planes.|Quiero ser piloto. Me encantan los aviones.
+Cool! Do you want to travel around the world?|¡Qué padre! ¿Quieres viajar por el mundo?
+Yes! I want to visit every continent.|¡Sí! Quiero visitar todos los continentes.
+Do you want to go to the movies tonight?|¿Quieres ir al cine esta noche?
+I don't want to go out. I'm tired.|No quiero salir. Estoy cansado.
+OK. Do you want pizza at home?|Bueno. ¿Quieres pizza en casa?
+Yes! That's a great idea.|¡Sí! Es muy buena idea.
+Hi, let me introduce myself. I'm Carla.|Hola, déjame presentarme. Soy Carla.
+Nice to meet you, Carla. Where are you from?|Mucho gusto, Carla. ¿De dónde eres?
+I'm from Oaxaca, but I live in Mexico City. I'm a nurse.|Soy de Oaxaca, pero vivo en la Ciudad de México. Soy enfermera.
+Do you like your job?|¿Te gusta tu trabajo?
+I love it, but I work a lot.|Me encanta, pero trabajo mucho.
+Tell me about yourself.|Háblame de ti.
+I'm Leo. I'm 19 and I'm a student. I study engineering.|Soy Leo. Tengo 19 años y soy estudiante. Estudio ingeniería.
+What do you do in your free time?|¿Qué haces en tu tiempo libre?
+I play the guitar and I go running every morning.|Toco la guitarra y salgo a correr todas las mañanas.
+What did you do last weekend?|¿Qué hiciste el fin de semana pasado?
+I went to the beach with my friends.|Fui a la playa con mis amigos.
+Did you swim?|¿Nadaste?
+Yes, and we ate fish at a small restaurant. It was great!|Sí, y comimos pescado en un restaurante pequeño. ¡Estuvo genial!
+Did you have a good weekend?|¿Tuviste un buen fin de semana?
+Yes! I met my cousins and we went to a concert.|¡Sí! Vi a mis primos y fuimos a un concierto.
+Did you sleep late on Sunday?|¿Te levantaste tarde el domingo?
+Very late. I slept until noon.|Muy tarde. Dormí hasta el mediodía.
+How much is this jacket?|¿Cuánto cuesta esta chamarra?
+It's eighty dollars, but it's on sale today.|Cuesta ochenta dólares, pero hoy está en oferta.
+Do you have a cheaper one?|¿Tiene una más barata?
+Yes, this blue one is forty-five dollars.|Sí, esta azul cuesta cuarenta y cinco dólares.
+Which phone is better?|¿Qué teléfono es mejor?
+This one has a better camera, but it's more expensive.|Este tiene mejor cámara, pero es más caro.
+And the cheaper one?|¿Y el más barato?
+It's slower, but the quality is OK for the price.|Es más lento, pero la calidad está bien para el precio.
+Are you going to do anything this weekend?|¿Vas a hacer algo este fin de semana?
+Yes, I'm going to visit my parents in Valencia.|Sí, voy a visitar a mis papás en Valencia.
+Are you going to drive?|¿Vas a manejar?
+No, I'm going to take the train.|No, voy a tomar el tren.
+When are you going to book the flight?|¿Cuándo vas a reservar el vuelo?
+Tonight. I'm going to look for cheap tickets.|Esta noche. Voy a buscar boletos baratos.
+Where are you going to stay?|¿Dónde te vas a quedar?
+With my aunt in Cancun. She has a big house.|Con mi tía en Cancún. Tiene una casa grande.
+Excuse me, is there a pharmacy near here?|Disculpe, ¿hay una farmacia cerca de aquí?
+Yes. Go straight ahead and turn left at the corner.|Sí. Siga derecho y dé vuelta a la izquierda en la esquina.
+Is it far?|¿Está lejos?
+No, it's next to the bank, opposite the park.|No, está junto al banco, enfrente del parque.
+Excuse me, how do I get to the main square?|Disculpe, ¿cómo llego a la plaza principal?
+Go straight for three blocks and turn left at the traffic light.|Siga derecho tres cuadras y dé vuelta a la izquierda en el semáforo.
+No, it's about five minutes on foot.|No, está como a cinco minutos caminando.
+What's the weather like in London today?|¿Cómo está el clima hoy en Londres?
+It's cloudy and a bit cold.|Está nublado y hace un poco de frío.
+Will it rain tomorrow?|¿Va a llover mañana?
+Yes, I think it will. Take an umbrella!|Sí, creo que sí. ¡Lleva un paraguas!
+What's the forecast for the weekend?|¿Cuál es el pronóstico para el fin de semana?
+It will be sunny on Saturday, but it will rain on Sunday.|El sábado va a estar soleado, pero el domingo va a llover.
+Then let's go to the beach on Saturday.|Entonces vamos a la playa el sábado.
+Good idea. I'll bring sunscreen.|Buena idea. Yo llevo bloqueador.
+Good evening. How many people?|Buenas noches. ¿Cuántas personas?
+Just two, please.|Solo dos, por favor.
+Here's the menu. Today's special is chicken with rice. It's a bit spicy.|Aquí está el menú. La especialidad de hoy es pollo con arroz. Pica un poco.
+Perfect. And how much is the chocolate dessert?|Perfecto. ¿Y cuánto cuesta el postre de chocolate?
+It's six dollars.|Cuesta seis dólares.
+Hi, we have a reservation for two.|Hola, tenemos una reservación para dos.
+Name, please?|¿A nombre de quién?
+Garcia.|García.
+Here's your table. The main course today is grilled fish.|Aquí está su mesa. El plato fuerte de hoy es pescado a la parrilla.
+Do you have many vegetarian dishes?|¿Tienen muchos platillos vegetarianos?
+Yes, we have five.|Sí, tenemos cinco.
+Where were you yesterday?|¿Dónde estabas ayer?
+I was at home. I was sick.|Estaba en casa. Estaba enfermo.
+Oh no! What was wrong?|¡Ay no! ¿Qué tenías?
+I had a fever and my throat was sore. I'm better now.|Tenía fiebre y me dolía la garganta. Ya estoy mejor.
+Why weren't you at work yesterday?|¿Por qué no fuiste a trabajar ayer?
+I was at the doctor's. My back hurts a lot.|Estaba en el doctor. Me duele mucho la espalda.
+What did the doctor say?|¿Qué te dijo el doctor?
+I need to rest for three days.|Tengo que descansar tres días.
+What do you do, Laura?|¿A qué te dedicas, Laura?
+I'm a nurse. I work in a big hospital.|Soy enfermera. Trabajo en un hospital grande.
+Are you working today?|¿Estás trabajando hoy?
+No, I'm on holiday this week. I'm visiting my parents.|No, esta semana estoy de vacaciones. Estoy visitando a mis papás.
+What do you do?|¿A qué te dedicas?
+I'm a police officer. I usually work days.|Soy policía. Normalmente trabajo de día.
+Yes, I'm working the night shift this week, so I'm very tired.|Sí, esta semana tengo el turno de noche, así que estoy muy cansado.
+I enjoy hiking and painting. What about you?|Me gusta ir de excursión y pintar. ¿Y a ti?
+I love going to the gym, but I hate running.|Me encanta ir al gimnasio, pero odio correr.
+Would you like to go hiking with me on Sunday?|¿Te gustaría ir de excursión conmigo el domingo?
+Sure!|¡Claro!
+What are your hobbies?|¿Cuáles son tus pasatiempos?
+I love photography and I collect old cameras.|Me encanta la fotografía y colecciono cámaras antiguas.
+Do you enjoy taking photos of people?|¿Te gusta tomarle fotos a la gente?
+Not really. I prefer taking photos of nature.|La verdad no. Prefiero tomarle fotos a la naturaleza.
+Hello, can I speak to Mr. Brown, please?|Hola, ¿puedo hablar con el Sr. Brown, por favor?
+Sorry, he's busy at the moment. Can I take a message?|Perdón, en este momento está ocupado. ¿Le dejo un recado?
+Yes, please ask him to call me back. My name is Diego.|Sí, por favor dígale que me devuelva la llamada. Me llamo Diego.
+Of course. I'll tell him.|Claro. Yo le digo.
+Did you call Pedro?|¿Le llamaste a Pedro?
+Yes, but he didn't answer me. His phone has no battery.|Sí, pero no me contestó. Su celular no tiene batería.
+Send him a message, then.|Entonces mándale un mensaje.
+I did. I'll call him again later.|Ya lo hice. Le vuelvo a llamar más tarde.
+Where did you go on holiday?|¿A dónde fuiste de vacaciones?
+I went to Peru with my sister.|Fui a Perú con mi hermana.
+What did you do there?|¿Qué hicieron allá?
+We visited Machu Picchu with a guide. It was amazing.|Visitamos Machu Picchu con un guía. Fue increíble.
+How was your trip to Cancun?|¿Qué tal tu viaje a Cancún?
+Great, but I got a sunburn on the first day!|Muy bien, ¡pero me quemé con el sol el primer día!
+Oh no. What did you do after that?|Ay no. ¿Qué hicieron después?
+We took a tour of the ruins and tried lots of local food.|Hicimos un tour por las ruinas y probamos mucha comida local.
+Why are you late?|¿Por qué llegas tarde?
+There was an accident on the highway, so the traffic was terrible.|Hubo un accidente en la carretera, así que el tráfico estaba terrible.
+Was anybody hurt?|¿Hubo heridos?
+No, luckily. But everyone was driving very slowly.|No, por suerte. Pero todos manejaban muy despacio.
+Do you have a driver's license?|¿Tienes licencia de manejo?
+Yes, I passed the test easily last year.|Sí, pasé el examen fácilmente el año pasado.
+Do you drive fast?|¿Manejas rápido?
+No, I drive carefully. The highways here are dangerous.|No, manejo con cuidado. Las carreteras aquí son peligrosas.
+It's my birthday on Saturday. Would you like to come to my party?|El sábado es mi cumpleaños. ¿Te gustaría venir a mi fiesta?
+I'd love to! What time?|¡Me encantaría! ¿A qué hora?
+At seven. Why don't you bring your guitar?|A las siete. ¿Por qué no traes tu guitarra?
+Sure! How about I bring a cake too?|¡Claro! ¿Y si también llevo un pastel?
+Let's have a surprise party for Dad!|¡Hagámosle una fiesta sorpresa a papá!
+Great idea. How about Saturday night?|Buena idea. ¿Qué tal el sábado en la noche?
+Perfect. Why don't you buy the balloons and I'll make the cake?|Perfecto. ¿Por qué no compras los globos y yo hago el pastel?
+Deal. Let's invite his friends from work too.|Trato hecho. Invitemos también a sus amigos del trabajo.
+How do you make your famous omelette?|¿Cómo haces tu famoso omelette?
+First, I beat three eggs. Then I add cheese and tomato.|Primero, bato tres huevos. Luego le pongo queso y jitomate.
+Do you use butter?|¿Usas mantequilla?
+Yes, a little. Finally, I cook it in a hot pan for two minutes.|Sí, un poco. Al final, lo cocino en un sartén caliente dos minutos.
+How do you make pancakes?|¿Cómo se hacen los hot cakes?
+First, mix the flour, milk and eggs in a bowl.|Primero, mezcla la harina, la leche y los huevos en un tazón.
+Then?|¿Y luego?
+Then fry them in a hot pan for two minutes on each side. Finally, add honey.|Luego fríelos en un sartén caliente dos minutos de cada lado. Al final, ponles miel.
+How often do you play basketball?|¿Qué tan seguido juegas basquetbol?
+Three times a week. We have a match every Saturday.|Tres veces a la semana. Tenemos partido cada sábado.
+Did your team win last weekend?|¿Tu equipo ganó el fin de semana pasado?
+Yes! I scored twenty points. The coach was very happy.|¡Sí! Anoté veinte puntos. El entrenador estaba muy contento.
+How often does your team train?|¿Qué tan seguido entrena tu equipo?
+Twice a week, on Tuesdays and Thursdays.|Dos veces a la semana, los martes y los jueves.
+Did you win the last match?|¿Ganaron el último partido?
+No, it was a tie, one to one. The referee was terrible!|No, fue empate, uno a uno. ¡El árbitro fue terrible!
+Look at that bear near the river!|¡Mira ese oso cerca del río!
+Wow, it's huge. Is it as big as a horse?|Guau, es enorme. ¿Es tan grande como un caballo?
+Almost. Bears are very strong and can be dangerous.|Casi. Los osos son muy fuertes y pueden ser peligrosos.
+Then let's stay far away and take a photo.|Entonces quedémonos lejos y tomemos una foto.
+Was the jungle as hot as the desert?|¿La selva era tan calurosa como el desierto?
+Not as hot, but it was much more humid.|No tanto, pero era mucho más húmeda.
+Did you see any animals?|¿Vieron animales?
+Yes, monkeys and birds. And we swam in a waterfall.|Sí, monos y pájaros. Y nadamos en una cascada.
+Excuse me, is this umbrella yours?|Disculpa, ¿este paraguas es tuyo?
+No, it isn't mine. Maybe it's his.|No, no es mío. Tal vez es de él.
+Sir, does this umbrella belong to you?|Señor, ¿este paraguas es suyo?
+Oh yes, it's mine! Thank you so much.|¡Ah sí, es mío! Muchas gracias.
+Hello, I left my jacket on the train yesterday.|Hola, ayer dejé mi chamarra en el tren.
+Can you describe it?|¿Me la puede describir?
+It's blue with a white hood. My name is inside.|Es azul con gorro blanco. Mi nombre está adentro.
+Is this one yours?|¿Es esta la suya?
+Yes, it's mine! Thank you!|¡Sí, es mía! ¡Gracias!
+A return ticket to Oxford, please.|Un boleto de ida y vuelta a Oxford, por favor.
+That's twenty-five pounds. The train leaves from platform four.|Son veinticinco libras. El tren sale del andén cuatro.
+Is there any delay?|¿Hay algún retraso?
+No, everything is on time today.|No, hoy todo va a tiempo.
+Excuse me, did you hear the announcement?|Disculpe, ¿escuchó el anuncio?
+Yes, the train to Puebla is cancelled.|Sí, el tren a Puebla está cancelado.
+Oh no! Is there anyone I can ask about buses?|¡Ay no! ¿Hay alguien a quien le pueda preguntar por los autobuses?
+Ask at the information desk. Someone there can help you.|Pregunte en el módulo de información. Alguien ahí le puede ayudar.
+What's your new roommate like?|¿Cómo es tu nueva compañera de cuarto?
+She's a bit shy, but very friendly and honest.|Es un poco tímida, pero muy amable y honesta.
+Is she tidy?|¿Es ordenada?
+Yes, and hard-working. She studies every night.|Sí, y muy trabajadora. Estudia todas las noches.
+What's your new boss like?|¿Cómo es tu nueva jefa?
+She's serious but very fair and reliable.|Es seria, pero muy justa y confiable.
+Is she patient?|¿Es paciente?
+Yes, and she's easygoing when things go well.|Sí, y es relajada cuando las cosas salen bien.
+Where did you grow up?|¿Dónde creciste?
+In a small village near the mountains.|En un pueblito cerca de las montañas.
+What could you do there?|¿Qué podían hacer ahí?
+We could play outside all day and climb trees. I couldn't watch much TV, though.|Podíamos jugar afuera todo el día y subirnos a los árboles. Eso sí, no podía ver mucha tele.
+What could you do when you were six?|¿Qué podías hacer cuando tenías seis años?
+I could ride a bike and swim, but I couldn't read well.|Sabía andar en bici y nadar, pero no sabía leer bien.
+What games did you play?|¿A qué jugaban?
+Hide and seek and marbles with my cousins.|A las escondidas y a las canicas con mis primos.
+Good evening. I'd like to check in. I have a reservation.|Buenas noches. Quisiera registrarme. Tengo una reservación.
+Of course. A double room with a sea view for three nights.|Claro. Una habitación doble con vista al mar por tres noches.
+Is breakfast included?|¿El desayuno está incluido?
+Yes, from seven to ten. I'll call someone to carry your luggage.|Sí, de siete a diez. Voy a llamar a alguien para que le suba su equipaje.
+Hello, reception? My room is very noisy.|Hola, ¿recepción? Mi habitación es muy ruidosa.
+I'm sorry. I'll give you a room on the tenth floor.|Lo siento. Le doy una habitación en el décimo piso.
+Thank you. Can I also have a wake-up call at six?|Gracias. ¿También me pueden llamar para despertarme a las seis?
+Of course. We won't forget.|Claro. No se nos va a olvidar.
+What's the problem?|¿Cuál es el problema?
+I have a sore throat and a fever.|Me duele la garganta y tengo fiebre.
+You have the flu. You should rest and drink a lot of water.|Tiene gripa. Debe descansar y tomar mucha agua.
+Should I take any medicine?|¿Debo tomar alguna medicina?
+Take one of these pills every eight hours.|Tome una de estas pastillas cada ocho horas.
+I sneeze all the time in spring.|En primavera estornudo todo el tiempo.
+You probably have an allergy. You should see a doctor.|Seguro tienes alergia. Deberías ir al doctor.
+Do I need a prescription?|¿Necesito receta?
+Maybe. Make an appointment for a checkup.|Tal vez. Haz una cita para un chequeo.
+Where were you born?|¿Dónde naciste?
+In Veracruz, but we moved to Mexico City when I was eight.|En Veracruz, pero nos mudamos a la Ciudad de México cuando tenía ocho años.
+When did you start university?|¿Cuándo entraste a la universidad?
+In 2014. I graduated four years later and got my first job.|En 2014. Me gradué cuatro años después y conseguí mi primer trabajo.
+My grandmother had an interesting life.|Mi abuela tuvo una vida interesante.
+Really? Tell me about her.|¿En serio? Cuéntame de ella.
+She was born in Spain and moved to Mexico at twenty. She worked as a teacher and retired at sixty.|Nació en España y se mudó a México a los veinte. Trabajó como maestra y se jubiló a los sesenta.
+Wow, that's a great story.|Guau, qué buena historia.
+What are the rules at your new job?|¿Cuáles son las reglas en tu nuevo trabajo?
+I have to wear a uniform and arrive at eight.|Tengo que usar uniforme y llegar a las ocho.
+Do you have to work weekends?|¿Tienes que trabajar los fines de semana?
+No, I don't have to work on Saturdays or Sundays.|No, no tengo que trabajar ni sábados ni domingos.
+Excuse me, do I have to pay to enter?|Disculpe, ¿tengo que pagar para entrar?
+No, you don't. It's free on Sundays.|No, no tiene que pagar. Los domingos es gratis.
+Do I have to show my ID?|¿Tengo que mostrar mi identificación?
+Yes, and you have to leave your bag at the entrance.|Sí, y tiene que dejar su bolsa en la entrada.
+What's the longest river in the world?|¿Cuál es el río más largo del mundo?
+Some people say the Nile, others say the Amazon.|Algunos dicen que el Nilo, otros que el Amazonas.
+And the deepest ocean?|¿Y el océano más profundo?
+The Pacific. It's also the biggest.|El Pacífico. También es el más grande.
+Who is the best player on your team?|¿Quién es el mejor jugador de tu equipo?
+Marco. He's the fastest and he scores the most goals.|Marco. Es el más rápido y es el que mete más goles.
+Is he the oldest too?|¿También es el mayor?
+No, he's the youngest! He's only sixteen.|¡No, es el más joven! Solo tiene dieciséis.
+What happened to your hand?|¿Qué te pasó en la mano?
+I cut myself with a knife while cooking.|Me corté con un cuchillo mientras cocinaba.
+Ouch! Is it bleeding?|¡Auch! ¿Está sangrando?
+Not now. I put a bandage on it.|Ya no. Me puse una venda.
+Grandpa fell off the ladder yesterday!|¡El abuelo se cayó de la escalera ayer!
+Oh no! Did he hurt himself?|¡Ay no! ¿Se lastimó?
+He hurt his knee, but he's OK.|Se lastimó la rodilla, pero está bien.
+He shouldn't use the ladder by himself.|No debería usar la escalera él solo.
+How was your week?|¿Qué tal tu semana?
+Terrible! On Monday I lost my keys, and on Wednesday I broke my phone.|¡Terrible! El lunes perdí mis llaves y el miércoles se me rompió el celular.
+Oh no! Anything good?|¡Ay no! ¿Algo bueno?
+Well, on Friday I found my keys in my jacket.|Bueno, el viernes encontré mis llaves en mi chamarra.
+I missed the bus and then it started raining.|Se me fue el autobús y luego empezó a llover.
+Did you take a taxi?|¿Tomaste un taxi?
+No, I forgot my wallet, so I walked.|No, se me olvidó la cartera, así que me fui caminando.
+Are you free on Thursday?|¿Estás libre el jueves?
+Sorry, I'm seeing the dentist at four, and then I'm having dinner with my parents.|Perdón, tengo cita con el dentista a las cuatro y luego voy a cenar con mis papás.
+What about Friday?|¿Y el viernes?
+I'm free on Friday after six.|El viernes estoy libre después de las seis.
+What are you doing this weekend?|¿Qué vas a hacer este fin de semana?
+I'm going to a concert on Saturday night.|Voy a ir a un concierto el sábado en la noche.
+Who are you going with?|¿Con quién vas?
+With my sister. We're meeting at the stadium at eight.|Con mi hermana. Nos vemos en el estadio a las ocho.
+What are you wearing to the wedding?|¿Qué te vas a poner para la boda?
+A long blue silk dress. And you?|Un vestido largo de seda azul. ¿Y tú?
+A grey suit and a red tie.|Un traje gris y una corbata roja.
+Very elegant!|¡Muy elegante!
+I love your boots! Are they new?|¡Me encantan tus botas! ¿Son nuevas?
+Yes, they're Italian leather.|Sí, son de piel italiana.
+They look expensive.|Se ven caras.
+They were on sale, only fifty dollars.|Estaban en oferta, solo cincuenta dólares.
+How was the concert?|¿Qué tal el concierto?
+Quite good. The singer was amazing, but the sound was a bit bad.|Bastante bien. El cantante estuvo increíble, pero el sonido estaba un poco mal.
+Did they play their new songs?|¿Tocaron sus canciones nuevas?
+Yes, and some old ones too. Everybody sang the lyrics.|Sí, y también algunas viejitas. Todos cantaron las letras.
+What instrument do you play?|¿Qué instrumento tocas?
+The piano, and a bit of guitar.|El piano, y un poco de guitarra.
+Are you in a band?|¿Estás en una banda?
+Yes, we play at a café on Fridays. It's really fun.|Sí, tocamos en un café los viernes. Es muy divertido.
+Why didn't you come to my party?|¿Por qué no viniste a mi fiesta?
+Sorry! I didn't remember. I was very busy.|¡Perdón! No me acordé. Estaba muy ocupado.
+You didn't answer my messages either.|Tampoco contestaste mis mensajes.
+My phone broke. I didn't see them. I'm really sorry.|Se me rompió el celular. No los vi. De verdad lo siento.
+Did the plan work?|¿Funcionó el plan?
+No, it didn't. The bus didn't arrive on time.|No, no funcionó. El autobús no llegó a tiempo.
+Did you call the client?|¿Le llamaste al cliente?
+I did, but he didn't answer.|Sí, pero no contestó.
+What did you do last summer?|¿Qué hiciste el verano pasado?
+I worked as a lifeguard for two months.|Trabajé de salvavidas dos meses.
+Did you like it?|¿Te gustó?
+Yes! I worked until the end of August and saved money for a new phone.|¡Sí! Trabajé hasta finales de agosto y ahorré para un celular nuevo.
+Did you go on holiday?|¿Te fuiste de vacaciones?
+Only for a week. During July I was a volunteer at a summer camp.|Solo una semana. En julio fui voluntario en un campamento de verano.
+I taught swimming to kids.|Les enseñé a nadar a los niños.
+What must we do if the alarm rings?|¿Qué tenemos que hacer si suena la alarma?
+You must leave the building by the stairs.|Deben salir del edificio por las escaleras.
+Can we use the elevator?|¿Podemos usar el elevador?
+No, you mustn't. And you must go to the meeting point in the parking lot.|No, no deben. Y tienen que ir al punto de reunión en el estacionamiento.
+Help! There's a fire in the kitchen!|¡Auxilio! ¡Hay un incendio en la cocina!
+Stay calm. Leave the house now. I'm calling 911.|Calma. Salgan de la casa ya. Estoy llamando al 911.
+Is anybody inside?|¿Hay alguien adentro?
+No, everybody is outside. We're safe.|No, todos están afuera. Estamos a salvo.
+Mmm, something smells delicious!|¡Mmm, algo huele delicioso!
+It's my grandmother's mole recipe.|Es la receta de mole de mi abuela.
+Can I try it?|¿Puedo probarlo?
+Sure. Careful, it's a bit spicy.|Claro. Cuidado, pica un poco.
+Wow, it tastes amazing. Sweet and spicy at the same time!|Guau, sabe increíble. ¡Dulce y picante a la vez!
+Have you ever tried raw fish?|¿Alguna vez has probado el pescado crudo?
+Yes, in Japan. It tasted very fresh.|Sí, en Japón. Sabía muy fresco.
+I don't like it. It looks strange to me.|A mí no me gusta. Se me hace raro.
+You should try ceviche. It's cooked with lemon.|Deberías probar el ceviche. Se cocina con limón.
+Do most people recycle in your city?|¿La mayoría de la gente recicla en tu ciudad?
+Some do, but not all. There's a lot of trash in the streets.|Algunos sí, pero no todos. Hay mucha basura en las calles.
+That's sad.|Qué triste.
+Yes. None of the parks have recycling bins.|Sí. Ninguno de los parques tiene botes de reciclaje.
+What did your class do for Earth Day?|¿Qué hizo tu grupo por el Día de la Tierra?
+All of us planted trees in the school garden.|Todos plantamos árboles en el jardín de la escuela.
+That's great!|¡Qué bien!
+And most of the students promised to use less plastic.|Y la mayoría de los alumnos prometieron usar menos plástico.
+What do you use your phone for?|¿Para qué usas tu celular?
+To talk to my family and to learn English with an app.|Para hablar con mi familia y para aprender inglés con una app.
+Which app?|¿Qué app?
+Pico English! I use it every day to practice.|¡Pico English! La uso todos los días para practicar.
+I can't connect to the wifi.|No me puedo conectar al wifi.
+You need a password to use it.|Necesitas una contraseña para usarlo.
+What is it?|¿Cuál es?
+It's on the card next to the printer.|Está en la tarjeta junto a la impresora.
+Excuse me, how do I get to gate 22?|Disculpe, ¿cómo llego a la puerta 22?
+Go through security, then up the escalator.|Pase por seguridad y luego suba por la escalera eléctrica.
+And then?|¿Y después?
+Walk along the corridor, past the shops. Gate 22 is at the end.|Camine por el pasillo, pasando las tiendas. La puerta 22 está al final.
+I just got out of the plane. I'm walking through passport control.|Acabo de bajar del avión. Voy pasando por migración.
+OK, I'm waiting in arrivals, next to the café.|Va, te espero en llegadas, junto a la cafetería.
+Great, see you in ten minutes.|Genial, te veo en diez minutos.
+You look full of energy!|¡Te ves lleno de energía!
+I changed my habits. Running in the morning really helps me.|Cambié mis hábitos. Correr en la mañana de verdad me ayuda.
+What else?|¿Qué más?
+Sleeping eight hours and drinking more water. And less screen time at night.|Dormir ocho horas y tomar más agua. Y menos tiempo de pantalla en la noche.
+I'm so stressed lately.|Últimamente ando muy estresado.
+Have you tried yoga? Stretching helps me a lot.|¿Has probado el yoga? Estirarme me ayuda mucho.
+Is it difficult?|¿Es difícil?
+Not at all. Doing just ten minutes a day makes a difference.|Para nada. Con solo diez minutos al día se nota la diferencia.
+What will life be like in fifty years?|¿Cómo será la vida en cincuenta años?
+Robots will definitely do most housework.|Seguro que los robots harán la mayoría del quehacer.
+Will we have flying cars?|¿Tendremos coches voladores?
+Probably. And people will probably live to a hundred.|Probablemente. Y la gente probablemente vivirá hasta los cien.
+Are you coming to the party?|¿Vas a venir a la fiesta?
+I might go, but I'll probably be tired after work.|Tal vez vaya, pero seguro voy a estar cansado después del trabajo.
+Come on! It'll definitely be fun.|¡Ándale! Seguro va a estar divertido.
+OK, maybe for an hour.|Bueno, tal vez una hora.
+What happened last night?|¿Qué pasó anoche?
+I was alone at home when suddenly I heard a noise.|Estaba solo en casa cuando de repente oí un ruido.
+That's scary! What was it?|¡Qué miedo! ¿Qué era?
+I opened the door and… it was my brother with a cake. It was a surprise party!|Abrí la puerta y… era mi hermano con un pastel. ¡Era una fiesta sorpresa!
+Tell me about your worst trip.|Cuéntame de tu peor viaje.
+One day our car broke down in the desert.|Un día se nos descompuso el coche en el desierto.
+What did you do?|¿Qué hicieron?
+First we waited for help. After that we walked to a town. Finally, a mechanic fixed it.|Primero esperamos ayuda. Después caminamos a un pueblo. Al final, un mecánico lo arregló.
+Have you ever been to Japan?|¿Alguna vez has ido a Japón?
+No, I haven't, but I've always wanted to go.|No, nunca, pero siempre he querido ir.
+I went there last year. The food was amazing.|Yo fui el año pasado. La comida estaba increíble.
+Have you booked your next trip yet?|¿Ya reservaste tu próximo viaje?
+Not yet, but I'm thinking about Peru.|Todavía no, pero estoy pensando en Perú.
+What's the craziest thing you've ever done?|¿Qué es lo más loco que has hecho?
+I've been bungee jumping in New Zealand.|Me he aventado del bungee en Nueva Zelanda.
+Wow! Have you ever been scared like that before?|¡Guau! ¿Alguna vez habías tenido tanto miedo?
+Never in my life. But I'd do it again!|Nunca en mi vida. ¡Pero lo volvería a hacer!
+Why do you want to work here?|¿Por qué quiere trabajar aquí?
+I have the skills you need, and I enjoy working in a team.|Tengo las habilidades que necesitan y me gusta trabajar en equipo.
+You would have to work some weekends. Is that a problem?|Tendría que trabajar algunos fines de semana. ¿Es un problema?
+Not at all. I'm very flexible.|Para nada. Soy muy flexible.
+I'm applying for a job at a bank.|Voy a solicitar un trabajo en un banco.
+You should write a good cover letter.|Deberías escribir una buena carta de presentación.
+Do I have to include photos?|¿Tengo que poner fotos?
+No, you don't have to. But you must include your experience.|No, no tienes que. Pero sí debes poner tu experiencia.
+What are your symptoms?|¿Cuáles son sus síntomas?
+I've had a headache and a sore throat since Monday.|Tengo dolor de cabeza y de garganta desde el lunes.
+It's probably a cold. If you drink lots of water and rest, you'll recover soon.|Seguro es un resfriado. Si toma mucha agua y descansa, se va a recuperar pronto.
+No, you don't.|No, no lo necesita.
+I think I sprained my ankle playing football.|Creo que me torcí el tobillo jugando futbol.
+Is it swollen?|¿Está hinchado?
+Yes, a little.|Sí, un poco.
+If it doesn't get better tomorrow, you'll need an X-ray.|Si mañana no mejora, vas a necesitar una radiografía.
+What happened to your phone?|¿Qué le pasó a tu celular?
+I was updating it when the screen went black.|Lo estaba actualizando cuando la pantalla se puso negra.
+Did you try charging the battery?|¿Intentaste cargar la batería?
+Yes, but it still doesn't work.|Sí, pero sigue sin funcionar.
+What were you doing when the system crashed?|¿Qué estabas haciendo cuando se cayó el sistema?
+I was writing a report. I lost two hours of work!|Estaba escribiendo un reporte. ¡Perdí dos horas de trabajo!
+Didn't you make a backup?|¿No hiciste un respaldo?
+No. From now on I'll save everything twice.|No. De ahora en adelante voy a guardar todo dos veces.
+Do you recycle at home?|¿Reciclas en casa?
+Yes, but I think we still use too much plastic.|Sí, pero creo que todavía usamos demasiado plástico.
+I agree. I've started taking my own bags to the supermarket.|Estoy de acuerdo. Yo empecé a llevar mis propias bolsas al súper.
+That's a good idea. Small changes help protect the planet.|Buena idea. Los cambios pequeños ayudan a proteger el planeta.
+What are you doing to reduce your carbon footprint?|¿Qué estás haciendo para reducir tu huella de carbono?
+I installed solar panels and I use my bike more.|Instalé paneles solares y uso más la bici.
+That's great. We still use too much plastic at home.|Qué bien. En mi casa todavía usamos demasiado plástico.
+Start with reusable bags. It's easy.|Empiecen con bolsas reutilizables. Es fácil.
+Who's the man talking to your sister?|¿Quién es el hombre que está hablando con tu hermana?
+That's Mark, the guy she met at the café where I work.|Es Mark, el chavo que conoció en el café donde trabajo.
+Are they together?|¿Andan juntos?
+Yes, and I think they're going to get married next year.|Sí, y creo que se van a casar el próximo año.
+How did you meet your fiancé?|¿Cómo conociste a tu prometido?
+At the café where I worked. He was the customer who always ordered tea.|En el café donde trabajaba. Era el cliente que siempre pedía té.
+Was it love at first sight?|¿Fue amor a primera vista?
+Not really. We were friends first, and then we fell in love.|La verdad no. Primero fuimos amigos y luego nos enamoramos.
+What was your favorite subject at school?|¿Cuál era tu materia favorita en la escuela?
+I used to love history, but I hated math.|Me encantaba la historia, pero odiaba las matemáticas.
+Did you use to get good grades?|¿Sacabas buenas calificaciones?
+Not really. I failed math twice, but I passed in the end.|La verdad no. Reprobé matemáticas dos veces, pero al final pasé.
+Did you use to like school?|¿Te gustaba la escuela?
+Not really. I used to hate exams, but I loved the lectures.|La verdad no. Odiaba los exámenes, pero me encantaban las clases.
+And now?|¿Y ahora?
+Now I'm taking an online course and I love it. I get a certificate at the end.|Ahora estoy tomando un curso en línea y me encanta. Al final te dan un certificado.
+Are you free on Friday evening?|¿Estás libre el viernes en la noche?
+Sorry, I'm meeting my cousin. What about Saturday?|Perdón, voy a ver a mi primo. ¿Qué tal el sábado?
+Saturday works. I'll book a table for eight o'clock.|El sábado sí puedo. Reservo una mesa para las ocho.
+Great, I'll confirm with you on Friday.|Genial, te confirmo el viernes.
+Can we reschedule our meeting? I have a conflict on Tuesday.|¿Podemos cambiar la fecha de nuestra reunión? El martes se me cruza con otra cosa.
+Sure. Are you available on Wednesday morning?|Claro. ¿Tienes tiempo el miércoles en la mañana?
+I'm booked until eleven. Is there a slot after that?|Estoy ocupado hasta las once. ¿Hay un espacio después de eso?
+Yes, at eleven thirty. I'll send you a reminder.|Sí, a las once y media. Te mando un recordatorio.
+Have you seen the new series everyone is talking about?|¿Ya viste la serie nueva de la que todos hablan?
+Yes, I finished watching it last night. The plot is amazing.|Sí, la terminé de ver anoche. La trama está increíble.
+I tried to watch the first episode, but it was a bit boring.|Intenté ver el primer capítulo, pero estaba medio aburrido.
+Keep going! It gets much better after episode three.|¡Síguele! Se pone mucho mejor después del capítulo tres.
+Have you finished the new season?|¿Ya terminaste la temporada nueva?
+Almost. I've avoided reading anything online because of spoilers.|Casi. He evitado leer cualquier cosa en internet por los spoilers.
+Good idea. The ending is shocking.|Buena idea. El final es impactante.
+Don't say anything! I'm planning to finish it tonight.|¡No digas nada! Pienso terminarla esta noche.
+Have you ever had a loan?|¿Alguna vez has pedido un préstamo?
+Yes, I got one when I bought my car in 2020.|Sí, saqué uno cuando compré mi coche en 2020.
+Have you paid it back yet?|¿Ya lo terminaste de pagar?
+Almost. I've saved a lot this year, so I'll finish in March.|Casi. Este año ahorré mucho, así que termino en marzo.
+Have you paid the rent yet?|¿Ya pagaste la renta?
+Yes, I made the transfer yesterday.|Sí, ayer hice la transferencia.
+Great. I've spent too much this month.|Qué bien. Yo gasté demasiado este mes.
+Let's make a budget together. It really helps.|Hagamos un presupuesto juntos. De verdad ayuda.
+How was your trip to Madrid?|¿Qué tal tu viaje a Madrid?
+A disaster at first. When we got to the airport, our flight had already left.|Al principio fue un desastre. Cuando llegamos al aeropuerto, nuestro vuelo ya había salido.
+Oh no! What did you do?|¡Ay no! ¿Qué hicieron?
+We took the next one, but by the time we landed, the hotel had given our room away.|Tomamos el siguiente, pero para cuando aterrizamos, el hotel ya le había dado nuestra habitación a alguien más.
+How was your backpacking trip?|¿Qué tal tu viaje de mochilero?
+Amazing, but the start was a mess. When I got to customs, I realized I had lost my itinerary.|Increíble, pero el inicio fue un caos. Cuando llegué a la aduana, me di cuenta de que había perdido mi itinerario.
+Was that a problem?|¿Fue un problema?
+Not really. I had saved a copy on my phone.|La verdad no. Había guardado una copia en mi celular.
+Hello, I ordered a lamp last week, but it arrived damaged.|Hola, la semana pasada pedí una lámpara, pero llegó dañada.
+I'm sorry to hear that. Could you tell me your order number?|Lamento escuchar eso. ¿Me podría dar su número de pedido?
+Sure, it's 4 5 8 2. Do you know if I can get a refund?|Claro, es 4 5 8 2. ¿Sabe si me pueden devolver el dinero?
+Yes, or we can send you a new one tomorrow.|Sí, o le podemos mandar una nueva mañana.
+Could you tell me where my order is? It's three days late.|¿Me podría decir dónde está mi pedido? Lleva tres días de retraso.
+Let me check. Do you have the tracking number?|Déjeme revisar. ¿Tiene el número de rastreo?
+Yes, it's 7 7 2 1.|Sí, es 7 7 2 1.
+It was delayed at the warehouse. I apologize. We'll give you a voucher for your next purchase.|Se retrasó en el almacén. Le ofrezco una disculpa. Le vamos a dar un cupón para su próxima compra.
+You look tired out!|¡Te ves agotado!
+I've been running since six this morning.|He estado corriendo desde las seis de la mañana.
+Are you preparing for something?|¿Te estás preparando para algo?
+Yes, the city marathon. I've been training for four months.|Sí, para el maratón de la ciudad. Llevo cuatro meses entrenando.
+You've been going to the gym a lot!|¡Has estado yendo mucho al gimnasio!
+Yes, I've been training for a race. My stamina has improved a lot.|Sí, he estado entrenando para una carrera. Mi condición ha mejorado mucho.
+Any injuries?|¿Alguna lesión?
+No, my personal trainer makes me warm up and cool down every time.|No, mi entrenador personal me hace calentar y estirar al final cada vez.
+Did you enjoy the exhibition?|¿Te gustó la exposición?
+It was absolutely amazing. The paintings were huge!|Estuvo increíble. ¡Las pinturas eran enormes!
+I went to a concert instead. The sound was awful.|Yo mejor fui a un concierto. El sonido estuvo horrible.
+What a pity. Come with me next weekend, then.|Qué lástima. Entonces ven conmigo el próximo fin de semana.
+Did you like the museum?|¿Te gustó el museo?
+It was absolutely fascinating. The guide was brilliant.|Me pareció fascinante. El guía fue genial.
+What was your favorite piece?|¿Cuál fue tu obra favorita?
+A huge sculpture of a horse. Absolutely amazing.|Una escultura enorme de un caballo. Increíble.
+Lovely weather today, isn't it?|Qué bonito día, ¿verdad?
+It is! Perfect for a walk. You live near here, don't you?|¡Sí! Perfecto para caminar. Vives por aquí, ¿verdad?
+Actually, I just moved in last week.|De hecho, me acabo de mudar la semana pasada.
+Welcome to the neighborhood! We should catch up over coffee sometime.|¡Bienvenido a la colonia! Deberíamos tomarnos un café un día para platicar.
+Long time no see! How's it going?|¡Cuánto tiempo sin verte! ¿Cómo te va?
+Great, thanks! You moved to Monterrey, didn't you?|¡Muy bien, gracias! Te mudaste a Monterrey, ¿verdad?
+Yes, last year. We should keep in touch.|Sí, el año pasado. Hay que seguir en contacto.
+Definitely. Let's have coffee next time you're here.|Claro que sí. Tomemos un café la próxima vez que vengas.
+I want to eat healthier. Any advice?|Quiero comer más sano. ¿Algún consejo?
+Try to eat a little less sugar and a few more vegetables every day.|Trata de comer un poco menos de azúcar y unas cuantas verduras más cada día.
+What about snacks?|¿Y las botanas?
+Nuts are good, but only a small portion. They have a lot of fat.|Las nueces son buenas, pero solo una porción pequeña. Tienen mucha grasa.
+Do you count calories?|¿Cuentas calorías?
+Not really. I just try to eat less processed food.|La verdad no. Solo trato de comer menos comida procesada.
+Good idea. I eat a few vegetables every day, but very little fiber.|Buena idea. Como algunas verduras al día, pero muy poca fibra.
+Try whole grain bread. It has a lot of nutrients.|Prueba el pan integral. Tiene muchos nutrientes.
+We might not finish the project by Friday.|Puede que no terminemos el proyecto para el viernes.
+Why don't we share the tasks differently?|¿Por qué no nos repartimos las tareas de otra forma?
+Good idea. You could do the design and I'll write the report.|Buena idea. Tú podrías hacer el diseño y yo escribo el reporte.
+Perfect. Let's meet tomorrow to check.|Perfecto. Veámonos mañana para revisar.
+How is the project going?|¿Cómo va el proyecto?
+We might finish early, but there's a small conflict in the team.|Puede que terminemos antes, pero hay un pequeño conflicto en el equipo.
+What happened?|¿Qué pasó?
+Two people want to lead the design. I may need to talk to both of them.|Dos personas quieren dirigir el diseño. Puede que tenga que hablar con los dos.
+Do you like living downtown?|¿Te gusta vivir en el centro?
+I love the nightlife, but it's so noisy at night.|Me encanta la vida nocturna, pero es muy ruidoso en la noche.
+And the rent?|¿Y la renta?
+It's such an expensive area. I'm thinking about moving to the suburbs.|Es una zona carísima. Estoy pensando en mudarme a las afueras.
+Why do you live so far from downtown?|¿Por qué vives tan lejos del centro?
+The rent downtown is so expensive, and the traffic jams are terrible.|La renta en el centro es carísima y los embotellamientos son terribles.
+Do you drive to work?|¿Te vas manejando al trabajo?
+No, public transport is so fast here. I take the subway.|No, el transporte público aquí es muy rápido. Tomo el metro.
+What are you interested in?|¿Qué te interesa?
+I'm into astronomy. I dream of seeing the northern lights.|Me gusta mucho la astronomía. Sueño con ver la aurora boreal.
+Are you good at taking photos of the sky?|¿Eres bueno tomándole fotos al cielo?
+Not yet, but I'm thinking about buying a better camera.|Todavía no, pero estoy pensando en comprar una cámara mejor.
+Are you still keen on painting?|¿Te sigue gustando pintar?
+Yes, but I'm tired of painting landscapes.|Sí, pero ya me cansé de pintar paisajes.
+Why don't you try portraits?|¿Por qué no pruebas los retratos?
+Good idea. I'm not sure I'm capable of it, but I'll try.|Buena idea. No sé si soy capaz, pero lo voy a intentar.
+Should schools ban phones?|¿Las escuelas deberían prohibir los celulares?
+In my view, yes. Students get distracted because of them.|En mi opinión, sí. Los alumnos se distraen por su culpa.
+I see your point. However, phones can be useful for research.|Entiendo tu punto. Sin embargo, los celulares pueden servir para investigar.
+True, although most students use them for games.|Es cierto, aunque la mayoría de los alumnos los usa para jugar.
+Should we buy a car or keep using the bus?|¿Compramos un coche o seguimos usando el autobús?
+Let's look at the pros and cons. A car is comfortable.|Veamos los pros y los contras. Un coche es cómodo.
+On the other hand, it's expensive. Despite the traffic, the bus is cheap.|Por otro lado, es caro. A pesar del tráfico, el autobús es barato.
+True. As a result, we save money every month.|Es cierto. Como resultado, ahorramos dinero cada mes.
+What would you do if you won the lottery?|¿Qué harías si te ganaras la lotería?
+I'd buy a house for my parents and donate some to charity.|Les compraría una casa a mis papás y donaría una parte a la caridad.
+Would you quit your job?|¿Dejarías tu trabajo?
+Probably not. I like my job. But I'd take a long holiday.|Probablemente no. Me gusta mi trabajo. Pero me tomaría unas vacaciones largas.
+If you could live anywhere, where would you live?|Si pudieras vivir en cualquier lugar, ¿dónde vivirías?
+On an island in the Caribbean.|En una isla en el Caribe.
+Wouldn't you get bored?|¿No te aburrirías?
+Maybe, but if I had a boat, I'd visit other islands.|Tal vez, pero si tuviera un barco, visitaría otras islas.
+Where are these bags made?|¿Dónde se hacen estas bolsas?
+They're made in a small factory in Oaxaca.|Se hacen en una pequeña fábrica en Oaxaca.
+What are they made of?|¿De qué están hechas?
+Recycled plastic. Each bag is made by hand, and they're sold worldwide.|De plástico reciclado. Cada bolsa se hace a mano y se venden en todo el mundo.
+Who was this building designed by?|¿Quién diseñó este edificio?
+A famous architect. It was built in 1930.|Un arquitecto famoso. Se construyó en 1930.
+It looks modern.|Se ve moderno.
+It was restored ten years ago.|Lo restauraron hace diez años.
+What did Laura say?|¿Qué dijo Laura?
+She said she was moving to Madrid.|Dijo que se iba a mudar a Madrid.
+Really? She didn't tell me anything!|¿En serio? ¡A mí no me dijo nada!
+She told me it was a secret. Don't tell anyone.|Me dijo que era un secreto. No le digas a nadie.
+Can you tell me what happened?|¿Me puedes decir qué pasó?
+Pedro told a joke during the meeting and the boss laughed.|Pedro contó un chiste durante la junta y el jefe se rio.
+What did the boss say?|¿Qué dijo el jefe?
+He said it was the best meeting of the year.|Dijo que era la mejor junta del año.
+Can you do me a favor? I have to make an important phone call.|¿Me haces un favor? Tengo que hacer una llamada importante.
+Sure. What do you need?|Claro. ¿Qué necesitas?
+Can you do the dishes? I made dinner, but I don't have time.|¿Puedes lavar los trastes? Yo hice la cena, pero no tengo tiempo.
+No problem. Good luck with your call!|No hay problema. ¡Suerte con tu llamada!
+I made so many mistakes in my exam.|Cometí muchísimos errores en mi examen.
+Did you do your best?|¿Hiciste tu mejor esfuerzo?
+Yes, I did.|Sí, lo hice.
+Then don't worry. Next time, make a study plan.|Entonces no te preocupes. La próxima vez, haz un plan de estudio.
+What time do you get up?|¿A qué hora te levantas?
+At six. I turn off the alarm, put on my running shoes and go out for a run.|A las seis. Apago la alarma, me pongo los tenis y salgo a correr.
+Who looks after the kids in the morning?|¿Quién cuida a los niños en la mañana?
+My husband. He picks them up from school too.|Mi esposo. También los recoge de la escuela.
+I'm looking for my phone. Have you seen it?|Estoy buscando mi celular. ¿Lo has visto?
+Did you take it off the charger?|¿Lo quitaste del cargador?
+Yes… oh wait, I think I threw it away with the newspapers!|Sí… ¡ay, espera, creo que lo tiré con los periódicos!
+Let's look in the recycling bin.|Busquemos en el bote de reciclaje.
+Is English hard to learn?|¿Es difícil aprender inglés?
+It's easy to start, but it's hard to understand native speakers.|Es fácil empezar, pero es difícil entender a los hablantes nativos.
+What helps you?|¿Qué te ayuda?
+It's important to listen every day. Podcasts are easy to use on the bus.|Es importante escuchar todos los días. Los podcasts son fáciles de usar en el autobús.
+I was so surprised to see you at the concert!|¡Me sorprendió mucho verte en el concierto!
+I was lucky to get a ticket. It was sold out.|Tuve suerte de conseguir boleto. Estaba agotado.
+Is it safe to go home by subway this late?|¿Es seguro irse a casa en metro tan tarde?
+Yes, but I'm happy to drive you if you want.|Sí, pero con gusto te llevo si quieres.
+Your English is much better than last year!|¡Tu inglés está mucho mejor que el año pasado!
+Thanks! The more I practice, the more confident I feel.|¡Gracias! Entre más practico, más seguro me siento.
+I watch series in English. At first it was hard, but it's getting easier and easier.|Veo series en inglés. Al principio era difícil, pero cada vez es más fácil.
+Which laptop should I buy?|¿Qué laptop debería comprar?
+This one is slightly more expensive, but it's much faster.|Esta es un poquito más cara, pero es mucho más rápida.
+Is it lighter?|¿Es más ligera?
+Yes, far lighter. The lighter, the better for traveling.|Sí, muchísimo más ligera. Entre más ligera, mejor para viajar.
+Who do you think will win the final?|¿Quién crees que va a ganar la final?
+I think Brazil will win. They have the best players.|Creo que va a ganar Brasil. Tiene a los mejores jugadores.
+Look at the score! It's 3–0 for Argentina.|¡Mira el marcador! Va 3 a 0 a favor de Argentina.
+OK, Argentina is going to win this one.|Bueno, Argentina va a ganar este.
+Look at the sky. It's going to storm.|Mira el cielo. Va a haber tormenta.
+I don't think it will last long.|No creo que dure mucho.
+Should we cancel the picnic?|¿Cancelamos el picnic?
+No, I'm sure it'll stop by noon.|No, seguro que se quita para el mediodía.
+How long have you and Marta known each other?|¿Desde cuándo se conocen tú y Marta?
+Since we were six! We grew up on the same street.|¡Desde que teníamos seis años! Crecimos en la misma calle.
+Do you still see each other?|¿Todavía se ven?
+Not often. She lives in Spain, but we text each other every day.|No muy seguido. Ella vive en España, pero nos mandamos mensajes todos los días.
+My kids argue all the time.|Mis hijos se pelean todo el tiempo.
+Mine too. But they also help each other a lot.|Los míos también. Pero también se ayudan mucho.
+That's true. They really care about each other.|Es cierto. De verdad se quieren mucho.
+And they always forgive each other quickly.|Y siempre se perdonan rápido.
+How long have you worked at the hospital?|¿Cuánto tiempo llevas trabajando en el hospital?
+For eight years. I started two weeks after I graduated.|Ocho años. Empecé dos semanas después de graduarme.
+Wow. And you've lived in this city since then?|Guau. ¿Y vives en esta ciudad desde entonces?
+Yes, ever since. I moved here about nine years ago.|Sí, desde entonces. Me mudé aquí hace como nueve años.
+When did you last see your grandparents?|¿Cuándo fue la última vez que viste a tus abuelos?
+A month ago, but I haven't called them since then.|Hace un mes, pero no les he llamado desde entonces.
+You should call them!|¡Deberías llamarles!
+You're right. I'll call them tonight.|Tienes razón. Les llamo esta noche.
+Did you manage to climb the volcano?|¿Lograron subir el volcán?
+Yes! It was really hard, but we managed to reach the top at sunrise.|¡Sí! Fue muy difícil, pero logramos llegar a la cima al amanecer.
+Amazing. Could you see the city?|Increíble. ¿Se veía la ciudad?
+Not really, there were clouds. But we were able to take great photos.|La verdad no, había nubes. Pero pudimos tomar fotos increíbles.
+I couldn't finish my first marathon.|No pude terminar mi primer maratón.
+I hurt my knee at kilometer thirty. But last year I managed to finish one.|Me lastimé la rodilla en el kilómetro treinta. Pero el año pasado logré terminar uno.
+Congratulations! You didn't give up.|¡Felicidades! No te rendiste.
+I need some advice. I'm moving to a new apartment.|Necesito un consejo. Me voy a cambiar de departamento.
+Do you need any furniture?|¿Necesitas muebles?
+Yes, but I don't have much money. Any suggestions?|Sí, pero no tengo mucho dinero. ¿Alguna sugerencia?
+Here's a tip: check second-hand websites. You can find great furniture there.|Te doy un tip: revisa sitios de segunda mano. Ahí encuentras muebles muy buenos.
+Have you heard the news?|¿Ya supiste la noticia?
+No, what is it?|No, ¿qué pasó?
+The company is opening an office in Lima. They need people with knowledge of the market.|La empresa va a abrir una oficina en Lima. Necesitan gente que conozca el mercado.
+That's great information. I'd like to apply.|Qué buena información. Me gustaría postularme.
+Can I ask you a favor? I'm going away this weekend.|¿Te puedo pedir un favor? Me voy este fin de semana.
+Sure. What do you want me to do?|Claro. ¿Qué quieres que haga?
+Could you water my plants and feed my cat?|¿Podrías regar mis plantas y darle de comer a mi gato?
+No problem. Just remind me to pick up your keys.|No hay problema. Nada más recuérdame recoger tus llaves.
+My teacher asked me to give a presentation.|Mi maestra me pidió que diera una presentación.
+That's great! Are you nervous?|¡Qué bien! ¿Estás nervioso?
+A bit. She encouraged me to practice in front of my family.|Un poco. Me animó a practicar enfrente de mi familia.
+Good advice. I'd like you to practice with me too.|Buen consejo. Me gustaría que también practicaras conmigo.
+Have you booked the hotel yet?|¿Ya reservaste el hotel?
+Not yet. I'm still comparing prices.|Todavía no. Sigo comparando precios.
+I've already booked my flight.|Yo ya reservé mi vuelo.
+Great. I'll book the hotel tonight. Do you still want to share a room?|Genial. Reservo el hotel esta noche. ¿Todavía quieres compartir cuarto?
+Do you still play the guitar?|¿Todavía tocas la guitarra?
+No, I don't play anymore. I don't have time.|No, ya no toco. No tengo tiempo.
+That's a shame. You were very good.|Qué lástima. Tocabas muy bien.
+Thanks. I've just started taking piano lessons, though.|Gracias. Aunque acabo de empezar a tomar clases de piano.
+Who were you talking to on the phone?|¿Con quién hablabas por teléfono?
+My sister. She's worried about her new job.|Con mi hermana. Está preocupada por su nuevo trabajo.
+What is she worried about?|¿Por qué está preocupada?
+She doesn't know the people she works with yet.|Todavía no conoce a la gente con la que trabaja.
+What's this button for?|¿Para qué es este botón?
+It's for the alarm. Don't touch it!|Es para la alarma. ¡No lo toques!
+What are you laughing at?|¿De qué te ríes?
+Your face! You looked so scared.|¡De tu cara! Te veías muy asustado.
+Would you rather go out or stay in tonight?|¿Prefieres salir o quedarte en casa esta noche?
+I'd rather stay in. I'm really tired.|Prefiero quedarme. Estoy muy cansado.
+OK. Do you prefer cooking or ordering food?|Va. ¿Prefieres cocinar o pedir comida?
+I'd prefer to order. Let's get Thai food.|Prefiero pedir. Pidamos comida tailandesa.
+Do you prefer living in the city or the countryside?|¿Prefieres vivir en la ciudad o en el campo?
+I prefer the countryside to the city. It's much quieter.|Prefiero el campo a la ciudad. Es mucho más tranquilo.
+But isn't it boring?|¿Pero no es aburrido?
+I'd rather be a bit bored than stressed all the time.|Prefiero estar un poco aburrido que estresado todo el tiempo.
+Why does ice float?|¿Por qué flota el hielo?
+Because when water freezes, it becomes lighter than liquid water.|Porque cuando el agua se congela, se vuelve más ligera que el agua líquida.
+Really? Most things sink when they become solid.|¿En serio? La mayoría de las cosas se hunden cuando se vuelven sólidas.
+Water is special. If it didn't float, lakes would freeze completely.|El agua es especial. Si no flotara, los lagos se congelarían por completo.
+When I drink coffee after six, I can't sleep.|Cuando tomo café después de las seis, no puedo dormir.
+Me too. If I drink tea instead, I sleep fine.|Yo también. Si mejor tomo té, duermo bien.
+Does green tea have caffeine?|¿El té verde tiene cafeína?
+Yes, a little. If you want no caffeine, drink herbal tea.|Sí, un poco. Si no quieres cafeína, toma té de hierbas.
+Any tips for my trip to Europe?|¿Algún consejo para mi viaje a Europa?
+Get travel insurance in case you get sick.|Contrata un seguro de viaje por si te enfermas.
+Good idea. What about money?|Buena idea. ¿Y el dinero?
+Carry a little cash, and watch out for pickpockets in crowded places.|Lleva un poco de efectivo y cuídate de los carteristas en lugares con mucha gente.
+Can I go to the concert with my friends, Mom?|Mamá, ¿puedo ir al concierto con mis amigos?
+You can go as long as you're home by midnight.|Puedes ir siempre y cuando estés en casa antes de medianoche.
+And if the concert finishes late?|¿Y si el concierto termina tarde?
+Then call me, and I'll pick you up. Take your charger in case your phone dies.|Entonces me llamas y paso por ti. Lleva tu cargador por si se te muere el celular.
+How was the dentist?|¿Qué tal el dentista?
+Actually, it was painless! The dentist was really careful.|¡La verdad no me dolió nada! La dentista fue muy cuidadosa.
+Lucky you. My last visit was so painful.|Qué suerte. Mi última visita fue muy dolorosa.
+You should try mine. She's very helpful and explains everything.|Deberías ir con la mía. Es muy atenta y te explica todo.
+This app is useless. It keeps crashing.|Esta app no sirve. Se traba a cada rato.
+Try this one. It's really useful for learning vocabulary.|Prueba esta. Es muy útil para aprender vocabulario.
+Is it free?|¿Es gratis?
+Yes, and it works with wireless headphones for listening practice.|Sí, y funciona con audífonos inalámbricos para practicar la escucha.
+Can you check my email before I send it?|¿Puedes revisar mi correo antes de que lo mande?
+Sure. Hmm, don't write "Hi". Write "Dear Mr. Brown".|Claro. Mmm, no escribas "Hi". Escribe "Dear Mr. Brown".
+OK. And at the end?|Va. ¿Y al final?
+Write "I look forward to hearing from you" and "Kind regards". And don't use contractions.|Escribe "I look forward to hearing from you" y "Kind regards". Y no uses contracciones.
+I received a reply to my application!|¡Me contestaron mi solicitud!
+What does it say?|¿Qué dice?
+They thank me for my interest and ask if I am available for an interview on Monday.|Me agradecen mi interés y me preguntan si tengo disponibilidad para una entrevista el lunes.
+Great! Reply today and confirm a convenient time.|¡Genial! Contéstales hoy y confirma un horario que te acomode.
+Do you regret not taking that job in London?|¿Te arrepientes de no haber aceptado ese trabajo en Londres?
+Sometimes. If I had accepted it, I would have earned much more.|A veces. Si lo hubiera aceptado, habría ganado mucho más.
+So why did you say no?|¿Entonces por qué dijiste que no?
+My family is here. If I were alone, I would probably go.|Mi familia está aquí. Si estuviera solo, probablemente me iría.
+Do you ever wonder what would have happened if you'd taken that job in London?|¿Alguna vez te preguntas qué habría pasado si hubieras aceptado ese trabajo en Londres?
+Sometimes. If I had accepted, I'd have earned more.|A veces. Si hubiera aceptado, habría ganado más.
+But would you have been happier?|¿Pero habrías sido más feliz?
+Probably not. In hindsight, turning it down was the right choice.|Probablemente no. Viéndolo bien, rechazarlo fue la decisión correcta.
+Have you heard the news? A new bridge will be built across the river.|¿Ya supiste la noticia? Van a construir un puente nuevo sobre el río.
+Really? When will it be finished?|¿En serio? ¿Cuándo lo van a terminar?
+According to the report, it is expected to open in 2028.|Según el informe, se espera que abra en 2028.
+That will save a lot of time.|Eso va a ahorrar mucho tiempo.
+Did you see the headline about the bridge?|¿Viste el titular sobre el puente?
+Yes, it was closed after cracks were found.|Sí, lo cerraron después de que encontraron grietas.
+Has it been repaired yet?|¿Ya lo repararon?
+Not yet. A spokesperson said it will be reopened next month.|Todavía no. Un vocero dijo que lo van a reabrir el próximo mes.
+What did the manager say?|¿Qué dijo la gerente?
+She said the meeting would be moved to Thursday.|Dijo que la junta se iba a cambiar al jueves.
+Did she explain why?|¿Explicó por qué?
+She admitted that the report wasn't ready yet.|Reconoció que el informe todavía no estaba listo.
+What did the landlord say?|¿Qué dijo el casero?
+He said he would raise the rent next month.|Dijo que iba a subir la renta el próximo mes.
+Did you complain?|¿Te quejaste?
+Yes, and he finally agreed to wait until January.|Sí, y al final aceptó esperar hasta enero.
+We've run out of coffee again!|¡Se nos volvió a acabar el café!
+I know. I'll get some later. I keep putting it off.|Ya sé. Al rato compro. Lo sigo dejando para después.
+By the way, did you figure out the problem with the printer?|Por cierto, ¿averiguaste qué tenía la impresora?
+Yes, I came up with a simple solution.|Sí, se me ocurrió una solución sencilla.
+How's your new year's resolution going?|¿Cómo vas con tu propósito de año nuevo?
+I'm trying to cut down on coffee, but it's hard.|Estoy tratando de tomar menos café, pero está difícil.
+Carry on! You'll get used to it.|¡Síguele! Te vas a acostumbrar.
+I hope so. I can't put up with these headaches much longer.|Eso espero. Ya no aguanto mucho más estos dolores de cabeza.
+I've decided to stop scrolling before bed.|Decidí dejar de ver el celular antes de dormir.
+Good idea. I tried turning my phone off at ten, and I sleep much better now.|Buena idea. Yo probé apagar el celular a las diez y ahora duermo mucho mejor.
+Did you remember to change your privacy settings too?|¿También te acordaste de cambiar tu configuración de privacidad?
+Yes, and I blocked a few accounts that kept sharing fake news.|Sí, y bloqueé unas cuentas que no dejaban de compartir noticias falsas.
+How did your video go viral?|¿Cómo se hizo viral tu video?
+I don't know! I remember posting it at midnight, and in the morning it had a million views.|¡No sé! Me acuerdo de que lo subí a medianoche y en la mañana tenía un millón de vistas.
+The algorithm must have liked it.|Seguro al algoritmo le gustó.
+Probably. I've stopped checking notifications, though. It's too much.|Probablemente. Aunque ya dejé de revisar las notificaciones. Es demasiado.
+Where do you see yourself in five years?|¿Dónde te ves en cinco años?
+By then, I hope I'll have achieved my goal of leading a team.|Para entonces, espero haber logrado mi meta de dirigir un equipo.
+And in ten years?|¿Y en diez años?
+I'll probably be working freelance, travelling and choosing my own projects.|Probablemente estaré trabajando por mi cuenta, viajando y eligiendo mis propios proyectos.
+What's your long-term plan?|¿Cuál es tu plan a largo plazo?
+By the time I'm 35, I'll have become a manager.|Para cuando tenga 35, ya seré gerente.
+That's ambitious. How will you get there?|Qué ambicioso. ¿Cómo vas a lograrlo?
+I'm networking a lot and my mentor is helping me reskill in data analysis.|Estoy haciendo muchos contactos y mi mentora me está ayudando a capacitarme en análisis de datos.
+Rents in my neighborhood have doubled, which is crazy.|Las rentas en mi colonia se duplicaron, lo cual es una locura.
+The city has a new housing policy, which should help.|La ciudad tiene una nueva política de vivienda, que debería ayudar.
+I hope so. My friend Luis, who works at a shelter, says more people are homeless.|Eso espero. Mi amigo Luis, que trabaja en un albergue, dice que hay más gente sin hogar.
+That's why community projects are so important.|Por eso los proyectos comunitarios son tan importantes.
+Have you noticed how expensive the old town has become?|¿Te has fijado en lo caro que se ha puesto el centro histórico?
+Yes, gentrification has pushed out many residents, which is sad.|Sí, la gentrificación sacó a muchos vecinos, lo cual es triste.
+My aunt, who lived there for forty years, had to move.|Mi tía, que vivió ahí cuarenta años, se tuvo que mudar.
+The council should invest in affordable housing.|El ayuntamiento debería invertir en vivienda accesible.
+How did the presentation go?|¿Cómo te fue en la presentación?
+I was so anxious at the start, but it went well in the end.|Al principio estaba muy ansioso, pero al final salió bien.
+That's great! You must be relieved.|¡Qué bien! Seguro estás aliviado.
+Totally. And my boss said she was impressed, so I feel more confident now.|Totalmente. Y mi jefa dijo que estaba impresionada, así que ahora me siento más seguro.
+How was the job interview?|¿Qué tal la entrevista de trabajo?
+Exhausting! Three hours of questions.|¡Agotadora! Tres horas de preguntas.
+Do you think you got it?|¿Crees que te quedaste?
+I hope so. I'll be devastated if I don't. It's my dream job.|Eso espero. Voy a quedar devastado si no. Es el trabajo de mis sueños.
+Have you read about the new vaccine trial?|¿Leíste sobre el nuevo ensayo de la vacuna?
+Yes. If the results are right, it must be a real breakthrough.|Sí. Si los resultados son correctos, debe ser un verdadero avance.
+Some people say it can't be safe because it was developed so fast.|Algunos dicen que no puede ser segura porque la desarrollaron muy rápido.
+It might seem fast, but the research started years ago.|Puede parecer rápido, pero la investigación empezó hace años.
+The patient has a rash and a fever. What do you think?|La paciente tiene sarpullido y fiebre. ¿Qué opina?
+It might be measles. There's an outbreak in the area.|Podría ser sarampión. Hay un brote en la zona.
+It can't be measles. She was vaccinated.|No puede ser sarampión. Está vacunada.
+Then it could be an allergy. Let's take a sample.|Entonces podría ser una alergia. Tomemos una muestra.
+Your hair looks great!|¡Tu pelo se ve increíble!
+Thanks, I had it cut this morning. I also got my phone screen repaired.|Gracias, me lo corté esta mañana. También me arreglaron la pantalla del celular.
+Busy day! Did you get the kitchen painted too?|¡Qué día tan ocupado! ¿También pintaste la cocina?
+Not yet. The painters are coming next week.|Todavía no. Los pintores vienen la próxima semana.
+Your house looks different!|¡Tu casa se ve diferente!
+We had the walls painted and the kitchen renovated.|Mandamos pintar las paredes y remodelar la cocina.
+Did you do it yourselves?|¿Ustedes lo hicieron?
+No, we got a painter and an electrician. We asked for three quotes first.|No, contratamos a un pintor y a un electricista. Primero pedimos tres cotizaciones.
+Did you hear about the robbery at the bank?|¿Supiste del asalto al banco?
+Yes, two suspects have been arrested.|Sí, ya detuvieron a dos sospechosos.
+Were there any witnesses?|¿Hubo testigos?
+Several. The trial will be held next month.|Varios. El juicio va a ser el próximo mes.
+There was a burglary next door last night.|Anoche robaron en la casa de al lado.
+Really? Was anything taken?|¿En serio? ¿Se llevaron algo?
+A laptop and some jewelry. The police have been called.|Una laptop y unas joyas. Ya llamaron a la policía.
+I hope the thieves are caught soon.|Ojalá atrapen pronto a los ladrones.
+How was the road trip?|¿Qué tal el viaje en carretera?
+Eventful! We'd been driving for six hours when we got a flat tire.|¡Movidito! Llevábamos seis horas manejando cuando se nos ponchó una llanta.
+Did you know how to change it?|¿Sabían cómo cambiarla?
+Not really. Luckily, a farmer who had been working nearby helped us.|La verdad no. Por suerte, un granjero que había estado trabajando cerca nos ayudó.
+How was the trip in the campervan?|¿Qué tal el viaje en la camper?
+Amazing, until it broke down. We'd been driving for eight hours.|Increíble, hasta que se descompuso. Llevábamos ocho horas manejando.
+We waited for a tow truck for two hours. Luckily there was a viewpoint nearby.|Esperamos la grúa dos horas. Por suerte había un mirador cerca.
+You look annoyed.|Te ves molesto.
+My neighbor plays the drums every night. I wish he would stop.|Mi vecino toca la batería todas las noches. Ojalá dejara de hacerlo.
+Have you complained?|¿Ya te quejaste?
+Not yet. I wish I had said something when he moved in.|Todavía no. Ojalá le hubiera dicho algo cuando se mudó.
+How's your new roommate?|¿Qué tal tu nuevo compañero de cuarto?
+Messy and grumpy. I wish he would wash the dishes.|Desordenado y gruñón. Ojalá lavara los trastes.
+Have you talked to him?|¿Ya hablaste con él?
+Yes. I wish I had chosen someone more considerate.|Sí. Ojalá hubiera elegido a alguien más considerado.
+Do you think culture should be free?|¿Crees que la cultura debería ser gratis?
+Museums, at least. Heritage belongs to everyone.|Los museos, por lo menos. El patrimonio es de todos.
+I agree. The National Museum is free on Sundays.|Estoy de acuerdo. El Museo Nacional es gratis los domingos.
+And the audience is always huge that day.|Y ese día siempre va muchísima gente.
+Did you read the review of the new exhibition?|¿Leíste la reseña de la nueva exposición?
+Yes, the critics loved it. It's mostly abstract art.|Sí, a los críticos les encantó. Es casi todo arte abstracto.
+I'm not a fan of abstract art.|No me gusta mucho el arte abstracto.
+Then come to the ballet with me instead.|Entonces mejor ven conmigo al ballet.
+Do you want the blue one or the grey one?|¿Quieres el azul o el gris?
+Either is fine. Actually, both look great.|Cualquiera está bien. De hecho, los dos se ven muy bien.
+Neither is cheap, though.|Aunque ninguno es barato.
+True. Each costs over a hundred dollars.|Es cierto. Cada uno cuesta más de cien dólares.
+Have you chosen a laptop?|¿Ya elegiste una laptop?
+Not yet. Neither of the two models is perfect.|Todavía no. Ninguno de los dos modelos es perfecto.
+What about the third one?|¿Y el tercero?
+None of them has enough memory. I'll look for an alternative.|Ninguno tiene suficiente memoria. Voy a buscar otra opción.
+Did you see anything strange last night?|¿Viste algo raro anoche?
+I heard someone shouting around midnight.|Oí a alguien gritando como a medianoche.
+Did you see who it was?|¿Viste quién era?
+I only caught a glimpse of a man running toward the park.|Solo alcancé a ver a un hombre corriendo hacia el parque.
+Can you smell something burning?|¿Hueles algo quemándose?
+Yes! I think it's coming from the kitchen.|¡Sí! Creo que viene de la cocina.
+I saw your brother cooking earlier.|Hace rato vi a tu hermano cocinando.
+Oh no, he left the pan on the stove!|¡Ay no, dejó el sartén en la estufa!
+How did the interview go?|¿Cómo te fue en la entrevista?
+Well, I think. They asked me what my biggest weakness was.|Bien, creo. Me preguntaron cuál era mi mayor debilidad.
+What did you say?|¿Qué dijiste?
+That I sometimes work too long. Then they asked whether I could start next month.|Que a veces trabajo demasiadas horas. Luego me preguntaron si podía empezar el próximo mes.
+The recruiter called me!|¡Me llamó la reclutadora!
+What did she ask?|¿Qué te preguntó?
+She asked why I wanted to change jobs and whether I could start in May.|Me preguntó por qué quería cambiar de trabajo y si podía empezar en mayo.
+Great. Did you negotiate the offer?|Genial. ¿Negociaste la oferta?
+Not yet. I'll ask about benefits first.|Todavía no. Primero voy a preguntar por las prestaciones.
+When is the new app due to launch?|¿Cuándo está previsto que salga la nueva app?
+Next month, but there's likely to be a delay.|El próximo mes, pero es probable que haya un retraso.
+Why?|¿Por qué?
+The team is about to change the design again.|El equipo está a punto de cambiar el diseño otra vez.
+Is the new website on track?|¿El nuevo sitio web va según lo planeado?
+Not really. We're a bit behind schedule.|La verdad no. Vamos un poco atrasados.
+The launch is due next week!|¡El lanzamiento es la próxima semana!
+I know. We're about to finish the last tests. It's likely to be ready on time.|Ya sé. Estamos a punto de terminar las últimas pruebas. Es probable que esté listo a tiempo.
+How are you finding life in Canada?|¿Qué tal la vida en Canadá?
+I'm getting used to it, but the winters are tough.|Me estoy acostumbrando, pero los inviernos son duros.
+Do you miss home?|¿Extrañas tu casa?
+Sometimes. I used to see my family every weekend; now it's only video calls.|A veces. Antes veía a mi familia cada fin de semana; ahora solo son videollamadas.
+How long did it take you to feel at home in Japan?|¿Cuánto tiempo te tomó sentirte en casa en Japón?
+About a year. The language barrier was hard, and I felt isolated.|Como un año. La barrera del idioma fue difícil y me sentía aislado.
+Now I'm used to the customs, and I have local friends. I feel I belong.|Ahora ya estoy acostumbrado a las costumbres y tengo amigos de allá. Siento que pertenezco.
+You seem more relaxed lately.|Últimamente te ves más relajado.
+I've started doing yoga in order to cope with stress.|Empecé a hacer yoga para manejar el estrés.
+Does it help?|¿Te ayuda?
+A lot. I also stopped checking emails at night so that I could sleep better.|Mucho. También dejé de revisar correos en la noche para poder dormir mejor.
+You look much calmer lately.|Últimamente te ves mucho más tranquilo.
+I've set some boundaries. I don't answer emails after seven so that I can unplug.|Puse algunos límites. No contesto correos después de las siete para poder desconectarme.
+Does it help with anxiety?|¿Te ayuda con la ansiedad?
+A lot. I also keep a gratitude journal in order to end the day on a positive note.|Mucho. También llevo un diario de gratitud para terminar el día de forma positiva.
+The concert tickets go on sale tomorrow at nine.|Los boletos del concierto salen a la venta mañana a las nueve.
+We'd better be online at 8:55. They always sell out in minutes.|Más vale que estemos conectados a las 8:55. Siempre se agotan en minutos.
+Should we use two laptops just in case?|¿Usamos dos laptops por si acaso?
+Good idea. And we'd better double-check our card details tonight.|Buena idea. Y más vale que revisemos bien los datos de la tarjeta esta noche.
+Your library book is overdue.|Tu libro de la biblioteca está vencido.
+Oh no. How much is the fine?|Ay no. ¿De cuánto es la multa?
+Two dollars a day. You'd better return it today.|Dos dólares al día. Más vale que lo devuelvas hoy.
+I will. I'd better not forget again.|Sí lo hago. Más vale que no se me olvide otra vez.
+Why did you choose this hotel?|¿Por qué elegiste este hotel?
+It's eco-friendly and it's a five-minute walk from the beach.|Es ecológico y está a cinco minutos caminando de la playa.
+And the booking app?|¿Y la app para reservar?
+Very user-friendly. I booked it at the last minute with no problems.|Muy fácil de usar. Lo reservé de último minuto sin problemas.
+How's working for yourself?|¿Qué tal trabajar por tu cuenta?
+Being self-employed is great, but invoicing is so time-consuming.|Ser independiente es genial, pero facturar me quita muchísimo tiempo.
+Have you tried an accounting app?|¿Has probado una app de contabilidad?
+Yes, a well-known one. It's saved me hours.|Sí, una muy conocida. Me ha ahorrado horas.
+Who should I address the letter to?|¿A quién debo dirigir la carta?
+If you don't know the name, write "To whom it may concern".|Si no sabes el nombre, escribe "A quien corresponda".
+And the person with whom I had the interview?|¿Y a la persona con quien tuve la entrevista?
+Then address it to her directly, and mention the position for which you applied.|Entonces dirígela directamente a ella y menciona el puesto al que te postulaste.
+The committee to which we sent the proposal has replied.|El comité al que le mandamos la propuesta ya contestó.
+What did they say?|¿Qué dijeron?
+They approved it, subject to the terms in the enclosed document.|La aprobaron, sujeta a los términos del documento adjunto.
+Great. We'll proceed accordingly.|Excelente. Procederemos en consecuencia.
+Are you and your twin similar?|¿Tú y tu gemela se parecen?
+Not at all. I'm quiet and organized, whereas she's loud and messy.|Para nada. Yo soy callada y ordenada, mientras que ella es escandalosa y desordenada.
+So you don't get along?|¿Entonces no se llevan bien?
+On the contrary, we're best friends. Unlike most siblings, we never argue.|Al contrario, somos mejores amigas. A diferencia de la mayoría de los hermanos, nunca peleamos.
+Which job offer will you take?|¿Qué oferta de trabajo vas a aceptar?
+The first pays more, while the second is closer to home.|La primera paga más, mientras que la segunda está más cerca de mi casa.
+What about the hours?|¿Y el horario?
+The first one is very strict. In contrast, the second offers flexible hours.|La primera es muy estricta. En cambio, la segunda ofrece horario flexible.
+How's living with your new roommate?|¿Qué tal vivir con tu nuevo compañero de cuarto?
+He's nice, but he keeps leaving dirty dishes everywhere.|Es buena onda, pero siempre deja trastes sucios por todos lados.
+Have you told him?|¿Ya le dijiste?
+Yes, but he'll say sorry and then do it again the next day.|Sí, pero me pide perdón y al día siguiente lo vuelve a hacer.
+Do you have any bad habits?|¿Tienes algún mal hábito?
+I'm always checking my phone during meals.|Siempre estoy viendo el celular durante las comidas.
+My dad used to say that too. He'd hide our phones at dinner.|Mi papá también decía eso. Nos escondía los celulares en la cena.
+Maybe I should try that!|¡Tal vez debería intentarlo!
+Is it worth going to that new restaurant?|¿Vale la pena ir a ese restaurante nuevo?
+Definitely. But there's no point going on Saturday. The line is huge.|Definitivamente. Pero no tiene caso ir el sábado. La fila es enorme.
+Do you feel like going on Tuesday?|¿Se te antoja ir el martes?
+Sure. And don't worry about paying. I insist on inviting you.|Claro. Y no te preocupes por pagar. Insisto en invitarte.
+I failed the driving test again.|Volví a reprobar el examen de manejo.
+It's no use getting upset. You'll pass next time.|No sirve de nada enojarse. La próxima vez vas a pasar.
+I have trouble parking.|Me cuesta trabajo estacionarme.
+Then spend time practicing parking. It's worth it.|Entonces dedica tiempo a practicar cómo estacionarte. Vale la pena.
+Any recommendations for Lisbon?|¿Alguna recomendación para Lisboa?
+I'd suggest staying in Alfama. It's a must-see neighborhood.|Te sugiero quedarte en Alfama. Es un barrio que tienes que conocer.
+What about restaurants?|¿Y los restaurantes?
+Avoid the ones on the main square; they're tourist traps. I recommend that you ask locals.|Evita los de la plaza principal; son trampas para turistas. Te recomiendo que preguntes a la gente local.
+When should we travel to Peru?|¿Cuándo deberíamos viajar a Perú?
+I recommend going in low season, in April or May.|Te recomiendo ir en temporada baja, en abril o mayo.
+Is it worth visiting places off the beaten track?|¿Vale la pena visitar lugares fuera de lo turístico?
+Absolutely. I suggest spending at least two days in the Sacred Valley.|Totalmente. Te sugiero pasar al menos dos días en el Valle Sagrado.
+Tell me a funny anecdote.|Cuéntame una anécdota chistosa.
+Once I was waiting for a date at a restaurant. I'd been sitting there for half an hour.|Una vez estaba esperando a una cita en un restaurante. Llevaba media hora sentado ahí.
+A man sat down and started talking. It turned out he was waiting for someone else with my name!|Un señor se sentó y empezó a platicar. ¡Resulta que estaba esperando a otra persona con mi mismo nombre!
+I bumped into Carla at the airport yesterday!|¡Ayer me encontré a Carla en el aeropuerto!
+What a coincidence! Where was she going?|¡Qué coincidencia! ¿A dónde iba?
+To Rome. Meanwhile, I was flying to Madrid.|A Roma. Mientras tanto, yo volaba a Madrid.
+Unbelievable. You hadn't seen each other in years.|Increíble. No se habían visto en años.
+Do you have experience in sales?|¿Tiene experiencia en ventas?
+Yes, five years. I also had a great experience working abroad.|Sí, cinco años. También tuve una gran experiencia trabajando en el extranjero.
+Interesting. Have you ever run a business?|Interesante. ¿Alguna vez ha dirigido un negocio?
+Once. I opened a small coffee business, but there wasn't enough room to grow.|Una vez. Abrí un pequeño negocio de café, pero no había espacio para crecer.
+Waiter, there's a hair in my salad!|¡Mesero, hay un pelo en mi ensalada!
+I'm so sorry. I'll bring you another one.|Lo siento mucho. Le traigo otra.
+And could I have a glass of water, please?|¿Y me podría traer un vaso de agua, por favor?
+Of course. And dessert is on the house.|Claro. Y el postre va por cuenta de la casa.
+How are you getting on in your new job?|¿Cómo te va en tu nuevo trabajo?
+Well! I'm getting the hang of the software, and I get on with my team.|¡Bien! Ya le estoy agarrando la onda al software y me llevo bien con mi equipo.
+What about the commute?|¿Y el trayecto?
+I get the bus at seven and get off right in front of the office.|Tomo el autobús a las siete y me bajo justo enfrente de la oficina.
+Are you moving to a smaller place?|¿Te vas a mudar a un lugar más pequeño?
+Yes, so I need to get rid of half my furniture.|Sí, así que tengo que deshacerme de la mitad de mis muebles.
+Do you need help getting ready for the move?|¿Necesitas ayuda para preparar la mudanza?
+That would be great. I'll get in touch this weekend.|Sería genial. Te busco este fin de semana.
+How was the conference?|¿Qué tal la conferencia?
+Disappointing. Only a handful of people came.|Decepcionante. Solo vino un puñado de personas.
+Really? There was plenty of advertising.|¿En serio? Hubo mucha publicidad.
+Yes, but the tickets were expensive, and there were hardly any interesting speakers.|Sí, pero los boletos estaban caros y casi no había ponentes interesantes.
+Why are eggs so expensive this month?|¿Por qué están tan caros los huevos este mes?
+There's a shortage. Demand is high and supply is low.|Hay escasez. La demanda está alta y la oferta está baja.
+Will prices go down?|¿Van a bajar los precios?
+Experts say a large number of farms will recover soon.|Los expertos dicen que muchas granjas se van a recuperar pronto.
+Where should I put my bags?|¿Dónde pongo mis maletas?
+Wherever you like. Make yourself at home.|Donde quieras. Siéntete como en tu casa.
+Thanks! What time is dinner?|¡Gracias! ¿A qué hora es la cena?
+Whenever you're hungry. And take whatever you want from the fridge.|Cuando tengas hambre. Y toma lo que quieras del refri.
+Which movie do you want to see?|¿Qué película quieres ver?
+Whichever you prefer. It's up to you.|La que tú prefieras. Tú decides.
+OK, the comedy. Whoever arrives first buys the popcorn.|Va, la comedia. El que llegue primero compra las palomitas.
+Deal. I'll be there whenever you say.|Trato hecho. Llego cuando tú digas.
+Who's in charge of the new proposal?|¿Quién está a cargo de la nueva propuesta?
+Laura. She's out of office this week, so I'm writing on behalf of her.|Laura. Está fuera de la oficina esta semana, así que escribo en su nombre.
+Is the budget approved?|¿Ya está aprobado el presupuesto?
+Not yet. The project is on hold until the stakeholders agree.|Todavía no. El proyecto está en pausa hasta que los involucrados se pongan de acuerdo.
+In terms of cost, which option do you prefer?|En cuanto a costo, ¿qué opción prefieres?
+I'm in favor of the second one. It's cheaper and faster.|Estoy a favor de la segunda. Es más barata y más rápida.
+OK. Can you send the details in advance?|Va. ¿Puedes mandar los detalles con anticipación?
+Sure. I'll follow up by email today.|Claro. Hoy te doy seguimiento por correo.
+Have you heard? Apparently, the office is moving.|¿Ya supiste? Parece que la oficina se va a cambiar.
+Seriously? Where to?|¿En serio? ¿A dónde?
+Downtown. Unfortunately, my commute will be longer.|Al centro. Desafortunadamente, voy a hacer más tiempo de trayecto.
+Hopefully they'll let us work from home more.|Ojalá nos dejen trabajar más desde casa.
+How was the hotel?|¿Qué tal el hotel?
+Surprisingly good, considering the price.|Sorprendentemente bueno, considerando el precio.
+And the location?|¿Y la ubicación?
+Honestly, a bit far. But luckily there was a bus right outside.|La verdad, un poco lejos. Pero por suerte había un autobús justo afuera.
+Is the new phone better than the old one?|¿El celular nuevo es mejor que el viejo?
+Slightly. The camera is just as good, but the battery lasts twice as long.|Un poquito. La cámara es igual de buena, pero la batería dura el doble.
+And the price?|¿Y el precio?
+It's considerably more expensive. Nowhere near as good value.|Es bastante más caro. No vale ni de cerca lo mismo.
+How did our sales compare with our competitors?|¿Cómo nos fue en ventas comparados con la competencia?
+We outperformed them by far in Mexico.|En México les ganamos por mucho.
+And in Colombia?|¿Y en Colombia?
+Not quite as well. The difference was marginal.|No tan bien. La diferencia fue mínima.
+Were your parents strict?|¿Tus papás eran estrictos?
+Very. They made me study every evening and didn't let me watch TV on weekdays.|Mucho. Me hacían estudiar todas las tardes y no me dejaban ver la tele entre semana.
+Were you allowed to go out on weekends?|¿Te dejaban salir los fines de semana?
+Yes, but my curfew was ten o'clock.|Sí, pero tenía que llegar a las diez.
+Are we allowed to bring food into the museum?|¿Se puede meter comida al museo?
+No, they don't let visitors eat inside.|No, no dejan que los visitantes coman adentro.
+What about water?|¿Y agua?
+They allow you to bring a small bottle.|Te dejan meter una botella chica.
+What will you do if you get the promotion?|¿Qué vas a hacer si te dan el ascenso?
+If I get it, I'll buy a new car. I think my chances are good.|Si me lo dan, me voy a comprar un coche nuevo. Creo que tengo buenas posibilidades.
+And if you got an offer from another country?|¿Y si te llegara una oferta de otro país?
+That's unlikely, but if it happened, I'd probably move abroad.|Es poco probable, pero si pasara, probablemente me iría al extranjero.
+If you could have any superpower, what would it be?|Si pudieras tener cualquier superpoder, ¿cuál sería?
+I'd fly. I'd never be stuck in traffic again.|Volaría. Nunca volvería a quedarme atorado en el tráfico.
+That's not realistic!|¡Eso no es realista!
+I know, it's imaginary. But if I could, I'd visit a new country every weekend.|Ya sé, es imaginario. Pero si pudiera, visitaría un país nuevo cada fin de semana.
+I wonder why Ana hasn't replied to my message.|Me pregunto por qué Ana no me ha contestado el mensaje.
+I bet her phone died. She never charges it.|Apuesto a que se le murió el celular. Nunca lo carga.
+Perhaps she's angry with me.|Tal vez está enojada conmigo.
+I doubt it. You didn't do anything wrong.|Lo dudo. No hiciste nada malo.
+Someone ate my cake from the fridge.|Alguien se comió mi pastel del refri.
+I wonder who it was. Any clues?|Me pregunto quién fue. ¿Alguna pista?
+There were chocolate fingerprints on the door.|Había huellas de chocolate en la puerta.
+Then I bet it was your little brother!|¡Entonces apuesto a que fue tu hermanito!
+Why were the trains late this morning?|¿Por qué se retrasaron los trenes esta mañana?
+Owing to a technical problem. Consequently, thousands of people were late for work.|Por un problema técnico. Como consecuencia, miles de personas llegaron tarde al trabajo.
+That's why the office was empty at nine!|¡Por eso la oficina estaba vacía a las nueve!
+Exactly. As a result, the meeting was moved to the afternoon.|Exacto. Como resultado, la junta se pasó a la tarde.
+What are the effects of working from home?|¿Qué efectos tiene trabajar desde casa?
+It can lead to better balance, but it can also result in isolation.|Puede llevar a un mejor equilibrio, pero también puede causar aislamiento.
+So it depends on the person?|¿Entonces depende de la persona?
+Yes. Personality is an important factor.|Sí. La personalidad es un factor importante.
+How should I start my essay about school uniforms?|¿Cómo debería empezar mi ensayo sobre los uniformes escolares?
+Begin with "It is often argued that uniforms limit creativity." Then give your opinion.|Empieza con "Se suele argumentar que los uniformes limitan la creatividad." Luego da tu opinión.
+And the body?|¿Y el desarrollo?
+Firstly, explain your main reason. Furthermore, add evidence. Don't forget a counterargument.|Primero, explica tu razón principal. Además, agrega evidencia. No olvides un contraargumento.
+Did you finish your opinion essay?|¿Ya terminaste tu ensayo de opinión?
+Almost. I just need to write the conclusion.|Casi. Nada más me falta escribir la conclusión.
+Summarize your main points and restate your opinion.|Resume tus puntos principales y vuelve a plantear tu opinión.
+OK: "All things considered, uniforms do more good than harm."|Va: "Considerando todo, los uniformes hacen más bien que mal."
+Some people argue that remote work reduces productivity.|Algunos dicen que el trabajo remoto reduce la productividad.
+To some extent I agree, but the evidence is mixed.|Hasta cierto punto estoy de acuerdo, pero la evidencia no es concluyente.
+Furthermore, it saves hours of commuting.|Además, ahorra horas de trayecto.
+That's a compelling point, albeit not the whole picture.|Es un argumento convincente, aunque no es todo el panorama.
+The proposal is expensive; nonetheless, I'd support it.|La propuesta es cara; aun así, la apoyaría.
+Given that our competitors are investing heavily, we can't afford to fall behind. Moreover, the long-term savings are significant.|Dado que nuestros competidores están invirtiendo fuerte, no podemos darnos el lujo de quedarnos atrás. Además, el ahorro a largo plazo es considerable.
+Fair enough, provided that we review the budget quarterly.|Me parece justo, siempre y cuando revisemos el presupuesto cada trimestre.
+Never have I seen so many brilliant speakers in one place.|Nunca había visto a tantos ponentes brillantes en un solo lugar.
+Did you present your paper?|¿Presentaste tu artículo?
+Not only did I present it, but I was also invited to publish it.|No solo lo presenté, sino que además me invitaron a publicarlo.
+How did the launch go?|¿Cómo salió el lanzamiento?
+Such was the demand that the website crashed.|Fue tanta la demanda que el sitio web se cayó.
+Did anyone expect that?|¿Alguien se lo esperaba?
+At no time did we imagine so many orders. Only after we added servers did it work again.|En ningún momento imaginamos tantos pedidos. Solo después de agregar servidores volvió a funcionar.
+Where's Daniel? The meeting started ten minutes ago.|¿Dónde está Daniel? La junta empezó hace diez minutos.
+He must have missed the train.|Seguro perdió el tren.
+He should have left earlier, then.|Entonces debió haber salido más temprano.
+Well, he can't have known about the strike.|Bueno, no pudo haber sabido de la huelga.
+The client never received the package.|El cliente nunca recibió el paquete.
+It may have been sent to the wrong address.|Puede que lo hayan mandado a la dirección equivocada.
+We should have double-checked.|Debimos haberlo revisado dos veces.
+True. In hindsight, we ought to have used tracking.|Es cierto. Viéndolo bien, debimos haber usado rastreo.
+How was your first day at the new job?|¿Qué tal tu primer día en el nuevo trabajo?
+A piece of cake, actually. Everyone was really friendly.|Pan comido, la verdad. Todos fueron muy amables.
+Did you have to give a presentation?|¿Tuviste que dar una presentación?
+Yes, but I told a joke to break the ice, and it went well.|Sí, pero conté un chiste para romper el hielo y salió bien.
+Have you told Mark about the surprise party?|¿Ya le dijiste a Mark de la fiesta sorpresa?
+No! I almost spilled the beans yesterday.|¡No! Ayer casi se me sale el secreto.
+Good thing you didn't. The venue cost an arm and a leg.|Menos mal que no. El lugar costó un ojo de la cara.
+Don't worry. I won't let the cat out of the bag.|No te preocupes. No voy a soltar la sopa.
+So, did the campaign work?|¿Entonces funcionó la campaña?
+It would appear so, although the data are somewhat limited.|Al parecer sí, aunque los datos son algo limitados.
+Can we say it caused the increase in sales?|¿Podemos decir que causó el aumento en ventas?
+Not exactly. It's arguably a factor, but there may well be others.|No exactamente. Podría decirse que es un factor, pero bien puede haber otros.
+Can we say the app improves productivity?|¿Podemos decir que la app mejora la productividad?
+The data suggest so, but only to a certain extent.|Los datos lo sugieren, pero solo hasta cierto punto.
+Why so careful?|¿Por qué tanta cautela?
+The sample was relatively small. It could be argued that other factors played a role.|La muestra fue relativamente pequeña. Se podría argumentar que otros factores influyeron.
+Do you ever think about what would have happened if you'd stayed in Madrid?|¿Alguna vez piensas qué habría pasado si te hubieras quedado en Madrid?
+All the time. If I hadn't moved, I wouldn't be running my own business now.|Todo el tiempo. Si no me hubiera mudado, ahora no tendría mi propio negocio.
+So no regrets?|¿Entonces no te arrepientes?
+None. In hindsight, leaving was the turning point of my life.|Para nada. Viéndolo bien, irme fue el parteaguas de mi vida.
+Do you regret leaving law to become a chef?|¿Te arrepientes de dejar el derecho para ser chef?
+Not at all. If I hadn't taken that leap of faith, I'd be miserable now.|Para nada. Si no me hubiera aventado, ahora sería infeliz.
+Wasn't it a gamble?|¿No fue arriesgado?
+Definitely. But it paid off. The trade-off was a lower salary for a few years.|Totalmente. Pero valió la pena. A cambio, gané menos durante unos años.
+It's high time we talked about the budget.|Ya es hora de que hablemos del presupuesto.
+I'd rather we waited until Monday, if you don't mind.|Preferiría que esperáramos al lunes, si no te molesta.
+Fine, but the director keeps acting as if there were no problem.|Está bien, pero el director sigue actuando como si no hubiera ningún problema.
+If only he listened to the team more.|Ojalá escuchara más al equipo.
+It's about time we discussed the budget cuts.|Ya va siendo hora de que hablemos de los recortes al presupuesto.
+I'd sooner we waited for the final figures.|Preferiría que esperáramos las cifras finales.
+But the director acts as though there were no problem.|Pero el director actúa como si no hubiera ningún problema.
+Hypothetically, if we cut ten percent, could we survive?|Hipotéticamente, si recortamos diez por ciento, ¿podríamos sobrevivir?
+Have we reached a consensus on the campaign?|¿Ya llegamos a un consenso sobre la campaña?
+Almost. We all agree it should raise awareness of recycling.|Casi. Todos estamos de acuerdo en que debe crear conciencia sobre el reciclaje.
+Bear in mind that the budget is limited.|Ten en cuenta que el presupuesto es limitado.
+Of course. We've taken that into account, and we'll still meet the deadline.|Claro. Ya lo tomamos en cuenta y aun así vamos a cumplir con la fecha límite.
+What's the aim of the new program?|¿Cuál es el objetivo del nuevo programa?
+To bridge the gap between urban and rural schools.|Cerrar la brecha entre las escuelas urbanas y las rurales.
+Is it making headway?|¿Está avanzando?
+Slowly. A recent study shed light on the main obstacles.|Poco a poco. Un estudio reciente aclaró cuáles son los principales obstáculos.
+How should I start my essay?|¿Cómo debería empezar mi ensayo?
+Instead of saying cars pollute a lot, try: the growth in car use has led to a rise in pollution.|En lugar de decir que los coches contaminan mucho, prueba: el aumento en el uso del coche ha provocado un incremento en la contaminación.
+That sounds much more academic.|Eso suena mucho más académico.
+Exactly. Then present your findings and the shortcomings of your approach.|Exacto. Luego presenta tus hallazgos y las limitaciones de tu enfoque.
+Your thesis is excellent, but what are its limitations?|Tu tesis es excelente, pero ¿cuáles son sus limitaciones?
+The main limitation is the sample size: only forty participants.|La principal limitación es el tamaño de la muestra: solo cuarenta participantes.
+And the correlation you found?|¿Y la correlación que encontraste?
+It's strong, but correlation doesn't imply causation, so the interpretation must be careful.|Es fuerte, pero correlación no implica causalidad, así que hay que interpretarla con cuidado.
+Having read your report, I have a few comments.|Después de leer tu informe, tengo algunos comentarios.
+Of course. Given the deadline, I focused on the main findings.|Claro. Por la fecha límite, me enfoqué en los hallazgos principales.
+Understandable. Faced with so little time, you did a great job.|Es comprensible. Con tan poco tiempo, hiciste un gran trabajo.
+Thank you. Once it's approved, I'll send it to the client.|Gracias. En cuanto lo aprueben, se lo mando al cliente.
+How was the trip?|¿Qué tal el viaje?
+To cut a long story short, having missed our connection, we spent a night in Panama.|Para no hacerte el cuento largo, como perdimos la conexión, pasamos una noche en Panamá.
+That sounds awful.|Suena horrible.
+At first glance, yes. On reflection, it was the best part of the trip.|A primera vista, sí. Pensándolo bien, fue lo mejor del viaje.
+Have you seen the news? The minister is reported to be resigning.|¿Viste las noticias? Dicen que el ministro va a renunciar.
+Really? It's said that he knew about the scandal for months.|¿En serio? Se dice que sabía del escándalo desde hace meses.
+If that's true, the reform is unlikely to pass.|Si es cierto, es poco probable que pase la reforma.
+And voter turnout will probably drop even further.|Y la participación electoral probablemente va a bajar todavía más.
+What's the latest on the election?|¿Qué hay de nuevo sobre la elección?
+The incumbent is expected to win, although the opposition has formed a coalition.|Se espera que gane el actual gobernante, aunque la oposición formó una coalición.
+Is the country divided?|¿El país está dividido?
+Deeply polarized. It is thought that turnout will be record-breaking.|Muy polarizado. Se cree que la participación va a romper récords.
+What really concerns us is the delivery schedule.|Lo que realmente nos preocupa es el calendario de entregas.
+We do understand that. What if we offered a discount instead?|Lo entendemos perfectamente. ¿Y si mejor les ofrecemos un descuento?
+It's not the price that's the issue. It's the timing.|El problema no es el precio. Son los tiempos.
+Then let's look at the terms again and find a compromise.|Entonces revisemos otra vez las condiciones y busquemos un punto medio.
+What I'd like to understand is your red line on price.|Lo que me gustaría entender es su límite en el precio.
+Our red line is a ten percent discount. Beyond that, we'll walk away.|Nuestro límite es un diez por ciento de descuento. Más allá de eso, no hay trato.
+Could we meet halfway at seven percent if we sweeten the deal with faster delivery?|¿Podríamos quedar a la mitad, en siete por ciento, si mejoramos la oferta con entrega más rápida?
+That could be a win-win. Let me check with my team.|Podría ser un ganar-ganar. Déjeme consultarlo con mi equipo.
+Should AI be used to diagnose patients?|¿Se debería usar la IA para diagnosticar pacientes?
+Only if strict oversight is in place. It's essential that a doctor review every result.|Solo si hay una supervisión estricta. Es indispensable que un médico revise cada resultado.
+And patient data?|¿Y los datos de los pacientes?
+I'd insist that it be anonymized and that patients give explicit consent.|Yo insistiría en que se anonimicen y en que los pacientes den su consentimiento explícito.
+Did you read about the whistleblower at the bank?|¿Leíste sobre la denunciante del banco?
+Yes. She revealed serious misconduct by two directors.|Sí. Reveló faltas graves de dos directores.
+What happens now?|¿Y ahora qué pasa?
+The regulator has demanded that the bank disclose all documents and that the directors be suspended.|El regulador exigió que el banco revele todos los documentos y que suspendan a los directores.
+How was the final?|¿Qué tal la final?
+Bitterly disappointing. We lost in the last minute.|Una decepción terrible. Perdimos en el último minuto.
+That's painfully familiar. Last year was the same.|Me suena dolorosamente conocido. El año pasado fue igual.
+I'm fully aware, believe me. I still strongly believe we're the better team.|Lo sé perfectamente, créeme. Aun así creo firmemente que somos el mejor equipo.
+I'm terribly sorry I missed your concert.|Lamento muchísimo haberme perdido tu concierto.
+No problem. It was remarkably well attended.|No hay problema. Fue muchísima gente.
+I heard your solo was exceptionally good.|Me dijeron que tu solo estuvo excepcionalmente bueno.
+Thanks! I was incredibly nervous, but it went perfectly.|¡Gracias! Estaba nerviosísimo, pero salió perfecto.
+I was going to buy an apartment this year.|Iba a comprar un departamento este año.
+Interest rates went up. Analysts had said they would fall by spring.|Subieron las tasas de interés. Los analistas habían dicho que bajarían para la primavera.
+Forecasts are rarely right. Maybe the recovery will help next year.|Los pronósticos casi nunca aciertan. Tal vez la recuperación ayude el próximo año.
+The government was going to cut subsidies this year.|El gobierno iba a recortar los subsidios este año.
+What changed?|¿Qué cambió?
+Analysts warned that GDP would fall and the deficit would grow.|Los analistas advirtieron que el PIB caería y que el déficit crecería.
+So they launched a stimulus package instead.|Así que mejor lanzaron un paquete de estímulos.
+I really enjoyed the novel.|Me gustó mucho la novela.
+So did I, although I preferred the author's earlier ones.|A mí también, aunque preferí las anteriores del autor.
+Will there be a sequel?|¿Va a haber segunda parte?
+I hope so. I'm afraid we'll have to wait two years, though.|Eso espero. Aunque me temo que vamos a tener que esperar dos años.
+I'm not going to the party tonight.|No voy a ir a la fiesta esta noche.
+Neither am I. I'm exhausted.|Yo tampoco. Estoy agotado.
+Will Laura be upset?|¿Laura se va a enojar?
+I hope not. She invited a lot of people, so I doubt she'll notice.|Espero que no. Invitó a mucha gente, así que dudo que se dé cuenta.
+That ad comes across as rather misleading.|Ese anuncio da la impresión de ser bastante engañoso.
+Agreed. It plays down the side effects completely.|De acuerdo. Le resta toda la importancia a los efectos secundarios.
+Has anyone put forward a complaint?|¿Alguien ha presentado una queja?
+Yes, and regulators haven't ruled out a fine.|Sí, y los reguladores no han descartado una multa.
+Did you see the headline about the new vaccine?|¿Viste el titular sobre la nueva vacuna?
+Yes, but it's clickbait. The study came across as much more dramatic than it is.|Sí, pero es clickbait. Hicieron que el estudio pareciera mucho más dramático de lo que es.
+So it's misleading?|¿Entonces es engañoso?
+A bit. Always fact-check before you share. The real study is far more cautious.|Un poco. Siempre verifica antes de compartir. El estudio real es mucho más cauteloso.
+What did the report conclude?|¿A qué conclusión llegó el informe?
+The authors contend that the policy has failed, though they concede that it reduced costs.|Los autores sostienen que la política fracasó, aunque reconocen que redujo los costos.
+How did the government respond?|¿Cómo respondió el gobierno?
+It dismissed the findings as outdated and urged critics to wait for new data.|Descartó los resultados por desactualizados y pidió a los críticos esperar los nuevos datos.
+What did the spokesperson say?|¿Qué dijo la vocera?
+She reiterated that the company had done nothing wrong and refuted every allegation.|Reiteró que la empresa no había hecho nada malo y refutó todas las acusaciones.
+Did she speculate about the cause?|¿Especuló sobre la causa?
+No, she declined to speculate, but she implied that a supplier was responsible.|No, se negó a especular, pero dio a entender que un proveedor era el responsable.
+I think we overestimated how fast users would adapt.|Creo que sobreestimamos qué tan rápido se adaptarían los usuarios.
+Agreed. And the instructions were easy to misunderstand.|De acuerdo. Y las instrucciones eran fáciles de malinterpretar.
+Should we reconsider the launch date?|¿Deberíamos reconsiderar la fecha de lanzamiento?
+Yes, and let's improve awareness with a short video first.|Sí, y primero hagamos más difusión con un video corto.
+Why did the project fail?|¿Por qué fracasó el proyecto?
+We underestimated the costs and oversimplified the problem.|Subestimamos los costos y simplificamos demasiado el problema.
+Can we undo the damage?|¿Podemos revertir el daño?
+Some of it is irreversible, but cutting staff now would be counterproductive.|Una parte es irreversible, pero recortar personal ahora sería contraproducente.
+Much as I respect the author, the study seems flawed.|Por mucho que respete al autor, el estudio parece tener fallas.
+Why do you say that?|¿Por qué lo dices?
+It rests on the assumption that all users behave the same, which ignores a lot of nuance.|Parte del supuesto de que todos los usuarios se comportan igual, lo cual ignora muchos matices.
+Fair point. Whatever the conclusion, they should address that counterargument.|Buen punto. Sea cual sea la conclusión, deberían responder a ese contraargumento.
+His argument sounded convincing.|Su argumento sonaba convincente.
+Persuasive as it was, it relied on a slippery slope: if we allow this, everything will collapse.|Por persuasivo que fuera, se basaba en una pendiente resbaladiza: si permitimos esto, todo se va a derrumbar.
+And the statistics?|¿Y las estadísticas?
+He cherry-picked them. Whatever his intentions, the reasoning isn't sound.|Las escogió a modo. Sean cuales sean sus intenciones, el razonamiento no es sólido.
+Had I known the meeting was cancelled, I wouldn't have flown in.|Si hubiera sabido que cancelaron la junta, no habría venido en avión.
+I'm so sorry. Should anything like this happen again, we'll inform you promptly.|Lo siento muchísimo. Si algo así vuelve a pasar, le avisaremos de inmediato.
+Were it not for the delay, I'd have stayed home.|De no ser por el retraso, me habría quedado en casa.
+Please accept our apologies for the inconvenience.|Por favor acepte nuestras disculpas por las molestias.
+Should you have any queries about your order, don't hesitate to call.|Si tiene alguna duda sobre su pedido, no dude en llamar.
+Thank you. Were the item to arrive damaged, could I return it?|Gracias. Si el artículo llegara dañado, ¿podría devolverlo?
+Of course, regardless of the reason, within thirty days.|Claro, sin importar el motivo, dentro de los treinta días.
+Perfect. That's reassuring.|Perfecto. Eso me deja tranquilo.
+The report says the outage could have been prevented.|El informe dice que la falla se pudo haber evitado.
+How?|¿Cómo?
+The warning signs should have been addressed months ago. They were simply overlooked.|Las señales de alerta debieron atenderse hace meses. Simplemente las pasaron por alto.
+Will there be an inquiry?|¿Va a haber una investigación?
+Yes, and those responsible will be held accountable.|Sí, y los responsables van a tener que rendir cuentas.
+The client's complaint wasn't handled well.|La queja de la clienta no se atendió bien.
+What should have been done?|¿Qué se debió haber hecho?
+She should have been called back the same day and offered a refund.|Debieron haberle devuelto la llamada el mismo día y ofrecido un reembolso.
+Lessons learned. Let's update the procedure.|Lección aprendida. Actualicemos el procedimiento.
+How does the novel begin?|¿Cómo empieza la novela?
+"Gone were the days of peace in the village. Into the square rode a stranger."|"Atrás quedaron los días de paz en el pueblo. A la plaza llegó cabalgando un forastero."
+Very dramatic!|¡Muy dramático!
+Yes. Such was the tension that I read it in one night.|Sí. Era tanta la tensión que lo leí en una noche.
+Strange as it may seem, I miss writing letters.|Por raro que parezca, extraño escribir cartas.
+So do I. Gone are the days of waiting for the mail.|Yo también. Atrás quedaron los días de esperar el correo.
+Little by little, everything became digital.|Poco a poco, todo se volvió digital.
+True, but this I can say: emails will never feel the same.|Es cierto, pero esto sí te digo: los correos electrónicos nunca se van a sentir igual.
+Are you coming to the reunion?|¿Vas a venir a la reunión de exalumnos?
+I'd love to. The thing is, it's on my daughter's birthday.|Me encantaría. Lo que pasa es que es el cumpleaños de mi hija.
+Oh. Mind you, it might finish early.|Ah. Aunque fíjate que podría terminar temprano.
+Come to think of it, I could drop by after the party.|Ahora que lo pienso, podría pasar después de la fiesta.
+All in all, very useful. Funnily enough, I met an old classmate there.|En general, muy útil. Curiosamente, ahí me encontré a un excompañero de clase.
+Speaking of which, have you heard from Ana?|Hablando de eso, ¿has sabido algo de Ana?
+As it happens, she's moving back to the city next month.|Pues fíjate que se regresa a la ciudad el próximo mes.
+How should I phrase this email to the bank?|¿Cómo redacto este correo para el banco?
+Instead of "I want to find out about loans", write "I would like to request information regarding loans".|En lugar de "quiero averiguar sobre préstamos", escribe "quisiera solicitar información sobre préstamos".
+And "I need it soon"?|¿Y "lo necesito pronto"?
+"I would be grateful for a prompt reply, as I require the funds prior to March."|"Agradecería una pronta respuesta, ya que requiero los fondos antes de marzo."
+The memo says the event will commence at 9 and attendees are required to register prior to arrival.|El memorándum dice que el evento dará inicio a las 9 y que los asistentes deberán registrarse antes de su llegada.
+In plain English?|¿En palabras sencillas?
+It starts at nine, and you need to sign up before you come.|Empieza a las nueve y tienes que registrarte antes de llegar.
+Thanks! Formal English is so different.|¡Gracias! El inglés formal es muy diferente.
+Why didn't you tell your boss about the error?|¿Por qué no le dijiste a tu jefa del error?
+For fear that she would blame me.|Por miedo a que me echara la culpa.
+But keeping quiet could jeopardize the whole project.|Pero quedarte callado podría poner en riesgo todo el proyecto.
+You're right. I'll tell her today, lest it gets worse.|Tienes razón. Le digo hoy, no vaya a ser que empeore.
+Why are you encrypting these files?|¿Por qué estás cifrando estos archivos?
+As a precaution, so as not to expose client data.|Como precaución, para no exponer los datos de los clientes.
+Do we really need to?|¿De verdad hace falta?
+Yes. One leak could compromise our reputation.|Sí. Una sola filtración podría comprometer nuestra reputación.
+What did the board approve?|¿Qué aprobó el consejo?
+A three-year cost reduction strategy and a new staff training scheme.|Una estrategia de reducción de costos a tres años y un nuevo programa de capacitación para el personal.
+Any changes to data protection?|¿Algún cambio en protección de datos?
+Yes, an updated data protection policy based on the latest risk assessment.|Sí, una política de protección de datos actualizada con base en la última evaluación de riesgos.
+How did the customer satisfaction survey go?|¿Cómo salió la encuesta de satisfacción de clientes?
+Results were mixed. Quality control was praised, but delivery times were criticized.|Los resultados fueron mixtos. Elogiaron el control de calidad, pero criticaron los tiempos de entrega.
+What's the next step?|¿Cuál es el siguiente paso?
+A workshop with the logistics team to review the guidelines.|Un taller con el equipo de logística para revisar los lineamientos.
+Do you think the merger will go ahead?|¿Crees que la fusión se va a concretar?
+I doubt whether the regulators will approve it.|Dudo que los reguladores la aprueben.
+Really? The CEO seems convinced.|¿En serio? El director general se ve muy convencido.
+I gather the competition authority has serious concerns. Many analysts remain skeptical.|Tengo entendido que la autoridad de competencia tiene serias dudas. Muchos analistas siguen escépticos.
+I have a hunch that Leo is planning to quit.|Tengo el presentimiento de que Leo piensa renunciar.
+What makes you think so?|¿Por qué lo crees?
+He's been taking long lunches, and I gather he's had interviews.|Ha estado tomando comidas muy largas, y tengo entendido que ha tenido entrevistas.
+I suspect you're right, but let's not assume anything yet.|Sospecho que tienes razón, pero no supongamos nada todavía.
+My brother says the movie was boring.|Mi hermano dice que la película estuvo aburrida.
+He would say that. He hates anything without explosions.|Obvio que eso diría. Odia todo lo que no tenga explosiones.
+I tried to convince him to watch it again, but he wouldn't.|Traté de convencerlo de verla otra vez, pero no quiso.
+Typical. He's so stubborn.|Típico. Es tan terco.
+The printer wouldn't work again this morning.|La impresora otra vez no quiso funcionar esta mañana.
+Did you check the paper?|¿Revisaste el papel?
+Yes, it was jammed. I pulled, but it wouldn't budge.|Sí, estaba atorado. Lo jalé, pero no se movía para nada.
+Would you mind calling IT? I'm in a meeting.|¿Te importaría llamar a sistemas? Estoy en una junta.
+How did the manager announce the layoffs?|¿Cómo anunció la gerente los despidos?
+She said the company was "restructuring" and some roles would be "let go".|Dijo que la empresa se estaba "reestructurando" y que se "prescindiría" de algunos puestos.
+That's very diplomatic.|Muy diplomático.
+Yes. She was tactful, but people still felt it was not ideal.|Sí. Tuvo tacto, pero aun así la gente sintió que no era lo ideal.
+Your report has some issues.|Tu informe tiene algunos detalles.
+What kind of issues?|¿Qué tipo de detalles?
+Nothing serious. It might be worth reconsidering the conclusion. The data is a bit challenging to follow.|Nada grave. Valdría la pena replantear la conclusión. Los datos son un poco difíciles de seguir.
+Thanks for the constructive feedback. I'll revise it.|Gracias por la retroalimentación constructiva. Lo voy a corregir.
+Good morning, everyone. Let's get started.|Buenos días a todos. Empecemos.
+Before we begin, can everyone hear me?|Antes de comenzar, ¿todos me escuchan?
+Yes, loud and clear.|Sí, fuerte y claro.
+Great. The first item on the agenda is the new budget.|Excelente. El primer punto de la agenda es el nuevo presupuesto.
+Sorry, Maria, you're on mute.|Perdón, María, tienes el micrófono apagado.
+I think we should launch the product in March.|Creo que deberíamos lanzar el producto en marzo.
+I see your point, but I'm worried about the deadline.|Entiendo tu punto, pero me preocupa la fecha límite.
+What if we launch a smaller version first?|¿Y si primero lanzamos una versión más pequeña?
+That sounds like a good compromise.|Suena a un buen punto medio.
+Can everyone see my screen?|¿Todos ven mi pantalla?
+Not yet. I think your connection is slow.|Todavía no. Creo que tu conexión está lenta.
+How about now?|¿Y ahora?
+Yes, now we can see it.|Sí, ya la vemos.
+Great. Just to summarize, Tom will send the report by Friday.|Perfecto. Para resumir, Tom va a mandar el informe para el viernes.
+Hi, you must be the new hire. I'm Laura, from marketing.|Hola, tú debes ser el nuevo. Soy Laura, de marketing.
+Nice to meet you, Laura. I'm Daniel. I work as a designer.|Mucho gusto, Laura. Soy Daniel. Trabajo como diseñador.
+Welcome to the team! Who is your manager?|¡Bienvenido al equipo! ¿Quién es tu jefe?
+Mr. Smith. I'm in charge of the new website.|El Sr. Smith. Estoy a cargo del nuevo sitio web.
+Excuse me, is there a printer on this floor?|Disculpa, ¿hay una impresora en este piso?
+Yes, it's next to the break room.|Sí, está junto al comedor.
+Thanks. Can I borrow your stapler too?|Gracias. ¿Me prestas también tu engrapadora?
+Sure, it's on my desk. Bring it back later, please.|Claro, está en mi escritorio. Regrésamela al rato, por favor.
+Hi Ana, are you free on Tuesday for a quick meeting?|Hola Ana, ¿tienes tiempo el martes para una junta rápida?
+Sorry, I'm busy all day. How about Wednesday?|Perdón, estoy ocupada todo el día. ¿Qué tal el miércoles?
+Wednesday works. Is ten o'clock OK?|El miércoles me funciona. ¿Te parece a las diez?
+Perfect. Send me a calendar invite, please.|Perfecto. Mándame una invitación en el calendario, por favor.
+Did you reply to the client's inquiry?|¿Ya le contestaste la consulta al cliente?
+Not yet. What should I write in the subject line?|Todavía no. ¿Qué pongo en el asunto?
+Something clear, like price request. And attach the catalog.|Algo claro, como solicitud de precio. Y adjunta el catálogo.
+OK. I'll forward you a copy before I send it.|Va. Te reenvío una copia antes de mandarlo.
+Good afternoon. I'd like to start by giving you a short outline.|Buenas tardes. Quisiera empezar dándoles un breve esquema.
+First, the results. Then, our plans for next year.|Primero, los resultados. Luego, nuestros planes para el próximo año.
+As you can see on this slide, sales grew by twenty percent.|Como pueden ver en esta diapositiva, las ventas crecieron veinte por ciento.
+To sum up, the key takeaway is that online sales are the future.|En resumen, la idea principal es que las ventas en línea son el futuro.
+We now have time for a short Q&A session.|Ahora tenemos tiempo para una breve sesión de preguntas y respuestas.
+So, tell me about your experience.|A ver, cuénteme de su experiencia.
+I've worked in marketing for six years. Last year I led a team of five.|He trabajado en marketing seis años. El año pasado dirigí un equipo de cinco personas.
+What would you say is your greatest strength?|¿Cuál diría que es su mayor fortaleza?
+I'm very good at solving problems under pressure.|Soy muy bueno resolviendo problemas bajo presión.
+And why did you apply for this position?|¿Y por qué se postuló para este puesto?
+I want to grow and take on more responsibility.|Quiero crecer y asumir más responsabilidades.
+Do you have a minute? I'd like to give you some feedback on the report.|¿Tienes un minuto? Me gustaría darte retroalimentación sobre el informe.
+Sure. Is something wrong?|Claro. ¿Pasa algo?
+The analysis is excellent. You might want to add a short summary at the start.|El análisis es excelente. Tal vez convendría agregar un resumen corto al inicio.
+That makes sense. I'll add one today.|Tiene sentido. Hoy lo agrego.
+Great. Overall, it's a very strong piece of work.|Genial. En general, es un trabajo muy sólido.
+Good morning. Can I see your passport, please?|Buenos días. ¿Me permite su pasaporte, por favor?
+Here you are.|Aquí tiene.
+Are you checking any bags?|¿Va a documentar maletas?
+Just one. Could I have a window seat?|Solo una. ¿Me podría dar un asiento de ventanilla?
+Sure. Boarding is at gate twelve at ten thirty.|Claro. El abordaje es en la puerta doce a las diez y media.
+Hi, I have a reservation under the name Lopez.|Hola, tengo una reservación a nombre de López.
+Welcome. Here is your key card. You're in room 305.|Bienvenido. Aquí está su tarjeta llave. Está en la habitación 305.
+Thank you. What time is check-out?|Gracias. ¿A qué hora es la salida?
+Check-out is at eleven. Breakfast is from seven to ten.|La salida es a las once. El desayuno es de siete a diez.
+Are you ready to order?|¿Ya están listos para ordenar?
+Yes, I'd like the fish, please. Are there any nuts in the sauce? I'm allergic.|Sí, quisiera el pescado, por favor. ¿La salsa tiene nueces? Soy alérgico.
+No, there aren't. Would you like something to drink?|No, no tiene. ¿Le gustaría algo de tomar?
+Just water, please. And could we have the bill at the end?|Solo agua, por favor. ¿Y nos podría traer la cuenta al final?
+Excuse me, does this subway go to the museum?|Disculpe, ¿este metro va al museo?
+No, you need line two. Change at Central station.|No, necesita la línea dos. Transborde en la estación Central.
+Thanks. And how much is the fare?|Gracias. ¿Y cuánto cuesta el pasaje?
+It's two dollars. Get off at Park stop.|Son dos dólares. Bájese en la parada Park.
+Hi, can I try on this jacket?|Hola, ¿me puedo probar esta chamarra?
+It's a bit small. Do you have it in a larger size?|Me queda un poco chica. ¿La tiene en una talla más grande?
+Yes, here you are. And today there's a twenty percent discount.|Sí, aquí tiene. Y hoy hay veinte por ciento de descuento.
+Great, I'll take it. Can I pay by card?|Genial, me la llevo. ¿Puedo pagar con tarjeta?
+Excuse me, how do I get to the train station?|Disculpe, ¿cómo llego a la estación de tren?
+Go straight for three blocks and turn right at the traffic light.|Siga derecho tres cuadras y dé vuelta a la derecha en el semáforo.
+Not really. It's about ten minutes on foot. It's across from a big hotel.|No mucho. Está como a diez minutos caminando. Está frente a un hotel grande.
+Hi, I have a reservation for a small car.|Hola, tengo una reservación para un coche chico.
+Sure. Can I see your driver's license and a credit card?|Claro. ¿Me permite su licencia de manejo y una tarjeta de crédito?
+Here you are. Is insurance included?|Aquí tiene. ¿El seguro está incluido?
+Basic insurance is included. There's also a two hundred dollar deposit.|El seguro básico está incluido. También hay un depósito de doscientos dólares.
+And do I need to return it with a full tank?|¿Y lo tengo que devolver con el tanque lleno?
+Yes, please, or we charge you for the fuel.|Sí, por favor, o le cobramos la gasolina.
+I'm afraid my flight to Madrid has been cancelled.|Me temo que cancelaron mi vuelo a Madrid.
+I'm very sorry. We can rebook you on the first flight tomorrow morning.|Lo siento mucho. Podemos cambiarlo al primer vuelo de mañana en la mañana.
+I'd appreciate that. Am I entitled to a hotel for the night?|Se lo agradecería. ¿Tengo derecho a un hotel para esta noche?
+Yes, here is a hotel voucher and a meal voucher.|Sí, aquí tiene un cupón de hotel y un cupón de comida.
+Thank you. And can I get compensation for the delay?|Gracias. ¿Y me pueden compensar por el retraso?
+You can fill in this form online.|Puede llenar este formulario en línea.
+What seems to be the problem?|¿Cuál parece ser el problema?
+I've been feeling sick since yesterday. I have a fever and a sore throat.|Me siento mal desde ayer. Tengo fiebre y me duele la garganta.
+Does it hurt when you swallow?|¿Le duele al tragar?
+Yes, a lot.|Sí, mucho.
+It looks like an infection. I'll give you a prescription for antibiotics.|Parece una infección. Le voy a dar una receta de antibióticos.
+So, what brings you to Lisbon?|¿Y qué te trae a Lisboa?
+I'm here on vacation. Do you have any recommendations?|Estoy de vacaciones. ¿Tienes alguna recomendación?
+Sure. Skip the main square, it's a bit of a tourist trap.|Claro. No vayas a la plaza principal, es medio trampa para turistas.
+Really? What should I see instead?|¿En serio? ¿Qué debería ver entonces?
+Go to the Alfama neighborhood. It's a hidden gem, especially at sunset.|Ve al barrio de Alfama. Es una joya escondida, sobre todo al atardecer.
+What is your hypothesis?|¿Cuál es su hipótesis?
+We think plants grow faster with blue light.|Creemos que las plantas crecen más rápido con luz azul.
+How will you test it?|¿Cómo la van a comprobar?
+We'll compare two groups of plants for four weeks and measure their height.|Vamos a comparar dos grupos de plantas durante cuatro semanas y medir su altura.
+Before we start, put on your gloves and goggles.|Antes de empezar, pónganse los guantes y los goggles.
+Should I heat the solution now?|¿Ya caliento la solución?
+Not yet. First, mix the two liquids in the beaker.|Todavía no. Primero, mezcla los dos líquidos en el vaso de precipitados.
+Then heat it slowly and write down the temperature.|Luego caliéntala poco a poco y anota la temperatura.
+As you can see in this graph, the number of visitors increased sharply in spring.|Como pueden ver en esta gráfica, el número de visitantes aumentó mucho en primavera.
+What happened in summer?|¿Qué pasó en verano?
+It reached a peak in July and then decreased slightly.|Llegó a su punto máximo en julio y luego bajó un poco.
+And what was the average?|¿Y cuál fue el promedio?
+About two thousand visitors per day.|Como dos mil visitantes al día.
+How long is the sample?|¿Cuánto mide la muestra?
+It's four point five centimeters long.|Mide cuatro punto cinco centímetros de largo.
+And how much does it weigh?|¿Y cuánto pesa?
+It weighs twelve grams. I measured it with the digital scale.|Pesa doce gramos. La medí con la báscula digital.
+What does the heart do?|¿Qué hace el corazón?
+It pumps blood around the body.|Bombea sangre a todo el cuerpo.
+And what about the lungs?|¿Y los pulmones?
+They take in oxygen when we breathe.|Toman oxígeno cuando respiramos.
+Which planet is the closest to the Sun?|¿Qué planeta está más cerca del Sol?
+Mercury. It's also the smallest planet.|Mercurio. También es el planeta más pequeño.
+And which one is the largest?|¿Y cuál es el más grande?
+Jupiter. It's more than ten times bigger than the Earth.|Júpiter. Es más de diez veces más grande que la Tierra.
+Why are temperatures rising so fast?|¿Por qué están subiendo tan rápido las temperaturas?
+Mainly because of greenhouse gas emissions from cars and factories.|Principalmente por las emisiones de gases de efecto invernadero de los coches y las fábricas.
+What can we do about it?|¿Qué podemos hacer al respecto?
+Switch to renewable energy and reduce our carbon footprint.|Cambiarnos a energía renovable y reducir nuestra huella de carbono.
+As a result, future droughts may be less severe.|Como resultado, las sequías futuras podrían ser menos graves.
+How is your paper going?|¿Cómo va tu artículo?
+I've finished the methods and results. Now I'm writing the abstract.|Ya terminé los métodos y los resultados. Ahora estoy escribiendo el resumen.
+Which journal are you sending it to?|¿A qué revista lo vas a mandar?
+A neuroscience journal. Peer review usually takes about three months.|A una revista de neurociencia. La revisión por pares suele tardar como tres meses.
+Your data show a strong correlation between coffee and memory.|Tus datos muestran una correlación fuerte entre el café y la memoria.
+Yes, but correlation does not imply causation.|Sí, pero correlación no implica causalidad.
+True. Were there any other limitations?|Es cierto. ¿Hubo otras limitaciones?
+The sample size was small, so the results should be interpreted with caution.|La muestra era pequeña, así que los resultados se deben interpretar con cautela.
+Do you think genetic engineering is ethical?|¿Crees que la ingeniería genética es ética?
+On the one hand, it could cure serious diseases.|Por un lado, podría curar enfermedades graves.
+And on the other hand?|¿Y por otro lado?
+There are risks, and patients must always give their consent.|Hay riesgos, y los pacientes siempre deben dar su consentimiento.
+So it should be strictly regulated.|Entonces debería estar estrictamente regulada.
+Exactly. Whereas the science is exciting, the rules have to be clear.|Exacto. Aunque la ciencia es emocionante, las reglas tienen que ser claras.
+`);
 loadVoc(String.raw`#S verbs|Verbos en todos sus tiempos|Verbs in all tenses|Los 14 tiempos del inglés con estructura, uso y ejemplos para 34 verbos de uso diario.|clock
 T ps|Presente simple|Present simple|Hábitos, rutinas y verdades generales.|I/you/we/they + verbo · he/she/it + verbo-s|I don't + verbo · she doesn't + verbo|Do you + verbo? · Does she + verbo?|every day, always, usually, never, on Mondays
 T pc|Presente continuo|Present continuous|Lo que pasa ahora mismo o planes ya acordados.|I am / you are / she is + verbo-ing|I'm not + verbo-ing|Are you + verbo-ing?|now, right now, at the moment, today
@@ -6225,6 +7897,43 @@ function vocab(){const v=$('v-vocab');setLc('--b1');const sec=VOC.find(s=>s.k===
     box.innerHTML=`<p class="small" lang="en">${esc(vb.base)} · ${esc(vb.past)} · ${esc(vb.pp)} · ${esc(vb.ing)}</p>${sec.tenses.map(t=>{const [en,es]=vEx(vb,t.k);return `<button class="vex" data-say="${esc(en)}"><span class="ic">${SPK}</span><span><small>${esc(t.n)}</small><b lang="en">${esc(en)}</b><i>${esc(es)}</i></span></button>`}).join('')}<button class="btn main wide" data-pv="${d.dataset.i}">Practicar “${esc(vb.base)}” · 8 preguntas</button>`;
     box.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));box.querySelector('[data-pv]').onclick=()=>vPractice(sec,{verb:vb})}))}
 
+/* ---------- traducción y significado de palabras (Escucha y repite) ---------- */
+const CORE_ES={"i":"yo","you":"tú / usted / ustedes","he":"él","she":"ella","it":"eso / lo","we":"nosotros","they":"ellos","me":"me / a mí","him":"lo / a él","her":"la / a ella / su","us":"nos","them":"los / a ellos","my":"mi","your":"tu / su","his":"su (de él)","its":"su (de eso)","our":"nuestro","their":"su (de ellos)","mine":"mío","yours":"tuyo","ours":"nuestro","theirs":"de ellos","myself":"yo mismo","yourself":"tú mismo","himself":"él mismo","herself":"ella misma","themselves":"ellos mismos","ourselves":"nosotros mismos","each other":"uno al otro",
+"a":"un / una","an":"un / una","the":"el / la / los / las","this":"este / esta","that":"ese / esa / que","these":"estos","those":"esos","some":"algunos / algo de","any":"algún / nada de","no":"no / ningún","every":"cada / todos","all":"todos / todo","both":"ambos","each":"cada","other":"otro","another":"otro más","such":"tal / tan","same":"mismo","much":"mucho","many":"muchos","more":"más","most":"la mayoría / el más","less":"menos","few":"pocos","a few":"unos cuantos","little":"poco / pequeño","a little":"un poco","lot":"mucho","a lot":"mucho","lots":"muchos","enough":"suficiente","none":"ninguno","nothing":"nada","something":"algo","anything":"algo / nada","everything":"todo","someone":"alguien","somebody":"alguien","anyone":"alguien / nadie","anybody":"alguien / nadie","everyone":"todos","everybody":"todos","nobody":"nadie","no one":"nadie","somewhere":"en algún lugar","anywhere":"en cualquier lugar","everywhere":"en todas partes","nowhere":"en ningún lugar",
+"be":"ser / estar","am":"soy / estoy","is":"es / está","are":"son / están / eres","was":"era / estaba / fue","were":"eran / estaban / fueron","been":"sido / estado","being":"siendo / estando","have":"tener / haber","has":"tiene / ha","had":"tenía / había / tuvo","do":"hacer (auxiliar)","does":"hace (auxiliar)","did":"hizo (auxiliar de pasado)","done":"hecho","will":"(futuro) -ré","would":"(condicional) -ría","can":"poder / saber","could":"podría / podía","should":"debería","must":"deber / tener que","may":"puede que / poder","might":"podría / tal vez","shall":"(futuro formal)","ought":"debería","let":"dejar","let's":"vamos a / hagamos","get":"conseguir / llegar / ponerse","got":"consiguió / tiene","go":"ir","went":"fue","gone":"ido","come":"venir","came":"vino","say":"decir","said":"dijo","tell":"decir / contar","told":"dijo / contó","think":"pensar / creer","thought":"pensó / pensamiento","know":"saber / conocer","knew":"sabía","want":"querer","need":"necesitar","like":"gustar / como","love":"amar / encantar","see":"ver","saw":"vio","look":"mirar / verse","find":"encontrar","found":"encontró","give":"dar","take":"tomar / llevar","make":"hacer","put":"poner","keep":"mantener / seguir","try":"intentar / probar","use":"usar","work":"trabajar / funcionar","feel":"sentir","felt":"sintió","leave":"salir / dejar","left":"salió / izquierda","call":"llamar","ask":"preguntar / pedir","start":"empezar","finish":"terminar","stop":"parar / dejar de","help":"ayudar","talk":"hablar","speak":"hablar","hear":"oír","heard":"oyó","listen":"escuchar","wait":"esperar","meet":"conocer / reunirse","met":"conoció","buy":"comprar","bought":"compró","pay":"pagar","paid":"pagó","sell":"vender","open":"abrir","close":"cerrar / cerca","bring":"traer","brought":"trajo","send":"mandar","sent":"mandó","win":"ganar","won":"ganó","lose":"perder","lost":"perdió / perdido","break":"romper","broke":"rompió","forget":"olvidar","forgot":"olvidó","remember":"recordar","understand":"entender","mean":"significar / querer decir","happen":"pasar / suceder","happened":"pasó","seem":"parecer","become":"volverse","became":"se volvió","begin":"empezar","began":"empezó","spend":"gastar / pasar (tiempo)","spent":"gastó / pasó","sit":"sentarse","stand":"estar de pie","run":"correr","ran":"corrió","fall":"caer","fell":"se cayó","grow":"crecer","grew":"creció","show":"mostrar","move":"mover / mudarse","live":"vivir","stay":"quedarse","change":"cambiar / cambio","check":"revisar","choose":"elegir","chose":"eligió","catch":"atrapar / tomar",
+"not":"no","don't":"no (presente)","doesn't":"no (presente, él/ella)","didn't":"no (pasado)","won't":"no (futuro)","can't":"no puede / no puedo","couldn't":"no podía / no pudo","wouldn't":"no -ría","shouldn't":"no debería","isn't":"no es / no está","aren't":"no son / no están","wasn't":"no era / no estaba","weren't":"no eran / no estaban","haven't":"no he / no han","hasn't":"no ha","hadn't":"no había","mustn't":"no debes","i'm":"yo soy / yo estoy","you're":"tú eres / estás","he's":"él es / está / ha","she's":"ella es / está / ha","it's":"es / está","we're":"somos / estamos","they're":"son / están","i've":"yo he","you've":"tú has","we've":"hemos","they've":"han","i'll":"yo (futuro)","you'll":"tú (futuro)","he'll":"él (futuro)","she'll":"ella (futuro)","it'll":"(futuro)","we'll":"nosotros (futuro)","they'll":"ellos (futuro)","i'd":"yo -ría / yo había","you'd":"tú -rías / habías","we'd":"nosotros -ríamos","that's":"eso es","there's":"hay","what's":"qué es / cuál es","where's":"dónde está","who's":"quién es","how's":"cómo está / cómo va","here's":"aquí está",
+"and":"y","or":"o","but":"pero","so":"así que / tan","because":"porque","if":"si","when":"cuando","while":"mientras","than":"que (comparación)","then":"entonces / luego","as":"como / mientras","although":"aunque","though":"aunque","until":"hasta","unless":"a menos que","since":"desde / ya que","before":"antes de","after":"después de","also":"también","too":"también / demasiado","either":"tampoco / cualquiera","neither":"tampoco / ninguno","just":"solo / acabar de","only":"solo","even":"incluso / aun","still":"todavía","yet":"todavía / ya","already":"ya","again":"otra vez","very":"muy","really":"realmente / de verdad","quite":"bastante","pretty":"bastante / bonito","almost":"casi","maybe":"tal vez","perhaps":"quizás","probably":"probablemente","always":"siempre","never":"nunca","often":"seguido","usually":"normalmente","sometimes":"a veces","ever":"alguna vez","now":"ahora","here":"aquí","there":"ahí / allá","there is":"hay","there are":"hay","where":"dónde","what":"qué","who":"quién","whom":"a quién","whose":"de quién","which":"cuál / que","why":"por qué","how":"cómo","how much":"cuánto","how many":"cuántos","how often":"qué tan seguido","how long":"cuánto tiempo","yes":"sí","ok":"está bien","okay":"está bien","oh":"oh / ah","well":"bien / pues","sure":"claro","please":"por favor","thanks":"gracias","sorry":"perdón / lo siento","hi":"hola","hello":"hola","bye":"adiós","wow":"guau",
+"in":"en / dentro de","on":"en / sobre","at":"en / a (hora)","to":"a / para","from":"de / desde","of":"de","for":"para / por / durante","with":"con","without":"sin","about":"sobre / acerca de / como","by":"por / para (fecha)","into":"hacia dentro","out":"fuera","up":"arriba","down":"abajo","over":"sobre / encima","under":"debajo","off":"apagado / fuera","through":"a través de","during":"durante","near":"cerca","far":"lejos","next":"siguiente / próximo","last":"último / pasado","first":"primero","second":"segundo","third":"tercero","one":"uno","two":"dos","three":"tres","four":"cuatro","five":"cinco","six":"seis","seven":"siete","eight":"ocho","nine":"nueve","ten":"diez","eleven":"once","fifteen":"quince","twenty":"veinte","thirty":"treinta","forty":"cuarenta","fifty":"cincuenta","sixty":"sesenta","eighty":"ochenta","hundred":"cien","thousand":"mil","million":"millón",
+"good":"bueno","bad":"malo","great":"genial / gran","nice":"bonito / agradable","new":"nuevo","old":"viejo / antiguo","big":"grande","small":"pequeño","long":"largo","short":"corto / bajo","high":"alto","low":"bajo","right":"correcto / derecha","wrong":"mal / incorrecto","better":"mejor","best":"el mejor","worse":"peor","worst":"el peor","important":"importante","different":"diferente","same":"mismo","own":"propio","free":"libre / gratis","busy":"ocupado","ready":"listo","sure":"seguro / claro","happy":"feliz","sad":"triste","tired":"cansado","hungry":"con hambre","late":"tarde","early":"temprano","fine":"bien","day":"día","days":"días","week":"semana","month":"mes","year":"año","time":"tiempo / hora / vez","times":"veces","today":"hoy","tonight":"esta noche","tomorrow":"mañana","yesterday":"ayer","morning":"mañana","afternoon":"tarde","evening":"tarde / noche","night":"noche","home":"casa","house":"casa","people":"gente","person":"persona","man":"hombre","woman":"mujer","men":"hombres","women":"mujeres","child":"niño","kids":"niños","friend":"amigo","family":"familia","thing":"cosa","things":"cosas","way":"manera / camino","place":"lugar","world":"mundo","life":"vida","job":"trabajo","money":"dinero","idea":"idea","problem":"problema","question":"pregunta","answer":"respuesta","name":"nombre","word":"palabra","school":"escuela","project":"proyecto","food":"comida","main":"principal","perfect":"perfecto","dad":"papá","mom":"mamá","true":"cierto / verdad","away":"lejos / fuera","video":"video","photo":"foto","rather":"más bien / preferir","point":"punto","earlier":"antes / más temprano","clear":"claro","mistake":"error","restaurant":"restaurante","test":"prueba / examen","client":"cliente","cost":"costo / costar","store":"tienda","decision":"decisión","clothes":"ropa","hospital":"hospital","else":"más / otro","roommate":"compañero de cuarto","design":"diseño","exactly":"exactamente","excellent":"excelente","library":"biblioteca","fair":"justo","alone":"solo","town":"pueblo","include":"incluir","area":"zona","final":"final","presentation":"presentación","touch":"contacto / tocar","interview":"entrevista","bridge":"puente","real":"real","visitor":"visitante","present":"presentar / regalo","limited":"limitado","account":"cuenta","drop":"bajar / caer","document":"documento","analyst":"analista","product":"producto","entitled":"con derecho a","girl":"niña / chica","boy":"niño / chico","luck":"suerte","simple":"sencillo","special":"especial","side":"lado","sea":"mar","july":"julio","december":"diciembre","march":"marzo","january":"enero","april":"abril","may":"mayo / poder","june":"junio","august":"agosto","september":"septiembre","october":"octubre","november":"noviembre","february":"febrero","balcony":"balcón","omelette":"omelette (tortilla de huevo)","grandparents":"abuelos","monkey":"mono","basketball":"basquetbol","medium":"mediano","popcorn":"palomitas","kite":"papalote","lead":"dirigir","ban":"prohibir","architect":"arquitecto","healthy":"sano","nuts":"nueces","guy":"chavo / tipo","ankle":"tobillo","lemon":"limón","grey":"gris","following":"siguiente / siguiendo","mail":"correo","com":"com (punto com)","mr":"señor","mrs":"señora","ms":"señorita / señora","dr":"doctor"};
+const IRR={was:'be',were:'be',went:'go',had:'have',did:'do',made:'make',took:'take',got:'get',saw:'see',came:'come',said:'say',told:'tell',thought:'think',knew:'know',bought:'buy',ate:'eat',drank:'drink',slept:'sleep',wrote:'write',ran:'run',gave:'give',found:'find',left:'leave',felt:'feel',kept:'keep',met:'meet',paid:'pay',sent:'send',spent:'spend',taught:'teach',won:'win',lost:'lose',broke:'break',chose:'choose',forgot:'forget',began:'begin',swam:'swim',sang:'sing',fell:'fall',heard:'hear',understood:'understand',stood:'stand',sat:'sit',wore:'wear',drove:'drive',rode:'ride',flew:'fly',grew:'grow',threw:'throw',caught:'catch',brought:'bring',built:'build',sold:'sell',held:'hold',led:'lead',meant:'mean',slid:'slide',spoke:'speak',woke:'wake',children:'child',people:'person',men:'man',women:'woman',feet:'foot',teeth:'tooth',better:'good',best:'good'};
+let TRM=null,WDM=null;
+const gnorm=s=>String(s).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9'\- ]+/g,' ').replace(/\s+/g,' ').trim();
+function glossInit(){if(TRM)return;TRM=new Map();WDM=new Map();
+  DLG_ES.forEach(([en,es])=>TRM.set(gnorm(en),es));
+  [...LV,...TOP].forEach(l=>l.units.forEach(u=>{u.f.forEach(([es,en])=>{if(!TRM.has(gnorm(en)))TRM.set(gnorm(en),es)});u.w.forEach(w=>{const k=gnorm(vcl(w.en));if(!WDM.has(k))WDM.set(k,w.es)})}));
+  VOC.forEach(s=>{s.cats.forEach(c=>c.items.forEach(it=>{const k=gnorm(vcl(it.en).replace('…',''));if(!WDM.has(k))WDM.set(k,it.es);TRM.set(gnorm(it.xe),it.xs)}));
+    s.verbs.forEach(v=>{if(v.base!=='be'){[v.base].forEach(f=>{if(!WDM.has(f))WDM.set(f,v.inf)});[v.past,v.pp].forEach(f=>{if(!WDM.has(f))WDM.set(f,v.inf+' (pasado)')});if(!WDM.has(v.ing))WDM.set(v.ing,v.ger)}
+      s.tenses.forEach(t=>{const [en,es]=vEx(v,t.k);TRM.set(gnorm(en),es)})})});
+  Object.entries(CORE_ES).forEach(([k,v])=>{if(!WDM.has(k)||k.length<=4)WDM.set(k,v)})}
+function trES(en){glossInit();return TRM.get(gnorm(en))||TRM.get(gnorm(en).replace(/^(and|but|so|oh|well) /,''))||(WDM.get(gnorm(vcl(en)))||'')}
+function wordES(w){glossInit();let k=gnorm(w).replace(/^'+|'+$/g,'');if(!k)return '';const g=x=>WDM.get(x);
+  if(g(k))return g(k);if(/'s$/.test(k)&&g(k.slice(0,-2)))return g(k.slice(0,-2))+' (de)';if(IRR[k]&&g(IRR[k]))return g(IRR[k]);
+  const tries=[];if(/ies$/.test(k))tries.push(k.slice(0,-3)+'y');if(/es$/.test(k))tries.push(k.slice(0,-2));if(/s$/.test(k))tries.push(k.slice(0,-1));
+  if(/ied$/.test(k))tries.push(k.slice(0,-3)+'y');if(/ed$/.test(k))tries.push(k.slice(0,-2),k.slice(0,-1),k.slice(0,-3));
+  if(/ing$/.test(k))tries.push(k.slice(0,-3),k.slice(0,-3)+'e',k.slice(0,-4));if(/ly$/.test(k))tries.push(k.slice(0,-2));if(/er$/.test(k))tries.push(k.slice(0,-2),k.slice(0,-1),k.slice(0,-3));if(/est$/.test(k))tries.push(k.slice(0,-3),k.slice(0,-2));
+  for(const t of tries)if(g(t))return g(t);if(k.includes('-'))return k.split('-').map(x=>g(x)||x).join(' ');if(/^[A-Z]/.test(String(w).replace(/^[^A-Za-z]+/,'')))return '(nombre propio)';return ''}
+function glossTokens(en){glossInit();const raw=en.split(/\s+/).filter(Boolean),out=[];
+  for(let i=0;i<raw.length;i++){let used=false;for(const n of [3,2]){if(i+n>raw.length)continue;const ph=raw.slice(i,i+n).join(' ');const k=gnorm(ph);if(WDM.has(k)&&!/[.,!?;:]$/.test(raw.slice(i,i+n-1).join(' '))){out.push({t:ph,es:WDM.get(k)});i+=n-1;used=true;break}}
+    if(!used)out.push({t:raw[i],es:wordES(raw[i])})}return out}
+function glossHTML(en){return `<div class="sent" lang="en">${glossTokens(en).map((x,i)=>`<button type="button" class="tw" data-gi="${i}">${esc(x.t)}</button>`).join(' ')}</div>
+  <p class="small tapx">Toca la frase o una palabra para ver su significado.</p><div class="gloss" id="gloss" hidden></div>`}
+function bindGloss(root,en){const toks=glossTokens(en),es=trES(en),box=root.querySelector('#gloss');if(!box)return;
+  const show=sel=>{box.hidden=false;root.querySelectorAll('.tw').forEach((b,i)=>b.classList.toggle('on',i===sel));
+    box.innerHTML=`${es?`<p class="ges"><b>Traducción:</b> ${esc(es)}</p>`:''}${sel!=null?`<p class="gwd"><b lang="en">${esc(gnorm(toks[sel].t)||toks[sel].t)}</b> = ${esc(toks[sel].es||'(sin traducción en el diccionario)')}</p>`:''}
+      <details class="gall"${sel==null?' open':''}><summary>Significado de cada palabra</summary><ul>${toks.filter(x=>gnorm(x.t)).map(x=>`<li><b lang="en">${esc(gnorm(x.t))}</b> ${x.es?'= '+esc(x.es):'<i>—</i>'}</li>`).join('')}</ul></details>`};
+  root.querySelectorAll('.tw').forEach((b,i)=>b.onclick=e=>{e.stopPropagation();show(i);const w=gnorm(toks[i].t);if(w)say(w)});
+  const s=root.querySelector('.sent');if(s)s.onclick=()=>show(null)}
+
 /* ---------- temas ---------- */
 function temas(){const t=TOP.find(x=>x.id===S.topic)||TOP[0],v=$('v-temas');setLc(t.col);
   v.innerHTML=`<h2 class="vt">Inglés para…</h2><p>Lecciones y frases listas para usar en situaciones reales.</p>
@@ -6378,7 +8087,7 @@ function gHang(){openGame();const W=gWords(/^[a-z]{4,10}$/i).slice(0,5),g=G={i:0
     const w=W[g.i],en=w.en.toLowerCase(),got=new Set(),bad=new Set();$('lBar').style.width=(g.i/W.length*100)+'%';
     const draw=()=>{const won=[...en].every(c=>got.has(c)),lost=bad.size>=6;
       $('stage').innerHTML=`<div class="kind">Adivina la palabra · ${g.i+1} de ${W.length} · <span class="hearts">${'♥'.repeat(6-bad.size)}</span>${'♡'.repeat(bad.size)}</div><h2 class="q">${esc(w.es)}</h2>
-      <p class="gw" aria-label="Palabra oculta">${[...en].map(c=>got.has(c)||lost?c:'_').join(' ')}</p>
+      <p class="gwd" aria-label="Palabra oculta">${[...en].map(c=>got.has(c)||lost?c:'_').join(' ')}</p>
       <div class="keys">${ABC.map(c=>`<button class="key${got.has(c)?' ok':bad.has(c)?' no':''}" data-c="${c}"${got.has(c)||bad.has(c)||won||lost?' disabled':''}>${c}</button>`).join('')}</div>
       <p class="heard">${won?'<b style="color:var(--ok)">¡Correcto!</b>':lost?`<b style="color:var(--bad)">Era: ${esc(w.en)}</b>`:''}</p>`;
       if(won||lost){say(w.en);if(won)g.ok++;else addErr(w);setTimeout(()=>{g.i++;showW()},won?1200:1900);return}
@@ -6389,7 +8098,7 @@ function gTF(){const W=gUniq(poolWords());gRun('tf',{secs:45,xp:3,next:()=>{cons
 function gSurv(){const Q=lvOf(S.lvl).units.flatMap(u=>u.q);let pool=[];gRun('surv',{lives:3,next:()=>{if(!pool.length)pool=shuf(Q);const[q,a,...wr]=pool.pop();
   return {q:esc(q),opts:shuf([a,...wr]),a,after:q.replace('___',a).replace(/\s*\([^)]*\)/g,'')}}})}
 function gMiss(){const W=gWords(/^[a-z]{4,10}$/i).slice(0,10);gRun('miss',{n:W.length,next:g=>{const w=W[g.i],en=w.en.toLowerCase(),p=Math.random()*en.length|0,c=en[p];
-  return {q:`<span class="gw">${esc(en.slice(0,p))}<u>_</u>${esc(en.slice(p+1))}</span>`,sub:'Significa: '+esc(w.es),opts:shuf([c,...shuf(ABC.filter(x=>x!==c)).slice(0,3)]),a:c,word:w,after:w.en,grid:1}}})}
+  return {q:`<span class="gwd">${esc(en.slice(0,p))}<u>_</u>${esc(en.slice(p+1))}</span>`,sub:'Significa: '+esc(w.es),opts:shuf([c,...shuf(ABC.filter(x=>x!==c)).slice(0,3)]),a:c,word:w,after:w.en,grid:1}}})}
 function gOdd(){const W=gUniq(poolWords());gRun('odd',{n:8,next:()=>{const ws=shuf(W).slice(0,5),items=ws.slice(0,4).map((w,k)=>`${w.en} = ${(k?w:ws[4]).es}`);
   return {q:'¿Qué pareja está mal traducida?',opts:shuf(items),a:items[0],word:ws[0]}}})}
 function gGap(){const l=lvOf(S.lvl),F=gF().filter(f=>f[1].split(' ').some(w=>w.length>=3)).slice(0,10),seen=new Set(),all=levelF(l).flatMap(f=>f[1].split(' ')).filter(w=>w.length>=3&&!seen.has(w.toLowerCase())&&seen.add(w.toLowerCase()));
@@ -6965,7 +8674,7 @@ function render(){
   else if(st.type==='build'){st.tiles=st.tiles||shuf(st.a.split(' '));h+=`<h2 class="q">${esc(st.q)}</h2>${st.audio?`<div class="row"><button class="say big" data-say="${esc(st.a)}" aria-label="Reproducir">${SPK}</button><button class="btn" data-slow="${esc(st.a)}">Lento</button></div>`:''}<div class="slot" id="slot"></div><div class="pool">${st.tiles.map((t,i)=>`<button class="tile" data-t="${i}">${esc(t)}</button>`).join('')}</div>`}
   else if(st.type==='speak'){
     h+=st.mode==='say'?`<h2 class="q">Dilo en inglés:</h2><p class="big">${esc(st.es)}</p>${st.nohint?'':`<div class="row"><button class="btn" data-say="${esc(st.a)}">Escuchar pista</button></div>`}`
-      :`<h2 class="q">Escucha y repite:</h2><p class="big"><b>${esc(st.a)}</b></p><div class="row"><button class="say" data-say="${esc(st.a)}">${SPK} Escuchar</button><button class="btn" data-slow="${esc(st.a)}">Lento</button></div>`;
+      :`<h2 class="q">Escucha y repite:</h2>${glossHTML(st.a)}<div class="row"><button class="say" data-say="${esc(st.a)}">${SPK} Escuchar</button><button class="btn" data-slow="${esc(st.a)}">Lento</button></div>`;
     if(!selfMode&&SR){h+=`<button class="say big" id="mic" aria-label="Hablar">${MIC}</button><p class="heard" id="heard">Toca el micrófono y habla.</p>`;sk.hidden=false}
     else{h+=`<p class="heard">Aquí no se puede usar el micrófono. Repite la frase en voz alta dos veces y pulsa “Ya lo dije”.</p>`;ck.textContent='Ya lo dije';ck.disabled=false}}
   g.innerHTML=h+'</div>';
@@ -6976,7 +8685,7 @@ function render(){
   if(st.type==='listen')setTimeout(()=>say(st.speak),350);
   if(st.type==='pic'&&st.mode==='tap')setTimeout(()=>say(st.a),350);
   if(st.type==='build'&&st.audio)setTimeout(()=>say(st.a),350);
-  if(st.type==='speak'){if(st.mode==='repeat')setTimeout(()=>say(st.a),350);if($('mic'))$('mic').onclick=()=>listen(st);sk.onclick=()=>{L.i++;render()}}
+  if(st.type==='speak'){if(st.mode==='repeat'){setTimeout(()=>say(st.a),350);bindGloss(g,st.a)}if($('mic'))$('mic').onclick=()=>listen(st);sk.onclick=()=>{L.i++;render()}}
   if(st.type==='dialog'){const mark=i=>g.querySelectorAll('.bub').forEach((b,k)=>b.classList.toggle('on',k===i));
     $('play').onclick=()=>sayAll(st.lines,0,mark);$('slowp').onclick=()=>sayAll(st.lines,1,mark);
     if($('showt'))$('showt').onclick=()=>$('dlg').classList.toggle('blur');setTimeout(()=>sayAll(st.lines,0,mark),400)}
