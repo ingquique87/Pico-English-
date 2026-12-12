@@ -8612,7 +8612,9 @@ function salas(){const v=$('v-salas');setLc('--b1');
 /* ---------- motor de lecciones ---------- */
 let L=null;
 const mc=(kind,q,a,wrong,extra={})=>({type:'mc',kind,q,a,opts:shuf([a,...wrong]),...extra});
-const others=(u,w,k,n=3)=>shuf(u.w.filter(x=>x!==w).map(x=>x[k])).slice(0,n);
+const esK=s=>String(s).replace(/\s*\([^)]*\)/g,'').toLowerCase().split(/[\s\/,]+/).filter(w=>w.length>=4);
+const esSim=(a,b)=>{const A=esK(a),B=esK(b);return A.some(x=>B.some(y=>x.includes(y)||y.includes(x)))};
+const others=(u,w,k,n=3)=>{const ok=u.w.filter(x=>x!==w&&x[k]!==w[k]&&!esSim(x.es,w.es));const pool=ok.length>=n?ok:u.w.filter(x=>x!==w&&x[k]!==w[k]);return shuf(pool.map(x=>x[k])).slice(0,n)};
 function unitSteps(u,l){
   const ws=shuf(u.w),st=[];
   ws.slice(0,3).forEach(w=>st.push(mc('Vocabulario',`¿Qué significa “${w.en}”?`,w.es,others(u,w,'es'),{speak:w.en,word:w})));
@@ -8719,7 +8721,7 @@ function render(){
   g.innerHTML=h+'</div>';
   g.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
   g.querySelectorAll('[data-slow]').forEach(b=>b.onclick=()=>say(b.dataset.slow,1));
-  g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.o;ck.disabled=false;if(st.echo)say(sel)});
+  g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.o;ck.disabled=false;if(st.echo||(st.type==='mc'&&st.word&&st.a===st.word.en))say(sel)});
   g.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{b.classList.add('used');built.push(+b.dataset.t);drawSlot(st);});
   if(st.type==='listen')setTimeout(()=>say(st.speak),350);
   if(st.type==='pic'&&st.mode==='tap')setTimeout(()=>say(st.a),350);
