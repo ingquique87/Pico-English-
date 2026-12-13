@@ -1252,6 +1252,7 @@ const DRIVE_SEC=[
  {k:'shadow',n:'Escucha y repite',en:'Shadowing',d:'Oyes una frase, su traducción y la repites en voz alta imitando el ritmo.',art:'quote'},
  {k:'vocab',n:'Vocabulario en audio',en:'Audio flashcards',d:'Palabra en inglés, un momento para pensar, su significado y la repites.',art:'abc'},
  {k:'dialog',n:'Diálogos',en:'Podcast',d:'Conversaciones a dos voces, luego más lentas, y una pregunta para comprobar.',art:'video'},
+ {k:'verbs',n:'Verbos en todos sus tiempos',en:'Verb tenses',d:'Un verbo por los 14 tiempos: oyes la frase en español, la dices en inglés y después en negativo.',art:'clock'},
  {k:'talk',n:'Habla en voz alta',en:'Talk out loud',d:'Te damos una situación y hablas en inglés. Después oyes un ejemplo.',art:'phone'},
  {k:'mix',n:'Mezcla',en:'Mix',d:'Un poco de todo, como una lista de reproducción.',art:'spark'}];
 const DRIVE_TALK={
@@ -1273,7 +1274,8 @@ function drUnits(){const c=DR.cfg,l=lvOf(c.lvl);let us=l.units.map((u,i)=>({u,ke
 const drPause=w=>{const f={s:.7,m:1,l:1.5}[DR.cfg.pause]||1;return Math.round((1500+String(w).split(' ').length*550)*f)};
 const SAY=(text,o={})=>({k:'say',text,...o}),WAIT=ms=>({k:'wait',ms}),BEEP={k:'beep'};
 function drItem(kind){const c=DR.cfg,us=drUnits(),u=us[Math.random()*us.length|0];if(!u)return [SAY('No hay contenido en este nivel.',{es:1})];
-  if(kind==='mix')kind=['shadow','shadow','vocab','dialog','talk'][Math.random()*5|0];
+  if(kind==='mix')kind=['shadow','shadow','vocab','dialog','talk','verbs'][Math.random()*6|0];
+  if(kind==='verbs')return drVerb();
   if(kind==='shadow'){const pool=[...u.f.map(f=>({en:f[1],es:f[0]})),...[...(u.d||[]),...(u.d2||[])].map(x=>({en:x}))],p=pool[Math.random()*pool.length|0];
     return [SAY(p.en,{show:p.en}),WAIT(900),...(c.es&&p.es?[SAY(p.es,{es:1,show:p.es})]:[]),SAY(p.en,{slow:1,show:p.en}),BEEP,WAIT(drPause(p.en)),SAY(p.en,{show:p.en}),BEEP,WAIT(drPause(p.en))]}
   if(kind==='vocab'){const w=u.w[Math.random()*u.w.length|0];
@@ -1283,6 +1285,19 @@ function drItem(kind){const c=DR.cfg,us=drUnits(),u=us[Math.random()*us.length|0
     return [SAY('Diálogo: '+u.t,{es:1,show:u.t}),WAIT(500),...lines(0),WAIT(1200),SAY('Otra vez, más lento.',{es:1}),...lines(1),...(dq?[WAIT(800),SAY(dq[0],{es:1,show:dq[0]}),WAIT(4500),SAY('Respuesta: '+dq[1],{es:1,show:dq[1]})]:[]),WAIT(1500)]}
   const T=DRIVE_TALK[drBand(c.lvl)],t=T[Math.random()*T.length|0];
   return [SAY('Tu turno. '+t[0],{es:1,show:t[0]}),BEEP,WAIT(Math.round(9000*({s:.7,m:1,l:1.4}[c.pause]||1))),SAY('Por ejemplo:',{es:1}),SAY(t[1],{slow:1,show:t[1]}),BEEP,WAIT(drPause(t[1])),WAIT(800)]}
+/* verbos en el modo manejo: recorre los 14 tiempos de un verbo, en afirmativo y en negativo */
+const DR_NEG={ps:v=>"don't "+v.base,pc:v=>"'m not "+v.ing,pa:v=>"didn't "+v.base,pac:v=>"wasn't "+v.ing,pp:v=>"haven't "+v.pp,ppc:v=>"haven't been "+v.ing,pap:v=>"hadn't "+v.pp,papc:v=>"hadn't been "+v.ing,
+  fw:v=>"won't "+v.base,fg:v=>"'m not going to "+v.base,fc:v=>"won't be "+v.ing,fp:v=>"won't have "+v.pp,co:v=>"wouldn't "+v.base,cp:v=>"wouldn't have "+v.pp};
+function drVerbNeg(v,k){if(v.ex||!DR_NEG[k]||!VTM[k])return null;const n=DR_NEG[k](v),es=vEx(v,k)[1];
+  return [`I${n[0]==="'"?'':' '}${n} ${v.ce} ${VTM[k][0]}.`.replace(/\s+/g,' '),'No '+es.charAt(0).toLowerCase()+es.slice(1)]}
+function drVerb(){const sec=VOC.find(x=>x.k==='verbs');if(!sec||!sec.verbs.length)return drItem('shadow');const c=DR.cfg,T=sec.tenses,out=[];
+  if(!DR.vs||DR.vs.i>=T.length){const seen=DR.vs?DR.vs.seen:[],left=sec.verbs.filter(v=>!seen.includes(v.base)),pool=left.length?left:sec.verbs,v=pool[Math.random()*pool.length|0];
+    DR.vs={v,i:0,seen:left.length?[...seen,v.base]:[v.base]};out.push(SAY('Verbo:',{es:1}),SAY('to '+v.base,{show:'to '+v.base+' · '+v.inf}),...(c.es?[SAY(v.inf,{es:1})]:[]),WAIT(700))}
+  const v=DR.vs.v,t=T[DR.vs.i++],[en,es]=vEx(v,t.k),neg=drVerbNeg(v,t.k),think=Math.round(2200*({s:.7,m:1,l:1.4}[c.pause]||1));
+  const one=(e,s)=>c.es?[SAY(s,{es:1,show:s}),WAIT(think),SAY(e,{show:e}),SAY(e,{slow:1,show:e}),BEEP,WAIT(drPause(e))]:[SAY(e,{show:e}),SAY(e,{slow:1,show:e}),BEEP,WAIT(drPause(e))];
+  out.push(SAY(t.n,{es:1,show:t.n+' · '+t.en}),WAIT(300),...one(en,es));
+  if(neg)out.push(SAY('En negativo.',{es:1}),...one(neg[0],neg[1]));
+  out.push(WAIT(600));return out}
 function drNow(){return DR.elapsed+(DR.on&&!DR.paused&&DR.t0?Date.now()-DR.t0:0)}
 /* música de fondo generada con WebAudio (Modo manejo · Vocabulario en audio) */
 const MUS={on:false,bus:null,timer:null,t:0,step:0,style:null,vol:.08};
@@ -1340,7 +1355,7 @@ function drFinish(){const mins=Math.max(1,Math.round(drNow()/60000));drStop();co
   <div class="acts"><button class="btn main" id="drAgain">Otra sesión</button><button class="btn" id="drOut">Salir</button></div></div></div>`;
   $('drAgain').onclick=openDrive;$('drOut').onclick=drClose}
 function drStart(){const c=DR.cfg;S.drive=c;save();const sec=DRIVE_SEC.find(x=>x.k===c.sec);DR.label=sec.n+' · '+c.lvl;
-  Object.assign(DR,{on:true,paused:false,q:[],cur:null,item:[],elapsed:0,t0:Date.now(),text:''});
+  Object.assign(DR,{on:true,paused:false,q:[],cur:null,item:[],elapsed:0,t0:Date.now(),text:'',vs:null});
   try{if(!DR.audio){DR.audio=new Audio(drSilentUrl());DR.audio.loop=true}DR.audio.play().catch(()=>{})}catch(e){}
   try{if(!DR.ac)DR.ac=new (window.AudioContext||window.webkitAudioContext)();DR.ac.resume()}catch(e){}
   try{const ms=navigator.mediaSession;ms.setActionHandler('play',drPlay);ms.setActionHandler('pause',drPauseNow);ms.setActionHandler('nexttrack',drNext);ms.setActionHandler('previoustrack',drRepeat)}catch(e){}
