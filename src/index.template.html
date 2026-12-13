@@ -391,19 +391,6 @@ details.del[open]{padding-bottom:12px}
 .drend{text-align:center;padding-top:40px}.drend h2{font-size:34px;margin:10px 0}
 .drend .acts{max-width:420px;margin:18px auto 0}
 .drivebtn{grid-column:1/-1}
-/* verbos */
-.btn.vrb{grid-column:1/-1}
-.seg.seg3{grid-template-columns:repeat(3,1fr)}
-.vrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none}
-.vrow b{font-size:18px}.vrow .vf{color:var(--lc);font-weight:600;font-size:15px}.vrow i{display:block;font-style:normal;font-size:14px;color:var(--soft)}
-.vforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:8px;margin-bottom:16px}
-.vfm{text-align:left;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
-.vfm i{display:block;font-style:normal;font-size:13px;color:var(--soft)}.vfm b{font-size:17px}
-.vten{border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px}
-.vth b{font-size:17px}.vth i{font-size:14px;color:var(--soft)}
-.vten>.small{margin:4px 0 8px}.vse{display:block;color:var(--lc);font-weight:600}
-.vli{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.vli li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;font-size:17px}
 </style>
 </head>
 <body>
@@ -428,7 +415,6 @@ details.del[open]{padding-bottom:12px}
       <button class="btn main ib" id="spkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="bil">Habla<small>Speaking</small></span></button>
       <button class="btn" id="testBtn"><span class="bil">Test de nivel<small>Placement test</small></span></button>
       <button class="btn" id="revBtn">Repasar errores</button>
-      <button class="btn ib vrb" id="vrbBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg><span class="bil">Verbos en todos sus tiempos<small>Verb tables</small></span></button>
       <button class="btn ib drivebtn" id="driveBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16v-5l-2.5-5h-11L4 12z"/><path d="M4 12h16"/><circle cx="8" cy="17" r="1.6" fill="currentColor"/><circle cx="16" cy="17" r="1.6" fill="currentColor"/></svg><span class="bil">Modo manejo<small>Drive mode: aprende mientras conduces</small></span></button>
     </div>
   </section>
@@ -1520,224 +1506,6 @@ function temas(){const t=TOP.find(x=>x.id===S.topic)||TOP[0],v=$('v-temas');setL
     $('pb').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.cp).then(()=>{b.textContent='Copiado'},()=>{b.textContent='No se pudo'})}catch(e){b.textContent='No se pudo'}});};
   $('pq').oninput=draw;draw();}
 
-/* ---------- verbos en todos sus tiempos ---------- */
-// base|pasado|participio|español|-ing (solo si no sigue la regla)
-const VERB_IRR=`be|was / were|been|ser / estar
-have|had|had|tener / haber
-do|did|done|hacer
-go|went|gone|ir
-get|got|gotten|obtener / conseguir|getting
-make|made|made|hacer / fabricar
-say|said|said|decir
-see|saw|seen|ver
-know|knew|known|saber / conocer
-take|took|taken|tomar / llevar
-come|came|come|venir
-give|gave|given|dar
-think|thought|thought|pensar
-tell|told|told|decir / contar
-find|found|found|encontrar
-leave|left|left|irse / dejar
-feel|felt|felt|sentir
-bring|brought|brought|traer
-buy|bought|bought|comprar
-begin|began|begun|empezar|beginning
-keep|kept|kept|mantener / guardar
-hold|held|held|sostener
-write|wrote|written|escribir
-stand|stood|stood|estar de pie
-hear|heard|heard|oír
-let|let|let|dejar / permitir|letting
-mean|meant|meant|significar
-set|set|set|fijar / poner|setting
-meet|met|met|conocer / reunirse
-run|ran|run|correr|running
-pay|paid|paid|pagar
-sit|sat|sat|sentarse|sitting
-speak|spoke|spoken|hablar (un idioma)
-lose|lost|lost|perder
-grow|grew|grown|crecer / cultivar
-spend|spent|spent|gastar / pasar (tiempo)
-send|sent|sent|enviar
-build|built|built|construir
-fall|fell|fallen|caer
-cut|cut|cut|cortar|cutting
-sell|sold|sold|vender
-drive|drove|driven|manejar
-eat|ate|eaten|comer
-drink|drank|drunk|beber
-sleep|slept|slept|dormir
-swim|swam|swum|nadar|swimming
-read|read|read|leer
-teach|taught|taught|enseñar
-catch|caught|caught|atrapar
-fly|flew|flown|volar
-forget|forgot|forgotten|olvidar|forgetting
-forgive|forgave|forgiven|perdonar
-choose|chose|chosen|elegir
-break|broke|broken|romper
-wear|wore|worn|llevar puesto
-win|won|won|ganar|winning
-understand|understood|understood|entender
-sing|sang|sung|cantar
-put|put|put|poner|putting
-ride|rode|ridden|montar (bici, caballo)
-throw|threw|thrown|lanzar
-wake|woke|woken|despertar
-draw|drew|drawn|dibujar
-fight|fought|fought|pelear
-hide|hid|hidden|esconder
-lend|lent|lent|prestar
-shut|shut|shut|cerrar (de golpe)|shutting
-steal|stole|stolen|robar
-hurt|hurt|hurt|lastimar / doler
-become|became|become|convertirse en
-show|showed|shown|mostrar
-blow|blew|blown|soplar
-freeze|froze|frozen|congelar
-shake|shook|shaken|sacudir
-bite|bit|bitten|morder
-dig|dug|dug|cavar|digging
-feed|fed|fed|alimentar
-lead|led|led|dirigir
-ring|rang|rung|sonar (timbre)
-rise|rose|risen|subir / elevarse
-shoot|shot|shot|disparar`;
-const VERB_REG=`work|worked|worked|trabajar
-play|played|played|jugar / tocar
-live|lived|lived|vivir
-study|studied|studied|estudiar
-want|wanted|wanted|querer
-need|needed|needed|necesitar
-like|liked|liked|gustar
-love|loved|loved|amar / encantar
-help|helped|helped|ayudar
-talk|talked|talked|platicar
-walk|walked|walked|caminar
-cook|cooked|cooked|cocinar
-clean|cleaned|cleaned|limpiar
-open|opened|opened|abrir
-close|closed|closed|cerrar
-watch|watched|watched|ver (TV) / mirar
-listen|listened|listened|escuchar
-start|started|started|comenzar
-finish|finished|finished|terminar
-arrive|arrived|arrived|llegar
-call|called|called|llamar
-ask|asked|asked|preguntar / pedir
-answer|answered|answered|responder
-travel|traveled|traveled|viajar
-visit|visited|visited|visitar
-use|used|used|usar
-try|tried|tried|intentar / probar
-stop|stopped|stopped|parar / dejar de|stopping
-plan|planned|planned|planear|planning
-wait|waited|waited|esperar
-change|changed|changed|cambiar
-move|moved|moved|mover / mudarse
-dance|danced|danced|bailar
-learn|learned|learned|aprender
-remember|remembered|remembered|recordar
-decide|decided|decided|decidir
-enjoy|enjoyed|enjoyed|disfrutar
-hope|hoped|hoped|tener esperanza
-look|looked|looked|mirar / parecer
-carry|carried|carried|cargar
-cry|cried|cried|llorar
-explain|explained|explained|explicar
-follow|followed|followed|seguir
-happen|happened|happened|suceder
-improve|improved|improved|mejorar
-invite|invited|invited|invitar
-miss|missed|missed|extrañar / perder (el bus)
-prefer|preferred|preferred|preferir|preferring
-rain|rained|rained|llover
-relax|relaxed|relaxed|relajarse
-shop|shopped|shopped|ir de compras|shopping
-smile|smiled|smiled|sonreír
-turn|turned|turned|girar / voltear
-worry|worried|worried|preocuparse
-agree|agreed|agreed|estar de acuerdo
-believe|believed|believed|creer
-die|died|died|morir|dying`;
-const vIng=b=>/ie$/.test(b)?b.slice(0,-2)+'ying':/[^eoy]e$/.test(b)&&b!=='be'?b.slice(0,-1)+'ing':b+'ing';
-const vThird=b=>({be:'is',have:'has'})[b]||(/(s|x|z|ch|sh|o)$/.test(b)?b+'es':/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ies':b+'s');
-const VERBS=[[VERB_IRR,1],[VERB_REG,0]].flatMap(([t,irr])=>t.split('\n').map(x=>{const[b,p,pp,es,ing]=x.split('|');return{b,p,pp,es,irr,ing:ing||vIng(b),s:vThird(b)}})).sort((a,z)=>a.b.localeCompare(z.b));
-const VSUBJ=['I','You','He / She / It','We','They'];
-const VTENSES=[
-['ps','Presente simple','Present simple','Hábitos, rutinas y hechos.','presente: yo manejo'],
-['pc','Presente continuo','Present continuous','Lo que pasa ahora mismo o planes cercanos.','estar + gerundio: estoy manejando'],
-['pas','Pasado simple','Past simple','Acciones terminadas en el pasado.','pretérito: manejé'],
-['pac','Pasado continuo','Past continuous','Lo que estaba pasando en un momento del pasado.','estaba + gerundio: estaba manejando'],
-['pp','Presente perfecto','Present perfect','Experiencias y acciones pasadas que importan ahora.','he + participio: he manejado'],
-['ppc','Presente perfecto continuo','Present perfect continuous','Algo que empezó antes y sigue hasta ahora.','he estado + gerundio: he estado manejando'],
-['pap','Pasado perfecto','Past perfect','Lo que ya había pasado antes de otro momento pasado.','había + participio: había manejado'],
-['papc','Pasado perfecto continuo','Past perfect continuous','Lo que llevaba tiempo pasando antes de otro momento pasado.','había estado + gerundio'],
-['fw','Futuro con will','Future simple (will)','Decisiones del momento, promesas y predicciones.','futuro: manejaré'],
-['fg','Futuro con going to','Future (going to)','Planes e intenciones.','ir a + infinitivo: voy a manejar'],
-['fc','Futuro continuo','Future continuous','Lo que estará pasando en un momento del futuro.','estaré + gerundio: estaré manejando'],
-['fp','Futuro perfecto','Future perfect','Lo que ya habrá pasado antes de un momento futuro.','habré + participio: habré manejado'],
-['co','Condicional','Conditional (would)','Situaciones imaginarias y peticiones amables.','condicional: manejaría'],
-['cop','Condicional perfecto','Conditional perfect','Lo que habría pasado, pero no pasó.','habría + participio: habría manejado'],
-['im','Imperativo','Imperative','Órdenes, instrucciones y sugerencias.','imperativo: ¡maneja! / ¡no manejes!'],
-['mo','Verbos modales','Modal verbs','Poder, deber y posibilidad. El verbo va siempre en forma base.','poder, deber, quizás: puedo']];
-const VMODES=[['a','Afirmativo'],['n','Negativo'],['q','Pregunta']];
-const VMODAL=[['can',"can't",'puedo'],['could',"couldn't",'podría'],['should',"shouldn't",'debería'],['must',"mustn't",'debo'],['might','might not','quizás']];
-function conj(v,t,m,p){const S=VSUBJ[p],s=p?S.toLowerCase():'I',b=v.b,th=p===2,be=b==='be',ing=v.ing,pp=v.pp;
-  const Q=x=>x.charAt(0).toUpperCase()+x.slice(1)+'?',fix=x=>x.replace(/\s+/g,' ').replace(/ \?/,'?').trim();
-  const aux=(a,n,q,rest)=>fix(m==='a'?`${S} ${a} ${rest}`:m==='n'?`${S} ${n} ${rest}`:Q(`${q} ${s} ${rest}`));
-  const bp=p===0?'am':th?'is':'are',wp=p===0||th?'was':'were';
-  const beAux=rest=>fix(m==='a'?`${S} ${bp} ${rest}`:m==='n'?(p===0?`I'm not ${rest}`:`${S} ${th?"isn't":"aren't"} ${rest}`):Q(`${bp} ${s} ${rest}`));
-  const hv=th?'has':'have';
-  switch(t){
-    case 'ps':return be?beAux(''):m==='a'?`${S} ${th?v.s:b}`:aux('',th?"doesn't":"don't",th?'does':'do',b);
-    case 'pc':return beAux(ing);
-    case 'pas':return be?aux(wp,wp+"n't",wp,''):m==='a'?`${S} ${v.p}`:aux('',"didn't",'did',b);
-    case 'pac':return aux(wp,wp+"n't",wp,ing);
-    case 'pp':return aux(hv,hv+"n't",hv,pp);
-    case 'ppc':return aux(hv,hv+"n't",hv,'been '+ing);
-    case 'pap':return aux('had',"hadn't",'had',pp);
-    case 'papc':return aux('had',"hadn't",'had','been '+ing);
-    case 'fw':return aux('will',"won't",'will',b);
-    case 'fg':return beAux('going to '+b);
-    case 'fc':return aux('will',"won't",'will','be '+ing);
-    case 'fp':return aux('will',"won't",'will','have '+pp);
-    case 'co':return aux('would',"wouldn't",'would',b);
-    case 'cop':return aux('would',"wouldn't",'would','have '+pp)}}
-function vRows(v,t,m){const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
-  if(t==='im')return [m==='a'?cap(v.b)+'!':m==='n'?`Don't ${v.b}!`:`Shall we ${v.b}?`];
-  if(t==='mo')return VMODAL.map(([a,n])=>m==='a'?`I ${a} ${v.b}`:m==='n'?`I ${n} ${v.b}`:`${cap(a)} I ${v.b}?`);
-  return VSUBJ.map((x,p)=>conj(v,t,m,p))}
-const VB={q:'',f:'all',m:'a',v:null};
-function openVerbs(){$('lesson').classList.add('on');document.body.style.overflow='hidden';$('foot').hidden=true;$('lBar').style.width='0';setLc(lvOf(S.lvl).col);L={mode:'verbs'};VB.v?verbDetail():verbList()}
-function verbList(){VB.v=null;L={mode:'verbs'};const fold=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-  $('stage').innerHTML=`<div class="pop"><div class="kind">Verbos · Verb tables</div><h2 class="q">Verbos en todos sus tiempos<span class="en2" lang="en">${VERBS.length} verbos · ${VTENSES.length} tiempos</span></h2>
-  <p class="small" style="margin-top:-8px">Elige un verbo para ver cómo se dice en afirmativo, <b>negativo</b> y pregunta en cada tiempo.</p>
-  <input type="search" class="srch" id="vq" placeholder="Buscar en inglés o español (p. ej. manejar)" aria-label="Buscar verbo" value="${esc(VB.q)}">
-  <div class="seg seg3" role="tablist">${[['all','Todos'],['irr','Irregulares'],['reg','Regulares']].map(([k,t])=>`<button type="button" class="${VB.f===k?'on':''}" data-f="${k}">${t}</button>`).join('')}</div>
-  <div id="vl"></div></div>`;
-  const draw=()=>{const q=fold(VB.q.trim()),r=VERBS.filter(v=>(VB.f==='all'||(VB.f==='irr')===!!v.irr)&&(!q||fold(v.b+' '+v.p+' '+v.pp+' '+v.es).includes(q)));
-    $('vl').innerHTML=r.map(v=>`<button class="vrow" data-b="${esc(v.b)}"><span><b lang="en">${esc(v.b)}</b> <span class="vf" lang="en">${esc(v.p)} · ${esc(v.pp)}</span><i>${esc(v.es)}</i></span>${v.irr?'<span class="badge">irregular</span>':''}</button>`).join('')||'<p class="empty">No hay verbos con esa búsqueda.</p>';
-    $('vl').querySelectorAll('.vrow').forEach(b=>b.onclick=()=>{VB.v=VERBS.find(v=>v.b===b.dataset.b);say(VB.v.b);verbDetail()})};
-  $('vq').oninput=e=>{VB.q=e.target.value;draw()};
-  $('stage').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{VB.f=b.dataset.f;$('stage').querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));draw()});
-  draw();$('stage').scrollTop=0}
-function verbDetail(){const v=VB.v;L={mode:'verbs'};
-  const forms=[['Base','to '+v.b,v.b],['Pasado',v.p,v.p.split(' / ')[0]],['Participio',v.pp,v.pp],['Gerundio (-ing)',v.ing,v.ing],['3.ª persona',v.b==='be'?'is':v.s,v.b==='be'?'is':v.s]];
-  $('stage').innerHTML=`<div class="pop"><button class="btn" id="vback">← Todos los verbos</button>
-  <h2 class="q" style="margin-top:14px"><span lang="en">to ${esc(v.b)}</span><span class="en2">${esc(v.es)}${v.irr?' · verbo irregular':' · verbo regular'}</span></h2>
-  <div class="vforms">${forms.map(([k,t,sp])=>`<button class="vfm" data-say="${esc(sp)}"><i>${k}</i><b lang="en">${esc(t)}</b></button>`).join('')}</div>
-  <div class="seg seg3" role="tablist" aria-label="Forma">${VMODES.map(([k,t])=>`<button type="button" class="${VB.m===k?'on':''}" data-m="${k}">${t}</button>`).join('')}</div>
-  <div id="vt"></div>
-  <p class="small">Contracciones: don't = do not · doesn't = does not · didn't = did not · isn't = is not · aren't = are not · wasn't = was not · weren't = were not · haven't = have not · hasn't = has not · hadn't = had not · won't = will not · wouldn't = would not · can't = cannot.</p></div>`;
-  const draw=()=>{$('vt').innerHTML=VTENSES.map(([k,n,en,use,es])=>`<div class="vten"><div class="vth"><b>${n}</b> <i lang="en">${en}</i></div><p class="small">${use} <span class="vse">≈ en español: ${es.split(':')[0]}</span></p>
-      <ul class="vli">${vRows(v,k,VB.m).map(x=>`<li><button class="ib2" data-say="${esc(x)}" aria-label="Escuchar">${SPK}</button><span lang="en">${esc(x)}</span></li>`).join('')}</ul></div>`).join('');
-    $('vt').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say))};
-  $('vback').onclick=verbList;
-  $('stage').querySelectorAll('.vfm').forEach(b=>b.onclick=()=>say(b.dataset.say));
-  $('stage').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{VB.m=b.dataset.m;$('stage').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
-  draw();$('stage').scrollTop=0}
-
 /* ---------- juegos y retos ---------- */
 const GAMES=[
 {id:'time',a:'bolt',n:'Contrarreloj',d:'60 segundos para traducir todas las palabras que puedas. Cada error resta 3 segundos.',rec:()=>`Récord: ${S.stats.bestTime} aciertos`},
@@ -2532,8 +2300,8 @@ function finish(){
   g.innerHTML=h;setFoot('','');ck.textContent='Volver al inicio';ck.disabled=false;ck.onclick=closeL;
 }
 $('close').onclick=closeL;
-$('driveBtn').onclick=openDrive;$('testBtn').onclick=startTest;$('lisBtn').onclick=()=>startPractice('listen');$('spkBtn').onclick=()=>startPractice('speak');$('revBtn').onclick=startReview;$('vrbBtn').onclick=openVerbs;
-document.addEventListener('keydown',e=>{if(!L)return;if(e.key==='Escape')closeL();if(L.mode==='game'||L.mode==='sheet'||L.mode==='call'||L.mode==='verbs')return;if(e.key==='Enter'&&!$('check').disabled&&document.activeElement.tagName!=='BUTTON')$('check').click();
+$('driveBtn').onclick=openDrive;$('testBtn').onclick=startTest;$('lisBtn').onclick=()=>startPractice('listen');$('spkBtn').onclick=()=>startPractice('speak');$('revBtn').onclick=startReview;
+document.addEventListener('keydown',e=>{if(!L)return;if(e.key==='Escape')closeL();if(L.mode==='game'||L.mode==='sheet'||L.mode==='call')return;if(e.key==='Enter'&&!$('check').disabled&&document.activeElement.tagName!=='BUTTON')$('check').click();
   const st=L.steps[L.i];if(st&&/^[1-4]$/.test(e.key)){const b=$('stage').querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}});
 boot();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
