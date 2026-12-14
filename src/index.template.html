@@ -1177,9 +1177,10 @@ const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 let voice=null,voice2=null;
 const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/google|samantha|natural/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null;voice2=v.find(x=>/^en/i.test(x.lang)&&x!==voice&&!/female|samantha/i.test(x.name))||null}catch(e){}};
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const NATIVE=!!window.PICO_NATIVE; // dentro de la app Android (Capacitor): voz y micrófono vienen de movil/native.js
 const AND=/Android/i.test(navigator.userAgent);const HAS_TTS='speechSynthesis' in window;
 let ttsOK=false,ttsShown=false,NOVOICE=false;const UQ=[],TTSLOG={err:'',n:0};
-const WV=/; wv\)|Version\/[\d.]+ Chrome\//.test(navigator.userAgent);
+const WV=!NATIVE&&/; wv\)|Version\/[\d.]+ Chrome\//.test(navigator.userAgent);
 function ttsDiag(){let v=[];try{v=speechSynthesis.getVoices()}catch(e){}const en=v.filter(x=>/^en/i.test(x.lang));
   return `Diagnóstico: ${HAS_TTS?'voz disponible':'sin voz en este navegador'} · voces ${v.length} (inglés ${en.length}) · ${WV?'vista web (WebView)':'Chrome'}${TTSLOG.err?' · error: '+TTSLOG.err:''}${ttsOK?' · la voz sí arrancó':''}`}
 function mkU(t,slow,v){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(v&&!NOVOICE&&(!AND||v.localService))u.voice=v;
@@ -1814,7 +1815,7 @@ async function applyUpd(v){try{sessionStorage.setItem('pico-upd',v)}catch(e){}
   hardReset()}
 function updBar(v){let b=$('updb');if(!b){b=document.createElement('div');b.id='updb';b.className='updb';b.setAttribute('role','status');document.body.appendChild(b)}
   b.innerHTML=`<span>Hay una versión nueva (${esc(v.replace('pico-',''))})</span><button class="btn main" id="updgo">Actualizar</button>`;$('updgo').onclick=()=>{b.remove();applyUpd(v)}}
-async function checkUpdate(manual){if(UPD.busy||!navigator.onLine){if(manual)updMsg(navigator.onLine?'Revisando…':'Sin conexión a internet.');return}
+async function checkUpdate(manual){if(NATIVE){if(manual)updMsg('En la app, las actualizaciones llegan desde Play Store.');return}if(UPD.busy||!navigator.onLine){if(manual)updMsg(navigator.onLine?'Revisando…':'Sin conexión a internet.');return}
   UPD.busy=true;UPD.t=Date.now();if(manual)updMsg('Revisando…');
   // Espera máxima de 8 s: si la conexión con el sitio se queda colgada, no se bloquea la revisión.
   const ac=typeof AbortController==='function'?new AbortController():null,to=setTimeout(()=>ac&&ac.abort(),8000);
@@ -1835,9 +1836,9 @@ function aboutHTML(){const f=n=>(n/1000).toFixed(1).replace('.',',')+' s';
   ${row('Versión',APPV.replace('pico-',''))}
   ${row('Última apertura',n?f(BOOTMS||n.domInteractive):'—')}
   ${row('Carga de la página',n?f(n.responseEnd):'—')}
-  ${row('Funciona sin internet',sw?'Sí':'Todavía no (abre la app con internet una vez)')}
+  ${row('Funciona sin internet',sw||NATIVE?'Sí':'Todavía no (abre la app con internet una vez)')}
   ${row('Soporte',`<a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Pico English')}">${SUPPORT}</a>`)}
-  </dl><p class="abupd"><button class="btn" id="abchk">Buscar actualización</button> <span class="small" id="abupd" role="status"></span></p><p class="small"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p></div></details>`}
+  </dl>${NATIVE?'':`<p class="abupd"><button class="btn" id="abchk">Buscar actualización</button> <span class="small" id="abupd" role="status"></span></p>`}<p class="small"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p></div></details>`}
 
 /* ---------- cuentas, grupos y panel del maestro (Firebase) ---------- */
 const CFG=window.PICO_FIREBASE||null;
@@ -1848,7 +1849,7 @@ const isTeacher=()=>!!(ME&&ME.role==='teacher');
 const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const ts=()=>firebase.firestore.FieldValue.serverTimestamp();
 const freshState=()=>{const s=JSON.parse(JSON.stringify(DEF));s.stats={lessons:0,speak:0,listen:0,daily:0,games:0,bestTime:0,bestPairs:0,spell:0,calls:0,rooms:0,drive:0};return s};
-const AERR={'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No hay una cuenta con ese correo.','auth/invalid-email':'El correo no es válido.','auth/missing-email':'Escribe tu correo.','auth/email-already-in-use':'Ya existe una cuenta con ese correo. Inicia sesión.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/missing-password':'Escribe tu contraseña.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos.','auth/network-request-failed':'Sin conexión. Revisa tu internet.','auth/popup-closed-by-user':'Se cerró la ventana de Google antes de terminar.','auth/cancelled-popup-request':'Se cerró la ventana de Google antes de terminar.','auth/unauthorized-domain':'Este dominio no está autorizado en Firebase (Authentication → Configuración → Dominios autorizados).','auth/operation-not-allowed':'Este método de acceso no está activado en Firebase.','permission-denied':'No tienes permiso para esta acción. Revisa las reglas de Firestore.','unavailable':'Sin conexión. Revisa tu internet.','pico/code':'No encontramos ese código de grupo. Revísalo con tu maestro.','pico/name':'Escribe tu nombre.','pico/nocode':'Escribe el código de tu grupo o elige "Sin grupo".','pico/gname':'Escribe un nombre para el grupo.'};
+const AERR={'native-google':'En la app, por ahora entra con correo y contraseña. Si tu cuenta es de Google, toca «¿Olvidaste tu contraseña?» y escribe tu correo de Google: te llegará un enlace para crear una contraseña.','native-google-del':'Para eliminar una cuenta de Google desde la app, primero crea una contraseña con «¿Olvidaste tu contraseña?», o elimínala desde la página web.','auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No hay una cuenta con ese correo.','auth/invalid-email':'El correo no es válido.','auth/missing-email':'Escribe tu correo.','auth/email-already-in-use':'Ya existe una cuenta con ese correo. Inicia sesión.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/missing-password':'Escribe tu contraseña.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos.','auth/network-request-failed':'Sin conexión. Revisa tu internet.','auth/popup-closed-by-user':'Se cerró la ventana de Google antes de terminar.','auth/cancelled-popup-request':'Se cerró la ventana de Google antes de terminar.','auth/unauthorized-domain':'Este dominio no está autorizado en Firebase (Authentication → Configuración → Dominios autorizados).','auth/operation-not-allowed':'Este método de acceso no está activado en Firebase.','permission-denied':'No tienes permiso para esta acción. Revisa las reglas de Firestore.','unavailable':'Sin conexión. Revisa tu internet.','pico/code':'No encontramos ese código de grupo. Revísalo con tu maestro.','pico/name':'Escribe tu nombre.','pico/nocode':'Escribe el código de tu grupo o elige "Sin grupo".','pico/gname':'Escribe un nombre para el grupo.'};
 const msg=e=>AERR[e&&e.code]||('Algo salió mal'+(e&&e.code?` (${e.code})`:'')+'. Intenta de nuevo.');
 
 /* --- sincronización del avance --- */
@@ -1914,7 +1915,7 @@ async function submitAuth(){const btn=$('asub'),lbl=btn.textContent,err=t=>{if($
     else if(authMode==='profile'){const p=signupData();await createProfile(auth.currentUser,p);await enter()}
   }catch(e){err(msg(e))}
   if(btn.isConnected){btn.disabled=false;btn.textContent=lbl}}
-async function google(){try{await needFB()}catch(e){if($('aerr'))$('aerr').textContent=msg(e);return}const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+async function google(){if(NATIVE){if($('aerr'))$('aerr').textContent=msg({code:'native-google'});return}try{await needFB()}catch(e){if($('aerr'))$('aerr').textContent=msg(e);return}const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await auth.signInWithPopup(p)}catch(e){if(/popup-blocked|operation-not-supported/.test(e.code||''))return auth.signInWithRedirect(p);if($('aerr'))$('aerr').textContent=msg(e)}}
 
 /* --- sesión --- */
@@ -1941,7 +1942,7 @@ function applyRole(){const t=isTeacher();document.querySelector('#tabs [data-t=g
 /* Firebase se carga en segundo plano: la app nunca espera a la red para mostrarse */
 let fbP=null;
 function loadFB(){if(auth)return Promise.resolve();if(fbP)return fbP;
-  fbP=(async()=>{const b=`https://www.gstatic.com/firebasejs/${FBV}/`;await loadJS(b+'firebase-app-compat.js');await Promise.all([loadJS(b+'firebase-auth-compat.js'),loadJS(b+'firebase-firestore-compat.js')]);
+  fbP=(async()=>{const b=NATIVE?'fb/':`https://www.gstatic.com/firebasejs/${FBV}/`;await loadJS(b+'firebase-app-compat.js');await Promise.all([loadJS(b+'firebase-auth-compat.js'),loadJS(b+'firebase-firestore-compat.js')]);
     if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();try{db.settings({ignoreUndefinedProperties:true})}catch(e){}
     auth.getRedirectResult().catch(e=>{if($('aerr'))$('aerr').textContent=msg(e)});
     auth.onAuthStateChanged(u=>{handleUser(u).catch(e=>authScreen('login',{err:msg(e)}))})})()
@@ -1969,7 +1970,7 @@ let DELETING=false;
 const usesPassword=()=>{try{return auth.currentUser.providerData.some(p=>p.providerId==='password')}catch(e){return false}};
 async function deleteAccount(pw){const u=auth&&auth.currentUser;if(!u||!db)throw{code:'unavailable'};
   if(pw)await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pw));
-  else{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account',login_hint:u.email||''});await u.reauthenticateWithPopup(p)}
+  else{if(NATIVE)throw{code:'native-google-del'};const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account',login_hint:u.email||''});await u.reauthenticateWithPopup(p)}
   DELETING=true;clearTimeout(pushT);const uid=u.uid,teacher=isTeacher(),gid=ME&&ME.groupId;
   const killRooms=async g=>{const rs=await db.collection('groups').doc(g).collection('rooms').get();
     for(const r of rs.docs){const at=await r.ref.collection('att').get();await Promise.all(at.docs.map(d=>d.ref.delete()));await r.ref.delete()}};
@@ -2388,8 +2389,15 @@ $('close').onclick=closeL;
 $('driveBtn').onclick=openDrive;$('testBtn').onclick=startTest;$('lisBtn').onclick=()=>startPractice('listen');$('spkBtn').onclick=()=>startPractice('speak');$('revBtn').onclick=startReview;
 document.addEventListener('keydown',e=>{if(!L)return;if(e.key==='Escape')closeL();if(L.mode==='game'||L.mode==='sheet'||L.mode==='call')return;if(e.key==='Enter'&&!$('check').disabled&&document.activeElement.tagName!=='BUTTON')$('check').click();
   const st=L.steps[L.i];if(st&&/^[1-4]$/.test(e.key)){const b=$('stage').querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}});
+// Botón Atrás de Android en la app: cierra lo que esté abierto antes de salir.
+if(NATIVE)try{const AP=window.PICO_PLUGINS&&PICO_PLUGINS.App;AP&&AP.addListener('backButton',()=>{
+  if(document.getElementById('ttsHelp')){hideTts();return}
+  if(L){closeL();return}
+  if($('drive').classList.contains('on')){drClose();return}
+  const t=location.hash.slice(1);if(t&&t!=='aprender'&&!$('auth').classList.contains('on')){location.hash='#aprender';return}
+  AP.exitApp()})}catch(e){}
 boot();
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if(!window.PICO_NATIVE&&'serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 </body>

@@ -15,7 +15,8 @@ Responde al usuario en **español**.
 | `firebase-config.js` | Configuración real del proyecto Firebase `pico-english`. `build.py` la copia dentro de `index.html` (`<script id="cfg">`) para no esperar otra descarga al abrir. |
 | `firestore.rules` | Reglas de seguridad (copiar a Firebase → Firestore → Reglas). |
 | `privacidad.html`, `eliminar-cuenta.html` | Páginas estáticas (no se generan con build.py). |
-| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v34`) en cada cambio publicado.** |
+| `movil/` | **App Android con Capacitor** (no usa Chrome: la app va dentro del APK). Ver `movil/LEEME.md`. `prepare.mjs` arma `movil/www` desde `index.html`; `native.js` imita voz, micrófono y wakeLock con complementos nativos. GitHub Actions (`.github/workflows/android.yml`) genera el APK de prueba y el AAB para Play. |
+| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v35`) en cada cambio publicado.** |
 
 Para regenerar: `python3 src/build.py` (debe terminar con `problems 0`).
 
@@ -64,9 +65,12 @@ Claves de ilustración válidas: hi, family, clock, coffee, beach, bag, suitcase
 
 - **Apertura rápida y sin conexión**: `boot()` muestra la app al instante si hay sesión guardada (`S.uid` + `S.me`) y, si no, la pantalla de acceso de inmediato; Firebase se carga en segundo plano con `loadFB()` (se reintenta al volver la red, al tocar Entrar o Google). El aviso `#anet` dice si no hay internet. `sw.js`: archivos propios con **copia guardada primero** (abre al instante) y la versión nueva se descarga en segundo plano para la próxima apertura (por eso un cambio publicado se ve al segundo arranque); guarda `firebase-config.js` y las librerías de Firebase al instalar (si cambias `FBV`, cambia también `FB` en `sw.js`). Firebase y la fuente Lexend se piden después del evento `load` (`late` en `boot()`), para que la barra de carga del APK desaparezca en cuanto se ve la app. Al final de Logros, el apartado **Acerca de** (`aboutHTML()`, plegado en un `<details>`: se abre al tocar el título) muestra la versión (`APPV`, que `build.py` toma de `CACHE` en `sw.js`), un botón *Buscar actualización*, cuánto tardó la última apertura (app lista y carga de la página), si funciona sin internet, el correo de soporte y los enlaces de privacidad. **Actualizaciones** (`checkUpdate`): al abrir la app (y al volver a ella tras 1 min) compara `APPV` con `CACHE` del `sw.js` publicado; si hay versión nueva y no estás en una lección ni en Modo manejo, la aplica sola (`applyUpd`: `reg.update()` y recarga; si el service worker no cambia en 10 s, `hardReset` borra la copia guardada y carga de internet). Si estás ocupado, sale el aviso `#updb` con botón Actualizar. `sessionStorage['pico-upd']` evita recargas en bucle.
 
+- **App nativa (Capacitor)**: en la plantilla, `NATIVE` (= `window.PICO_NATIVE`, lo pone `movil/native.js`) hace que Firebase se cargue de `fb/`, no se registre el service worker ni se busquen versiones (se actualiza por Play Store), el botón Atrás de Android cierre lección / Modo manejo / pestaña antes de salir, y el botón de Google muestre el aviso `native-google` (falta el complemento de Firebase y `google-services.json`). **Después de cambiar la app web, para el APK: `cd movil && node prepare.mjs && npx cap sync android`.**
+
 ## Pendiente
 
-1. **C1:** escribir las 10 unidades que faltan (`C1n2.txt`). Temas propuestos: verbos de patrón (accuse of, blame for), condicionales sin if (but for, otherwise), posición de only/even, adjetivo + preposición (conducive to, prone to), lenguaje vago (sort of, or so), colocaciones de negocios, idioms de negocios, verbos preposicionales formales (account for, refrain from), probabilidad (bound to, set to, liable to) y un repaso C1 (presentación académica).
+1. **App Android:** activar el inicio con Google dentro de la app (pasos en `movil/LEEME.md`) y crear la clave de firma para Play.
+2. **C1:** escribir las 10 unidades que faltan (`C1n2.txt`). Temas propuestos: verbos de patrón (accuse of, blame for), condicionales sin if (but for, otherwise), posición de only/even, adjetivo + preposición (conducive to, prone to), lenguaje vago (sort of, or so), colocaciones de negocios, idioms de negocios, verbos preposicionales formales (account for, refrain from), probabilidad (bound to, set to, liable to) y un repaso C1 (presentación académica).
 
 ## Notas
 
