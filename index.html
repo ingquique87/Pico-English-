@@ -154,6 +154,7 @@ header{background:var(--band);color:#fff;padding:14px 0 8px}
 .w .ic .em{font-size:24px;line-height:1}
 .tts{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));max-height:70vh;overflow:auto;z-index:99;background:var(--card,#fff);color:var(--ink,#111);border:2px solid var(--bad,#d33);border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:560px;margin:auto;font-size:15px}
 .tts b{display:block;margin-bottom:6px}.tts .row{margin-top:10px;gap:8px;display:flex;flex-wrap:wrap}
+.updb{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:616px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.3)}.updb .btn{width:auto;padding:8px 14px}.abupd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.abupd .btn{width:auto}
 .about{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:8px 0 24px}.about p{margin:0 0 10px}.about dl{margin:0 0 10px}.about dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.about dt{color:var(--soft)}.about dd{margin:0;font-weight:600;text-align:right}
 .sndc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
 .opt{text-align:left;padding:14px 16px;min-height:54px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);font-size:17px}
@@ -8286,21 +8287,51 @@ function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();con
   v.innerHTML=`${acctHTML()}<h2 class="vt">Sonido</h2><div class="sndc"><button class="btn" id="sfxT" aria-pressed="${S.sfx!==false}">Efectos al tocar y responder: ${S.sfx===false?'No':'Sí'}</button><button class="btn" id="ttsT">Probar voz en inglés</button></div><p class="small" id="ttsDg">${ttsDiag()}</p><h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo'],[S.stats.vocab||0,'prácticas de vocabulario']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
   <p class="small">${S.badges.length} de ${BADGES.length} logros desbloqueados</p>
   <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges.includes(b.id)?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join('')}</div>`+aboutHTML();bindAcct();
-  if('caches' in window)caches.keys().then(k=>{const e=$('abver');k=k.filter(x=>x.startsWith('pico-')).sort();if(e)e.textContent=k.length?k[k.length-1].replace('pico-',''):'—'}).catch(()=>{})}
+  const ub=$('abchk');if(ub)ub.onclick=()=>checkUpdate(true)}
 // Datos de la última apertura (para revisar si tarda): tiempo hasta recibir la página y hasta ver la app.
 const T0=(()=>{try{return performance.getEntriesByType('navigation')[0]||null}catch(e){return null}})();
 let BOOTMS=0;
+/* ---------- actualizaciones: la app compara su versión con la publicada (sw.js) y se actualiza sola */
+const APPV='pico-v31';
+const UPD={t:0,start:Date.now(),busy:false};
+const updMsg=t=>{const e=$('abupd');if(e)e.textContent=t};
+const busyUI=()=>!!L||$('drive').classList.contains('on');
+async function hardReset(){ // borra la copia guardada y carga la versión publicada desde internet
+  try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}catch(e){}
+  try{const k=await caches.keys();await Promise.all(k.filter(x=>x.startsWith('pico-')).map(x=>caches.delete(x)))}catch(e){}
+  location.replace(location.pathname+'?u='+Date.now()+location.hash)}
+async function applyUpd(v){try{sessionStorage.setItem('pico-upd',v)}catch(e){}
+  updMsg('Actualizando…');
+  const sw=navigator.serviceWorker,reg=sw&&await sw.getRegistration().catch(()=>null);
+  if(reg){const ok=await new Promise(res=>{let d=false;const fin=x=>{if(!d){d=true;res(x)}};
+      sw.addEventListener('controllerchange',()=>fin(true),{once:true});setTimeout(()=>fin(false),10000);
+      reg.update().catch(()=>{})});
+    if(ok){location.reload();return}}
+  hardReset()}
+function updBar(v){let b=$('updb');if(!b){b=document.createElement('div');b.id='updb';b.className='updb';b.setAttribute('role','status');document.body.appendChild(b)}
+  b.innerHTML=`<span>Hay una versión nueva (${esc(v.replace('pico-',''))})</span><button class="btn main" id="updgo">Actualizar</button>`;$('updgo').onclick=()=>{b.remove();applyUpd(v)}}
+async function checkUpdate(manual){if(UPD.busy||!navigator.onLine){if(manual)updMsg(navigator.onLine?'Revisando…':'Sin conexión a internet.');return}
+  UPD.busy=true;UPD.t=Date.now();if(manual)updMsg('Revisando…');
+  try{const r=await fetch('sw.js?v='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/CACHE = '([^']+)'/);const v=m&&m[1];
+    if(!v||v===APPV){if(manual)updMsg('Ya tienes la versión más reciente.');try{sessionStorage.removeItem('pico-upd')}catch(e){}return}
+    let tried='';try{tried=sessionStorage.getItem('pico-upd')||''}catch(e){}
+    if(manual){applyUpd(v);return}
+    // Al abrir (o volver a) la app, si no estás en una lección, se actualiza sola; si no, aparece el aviso.
+    if(tried!==v&&!busyUI()&&Date.now()-UPD.start<20000)applyUpd(v);else updBar(v)}
+  catch(e){if(manual)updMsg('No se pudo revisar. Intenta de nuevo.')}
+  finally{UPD.busy=false}}
+try{if(/[?&]u=\d/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
 // Apartado "Acerca de" al final de Logros: versión, tiempos de la última apertura y contacto.
 function aboutHTML(){const f=n=>(n/1000).toFixed(1).replace('.',',')+' s';
   const n=T0,sw=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
   const row=(k,v,id)=>`<div><dt>${k}</dt><dd${id?` id="${id}"`:''}>${v}</dd></div>`;
   return `<h2 class="vt">Acerca de</h2><div class="about"><p><b>Pico English</b><br><span class="small">Aprende inglés desde español, del A1 al C1, parada a parada.</span></p><dl>
-  ${row('Versión','…','abver')}
+  ${row('Versión',APPV.replace('pico-',''))}
   ${row('Última apertura',n?f(BOOTMS||n.domInteractive):'—')}
   ${row('Carga de la página',n?f(n.responseEnd):'—')}
   ${row('Funciona sin internet',sw?'Sí':'Todavía no (abre la app con internet una vez)')}
   ${row('Soporte',`<a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Pico English')}">${SUPPORT}</a>`)}
-  </dl><p class="small"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p></div>`}
+  </dl><p class="abupd"><button class="btn" id="abchk">Buscar actualización</button> <span class="small" id="abupd" role="status"></span></p><p class="small"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p></div>`}
 
 /* ---------- cuentas, grupos y panel del maestro (Firebase) ---------- */
 const CFG=window.PICO_FIREBASE||null;
@@ -8422,6 +8453,8 @@ async function boot(){
   // Firebase y la fuente se piden después de que la página termina de cargar, para que la barra de carga desaparezca enseguida.
   const late=()=>setTimeout(()=>{loadFB().catch(()=>{});if(!document.getElementById('lexend')){const k=document.createElement('link');k.id='lexend';k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap';document.head.appendChild(k)}},50);
   if(document.readyState==='complete')late();else window.addEventListener('load',late,{once:true});
+  setTimeout(()=>checkUpdate(false),1500);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-UPD.t>60000){UPD.start=Date.now();checkUpdate(false)}});
   window.addEventListener('online',()=>{if(!auth)loadFB().catch(()=>{})})}
 
 /* --- tu cuenta (en Logros) --- */

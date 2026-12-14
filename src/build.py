@@ -33,6 +33,10 @@ assert out.count(tag)==1
 cfg=open(ROOT/'firebase-config.js',encoding='utf-8').read()
 assert '</script' not in cfg
 out=out.replace(tag,'<script id="cfg">'+cfg+'</script>')
+# La versión de la página es la misma que CACHE en sw.js (la app la compara con la publicada para actualizarse).
+ver=re.search(r"const CACHE = '([^']+)'",open(ROOT/'sw.js',encoding='utf-8').read()).group(1)
+assert out.count("'__APPV__'")==1
+out=out.replace("'__APPV__'","'"+ver+"'")
 open(ROOT/'index.html','w',encoding='utf-8').write(out)
 print('index.html generado')
 js=re.findall(r'<script>(.*?)</script>',out,re.S)[0];open('/tmp/pico_app.js','w').write(js)
