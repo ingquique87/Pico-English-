@@ -15,7 +15,7 @@ Responde al usuario en **español**.
 | `firebase-config.js` | Configuración real del proyecto Firebase `pico-english`. |
 | `firestore.rules` | Reglas de seguridad (copiar a Firebase → Firestore → Reglas). |
 | `privacidad.html`, `eliminar-cuenta.html` | Páginas estáticas (no se generan con build.py). |
-| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v24`) en cada cambio publicado.** |
+| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v25`) en cada cambio publicado.** |
 
 Para regenerar: `python3 src/build.py` (debe terminar con `problems 0`).
 
@@ -61,6 +61,8 @@ Claves de ilustración válidas: hi, family, clock, coffee, beach, bag, suitcase
 - **Vocabulario** (pestaña `#vocab`, `vocab()` / `VSEC` / `vPractice` en la plantilla; contenido en `src/packs/VOC.txt` cargado con `loadVoc`). 5 secciones: Verbos en todos sus tiempos (14 tiempos `T` + 34 verbos `V`; `B` es *to be* escrito a mano; los ejemplos en inglés y español se generan con `vEx` con sujeto *I*), Conectores, Preposiciones de tiempo y lugar, Adjetivos y adverbios, Frases de supervivencia. Formato: `#S clave|título|English|descripción|arte[|same]`, `C categoría|English|<p>nota</p>`, `I en|es|ejemplo en|ejemplo es[|mal1;mal2;mal3]`. El ejemplo en inglés debe contener la palabra (para el ejercicio de completar). `same` = los distractores de "completa" salen de la misma categoría. Práctica: 12 preguntas por sección, por categoría o 8 por verbo (modo `vocab`, cuenta en `S.stats.vocab`).
 
 - **Traducir en Escucha y repite**: en los ejercicios `speak` con `mode:'repeat'` la frase se muestra palabra por palabra (`glossHTML` / `bindGloss`). Al tocar la frase sale la traducción (`trES`: diálogos de `DLG.txt`, frases `F`, ejemplos de Vocabulario) y al tocar una palabra su significado (`wordES`: palabras `W`, Vocabulario, verbos y el diccionario básico `CORE_ES`, con reglas para plurales, -ed, -ing y verbos irregulares `IRR`). **Si agregas diálogos nuevos, añade su traducción a `DLG.txt`.**
+
+- **Apertura rápida y sin conexión**: `boot()` muestra la app al instante si hay sesión guardada (`S.uid` + `S.me`) y, si no, la pantalla de acceso de inmediato; Firebase se carga en segundo plano con `loadFB()` (se reintenta al volver la red, al tocar Entrar o Google). El aviso `#anet` dice si no hay internet. `sw.js`: archivos propios con red primero pero espera máxima `WAIT_MS` (2 s) y copia guardada al instante si el dispositivo está sin conexión; guarda `firebase-config.js` y las librerías de Firebase al instalar (si cambias `FBV`, cambia también `FB` en `sw.js`). La fuente Lexend ya no bloquea la primera pantalla.
 
 ## Pendiente
 

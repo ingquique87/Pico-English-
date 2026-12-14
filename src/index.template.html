@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE everyday learning: cheerful but clear, Spanish copy, short instructions
    IDEA a metro line: four stations A1 → B2, each unit a stop you collect
@@ -1834,7 +1834,7 @@ function authScreen(mode,d={}){authMode=mode;const a=$('auth');a.classList.add('
     <form id="af" novalidate>${up?`<label class="fld">Nombre<input id="an" autocomplete="name" maxlength="60" value="${esc(d.name||'')}"></label>${roleHTML(d.role)}${codeHTML(d.code,d.grp)}`:''}
     <label class="fld">Correo<input id="ae" type="email" autocomplete="email" value="${esc(d.email||'')}"></label>
     <label class="fld">Contraseña<input id="ap" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'Mínimo 6 caracteres':''}"></label>
-    <p class="aerr" id="aerr" role="alert">${esc(d.err||'')}</p><button class="btn main wide" id="asub">${up?'Crear cuenta':'Entrar'}</button></form>
+    <p class="aerr" id="aerr" role="alert">${esc(d.err||'')}</p><p class="small anet" id="anet" role="status">${navigator.onLine?'':NETMSG}</p><button class="btn main wide" id="asub">${up?'Crear cuenta':'Entrar'}</button></form>
     ${up?'':'<button type="button" class="lnk" id="forgot">¿Olvidaste tu contraseña?</button>'}
     <div class="or">o</div><button type="button" class="btn wide" id="gbtn">Continuar con Google</button>`}
   else if(mode==='reset')h=`<h2>Recuperar contraseña</h2><p class="small">Te enviaremos un enlace para crear una nueva.</p><form id="af" novalidate><label class="fld">Correo<input id="ae" type="email" autocomplete="email" value="${esc(d.email||'')}"></label><p class="aerr" id="aerr" role="alert">${esc(d.err||'')}</p><p class="aok" id="aok" role="status"></p><button class="btn main wide" id="asub">Enviar enlace</button></form><button type="button" class="lnk" data-m="login">← Volver</button>`;
@@ -1856,6 +1856,7 @@ const signupData=()=>{const p={name:fv('an'),role:pickRole(),grp:pickGrp(),code:
 const pickRole=()=>{const r=document.querySelector('#auth input[name=role]:checked');return r?r.value:'student'};
 async function submitAuth(){const btn=$('asub'),lbl=btn.textContent,err=t=>{if($('aerr'))$('aerr').textContent=t};btn.disabled=true;btn.textContent='Un momento…';err('');
   try{
+    if(!auth)await needFB();
     if(authMode==='login')await auth.signInWithEmailAndPassword(fv('ae'),$('ap').value);
     else if(authMode==='signup'){const p=signupData();pendingSignup=p;
       try{const c=await auth.createUserWithEmailAndPassword(fv('ae'),$('ap').value);c.user.updateProfile({displayName:p.name}).catch(()=>{})}catch(e){pendingSignup=null;throw e}}
@@ -1863,7 +1864,7 @@ async function submitAuth(){const btn=$('asub'),lbl=btn.textContent,err=t=>{if($
     else if(authMode==='profile'){const p=signupData();await createProfile(auth.currentUser,p);await enter()}
   }catch(e){err(msg(e))}
   if(btn.isConnected){btn.disabled=false;btn.textContent=lbl}}
-async function google(){const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+async function google(){try{await needFB()}catch(e){if($('aerr'))$('aerr').textContent=msg(e);return}const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await auth.signInWithPopup(p)}catch(e){if(/popup-blocked|operation-not-supported/.test(e.code||''))return auth.signInWithRedirect(p);if($('aerr'))$('aerr').textContent=msg(e)}}
 
 /* --- sesión --- */
@@ -1873,7 +1874,7 @@ async function createProfile(u,p){if(!p.name)throw{code:'pico/name'};const role=
   const d={name:p.name.slice(0,60),email:u.email||'',role,groupId:g?p.code:null,teacherUid:g?g.teacherUid:null,groupName:g?g.name:null,createdAt:ts()};
   await db.collection('users').doc(u.uid).set(d);setMe(u,d)}
 async function handleUser(u){
-  if(!u){ME=null;TG.groups=null;TG.stu=null;TG.unl={};RM.gid=null;RM.rooms=null;if(S.uid){S=freshState();try{localStorage.removeItem(K)}catch(e){}}applyRole();authScreen('login');return}
+  if(!u){ME=null;TG.groups=null;TG.stu=null;TG.unl={};RM.gid=null;RM.rooms=null;if(S.uid){S=freshState();try{localStorage.removeItem(K)}catch(e){}}applyRole();if(!($('auth').classList.contains('on')&&['login','signup','reset'].includes(authMode)))authScreen('login');return}
   let snap;
   try{snap=await db.collection('users').doc(u.uid).get()}
   catch(e){if(S.me&&S.me.uid===u.uid){ME=S.me;applyRole();hideAuth();show();return}authScreen('offline');return}
@@ -1887,14 +1888,25 @@ async function enter(){
   if(S.last&&S.last!==day()&&S.last!==day(-1))S.streak=0;
   save();pushNow();applyRole();hideAuth();show()}
 function applyRole(){const t=isTeacher();document.querySelector('#tabs [data-t=grupos]').hidden=!t;document.querySelector('#tabs [data-t=salas]').hidden=!canRooms();const nt=document.querySelectorAll('#tabs a:not([hidden])').length;$('tabs').style.setProperty('--tabs',nt);$('tabs').classList.toggle('many',nt>=6)}
+/* Firebase se carga en segundo plano: la app nunca espera a la red para mostrarse */
+let fbP=null;
+function loadFB(){if(auth)return Promise.resolve();if(fbP)return fbP;
+  fbP=(async()=>{const b=`https://www.gstatic.com/firebasejs/${FBV}/`;await loadJS(b+'firebase-app-compat.js');await Promise.all([loadJS(b+'firebase-auth-compat.js'),loadJS(b+'firebase-firestore-compat.js')]);
+    if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();try{db.settings({ignoreUndefinedProperties:true})}catch(e){}
+    auth.getRedirectResult().catch(e=>{if($('aerr'))$('aerr').textContent=msg(e)});
+    auth.onAuthStateChanged(u=>{handleUser(u).catch(e=>authScreen('login',{err:msg(e)}))})})()
+    .catch(e=>{fbP=null;auth=db=null;document.querySelectorAll('script[src*="gstatic.com/firebasejs"]').forEach(x=>x.remove());throw{code:'unavailable'}});
+  return fbP}
+const needFB=()=>loadFB();
+const NETMSG='Sin conexión a internet. Podrás entrar en cuanto vuelva la señal.';
+const netNote=()=>{const n=$('anet');if(n)n.textContent=navigator.onLine?'':NETMSG};
+window.addEventListener('online',netNote);window.addEventListener('offline',netNote);
 async function boot(){
   if(!CLOUD){show();return}
-  if(S.uid&&S.me){ME=S.me;applyRole();show()}else authScreen('loading');
-  try{const b=`https://www.gstatic.com/firebasejs/${FBV}/`;await loadJS(b+'firebase-app-compat.js');await Promise.all([loadJS(b+'firebase-auth-compat.js'),loadJS(b+'firebase-firestore-compat.js')]);
-    firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();try{db.settings({ignoreUndefinedProperties:true})}catch(e){}}
-  catch(e){auth=db=null;if(!ME)authScreen('offline');return}
-  auth.getRedirectResult().catch(e=>{if($('aerr'))$('aerr').textContent=msg(e)});
-  auth.onAuthStateChanged(u=>{handleUser(u).catch(e=>authScreen('login',{err:msg(e)}))})}
+  // Con sesión guardada se entra directo; sin sesión, la pantalla de acceso aparece al instante aunque no haya internet.
+  if(S.uid&&S.me){ME=S.me;applyRole();show()}else authScreen('login');
+  loadFB().catch(()=>{});
+  window.addEventListener('online',()=>{if(!auth)loadFB().catch(()=>{})})}
 
 /* --- tu cuenta (en Logros) --- */
 const SUPPORT='siiv.tecnologias@gmail.com';
