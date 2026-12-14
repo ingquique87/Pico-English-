@@ -15,7 +15,7 @@ Responde al usuario en **español**.
 | `firebase-config.js` | Configuración real del proyecto Firebase `pico-english`. `build.py` la copia dentro de `index.html` (`<script id="cfg">`) para no esperar otra descarga al abrir. |
 | `firestore.rules` | Reglas de seguridad (copiar a Firebase → Firestore → Reglas). |
 | `privacidad.html`, `eliminar-cuenta.html` | Páginas estáticas (no se generan con build.py). |
-| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v33`) en cada cambio publicado.** |
+| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v34`) en cada cambio publicado.** |
 
 Para regenerar: `python3 src/build.py` (debe terminar con `problems 0`).
 

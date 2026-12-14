@@ -8293,7 +8293,7 @@ function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();con
 const T0=(()=>{try{return performance.getEntriesByType('navigation')[0]||null}catch(e){return null}})();
 let BOOTMS=0;
 /* ---------- actualizaciones: la app compara su versión con la publicada (sw.js) y se actualiza sola */
-const APPV='pico-v33';
+const APPV='pico-v34';
 const UPD={t:0,start:Date.now(),busy:false};
 const updMsg=t=>{const e=$('abupd');if(e)e.textContent=t};
 const busyUI=()=>!!L||$('drive').classList.contains('on');
@@ -8313,14 +8313,16 @@ function updBar(v){let b=$('updb');if(!b){b=document.createElement('div');b.id='
   b.innerHTML=`<span>Hay una versión nueva (${esc(v.replace('pico-',''))})</span><button class="btn main" id="updgo">Actualizar</button>`;$('updgo').onclick=()=>{b.remove();applyUpd(v)}}
 async function checkUpdate(manual){if(UPD.busy||!navigator.onLine){if(manual)updMsg(navigator.onLine?'Revisando…':'Sin conexión a internet.');return}
   UPD.busy=true;UPD.t=Date.now();if(manual)updMsg('Revisando…');
-  try{const r=await fetch('sw.js?v='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/CACHE = '([^']+)'/);const v=m&&m[1];
+  // Espera máxima de 8 s: si la conexión con el sitio se queda colgada, no se bloquea la revisión.
+  const ac=typeof AbortController==='function'?new AbortController():null,to=setTimeout(()=>ac&&ac.abort(),8000);
+  try{const r=await fetch('sw.js?v='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined});if(!r.ok)throw 0;const m=(await r.text()).match(/CACHE = '([^']+)'/);const v=m&&m[1];
     if(!v||v===APPV){if(manual)updMsg('Ya tienes la versión más reciente.');try{sessionStorage.removeItem('pico-upd')}catch(e){}return}
     let tried='';try{tried=sessionStorage.getItem('pico-upd')||''}catch(e){}
     if(manual){applyUpd(v);return}
     // Al abrir (o volver a) la app, si no estás en una lección, se actualiza sola; si no, aparece el aviso.
     if(tried!==v&&!busyUI()&&Date.now()-UPD.start<20000)applyUpd(v);else updBar(v)}
-  catch(e){if(manual)updMsg('No se pudo revisar. Intenta de nuevo.')}
-  finally{UPD.busy=false}}
+  catch(e){if(manual)updMsg('No se pudo conectar con el sitio. Revisa tu internet e intenta de nuevo.')}
+  finally{clearTimeout(to);UPD.busy=false}}
 try{if(/[?&]u=\d/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
 // Apartado "Acerca de" al final de Logros: versión, tiempos de la última apertura y contacto.
 function aboutHTML(){const f=n=>(n/1000).toFixed(1).replace('.',',')+' s';
