@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que abra al instante, con o sin internet.
-const CACHE = 'pico-v31';
+const CACHE = 'pico-v32';
 const FILES = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 // Librerías de Firebase (misma versión que FBV en la plantilla): se guardan al instalar, si hay conexión.
 const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
@@ -31,10 +31,11 @@ const saved = req => caches.match(req, { ignoreSearch: req.mode === 'navigate' }
 // se descarga la versión nueva para la próxima vez. Sin copia guardada, va a la red.
 function appFile(e) {
   const req = e.request;
-  const net = fetch(req, { cache: 'no-cache' }).then(res => keep(req.mode === 'navigate' ? req.url.split(/[?#]/)[0] : req, res));
+  // La navegación se pide tal cual (algunos Chrome de Android rechazan copiarla con opciones).
+  const net = (req.mode === 'navigate' ? fetch(req) : fetch(req, { cache: 'no-cache' })).then(res => keep(req.mode === 'navigate' ? req.url.split(/[?#]/)[0] : req, res));
   return saved(req).then(hit => {
     if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
-    return net.catch(() => Response.error());
+    return net.catch(() => fetch(req));
   });
 }
 
