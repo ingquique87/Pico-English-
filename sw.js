@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que abra al instante, con o sin internet.
-const CACHE = 'pico-v26';
+const CACHE = 'pico-v27';
 const FILES = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 // Librerías de Firebase (misma versión que FBV en la plantilla): se guardan al instalar, si hay conexión.
 const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
@@ -7,7 +7,10 @@ const LIBS = ['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-fir
 
 self.addEventListener('install', e => {
   // cache:'reload' para guardar la versión recién publicada y no una copia vieja del navegador.
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' }))).then(() =>
+  // Solo index.html es obligatorio: si otro archivo falla por mala señal, se copia el de la versión anterior.
+  const get = (c, u) => fetch(new Request(u, { cache: 'reload' })).then(r => { if (!r.ok) throw r; return c.put(u, r); });
+  e.waitUntil(caches.open(CACHE).then(c => get(c, './index.html').then(() => Promise.all(FILES.filter(u => u !== './index.html').map(u => get(c, u).catch(() => caches.match(u).then(h => h && c.put(u, h))).catch(() => {}))))
+    .then(() =>
     Promise.all(LIBS.map(u => c.match(u).then(hit => hit || fetch(u, { mode: 'no-cors' }).then(r => c.put(u, r)).catch(() => {})))))
   ).then(() => self.skipWaiting()));
 });
