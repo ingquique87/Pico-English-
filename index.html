@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
 <style>
 /* VOICE everyday learning: cheerful but clear, Spanish copy, short instructions
    IDEA a metro line: four stations A1 → B2, each unit a stop you collect
@@ -8391,7 +8391,9 @@ async function boot(){
   if(!CLOUD){show();return}
   // Con sesión guardada se entra directo; sin sesión, la pantalla de acceso aparece al instante aunque no haya internet.
   if(S.uid&&S.me){ME=S.me;applyRole();show()}else authScreen('login');
-  loadFB().catch(()=>{});
+  // Firebase y la fuente se piden después de que la página termina de cargar, para que la barra de carga desaparezca enseguida.
+  const late=()=>setTimeout(()=>{loadFB().catch(()=>{});if(!document.getElementById('lexend')){const k=document.createElement('link');k.id='lexend';k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap';document.head.appendChild(k)}},50);
+  if(document.readyState==='complete')late();else window.addEventListener('load',late,{once:true});
   window.addEventListener('online',()=>{if(!auth)loadFB().catch(()=>{})})}
 
 /* --- tu cuenta (en Logros) --- */
