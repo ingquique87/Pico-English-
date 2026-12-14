@@ -27,6 +27,12 @@ if f.exists():
     packs.append(f"loadVoc(String.raw`{txt}`);")
 assert base.count('/*PACKS*/')==1
 out=base.replace('/*PACKS*/','\n'.join(packs))
+# firebase-config.js va dentro de index.html: así la app no espera otra descarga antes de arrancar.
+tag='<script src="firebase-config.js"></script>'
+assert out.count(tag)==1
+cfg=open(ROOT/'firebase-config.js',encoding='utf-8').read()
+assert '</script' not in cfg
+out=out.replace(tag,'<script id="cfg">'+cfg+'</script>')
 open(ROOT/'index.html','w',encoding='utf-8').write(out)
 print('index.html generado')
 js=re.findall(r'<script>(.*?)</script>',out,re.S)[0];open('/tmp/pico_app.js','w').write(js)

@@ -1787,7 +1787,14 @@ const nbHTML=nb=>nb.length?`<div class="newb">${nb.map(b=>`<span>${art('medal')}
 function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();const v=$('v-logros');
   v.innerHTML=`${acctHTML()}<h2 class="vt">Sonido</h2><div class="sndc"><button class="btn" id="sfxT" aria-pressed="${S.sfx!==false}">Efectos al tocar y responder: ${S.sfx===false?'No':'Sí'}</button><button class="btn" id="ttsT">Probar voz en inglés</button></div><p class="small" id="ttsDg">${ttsDiag()}</p><h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo'],[S.stats.vocab||0,'prácticas de vocabulario']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
   <p class="small">${S.badges.length} de ${BADGES.length} logros desbloqueados</p>
-  <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges.includes(b.id)?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join('')}</div>`;bindAcct()}
+  <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges.includes(b.id)?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join('')}</div>`+`<p class="small" id="appv">${appInfo()}</p>`;bindAcct();
+  if('caches' in window)caches.keys().then(k=>{const e=$('appv');if(e)e.textContent=appInfo(k.filter(x=>x.startsWith('pico-')).join(', ')||'ninguna')}).catch(()=>{})}
+// Datos de la última apertura (para revisar si tarda): tiempo hasta recibir la página y hasta ver la app.
+const T0=(()=>{try{return performance.getEntriesByType('navigation')[0]||null}catch(e){return null}})();
+let BOOTMS=0;
+function appInfo(cache){const f=n=>(n/1000).toFixed(1).replace('.',',')+' s';
+  const n=T0,sw=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+  return 'Última apertura: '+(n?'página '+f(n.responseEnd)+' · app lista '+f(BOOTMS||n.domInteractive):'—')+' · copia guardada: '+(sw?'sí':'no')+(cache?' ('+cache+')':'')}
 
 /* ---------- cuentas, grupos y panel del maestro (Firebase) ---------- */
 const CFG=window.PICO_FIREBASE||null;
@@ -1905,6 +1912,7 @@ async function boot(){
   if(!CLOUD){show();return}
   // Con sesión guardada se entra directo; sin sesión, la pantalla de acceso aparece al instante aunque no haya internet.
   if(S.uid&&S.me){ME=S.me;applyRole();show()}else authScreen('login');
+  BOOTMS=performance.now();
   // Firebase y la fuente se piden después de que la página termina de cargar, para que la barra de carga desaparezca enseguida.
   const late=()=>setTimeout(()=>{loadFB().catch(()=>{});if(!document.getElementById('lexend')){const k=document.createElement('link');k.id='lexend';k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap';document.head.appendChild(k)}},50);
   if(document.readyState==='complete')late();else window.addEventListener('load',late,{once:true});
