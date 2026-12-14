@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">Pico English</string>
-    <string name="title_activity_main">Pico English</string>
-    <string name="package_name">io.github.picoenglish.app</string>
-    <string name="custom_url_scheme">io.github.picoenglish.app</string>
-</resources>
