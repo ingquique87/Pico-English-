@@ -15,7 +15,7 @@ Responde al usuario en **español**.
 | `firebase-config.js` | Configuración real del proyecto Firebase `pico-english`. `build.py` la copia dentro de `index.html` (`<script id="cfg">`) para no esperar otra descarga al abrir. |
 | `firestore.rules` | Reglas de seguridad (copiar a Firebase → Firestore → Reglas). |
 | `privacidad.html`, `eliminar-cuenta.html` | Páginas estáticas (no se generan con build.py). |
-| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v29`) en cada cambio publicado.** |
+| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v30`) en cada cambio publicado.** |
 
 Para regenerar: `python3 src/build.py` (debe terminar con `problems 0`).
 
@@ -62,7 +62,7 @@ Claves de ilustración válidas: hi, family, clock, coffee, beach, bag, suitcase
 
 - **Traducir en Escucha y repite**: en los ejercicios `speak` con `mode:'repeat'` la frase se muestra palabra por palabra (`glossHTML` / `bindGloss`). Al tocar la frase sale la traducción (`trES`: diálogos de `DLG.txt`, frases `F`, ejemplos de Vocabulario) y al tocar una palabra su significado (`wordES`: palabras `W`, Vocabulario, verbos y el diccionario básico `CORE_ES`, con reglas para plurales, -ed, -ing y verbos irregulares `IRR`). **Si agregas diálogos nuevos, añade su traducción a `DLG.txt`.**
 
-- **Apertura rápida y sin conexión**: `boot()` muestra la app al instante si hay sesión guardada (`S.uid` + `S.me`) y, si no, la pantalla de acceso de inmediato; Firebase se carga en segundo plano con `loadFB()` (se reintenta al volver la red, al tocar Entrar o Google). El aviso `#anet` dice si no hay internet. `sw.js`: archivos propios con **copia guardada primero** (abre al instante) y la versión nueva se descarga en segundo plano para la próxima apertura (por eso un cambio publicado se ve al segundo arranque); guarda `firebase-config.js` y las librerías de Firebase al instalar (si cambias `FBV`, cambia también `FB` en `sw.js`). Firebase y la fuente Lexend se piden después del evento `load` (`late` en `boot()`), para que la barra de carga del APK desaparezca en cuanto se ve la app. Al final de Logros, `appInfo()` muestra cuánto tardó la última apertura (página y app lista) y si hay copia guardada, para diagnosticar en el teléfono.
+- **Apertura rápida y sin conexión**: `boot()` muestra la app al instante si hay sesión guardada (`S.uid` + `S.me`) y, si no, la pantalla de acceso de inmediato; Firebase se carga en segundo plano con `loadFB()` (se reintenta al volver la red, al tocar Entrar o Google). El aviso `#anet` dice si no hay internet. `sw.js`: archivos propios con **copia guardada primero** (abre al instante) y la versión nueva se descarga en segundo plano para la próxima apertura (por eso un cambio publicado se ve al segundo arranque); guarda `firebase-config.js` y las librerías de Firebase al instalar (si cambias `FBV`, cambia también `FB` en `sw.js`). Firebase y la fuente Lexend se piden después del evento `load` (`late` en `boot()`), para que la barra de carga del APK desaparezca en cuanto se ve la app. Al final de Logros, el apartado **Acerca de** (`aboutHTML()`) muestra la versión (nombre de la caché del service worker), cuánto tardó la última apertura (app lista y carga de la página), si funciona sin internet, el correo de soporte y los enlaces de privacidad.
 
 ## Pendiente
 
