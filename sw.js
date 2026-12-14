@@ -1,14 +1,13 @@
-// Guarda la app en el teléfono para que funcione sin conexión.
-const CACHE = 'pico-v25';
+// Guarda la app en el teléfono para que abra al instante, con o sin internet.
+const CACHE = 'pico-v26';
 const FILES = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
-// Si la red tarda más que esto y ya hay una copia guardada, se abre la copia (la versión nueva se guarda para la próxima vez).
-const WAIT_MS = 2000;
 // Librerías de Firebase (misma versión que FBV en la plantilla): se guardan al instalar, si hay conexión.
 const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
 const LIBS = ['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-firestore-compat.js'].map(f => FB + f);
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() =>
+  // cache:'reload' para guardar la versión recién publicada y no una copia vieja del navegador.
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' }))).then(() =>
     Promise.all(LIBS.map(u => c.match(u).then(hit => hit || fetch(u, { mode: 'no-cors' }).then(r => c.put(u, r)).catch(() => {})))))
   ).then(() => self.skipWaiting()));
 });
@@ -18,25 +17,21 @@ self.addEventListener('activate', e => {
 });
 
 const keep = (req, res) => {
-  if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-  return res;
+  if (res && res.ok) { const copy = res.clone(); return caches.open(CACHE).then(c => c.put(req, copy)).then(() => res); }
+  return Promise.resolve(res);
 };
 
 const saved = req => caches.match(req, { ignoreSearch: req.mode === 'navigate' })
   .then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined));
 
-// Primero la red (para recibir actualizaciones), pero sin esperar de más:
-// sin conexión se usa la copia al instante y con conexión lenta, a los WAIT_MS.
-function appFile(req) {
-  if (self.navigator && self.navigator.onLine === false) {
-    return saved(req).then(hit => hit || fetch(req));
-  }
-  return new Promise(resolve => {
-    let done = false;
-    const finish = r => { if (!done && r) { done = true; resolve(r); } };
-    const timer = setTimeout(() => saved(req).then(finish), WAIT_MS);
-    fetch(req).then(res => { clearTimeout(timer); finish(keep(req, res)); })
-      .catch(() => { clearTimeout(timer); saved(req).then(hit => { if (hit) finish(hit); else if (!done) { done = true; resolve(Response.error()); } }); });
+// Archivos propios: se abre al instante la copia guardada y, en segundo plano,
+// se descarga la versión nueva para la próxima vez. Sin copia guardada, va a la red.
+function appFile(e) {
+  const req = e.request;
+  const net = fetch(req, { cache: 'no-cache' }).then(res => keep(req.mode === 'navigate' ? req.url.split(/[?#]/)[0] : req, res));
+  return saved(req).then(hit => {
+    if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+    return net.catch(() => Response.error());
   });
 }
 
@@ -46,7 +41,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
-    e.respondWith(appFile(req));
+    if (url.pathname.endsWith('/sw.js')) return;
+    e.respondWith(appFile(e));
     return;
   }
 
