@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que funcione sin conexión.
-const CACHE = 'pico-v23';
+const CACHE = 'pico-v24';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
