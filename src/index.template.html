@@ -195,6 +195,8 @@ header{background:var(--band);color:#fff;padding:14px 0 8px}
 .rcat input{width:20px;height:20px;margin:0;accent-color:var(--lnk);flex:none}
 .repc .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .admf{margin:6px 0 10px;display:flex;gap:8px;flex-wrap:wrap}
+.ptip{display:block;margin-top:6px;font-size:15px;color:var(--ink);font-weight:400}
+.ptip b{display:inline!important;font-size:inherit!important;color:inherit!important}
 .uid{font-size:13px;word-break:break-all;user-select:all;-webkit-user-select:all}
 .admr{border:2px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
 .admr.done{opacity:.6}
@@ -1739,8 +1741,8 @@ function gSpeak(){openGame();const W=gWords(/^[a-z]{3,12}$/i).slice(0,8),g=G={i:
     $('mic').onclick=()=>{if(lock)return;$('mic').classList.add('rec');$('ph').textContent='Escuchando…';
       g.r=hear(alts=>{const m=$('mic');if(m)m.classList.remove('rec');if(G!==g||lock)return;const best=bestAlt(alts,w.en);
         if(score(best,w.en)>=.75){g.ok++;$('ph').innerHTML=`<b style="color:var(--ok)">¡Bien dicho!</b> Oí: “${esc(heardTxt(best,w.en))}”`;go(1000)}
-        else if(++tries>=3){addErr(w);$('ph').innerHTML=`Oí: “${esc(heardTxt(best,w.en))}”. <b style="color:var(--bad)">Sigamos con otra.</b>`;say(w.en);go(1800)}
-        else $('ph').innerHTML=`Oí: “${esc(heardTxt(best,w.en))}”. Escucha y prueba otra vez.`},
+        else if(++tries>=3){addErr(w);$('ph').innerHTML=`Oí: “${esc(heardTxt(best,w.en))}”. <b style="color:var(--bad)">Sigamos con otra.</b>${tipHTML(best,w.en)}`;say(w.en);go(1800)}
+        else $('ph').innerHTML=`Oí: “${esc(heardTxt(best,w.en))}”. Escucha y prueba otra vez.${tipHTML(best,w.en)}`},
       ()=>{const m=$('mic');if(m)m.classList.remove('rec');if(G!==g||lock)return;if(selfMode)return showW();$('ph').textContent='No te escuché bien. Toca el micrófono otra vez.'})}};
   showW()}
 function gCatch(){openGame();const W=gUniq(poolWords()).filter(w=>w.en.length<=16),N=10,g=G={i:0,ok:0,timer:null};
@@ -2131,7 +2133,7 @@ function runCall(u){const turns=callTurns(u),c=CALL={i:0,ok:0,tries:0,start:Date
     const off=()=>{c.r=null;m.classList.remove('rec');$('cself').classList.remove('on')};
     c.r=hear(alts=>{if(!live())return;off();const best=bestAlt(alts,t.text);
         if(score(best,t.text)>=.6){c.ok+=c.tries?.5:1;S.stats.speak++;$('cmic').disabled=true;$('cheard').innerHTML=`<b style="color:var(--ok)">¡Bien!</b> ${diff(best,t.text)}`;next(1100)}
-        else{c.tries++;$('cheard').innerHTML=`Oí: “${esc(heardTxt(best,t.text))}”<br>${diff(best,t.text)}<br>${c.tries>=2?'<button class="btn" id="cnext">Seguir con la llamada</button>':'Casi. Toca el micrófono e inténtalo otra vez.'}`;
+        else{c.tries++;$('cheard').innerHTML=`Oí: “${esc(heardTxt(best,t.text))}”<br>${diff(best,t.text)}${tipHTML(best,t.text)}<br>${c.tries>=2?'<button class="btn" id="cnext">Seguir con la llamada</button>':'Casi. Toca el micrófono e inténtalo otra vez.'}`;
           if($('cnext'))$('cnext').onclick=()=>{$('cmic').disabled=true;next(0)}}},
       ()=>{if(!live())return;off();if(selfMode)return myTurn(t);$('cheard').textContent='No te escuché. Toca el micrófono y habla.'})};
   $('crep').onclick=()=>{if(c.last)say(c.last,1)};
@@ -2392,7 +2394,7 @@ const CONTR=[[/\bwon't\b/g,'will not'],[/\bcan't\b/g,'can not'],[/\bcannot\b/g,'
   [/n't\b/g,' not'],[/'m\b/g,' am'],[/'re\b/g,' are'],[/'ve\b/g,' have'],[/'ll\b/g,' will'],[/'d\b/g,' would'],
   [/\b(it|that|what|he|she|there|here|who|where|how|when|why|this)'s\b/g,'$1 is']];
 const HOMO={};('to too two|for four|there their|right write|hear here|no know|by buy bye|one won|eight ate|see sea|son sun|meet meat|week weak|'+
-  'where wear|whole hole|flower flour|pair pear|peace piece|road rode|be bee|new knew|hour our|would wood|through threw|weather whether|'+
+  'where wear|whole hole|flower flour|pair pear|peace piece|road rode|be bee|new knew|hour our are auer ower hower|hours ours auers|would wood|through threw|weather whether|'+
   'okay ok|mister mr|missus mrs|doctor dr|gray grey|canceled cancelled|canceling cancelling|traveling travelling|traveled travelled|'+
   'traveler traveller|color colour|colors colours|favorite favourite|center centre|theater theatre|neighbor neighbour|realize realise|'+
   'organize organise|practice practise|program programme|mom mum|meter metre|liter litre|jewelry jewellery|check cheque')
@@ -2418,6 +2420,19 @@ function score(a,b){const {T,R}=tgt(b),B=T.flat();if(!B.length)return 0;const m=
   return B.some((w,i)=>!m[i]&&isNum(w))?Math.min(r,.5):r}
 const diff=(heard,target)=>{const {W,T,R}=tgt(target),m=marks(heard,T.flat(),R);let k=0;
   return W.map((w,i)=>{const n=T[i].length,ok=m.slice(k,k+n).every(Boolean);k+=n;return `<span class="wd" style="color:${ok?'var(--ok)':'var(--bad)'}">${esc(w)}</span>`}).join(' ')};
+/* palabras con letras que no suenan: si no se reconocen, se explica cómo se dicen */
+const SIL={hour:['h','áuer'],honest:['h','ónest'],honor:['h','ónor'],honour:['h','ónor'],heir:['h','er'],
+  know:['k','nóu'],knew:['k','niú'],knife:['k','náif'],knee:['k','ni'],knock:['k','nok'],knowledge:['k','nólich'],
+  write:['w','ráit'],wrong:['w','rong'],wrist:['w','rist'],answer:['w','ánser'],sword:['w','sord'],
+  listen:['t','lísen'],castle:['t','kásel'],often:['t','ófen'],christmas:['t','krísmas'],island:['s','áilend'],wednesday:['d','uénsdei'],
+  comb:['b','kóum'],climb:['b','kláim'],thumb:['b','zam'],doubt:['b','dáut'],debt:['b','det'],
+  half:['l','jaf'],walk:['l','uók'],talk:['l','tók'],calm:['l','kaam'],could:['l','kud'],should:['l','shud'],would:['l','uud'],salmon:['l','sámon'],
+  receipt:['p','risít'],psychology:['p','saikóloyi'],guest:['u','gest'],guess:['u','ges'],build:['u','bild'],
+  sign:['g','sáin'],foreign:['g','fórin'],muscle:['c','másel'],science:['c','sáiens'],scissors:['c','sísers'],autumn:['n','ótum'],column:['n','kólum']};
+function tipHTML(heard,target){const {W,T,R}=tgt(target),m=marks(heard,T.flat(),R),out=[];let k=0;
+  W.forEach((w,i)=>{const n=T[i].length,ok=m.slice(k,k+n).every(Boolean);k+=n;const key=w.toLowerCase().replace(/[^a-z]/g,''),x=SIL[key]||SIL[key.replace(/s$/,'')],b=SIL[key]?key:key.replace(/s$/,'');
+    if(!ok&&x&&!out.some(o=>o[0]===b))out.push([b,x])});
+  return out.slice(0,2).map(([w,[l,s]])=>`<span class="ptip">💡 En <b lang="en">${esc(w)}</b> la <b>${l}</b> no suena: se dice «${s}».</span>`).join('')}
 /* la alternativa del reconocedor que más se parece a la frase, y cómo se muestra ("10:00 past 6:00" → "ten past six") */
 const bestAlt=(alts,t)=>alts.reduce((b,a)=>score(a,t)>score(b,t)?a:b,alts[0]||'');
 const heardTxt=(s,t)=>numSay(s,t).d;
@@ -2429,11 +2444,11 @@ function check(){
   if(st.lv){L.score[st.lv]=(L.score[st.lv]||0)+(good?1:0);L.ans[st.lv]=(L.ans[st.lv]||0)+1;const k=L.sk[st.sk]=L.sk[st.sk]||[0,0];k[0]+=good?1:0;k[1]++}
   sfx(good?'ok':'bad');
   if(good){L.ok++;S.xp+=10;if(st.type==='speak')S.stats.speak++;else if(st.type==='listen'||st.type==='dialog'||st.audio)S.stats.listen++;if(L.mode==='review'&&st.word)S.miss=S.miss.filter(w=>w.en!==st.word.en);
-    setFoot('good',st.type==='speak'?(sel?`<b>¡Bien dicho!</b>${diff(sel,st.a)}`:`<b>¡Muy bien!</b>${st.mode==='say'?'Se dice: '+esc(st.a):'Sigue practicando en voz alta.'}`)
+    setFoot('good',st.type==='speak'?(sel?`<b>¡Bien dicho!</b>${diff(sel,st.a)}${tipHTML(sel,st.a)}`:`<b>¡Muy bien!</b>${st.mode==='say'?'Se dice: '+esc(st.a):'Sigue practicando en voz alta.'}`)
       :`<b>¡Correcto!</b>${st.type==='mc'&&!st.word?esc(st.q.replace('___',st.a)):''}`)}
   else{L.bad++;addErr(st.word);if(st.word&&!S.miss.some(w=>w.en===st.word.en))S.miss.push(st.word);
     if(L.mode!=='test'&&!st.retry)L.steps.push({...st,retry:1,opts:st.opts&&shuf(st.opts),tiles:null});
-    setFoot('wrong',st.type==='speak'?`<b>Casi. Se dice:</b>${diff(sel||'',st.a)}<br><span class="small">Oí: “${esc(heardTxt(sel||'',st.a))}”. Las palabras en rojo no se entendieron.</span>`:`<b>Respuesta correcta:</b>${esc(answer)}`)}
+    setFoot('wrong',st.type==='speak'?`<b>Casi. Se dice:</b>${diff(sel||'',st.a)}<br><span class="small">Oí: “${esc(heardTxt(sel||'',st.a))}”. Las palabras en rojo no se entendieron.</span>${tipHTML(sel||'',st.a)}`:`<b>Respuesta correcta:</b>${esc(answer)}`)}
   const full=st.q?st.q.replace('___',st.a).replace(/\s*\([^)]*\)/g,''):'';
   const spoken=st.sayA?st.sayA:st.type==='build'?st.a:st.word?st.word.en:st.type==='mc'?full:st.type==='listen'?st.speak:st.type==='speak'&&(!good||st.mode==='say')?st.a:null;
   if(st.type==='dialog')$('dlg').classList.remove('blur');
