@@ -1781,3 +1781,82 @@ Should companies use AI to choose new employees?|¿Deberían las empresas usar l
 It could save time, but it might be unfair to some people.|Podría ahorrar tiempo, pero podría ser injusta con algunas personas.
 Why do you think it might be unfair?|¿Por qué crees que podría ser injusta?
 Because AI can learn biases from old data. We need clear rules.|Porque la IA puede aprender sesgos de datos antiguos. Necesitamos reglas claras.
+Did you hear? They've accused Mark of leaking the report.|¿Te enteraste? Han acusado a Mark de filtrar el informe.
+Really? I can't believe he'd do that. Is there any proof?|¿En serio? No puedo creer que haga eso. ¿Hay alguna prueba?
+Not yet, but they suspect him of sending it to a journalist.|Todavía no, pero sospechan que se lo envió a un periodista.
+Well, I won't blame him for anything until we know the facts.|Bueno, no lo culparé de nada hasta que sepamos los hechos.
+Congratulations on your new job! When do you start?|¡Felicidades por tu nuevo trabajo! ¿Cuándo empiezas?
+Thanks! Next month. I want to thank you for recommending me.|¡Gracias! El mes que viene. Quiero agradecerte por recomendarme.
+Don't mention it. Nothing could have prevented you from getting it.|No hay de qué. Nada habría impedido que lo consiguieras.
+That's kind. I'll insist on buying you dinner to celebrate.|Qué amable. Insisto en invitarte a cenar para celebrarlo.
+Can I take the car tonight?|¿Puedo llevarme el auto esta noche?
+Only if you're back by midnight. Otherwise, you won't use it again this month.|Solo si vuelves antes de medianoche. Si no, no lo volverás a usar este mes.
+Deal. And supposing the party finishes late?|Trato hecho. ¿Y suponiendo que la fiesta termine tarde?
+Then call me. As long as I know where you are, I won't worry.|Entonces llámame. Mientras sepa dónde estás, no me preocuparé.
+But for the new manager, the project would have failed.|Si no fuera por la nueva gerente, el proyecto habría fracasado.
+True. She agreed to join on condition that she could choose her team.|Cierto. Aceptó unirse con la condición de poder elegir a su equipo.
+Smart move. Without the right people, nothing works.|Buena jugada. Sin las personas adecuadas, nada funciona.
+Exactly. Given that the deadline is tight, we need the best people.|Exacto. Dado que el plazo es ajustado, necesitamos a los mejores.
+Did you finish the report?|¿Terminaste el informe?
+Only the first part. I didn't even have time to check the data.|Solo la primera parte. Ni siquiera tuve tiempo de revisar los datos.
+Even so, send me what you have. Only then can I give you feedback.|Aun así, mándame lo que tengas. Solo entonces puedo darte mi opinión.
+OK. Even if it's not perfect, I'll send it tonight.|De acuerdo. Aunque no esté perfecto, te lo mando esta noche.
+I can't believe it. Even my grandfather has a smartphone now.|No lo puedo creer. Hasta mi abuelo tiene un smartphone ahora.
+Mine doesn't even have a computer, let alone a smartphone.|El mío ni siquiera tiene computadora, mucho menos un smartphone.
+Not only does mine send texts, but he also sends voice messages.|El mío no solo manda mensajes de texto, sino que también manda mensajes de voz.
+Only my grandfather would refuse to try. He loves his old phone.|Solo mi abuelo se negaría a intentarlo. Le encanta su teléfono viejo.
+Is an open-plan office really conducive to productivity?|¿Una oficina abierta realmente favorece la productividad?
+Not for me. I'm prone to distraction when there's noise.|Para mí no. Tiendo a distraerme cuando hay ruido.
+Same here. Still, management seems oblivious to our complaints.|A mí también. Aun así, la dirección parece ajena a nuestras quejas.
+Maybe our survey results will be indicative of a wider problem.|Quizá los resultados de nuestra encuesta indiquen un problema más amplio.
+Are you eligible for the training grant?|¿Tienes derecho a la beca de formación?
+I think so, but the application is subject to approval by HR.|Creo que sí, pero la solicitud está sujeta a la aprobación de Recursos Humanos.
+Be wary of the deadline. It's earlier than people think.|Ten cuidado con la fecha límite. Es antes de lo que la gente cree.
+Thanks. I'm not averse to writing the essay this weekend.|Gracias. No me importa escribir el ensayo este fin de semana.
+It was sort of interesting. There were two hundred people or so.|Fue más o menos interesante. Había unas doscientas personas.
+Did you meet anyone useful?|¿Conociste a alguien útil?
+A couple of investors and some designers, people like that.|Un par de inversores y algunos diseñadores, gente así.
+What time should we leave for the airport?|¿A qué hora deberíamos salir al aeropuerto?
+Around six? The drive takes an hour, give or take.|¿Hacia las seis? El trayecto dura una hora, arriba o abajo.
+And what do we need to bring?|¿Y qué tenemos que llevar?
+Passports, tickets, chargers and so on. Nothing special.|Pasaportes, boletos, cargadores y demás. Nada especial.
+Did we meet our sales target this quarter?|¿Cumplimos el objetivo de ventas este trimestre?
+Almost. We made a profit, but we're still behind the competition.|Casi. Obtuvimos ganancias, pero seguimos por detrás de la competencia.
+Then we need to gain market share. Maybe it's time to launch the new app.|Entonces necesitamos ganar cuota de mercado. Quizá es hora de lanzar la nueva aplicación.
+Agreed. I'll submit a proposal to the board next week.|De acuerdo. Presentaré una propuesta a la junta la semana que viene.
+I hear a bigger firm wants to take over your company.|Me dicen que una empresa más grande quiere adquirir tu compañía.
+Yes, they've made an offer. We're holding a meeting tomorrow to discuss it.|Sí, han hecho una oferta. Mañana tenemos una reunión para hablarlo.
+Will you close the deal?|¿Cerrarán el trato?
+Only if they agree not to cut jobs. That's our condition.|Solo si aceptan no recortar empleos. Esa es nuestra condición.
+Can you give me a ballpark figure for the new website?|¿Me puedes dar una cifra aproximada para el nuevo sitio web?
+Around twenty thousand, but it's still up in the air.|Unos veinte mil, pero todavía no está decidido.
+That's a long shot with our budget. We're already in the red.|Eso es poco probable con nuestro presupuesto. Ya estamos en números rojos.
+Then let's think outside the box and build a simpler version first.|Entonces pensemos de forma creativa y hagamos primero una versión más sencilla.
+The client rejected our proposal. We're back to square one.|El cliente rechazó nuestra propuesta. Volvemos a empezar de cero.
+Don't worry. Let's touch base with them tomorrow and get their feedback.|No te preocupes. Hablemos con ellos mañana y pidamos su opinión.
+Good idea. Who calls the shots on their side?|Buena idea. ¿Quién toma las decisiones de su lado?
+The marketing director. If we go the extra mile, she'll listen.|La directora de marketing. Si damos más de lo esperado, nos escuchará.
+What accounts for the drop in sales this year?|¿A qué se debe la caída de las ventas este año?
+It mainly stems from the new competitor. Their prices are much lower.|Se debe sobre todo al nuevo competidor. Sus precios son mucho más bajos.
+Should we resort to cutting prices too?|¿Deberíamos recurrir a bajar los precios también?
+I'd object to that. It would only result in lower profits.|Yo me opondría. Solo daría como resultado menos ganancias.
+Welcome aboard. Please refrain from using electronic devices during takeoff.|Bienvenidos a bordo. Por favor, absténganse de usar dispositivos electrónicos durante el despegue.
+Sorry, does this rule apply to phones in flight mode as well?|Perdón, ¿esta norma se aplica también a los teléfonos en modo avión?
+Yes. All passengers must comply with the safety instructions.|Sí. Todos los pasajeros deben cumplir las instrucciones de seguridad.
+Understood. I'll switch it off until we're in the air.|Entendido. Lo apagaré hasta que estemos en el aire.
+Do you think the new law will pass?|¿Crees que se aprobará la nueva ley?
+It's bound to. The government has a clear majority.|Seguro que sí. El gobierno tiene una mayoría clara.
+And what about the opposition's proposal?|¿Y la propuesta de la oposición?
+It's unlikely to get much support. The odds are it'll be rejected.|Es poco probable que tenga mucho apoyo. Lo más probable es que la rechacen.
+Electricity prices are set to rise again next month.|Está previsto que los precios de la electricidad vuelvan a subir el mes que viene.
+Really? In all likelihood, we'll have to cut back at home.|¿En serio? Con toda probabilidad, tendremos que recortar gastos en casa.
+There's every chance solar panels will pay off now.|Hay muchas posibilidades de que los paneles solares salgan rentables ahora.
+Maybe, but there's no way we can afford them this year.|Puede ser, pero es imposible que podamos pagarlos este año.
+Welcome. Could you start by telling us what your talk will examine?|Bienvenida. ¿Podría empezar diciéndonos qué examinará su charla?
+Certainly. This talk will examine the impact of remote work on productivity.|Por supuesto. Esta charla examinará el impacto del trabajo remoto en la productividad.
+And what is your key finding?|¿Y cuál es su hallazgo clave?
+What is striking is that productivity rose by eight percent.|Lo llamativo es que la productividad aumentó un ocho por ciento.
+Thank you for the talk. Could the results be explained by other factors?|Gracias por la charla. ¿Podrían explicarse los resultados por otros factores?
+It could be argued that they could. That's why further research is needed.|Podría argumentarse que sí. Por eso se necesita investigación adicional.
+In light of your findings, what would you recommend?|A la luz de sus hallazgos, ¿qué recomendaría?
+To sum up, companies should offer flexible options, not only full remote work.|En resumen, las empresas deberían ofrecer opciones flexibles, no solo trabajo remoto completo.

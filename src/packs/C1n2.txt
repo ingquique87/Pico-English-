@@ -1,0 +1,280 @@
+#N Verbos con patrón|Verb patterns|accuse of, blame for, prevent from|swap
+G Verbo + objeto + preposición|<p>Muchos verbos llevan <b>objeto + preposición</b> y después un sustantivo o un verbo en <b>-ing</b>. La preposición es fija:</p><p class="ex">They <b>accused</b> him <b>of lying</b>. · She <b>blamed</b> me <b>for</b> the delay. · The rain <b>prevented</b> us <b>from leaving</b>. · I <b>congratulated</b> her <b>on</b> her promotion. · He <b>apologized for</b> being late.</p><p>Después de la preposición el verbo va en <b>-ing</b>: <i>insist on paying</i>, <i>discourage from buying</i>.</p>
+W accuse of=acusar de; blame for=culpar de; prevent from=impedir; congratulate on=felicitar por; apologize for=disculparse por; thank for=agradecer por; forgive for=perdonar por; suspect of=sospechar de
+W discourage from=disuadir de; protect from=proteger de; deprive of=privar de; remind of=recordar a; insist on=insistir en; charge with=imputar; criticize for=criticar por; rely on=depender de
+Q They accused the manager ___ hiding the figures.|of|for|with
+Q Don't blame me ___ the delay.|for|of|on
+Q The storm prevented us ___ leaving the port.|from|of|to
+Q We congratulated her ___ her promotion.|on|for|of
+Q He apologized ___ being late.|for|of|on
+Q The police suspect him ___ stealing the car.|of|for|from
+Q I'll never forgive you ___ lying to me.|for|of|from
+Q The new law will protect workers ___ unfair dismissal.|from|of|with
+Q She insisted ___ paying for dinner.|on|in|to
+Q He was charged ___ fraud.|with|of|to
+Q This song reminds me ___ my childhood.|of|from|with
+Q High prices discourage people ___ buying homes.|from|of|to
+F Me acusaron de mentir|They accused me of lying
+F No me culpes por el retraso|Don't blame me for the delay
+F La lluvia nos impidió salir|The rain prevented us from leaving
+F Te felicito por tu ascenso|I congratulate you on your promotion
+F Se disculpó por llegar tarde|He apologized for being late
+F Gracias por ayudarme|Thank you for helping me
+F Ella insistió en pagar|She insisted on paying
+F Me recuerdas a mi hermano|You remind me of my brother
+D Did you hear? They've accused Mark of leaking the report.|Really? I can't believe he'd do that. Is there any proof?|Not yet, but they suspect him of sending it to a journalist.|Well, I won't blame him for anything until we know the facts.
+DQ ¿De qué acusan a Mark?|De filtrar el informe|De robar dinero|De llegar tarde
+D Congratulations on your new job! When do you start?|Thanks! Next month. I want to thank you for recommending me.|Don't mention it. Nothing could have prevented you from getting it.|That's kind. I'll insist on buying you dinner to celebrate.
+DQ ¿Qué quiere hacer para celebrar?|Invitarle a cenar|Ir de viaje|Hacer una fiesta
+#N Condiciones sin if|Conditions without if|but for, otherwise, provided that|key
+G Otras formas de expresar una condición|<p class="ex"><b>But for</b> your help, we'd have failed. (= si no hubiera sido por)<br>Hurry up, <b>otherwise</b> we'll miss the train. (= si no)<br>You can go <b>provided that</b> you finish first. (= siempre que)<br><b>Supposing</b> you lost your job, what would you do? (= suponiendo que)<br><b>As long as</b> you're careful, it's safe. (= mientras)<br>I'll help you <b>on condition that</b> you pay me back.</p><p>Con <b>provided that</b>, <b>as long as</b> y <b>unless</b> el verbo va en presente aunque hable del futuro: <i>unless it <b>rains</b></i>, no <i>unless it will rain</i>.</p>
+W but for=si no fuera por; if need be=si hace falta; so long as=siempre y cuando; providing=con tal de que; supposing=suponiendo que; assuming=asumiendo que; as long as=mientras; on condition that=con la condición de que
+W unless=a menos que; or else=o si no; without=sin; in the event of=en caso de; come what may=pase lo que pase; whether or not=sea o no; were it not for=de no ser por; only if=solo si
+Q ___ your help, we would have failed.|But for|Unless|Provided
+Q Hurry up, ___ we'll miss the train.|otherwise|unless|provided
+Q You can borrow my car ___ you return it by Friday.|provided that|unless|otherwise
+Q ___ you lost your job tomorrow, what would you do?|Supposing|Unless|Otherwise
+Q I'll lend you the money ___ you pay me back next week.|on condition that|unless|otherwise
+Q We won't start ___ everyone is here.|unless|provided|otherwise
+Q ___ the weather is good, the match will go ahead.|As long as|Unless|Otherwise
+Q Leave now, ___ you'll be late.|or else|unless|provided
+Q ___ the event of fire, use the stairs.|In|On|At
+Q I'm going ___ you like it or not.|whether|unless|provided
+Q ___ that he's new, he's doing very well.|Given|Giving|Gave
+Q You'll be allowed in only ___ you have a ticket.|if|unless|otherwise
+F Si no fuera por ti me habría perdido|But for you I would have got lost
+F Date prisa o perderemos el tren|Hurry up or else we'll miss the train
+F Puedes ir siempre que vuelvas temprano|You can go provided that you come back early
+F Suponiendo que ganaras, ¿qué harías?|Supposing you won what would you do
+F No iremos a menos que deje de llover|We won't go unless it stops raining
+F Mientras tengas cuidado no pasa nada|As long as you're careful it's fine
+F En caso de emergencia llame a este número|In the event of an emergency call this number
+F Iré quieras o no|I'm going whether you like it or not
+D Can I take the car tonight?|Only if you're back by midnight. Otherwise, you won't use it again this month.|Deal. And supposing the party finishes late?|Then call me. As long as I know where you are, I won't worry.
+DQ ¿Qué pasa si no vuelve antes de medianoche?|No podrá usar el auto este mes|Tendrá que pagar la gasolina|Nada
+D But for the new manager, the project would have failed.|True. She agreed to join on condition that she could choose her team.|Smart move. Without the right people, nothing works.|Exactly. Given that the deadline is tight, we need the best people.
+DQ ¿Qué condición puso la nueva gerente?|Elegir a su equipo|Tener más tiempo|Ganar más dinero
+#N Only y even|Only and even|Posición de only / even|magnifier
+G Dónde poner only y even|<p><b>only</b> y <b>even</b> van justo antes de la palabra que modifican, y su posición cambia el sentido:</p><p class="ex"><b>Only</b> I saw her. (nadie más la vio) · I <b>only</b> saw her. (no hablé con ella) · I saw <b>only</b> her. (no vi a nadie más)<br><b>Even</b> my boss agreed. (hasta mi jefe) · He didn't <b>even</b> call. (ni siquiera llamó)<br><b>Even though</b> it rained, we went. (llovió) · <b>Even if</b> it rains, we'll go. (quizá llueva)</p><p>En registro formal, <b>only</b> al inicio invierte el verbo: <i><b>Only then did</b> I understand.</i> · <i><b>Not only</b> is it cheap, <b>but</b> it's <b>also</b> fast.</i></p>
+W only=solo; even=incluso; not even=ni siquiera; even though=aunque (de hecho); even if=aunque (si llegara); only just=apenas; only too=más que (encantado); only when=solo cuando
+W even now=incluso ahora; but also=sino también; even so=aun así; even more=aún más; the only one=el único; merely=meramente; solely=únicamente; let alone=mucho menos
+Q He didn't ___ say goodbye.|even|still|already
+Q Everyone is online these days. ___ my grandmother uses social media.|Even|Ever|Yet
+Q ___ though it was raining, they played the match.|Even|Only|Ever
+Q We'll go to the beach ___ if it rains. Nothing will stop us.|even|only|ever
+Q ___ then did I realize my mistake.|Only|Even|Not
+Q She ___ just caught the train. It was already leaving.|only|even|ever
+Q He can't cook pasta, let ___ a three-course meal.|alone|only|even
+Q Not ___ is it cheap, but it's also fast.|only|even|just
+Q It was expensive. Even ___, I bought it.|so|though|if
+Q ___ only I had more time!|If|Even|Not
+Q You're the ___ one who knows the answer.|only|even|alone
+Q The decision was based ___ on cost.|solely|alone|even
+F Ni siquiera me saludó|He didn't even say hello
+F Incluso mi jefe estuvo de acuerdo|Even my boss agreed
+F Solo entonces lo entendí|Only then did I understand
+F Iremos aunque llueva|We'll go even if it rains
+F Aunque estaba cansada siguió trabajando|Even though she was tired she kept working
+F No solo es barato sino también rápido|It's not only cheap but also fast
+F Apenas llegué a tiempo|I only just arrived on time
+F Aun así vale la pena|Even so it's worth it
+D Did you finish the report?|Only the first part. I didn't even have time to check the data.|Even so, send me what you have. Only then can I give you feedback.|OK. Even if it's not perfect, I'll send it tonight.
+DQ ¿Qué parte del informe terminó?|Solo la primera parte|Todo el informe|Solo los datos
+D I can't believe it. Even my grandfather has a smartphone now.|Mine doesn't even have a computer, let alone a smartphone.|Not only does mine send texts, but he also sends voice messages.|Only my grandfather would refuse to try. He loves his old phone.
+DQ ¿Qué hace el abuelo de la primera persona?|Envía mensajes de voz|No tiene computadora|Se niega a usar el teléfono
+#N Adjetivo + preposición|Adjectives and prepositions|prone to, conducive to, wary of|puzzle
+G Adjetivos con preposición fija|<p>Muchos adjetivos formales van con una preposición fija. Apréndelos juntos:</p><p class="ex">Some people are <b>prone to</b> headaches. · Noise is not <b>conducive to</b> learning. · Investors are <b>wary of</b> risk. · She's <b>adept at</b> negotiating. · The plan is <b>subject to</b> approval. · He's <b>oblivious to</b> criticism.</p><p>Si sigue un verbo, va en <b>-ing</b>: <i>adept at solving problems</i>, <i>averse to taking risks</i>.</p>
+W prone to=propenso a; conducive to=propicio para; wary of=receloso de; adept at=hábil en; subject to=sujeto a; oblivious to=ajeno a; reliant on=dependiente de; immune to=inmune a
+W indicative of=indicativo de; consistent with=coherente con; averse to=reacio a; fraught with=lleno de (problemas); preoccupied with=absorto en; eligible for=elegible para; tantamount to=equivalente a; devoid of=carente de
+Q Older cars are more prone ___ breakdowns.|to|of|at
+Q A quiet room is conducive ___ concentration.|to|for|with
+Q Many investors are wary ___ new technology.|of|to|at
+Q She's very adept ___ handling difficult clients.|at|on|for
+Q All prices are subject ___ change.|to|of|for
+Q He seemed oblivious ___ the danger.|to|of|at
+Q The results are consistent ___ previous studies.|with|to|of
+Q I'm not averse ___ working weekends if necessary.|to|of|from
+Q The journey was fraught ___ difficulties.|with|of|to
+Q You may be eligible ___ a discount.|for|to|of
+Q His silence was tantamount ___ a confession.|to|with|of
+Q The speech was devoid ___ any real content.|of|from|with
+F Es propenso a los resfriados|He is prone to colds
+F El ruido no favorece el estudio|Noise is not conducive to studying
+F Los inversores desconfían del riesgo|Investors are wary of risk
+F Es muy hábil negociando|She is very adept at negotiating
+F El plan está sujeto a aprobación|The plan is subject to approval
+F Los resultados coinciden con estudios previos|The results are consistent with previous studies
+F No me opongo a trabajar los sábados|I'm not averse to working on Saturdays
+F Podrías tener derecho a una beca|You may be eligible for a scholarship
+D Is an open-plan office really conducive to productivity?|Not for me. I'm prone to distraction when there's noise.|Same here. Still, management seems oblivious to our complaints.|Maybe our survey results will be indicative of a wider problem.
+DQ ¿Qué le pasa con el ruido?|Se distrae con facilidad|Trabaja mejor|No le molesta
+D Are you eligible for the training grant?|I think so, but the application is subject to approval by HR.|Be wary of the deadline. It's earlier than people think.|Thanks. I'm not averse to writing the essay this weekend.
+DQ ¿De quién depende la aprobación?|De Recursos Humanos|Del director|Del banco
+#N Lenguaje vago|Vague language|sort of, or so, and stuff like that|quote
+G Ser impreciso a propósito|<p>En la conversación natural no siempre se es exacto. El lenguaje vago suaviza lo que dices y suena más natural:</p><p class="ex">It was <b>sort of</b> strange. · There were thirty people <b>or so</b>. · She's <b>kind of</b> shy. · We talked about work <b>and stuff like that</b>. · It takes an hour, <b>give or take</b>. · He makes <b>the odd</b> mistake.</p><p>Úsalo en contextos informales; en un informe escribe la cifra exacta.</p>
+W sort of=más o menos; kind of=medio (un tanto); or so=más o menos (cifras); and stuff like that=y cosas así; or something=o algo así; thirtyish=de unos treinta; roughly=aproximadamente; and so on=etcétera
+W give or take=arriba o abajo; a bunch of=un montón de; a couple of=un par de; the odd=algún que otro; and whatnot=y demás; something like=algo así como; more or less=prácticamente; or thereabouts=o por ahí
+Q There were fifty people ___ so at the party.|or|and|as
+Q It was ___ of strange. I can't explain it.|sort|type|way
+Q She's kind ___ shy at first.|of|as|like
+Q We talked about music, films and stuff ___ that.|like|as|so
+Q It'll take an hour, give ___ take.|or|and|to
+Q She's ___. I'd say thirty-one or thirty-two.|thirtyish|thirtyth|thirties
+Q There were ___ of people at the concert.|loads|lot|many
+Q It costs ___ twenty dollars, more or less.|roughly|rough|roughness
+Q I'll be there at six or ___.|thereabouts|somewhere|around
+Q We need ___ couple of chairs.|a|an|few
+Q The plan is ___ different from last year's.|somewhat|someway|somewhen
+Q Bring snacks, drinks, napkins and ___ on.|so|such|like
+F Fue un poco raro|It was sort of strange
+F Había unas treinta personas|There were thirty people or so
+F Hablamos de trabajo y cosas así|We talked about work and stuff like that
+F Cuesta más o menos cincuenta dólares|It costs roughly fifty dollars
+F Tardaremos una hora arriba o abajo|It'll take an hour give or take
+F Llegaré a las seis o por ahí|I'll arrive at six or thereabouts
+F Es medio tímida|She's kind of shy
+F Comete algún que otro error|He makes the odd mistake
+D How was the conference?|It was sort of interesting. There were two hundred people or so.|Did you meet anyone useful?|A couple of investors and some designers, people like that.
+DQ ¿Cuántas personas había más o menos?|Unas doscientas|Unas veinte|Unas dos mil
+D What time should we leave for the airport?|Around six? The drive takes an hour, give or take.|And what do we need to bring?|Passports, tickets, chargers and so on. Nothing special.
+DQ ¿Cuánto dura el trayecto al aeropuerto?|Una hora más o menos|Seis horas|Media hora
+#N Colocaciones de negocios|Business collocations|launch a product, close a deal|chart
+G Verbo + sustantivo en los negocios|<p>En inglés de negocios ciertos verbos van con ciertos sustantivos. Decir <i>do a profit</i> o <i>make costs</i> suena raro:</p><p class="ex"><b>launch</b> a product · <b>close</b> a deal · <b>make</b> a profit · <b>meet</b> a target · <b>cut</b> costs · <b>run</b> a business · <b>place</b> an order · <b>gain</b> market share · <b>go</b> bankrupt · <b>raise</b> capital · <b>draw up</b> a contract</p><p>Aprende el verbo junto con su sustantivo, como una sola pieza.</p>
+W launch a product=lanzar un producto; close a deal=cerrar un trato; make a profit=obtener ganancias; meet a target=cumplir un objetivo; cut costs=recortar costos; run a business=dirigir un negocio; place an order=hacer un pedido; gain market share=ganar cuota de mercado
+W go bankrupt=quebrar; raise capital=reunir capital; hold a meeting=celebrar una reunión; submit a proposal=presentar una propuesta; set up a company=fundar una empresa; take over a company=adquirir una empresa; turn a profit=volverse rentable; draw up a contract=redactar un contrato
+Q We plan to ___ the new product in March.|launch|make|do
+Q After months of talks, they finally ___ the deal.|closed|did|took
+Q The company ___ a profit for the first time last year.|made|did|won
+Q Did the sales team ___ its target this quarter?|meet|reach to|do
+Q We need to ___ costs by ten percent.|cut|short|low
+Q She has ___ her own business for twenty years.|run|driven|done
+Q I'd like to ___ an order for two hundred units.|place|do|set
+Q The firm went ___ after the crisis.|bankrupt|broken|bankruptcy
+Q The startup is trying to ___ capital from investors.|raise|rise|arise
+Q Let's ___ up a contract next week.|draw|paint|pull
+Q A larger firm wants to take ___ our company.|over|up|on
+Q We must ___ our proposal by Friday.|submit|admit|commit
+F Vamos a lanzar un producto nuevo|We are going to launch a new product
+F Por fin cerramos el trato|We finally closed the deal
+F Este año obtuvimos ganancias|This year we made a profit
+F Tenemos que recortar costos|We have to cut costs
+F Quisiera hacer un pedido|I'd like to place an order
+F La empresa quebró el año pasado|The company went bankrupt last year
+F Ella dirige su propio negocio|She runs her own business
+F Necesitamos reunir capital|We need to raise capital
+D Did we meet our sales target this quarter?|Almost. We made a profit, but we're still behind the competition.|Then we need to gain market share. Maybe it's time to launch the new app.|Agreed. I'll submit a proposal to the board next week.
+DQ ¿Qué hará la segunda persona la próxima semana?|Presentar una propuesta a la junta|Lanzar la aplicación|Recortar costos
+D I hear a bigger firm wants to take over your company.|Yes, they've made an offer. We're holding a meeting tomorrow to discuss it.|Will you close the deal?|Only if they agree not to cut jobs. That's our condition.
+DQ ¿Qué condición ponen para cerrar el trato?|Que no recorten empleos|Más dinero|Cambiar el nombre
+#N Idioms de negocios|Business idioms|ballpark figure, back to square one|briefcase
+G Expresiones idiomáticas en la oficina|<p>Estas expresiones no se traducen palabra por palabra:</p><p class="ex">Can you give me a <b>ballpark figure</b>? (cifra aproximada) · The plan failed, so we're <b>back to square one</b>. (volver a empezar) · Let's <b>touch base</b> next week. (ponernos en contacto) · It's a <b>win-win</b> situation. · We need to <b>think outside the box</b>. · The company is <b>in the red</b>. (en números rojos)</p><p>Úsalas con moderación: demasiadas juntas suenan a cliché.</p>
+W crunch the numbers=hacer números; back to square one=volver a empezar; touch base=ponerse en contacto; the elephant in the room=el tema incómodo; think outside the box=pensar de forma creativa; get the ball rolling=poner en marcha; cut your losses=minimizar pérdidas; a level playing field=igualdad de condiciones
+W ahead of the curve=a la vanguardia; call the shots=tomar las decisiones; a long shot=algo poco probable; in the red=en números rojos; in the black=en números negros; red tape=burocracia; go the extra mile=dar más de lo esperado; up in the air=sin decidir
+Q Can you give me a ___ figure? It doesn't have to be exact.|ballpark|baseball|football
+Q The client rejected the design, so we're back to square ___.|one|zero|first
+Q Let's touch ___ next Monday to review progress.|base|bottom|point
+Q The deal is a win-___: both companies benefit.|win|lose|draw
+Q We need fresh ideas. Let's think outside the ___.|box|room|line
+Q Who's going to get the ball ___?|rolling|running|moving
+Q The company has been in the ___ for two years. It's losing money.|red|black|blue
+Q Getting a permit takes months because of all the red ___.|tape|line|paper
+Q She always goes the extra ___ for her clients.|mile|step|kilometer
+Q The launch date is still up in the ___.|air|sky|clouds
+Q It's a long ___, but we might win the contract.|shot|run|way
+Q In this company, the CEO calls the ___.|shots|rules|games
+F Dame una cifra aproximada|Give me a ballpark figure
+F Volvemos a empezar de cero|We're back to square one
+F Hablamos la semana que viene|Let's touch base next week
+F Es un acuerdo en el que todos ganan|It's a win-win deal
+F Pongamos esto en marcha|Let's get the ball rolling
+F La empresa está en números rojos|The company is in the red
+F Hay demasiada burocracia|There's too much red tape
+F La fecha sigue sin decidirse|The date is still up in the air
+D Can you give me a ballpark figure for the new website?|Around twenty thousand, but it's still up in the air.|That's a long shot with our budget. We're already in the red.|Then let's think outside the box and build a simpler version first.
+DQ ¿Cuánto costaría aproximadamente el sitio web?|Unos veinte mil|Unos dos mil|Unos doscientos mil
+D The client rejected our proposal. We're back to square one.|Don't worry. Let's touch base with them tomorrow and get their feedback.|Good idea. Who calls the shots on their side?|The marketing director. If we go the extra mile, she'll listen.
+DQ ¿Quién toma las decisiones del lado del cliente?|La directora de marketing|El director general|Nadie
+#N Verbos preposicionales formales|Formal prepositional verbs|account for, refrain from, comply with|news
+G Verbo + preposición en registro formal|<p>Estos verbos son típicos de informes, normas y textos académicos:</p><p class="ex">Exports <b>account for</b> 40% of sales. (representan) · Please <b>refrain from</b> smoking. (absténganse de) · All staff must <b>comply with</b> the rules. (cumplir) · The problem <b>stems from</b> poor planning. (se debe a) · We must <b>adhere to</b> the deadline. (respetar)</p><p>La preposición no cambia, y si sigue un verbo va en <b>-ing</b>: <i>refrain from using</i>, <i>resort to cutting</i>.</p>
+W account for=representar (una parte); refrain from=abstenerse de; comply with=cumplir con; stem from=derivar de; adhere to=atenerse a; consist of=consistir en; result in=dar como resultado; abide by=acatar
+W allude to=aludir a; dispose of=deshacerse de; embark on=emprender; enlarge on=ampliar (un tema); attribute to=atribuir a; cope with=hacer frente a; object to=oponerse a; resort to=recurrir a
+Q Tourism accounts ___ a third of the country's income.|for|to|of
+Q Passengers must refrain ___ smoking on board.|from|of|to
+Q All products must comply ___ safety standards.|with|to|by
+Q Most of the problems stem ___ poor communication.|from|of|by
+Q Please adhere ___ the instructions.|to|with|on
+Q The team consists ___ five engineers.|of|in|with
+Q The changes resulted ___ higher costs.|in|from|to
+Q Everyone must abide ___ the rules.|by|with|to
+Q How do you dispose ___ chemical waste?|of|from|off
+Q She embarked ___ a new career at fifty.|on|in|to
+Q The success was attributed ___ teamwork.|to|for|on
+Q Residents objected ___ the new airport.|to|against|for
+F Las exportaciones representan la mitad de las ventas|Exports account for half of sales
+F Absténganse de usar el teléfono|Please refrain from using your phone
+F Debemos cumplir con la ley|We must comply with the law
+F El problema se debe a un error|The problem stems from a mistake
+F El equipo consta de seis personas|The team consists of six people
+F Esto provocó retrasos|This resulted in delays
+F Me opongo a esa decisión|I object to that decision
+F Nunca recurriría a mentir|I would never resort to lying
+D What accounts for the drop in sales this year?|It mainly stems from the new competitor. Their prices are much lower.|Should we resort to cutting prices too?|I'd object to that. It would only result in lower profits.
+DQ ¿A qué se debe la baja en las ventas?|A un nuevo competidor|A sus propios precios altos|Al clima
+D Welcome aboard. Please refrain from using electronic devices during takeoff.|Sorry, does this rule apply to phones in flight mode as well?|Yes. All passengers must comply with the safety instructions.|Understood. I'll switch it off until we're in the air.
+DQ ¿Cuándo no se pueden usar los dispositivos?|Durante el despegue|Durante todo el vuelo|Durante el aterrizaje
+#N Probabilidad|Probability|bound to, set to, liable to|spark
+G Probabilidad con be + adjetivo + to|<p class="ex">It's <b>bound to</b> rain. (seguro que) · Prices are <b>set to</b> rise. (está previsto que) · Old machines are <b>liable to</b> break down. (tienden a) · She's <b>likely to</b> win. (es probable) · He's <b>unlikely to</b> come. (es poco probable) · The train is <b>due to</b> arrive at six. (está previsto)</p><p>Otras expresiones: <b>There's every chance</b> that… · <b>In all likelihood</b>, … · <b>The odds are</b> that… · <b>There's no way</b>…</p><p>Después de <i>bound/set/likely to</i> el verbo va en forma base.</p>
+W bound to=seguro que; set to=previsto que; liable to=expuesto a; likely to=es probable que; unlikely to=es poco probable que; sure to=sin duda; due to=previsto para (horario); certain to=con certeza
+W every chance=muchas posibilidades; in all likelihood=con toda probabilidad; a slim chance=pocas posibilidades; the odds are=lo más probable es; there's no way=es imposible que; doubtless=sin lugar a dudas; conceivably=posiblemente; a foregone conclusion=algo cantado
+Q Take an umbrella. It's ___ to rain.|bound|bind|binding
+Q House prices are ___ to rise next year, according to experts.|set|put|sat
+Q Old cables are ___ to overheat.|liable|liability|likely of
+Q She's ___ to win. She's the best candidate.|likely|like|likewise
+Q He's ___ to come. He's very busy this week.|unlikely|unlike|dislike
+Q The train is ___ to arrive at 6:15.|due|owed|duty
+Q There's ___ chance that the project will succeed.|every|all|each
+Q In all ___, the meeting will be postponed.|likelihood|likely|like
+Q We have a ___ chance of winning, but we'll try.|slim|skinny|tight
+Q The ___ are that she'll accept the offer.|odds|bets|evens
+Q The result was a foregone ___. Everyone knew he'd win.|conclusion|end|finish
+Q There's no ___ he'll finish on time.|way|road|path
+F Seguro que llueve|It's bound to rain
+F Está previsto que suban los precios|Prices are set to rise
+F Es poco probable que venga|He's unlikely to come
+F Es muy probable que gane|She's very likely to win
+F El tren debe llegar a las seis|The train is due to arrive at six
+F Con toda probabilidad lo aplazarán|In all likelihood they will postpone it
+F Tenemos pocas posibilidades|We have a slim chance
+F Es imposible que termine a tiempo|There's no way he'll finish on time
+D Do you think the new law will pass?|It's bound to. The government has a clear majority.|And what about the opposition's proposal?|It's unlikely to get much support. The odds are it'll be rejected.
+DQ ¿Por qué aprobarán seguro la ley?|El gobierno tiene mayoría|La oposición la apoya|Es muy popular
+D Electricity prices are set to rise again next month.|Really? In all likelihood, we'll have to cut back at home.|There's every chance solar panels will pay off now.|Maybe, but there's no way we can afford them this year.
+DQ ¿Qué no pueden pagar este año?|Paneles solares|La electricidad|Una casa nueva
+#N Repaso: presentación académica|Review: academic presentation|Presentación académica|medal
+G Estructurar una presentación académica|<p>Repasa lo aprendido en C1 con el lenguaje de una presentación:</p><p class="ex"><b>Introducir:</b> This talk will examine… · I'll begin by outlining…<br><b>Ordenar:</b> Turning now to… · Having considered X, let us move on to Y.<br><b>Prudencia:</b> The data would seem to suggest… · It could be argued that…<br><b>Énfasis:</b> What is striking is… · Not only…, but also…<br><b>Cerrar:</b> To sum up, … · In light of these findings, … · I'd be happy to take questions.</p>
+W outline=esbozar; examine=examinar; turning now to=pasando ahora a; would seem to=parecería; it is worth noting=cabe señalar; what is striking=lo llamativo; to sum up=en resumen; take questions=responder preguntas
+W slide=diapositiva; audience=público; handout=material impreso; key finding=hallazgo clave; implication=implicación; further research=investigación adicional; in light of=a la luz de; with regard to=con respecto a
+Q I'll begin ___ outlining the main question.|by|with|for
+Q ___ now to the results, let's look at the first graph.|Turning|Turn|Turned
+Q The data would seem ___ suggest a link.|to|that|for
+Q It could be ___ that the sample was too small.|argued|argue|arguing
+Q What is ___ is how quickly prices fell.|striking|strike|struck
+Q Not only did sales rise, ___ costs also fell.|but|and|so
+Q ___ considered the causes, let us move on to the effects.|Having|Have|Had
+Q To sum ___, the project was a success.|up|on|out
+Q I'd be happy to take any ___.|questions|asks|answers
+Q ___ light of these findings, we recommend a new policy.|In|On|At
+Q Further ___ is needed to confirm these results.|research|researches|researcher
+Q The main ___ of this study is that sleep affects memory.|implication|imply|implied
+F Empezaré esbozando la pregunta principal|I'll begin by outlining the main question
+F Pasando ahora a los resultados|Turning now to the results
+F Los datos parecerían indicar una relación|The data would seem to suggest a link
+F Podría argumentarse que la muestra era pequeña|It could be argued that the sample was small
+F Lo llamativo es la rapidez del cambio|What is striking is the speed of the change
+F En resumen el proyecto fue un éxito|To sum up the project was a success
+F Se requiere investigación adicional|Further research is required
+F Con gusto responderé preguntas|I'd be happy to take questions
+D Welcome. Could you start by telling us what your talk will examine?|Certainly. This talk will examine the impact of remote work on productivity.|And what is your key finding?|What is striking is that productivity rose by eight percent.
+DQ ¿Cuánto aumentó la productividad?|Un ocho por ciento|Un dieciocho por ciento|Un ochenta por ciento
+D Thank you for the talk. Could the results be explained by other factors?|It could be argued that they could. That's why further research is needed.|In light of your findings, what would you recommend?|To sum up, companies should offer flexible options, not only full remote work.
+DQ ¿Qué recomienda a las empresas?|Ofrecer opciones flexibles|Prohibir el trabajo remoto|Solo trabajo remoto
