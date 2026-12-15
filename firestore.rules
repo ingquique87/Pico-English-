@@ -9,9 +9,11 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Administrador: quien tenga un documento admins/{su uid} (se crea a mano en la consola de Firebase).
+    // Administradores: los UID de esta lista (los mismos que ADMINS en la app)
+    // o quien tenga un documento admins/{su uid} creado a mano en la consola de Firebase.
     function isAdmin() {
-      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      return signedIn() && (request.auth.uid in []
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
     }
 
     function isTeacher() {

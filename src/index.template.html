@@ -2479,7 +2479,9 @@ async function sendRep(){if(!REP||REP.sent)return;const cat=(document.querySelec
   try{await p;done()}catch(e){b.disabled=false;b.textContent='Enviar';m.textContent='No se pudo enviar ('+(e&&e.code||'error')+'). Intenta de nuevo.'}}
 /* panel del administrador (Logros): solo si existe admins/{su uid} en Firestore */
 const ADM={is:null,list:null,f:'new',busy:false};
-async function admCheck(){if(ADM.is!==null||!db||!ME)return ADM.is;try{const d=await db.collection('admins').doc(ME.uid).get();ADM.is=d.exists}catch(e){ADM.is=null}return ADM.is}
+/* UID de las cuentas administradoras (las mismas que en firestore.rules → isAdmin). También vale un documento admins/{uid}. */
+const ADMINS=[];
+async function admCheck(){if(ME&&ADMINS.includes(ME.uid))return ADM.is=true;if(ADM.is!==null||!db||!ME)return ADM.is;try{const d=await db.collection('admins').doc(ME.uid).get();ADM.is=d.exists}catch(e){ADM.is=null}return ADM.is}
 async function admInit(){const box=$('admp');if(!box||!ME)return;if(!(await admCheck())||!$('admp'))return;
   box.innerHTML=`<details class="aboutd" id="admd"><summary class="vt">Reportes de alumnos</summary><div id="admb"><p class="small">Cargando…</p></div></details>`;
   $('admd').ontoggle=()=>{if($('admd').open&&!ADM.list)admLoad()};}
