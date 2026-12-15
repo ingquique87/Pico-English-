@@ -16,7 +16,8 @@ Responde al usuario en **español**.
 | `firestore.rules` | Reglas de seguridad (copiar a Firebase → Firestore → Reglas). |
 | `privacidad.html`, `eliminar-cuenta.html` | Páginas estáticas (no se generan con build.py). |
 | `LICENSE` | Todos los derechos reservados (español e inglés): no se permite copiar, modificar ni publicar el código o el contenido sin permiso. |
-| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v41`) en cada cambio publicado.** |
+| `playstore/` | Ficha de Google Play: `FICHA.md` (textos, respuestas de Play Console, pasos de PWABuilder y de `assetlinks.json`), `icono-512.png`, `imagen-destacada.png` (1024×500) y `capturas/` (8 de 1080×1920). Si cambia mucho la app, rehacer las capturas. |
+| `sw.js` | Service worker. **Subir `CACHE` (ahora `pico-v42`) en cada cambio publicado.** |
 
 Para regenerar: `python3 src/build.py` (debe terminar con `problems 0`).
 
