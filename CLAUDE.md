@@ -74,4 +74,5 @@ Claves de ilustración válidas: hi, family, clock, coffee, beach, bag, suitcase
 ## Notas
 
 - La vista previa en claude.ai usa una configuración de Firebase vacía (sin login). El login funciona en GitHub Pages y en el APK.
+- La clave de API de Firebase (Browser key, en Google Cloud → APIs y servicios → Credenciales) está **limitada a sitios web**: `https://picoenglish.github.io/*` y `https://pico-english.firebaseapp.com/*` (esta última la necesita el inicio con Google). Si la app se publica en otra dirección (otro hosting, dominio propio), hay que agregarla ahí o dejará de iniciar sesión. Las restricciones de API (25 APIs de Firebase) no se tocan. No borrar el URI `https://pico-english.firebaseapp.com/__/auth/handler` del cliente OAuth.
 - Probar con un navegador local: `python3 -m http.server 8000`.
