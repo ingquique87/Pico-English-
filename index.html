@@ -195,6 +195,7 @@ header{background:var(--band);color:#fff;padding:14px 0 8px}
 .rcat input{width:20px;height:20px;margin:0;accent-color:var(--lnk);flex:none}
 .repc .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .admf{margin:6px 0 10px;display:flex;gap:8px;flex-wrap:wrap}
+.uid{font-size:13px;word-break:break-all;user-select:all;-webkit-user-select:all}
 .admr{border:2px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
 .admr.done{opacity:.6}
 .admr p{margin:4px 0}
@@ -8303,7 +8304,8 @@ function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();con
   v.innerHTML=`${acctHTML()}${ME?'<div id="admp"></div>':''}<h2 class="vt">Sonido</h2><div class="sndc"><button class="btn" id="sfxT" aria-pressed="${S.sfx!==false}">Efectos al tocar y responder: ${S.sfx===false?'No':'Sí'}</button><button class="btn" id="ttsT">Probar voz en inglés</button></div><p class="small" id="ttsDg">${ttsDiag()}</p><h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo'],[S.stats.vocab||0,'prácticas de vocabulario']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
   <p class="small">${S.badges.length} de ${BADGES.length} logros desbloqueados</p>
   <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges.includes(b.id)?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join('')}</div>`+aboutHTML();bindAcct();admInit();
-  const ub=$('abchk');if(ub)ub.onclick=()=>checkUpdate(true)}
+  const ub=$('abchk');if(ub)ub.onclick=()=>checkUpdate(true);
+  const cu=$('cpuid');if(cu)cu.onclick=()=>{try{navigator.clipboard.writeText(ME.uid).then(()=>{cu.textContent='Copiado ✓'},()=>{cu.textContent='Mantén presionado el ID para copiarlo'})}catch(e){cu.textContent='Mantén presionado el ID para copiarlo'}}}
 // Datos de la última apertura (para revisar si tarda): tiempo hasta recibir la página y hasta ver la app.
 const T0=(()=>{try{return performance.getEntriesByType('navigation')[0]||null}catch(e){return null}})();
 let BOOTMS=0;
@@ -8348,6 +8350,7 @@ function aboutHTML(){const f=n=>(n/1000).toFixed(1).replace('.',',')+' s';
   ${row('Última apertura',n?f(BOOTMS||n.domInteractive):'—')}
   ${row('Carga de la página',n?f(n.responseEnd):'—')}
   ${row('Funciona sin internet',sw?'Sí':'Todavía no (abre la app con internet una vez)')}
+  ${ME?row('Tu ID de usuario',`<code class="uid">${esc(ME.uid)}</code> <button class="btn" id="cpuid">Copiar</button>`):''}
   ${row('Soporte',`<a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Pico English')}">${SUPPORT}</a>`)}
   </dl><p class="abupd"><button class="btn" id="abchk">Buscar actualización</button> <span class="small" id="abupd" role="status"></span></p><p class="small"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p></div></details>`}
 
