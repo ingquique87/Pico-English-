@@ -8317,7 +8317,7 @@ function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();con
 const T0=(()=>{try{return performance.getEntriesByType('navigation')[0]||null}catch(e){return null}})();
 let BOOTMS=0;
 /* ---------- actualizaciones: la app compara su versión con la publicada (sw.js) y se actualiza sola */
-const APPV='pico-v37';
+const APPV='pico-v38';
 const UPD={t:0,start:Date.now(),busy:false};
 const updMsg=t=>{const e=$('abupd');if(e)e.textContent=t};
 const busyUI=()=>!!L||$('drive').classList.contains('on');
@@ -8357,7 +8357,7 @@ function aboutHTML(){const f=n=>(n/1000).toFixed(1).replace('.',',')+' s';
   ${row('Última apertura',n?f(BOOTMS||n.domInteractive):'—')}
   ${row('Carga de la página',n?f(n.responseEnd):'—')}
   ${row('Funciona sin internet',sw?'Sí':'Todavía no (abre la app con internet una vez)')}
-  ${ME?row('Tu ID de usuario',`<code class="uid">${esc(ME.uid)}</code> <button class="btn" id="cpuid">Copiar</button>`):''}
+  ${ME&&(ADMINS.includes(ME.uid)||ADM.is===true)?row('Tu ID de usuario',`<code class="uid">${esc(ME.uid)}</code> <button class="btn" id="cpuid">Copiar</button>`):''}
   ${row('Soporte',`<a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Pico English')}">${SUPPORT}</a>`)}
   </dl><p class="abupd"><button class="btn" id="abchk">Buscar actualización</button> <span class="small" id="abupd" role="status"></span></p><p class="small"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p></div></details>`}
 
