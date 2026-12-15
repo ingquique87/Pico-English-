@@ -88,7 +88,10 @@ header{background:var(--band);color:#fff;padding:14px 0 8px}
 .stats b{display:block;font-size:26px;line-height:1.1}.stats span{font-size:14px;color:var(--soft)}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:30px}
 .bd{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:18px;background:var(--card);border:2px solid var(--line)}
-.bd b{font-size:15px;line-height:1.2}.bd span:last-child{font-size:13px;color:var(--soft)}
+.bd b{font-size:15px;line-height:1.2}.bd .bdd{font-size:13px;color:var(--soft)}.bd small{font-size:12px;color:var(--soft)}
+.bdp{display:block;width:100%;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}.bdp i{display:block;height:100%;border-radius:99px;background:var(--lc)}
+.bdh{font-size:19px;margin:16px 0 8px}.bdg{margin:10px 0}.bdg>summary{cursor:pointer;font-weight:800;font-size:18px;padding:10px 0;list-style-position:inside}.bdg>summary span{font-weight:400;font-size:14px;color:var(--soft);margin-left:6px}.bdg .badges{margin-bottom:12px}
+.bdlock{display:flex;gap:10px;align-items:center;background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}.bdlock svg{width:34px;height:34px;flex:none}.nxg{margin-top:4px}
 .bd:not(.on) .pic{filter:grayscale(1);opacity:.45}
 .bd.on{border-color:var(--lc)}
 .newb{display:grid;gap:6px;justify-items:center;margin:10px 0}
@@ -9017,32 +9020,76 @@ const recErr=e=>e==='network'?(navigator.onLine?'El reconocimiento de voz no res
   :e==='aborted'?'Toca el micrófono para intentarlo otra vez.':'No te escuché bien. Toca el micrófono y habla cerca del teléfono.';
 
 /* ---------- logros ---------- */
-const lvBadge=l=>({id:'lv-'+l.id,name:'Nivel '+l.id+' completo',desc:'Completa todas las unidades de '+l.id,art:'medal',ok:()=>pct(l)===100});
+// Logros: 8 por nivel (se muestran los de los niveles a los que ya llegaste), escalones que van subiendo
+// (siempre se ve el siguiente), Temas por nivel y la meta final del curso. Los id antiguos se conservan.
+const fmtN=n=>Number(n||0).toLocaleString('es-MX');
+const uKeys=l=>l.units.map((u,i)=>l.id+'-'+i);
+const lvDone=l=>uKeys(l).filter(k=>S.done[k]).length,lvVc=l=>uKeys(l).filter(k=>S.vc[k]).length,lv3=l=>uKeys(l).filter(k=>(S.done[k]||0)>=3).length;
+const tpKeys=(t,v)=>t.units.map((u,i)=>[u,t.id+'-'+i]).filter(([u])=>!v||u.lv===v).map(x=>x[1]);
+const lvSet=l=>{const id=l.id,n=l.units.length,c=()=>lvDone(l);return [
+ {id:'lv-'+id+'-1',name:id+': primera unidad',desc:'Completa tu primera unidad de '+id,art:'spark',cur:c,goal:1},
+ ...[[10,id+': 10 unidades','bolt'],[20,'Mitad de '+id,'chart'],[30,'Recta final de '+id,'pin']].filter(x=>x[0]<n).map(([g,nm,a])=>({id:'lv-'+id+'-'+g,name:nm,desc:'Completa '+g+' de las '+n+' unidades de '+id,art:a,cur:c,goal:g})),
+ {id:'lv-'+id,name:'Nivel '+id+' completo',desc:'Completa las '+n+' unidades de '+id,art:'medal',cur:c,goal:n},
+ {id:'lv-'+id+'-vc10',name:id+': 10 videollamadas',desc:'Completa 10 videollamadas de '+id,art:'video',cur:()=>lvVc(l),goal:Math.min(10,n)},
+ {id:'lv-'+id+'-vc',name:'Todas las llamadas de '+id,desc:'Completa las '+n+' videollamadas de '+id,art:'phone',cur:()=>lvVc(l),goal:n},
+ {id:'lv-'+id+'-3s',name:id+' perfecto',desc:'Consigue 3 estrellas en las '+n+' unidades de '+id,art:'trophy',cur:()=>lv3(l),goal:n}].map(b=>({...b,lv:id}))};
+const tier=(fam,art,cur,desc,steps)=>steps.map(([goal,name,id],k)=>({id:id||fam+goal,name,desc:desc(goal),art,cur,goal,fam,k}));
+const TOPN={work:'Listo para la oficina',travel:'Trotamundos',sci:'Científico'};
+const topSet=t=>{const all=tpKeys(t),f='t-'+t.id,c=v=>()=>tpKeys(t,v).filter(k=>S.done[k]).length;return [
+ {id:f+'-1',name:t.name+': primera lección',desc:'Completa tu primera lección de '+t.name,art:t.art,cur:c(),goal:1},
+ ...['b','i','a'].map(v=>[v,tpKeys(t,v).length]).filter(x=>x[1]).map(([v,n])=>({id:f+'-'+v,name:t.name+' '+TLV[v].toLowerCase(),desc:'Completa las '+n+' lecciones de nivel '+TLV[v]+' de '+t.name,art:t.art,cur:c(v),goal:n})),
+ {id:f,name:TOPN[t.id]||t.name+' completo',desc:'Completa las '+all.length+' lecciones de '+t.name,art:t.art,cur:c(),goal:all.length}].map((b,k)=>({...b,fam:f,k}))};
+const ALLU=()=>LV.reduce((a,l)=>a+l.units.length,0);
 const BADGES=[
-{id:'first',name:'Primer paso',desc:'Completa tu primera lección',art:'spark',ok:()=>S.stats.lessons>=1},
-{id:'st3',name:'Constante',desc:'Racha de 3 días',art:'bolt',ok:()=>S.maxStreak>=3},
-{id:'st7',name:'Imparable',desc:'Racha de 7 días',art:'bolt',ok:()=>S.maxStreak>=7},
-{id:'xp500',name:'500 puntos',desc:'Reúne 500 puntos',art:'trophy',ok:()=>S.xp>=500},
-{id:'xp2000',name:'Experto',desc:'Reúne 2000 puntos',art:'trophy',ok:()=>S.xp>=2000},
-{id:'ear',name:'Buen oído',desc:'50 ejercicios de escucha correctos',art:'magnifier',ok:()=>S.stats.listen>=50},
-{id:'voice',name:'Buena pronunciación',desc:'25 ejercicios de habla correctos',art:'quote',ok:()=>S.stats.speak>=25},
-{id:'daily5',name:'Retador',desc:'Completa 5 retos del día',art:'trophy',ok:()=>S.stats.daily>=5},
-{id:'fast',name:'Rayo',desc:'15 aciertos en Contrarreloj',art:'bolt',ok:()=>S.stats.bestTime>=15},
-{id:'mem',name:'Memoria de loro',desc:'Parejas en 10 movimientos o menos',art:'cards',ok:()=>S.stats.bestPairs>0&&S.stats.bestPairs<=10},
-{id:'spell',name:'Deletreador',desc:'Deletrea 30 palabras',art:'abc',ok:()=>S.stats.spell>=30},
-{id:'call1',name:'Primera llamada',desc:'Completa una videollamada con Pico',art:'video',ok:()=>(S.stats.calls||0)>=1},
-{id:'call10',name:'Conversador',desc:'Completa 10 videollamadas',art:'phone',ok:()=>(S.stats.calls||0)>=10},
-{id:'room1',name:'En vivo',desc:'Únete a una sala de speaking',art:'quote',ok:()=>(S.stats.rooms||0)>=1},
-...LV.map(lvBadge),
-{id:'t-work',name:'Listo para la oficina',desc:'Completa las 10 lecciones de Trabajo',art:'video',ok:()=>pct(TOP[0])===100},
-{id:'t-travel',name:'Trotamundos',desc:'Completa las 10 lecciones de Viajes',art:'globe',ok:()=>pct(TOP[1])===100},
-{id:'t-sci',name:'Científico',desc:'Completa las 10 lecciones de Ciencias',art:'flask',ok:()=>pct(TOP[2])===100}];
-function awards(){const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&b.ok());nb.forEach(b=>S.badges.push(b.id));return nb}
-const nbHTML=nb=>nb.length?`<div class="newb">${nb.map(b=>`<span>${art('medal')} Nuevo logro: <b>${esc(b.name)}</b></span>`).join('')}</div>`:'';
+ ...tier('les','spark',()=>S.stats.lessons,g=>g===1?'Completa tu primera lección':'Completa '+fmtN(g)+' lecciones o etapas',[[1,'Primer paso','first'],[25,'25 lecciones'],[100,'100 lecciones'],[250,'250 lecciones'],[500,'500 lecciones'],[800,'800 lecciones']]),
+ ...tier('st','bolt',()=>Math.max(S.maxStreak||0,S.streak||0),g=>'Racha de '+g+' días',[[3,'Constante','st3'],[7,'Imparable','st7'],[14,'Dos semanas seguidas'],[30,'Un mes seguido'],[60,'Dos meses seguidos'],[100,'100 días seguidos'],[200,'200 días seguidos'],[365,'Un año de inglés']]),
+ ...tier('xp','trophy',()=>S.xp,g=>'Reúne '+fmtN(g)+' puntos',[[500,'500 puntos','xp500'],[2000,'Experto','xp2000'],[5000,'5,000 puntos'],[10000,'10,000 puntos'],[20000,'20,000 puntos'],[40000,'40,000 puntos'],[75000,'Leyenda de los puntos']]),
+ ...tier('ear','magnifier',()=>S.stats.listen,g=>fmtN(g)+' ejercicios de escucha correctos',[[50,'Buen oído','ear'],[200,'Oído atento'],[500,'Oído fino'],[1000,'Oído de experto'],[2500,'Oído nativo']]),
+ ...tier('voice','quote',()=>S.stats.speak,g=>fmtN(g)+' ejercicios de habla correctos',[[25,'Buena pronunciación','voice'],[100,'Voz clara'],[300,'Hablas con soltura'],[750,'Gran orador'],[1500,'Voz de nativo']]),
+ ...tier('call','video',()=>S.stats.calls||0,g=>g===1?'Completa una videollamada con Pico':'Completa '+g+' videollamadas',[[1,'Primera llamada','call1'],[10,'Conversador','call10'],[25,'25 llamadas'],[50,'50 llamadas'],[100,'100 llamadas'],[200,'200 llamadas']]),
+ ...tier('daily','trophy',()=>S.stats.daily,g=>'Completa '+g+' retos del día',[[5,'Retador','daily5'],[15,'15 retos'],[30,'30 retos'],[60,'60 retos'],[100,'Cien retos']]),
+ ...tier('game','cards',()=>S.stats.games,g=>'Juega '+g+' partidas',[[10,'Jugador'],[50,'50 partidas'],[150,'150 partidas'],[300,'Campeón de juegos']]),
+ ...tier('fast','bolt',()=>S.stats.bestTime,g=>g+' aciertos en Contrarreloj',[[15,'Rayo','fast'],[25,'Supersónico'],[35,'Velocidad luz']]),
+ ...tier('spell','abc',()=>S.stats.spell,g=>'Deletrea '+g+' palabras',[[30,'Deletreador','spell'],[100,'100 palabras deletreadas'],[300,'Campeón de deletreo']]),
+ ...tier('voc','abc',()=>S.stats.vocab||0,g=>g+' prácticas de Vocabulario',[[5,'Vocabulario en práctica'],[25,'25 prácticas de vocabulario'],[60,'Diccionario andante']]),
+ ...tier('drv','clock',()=>S.stats.drive||0,g=>g+' minutos en Modo manejo',[[30,'30 minutos al volante'],[120,'2 horas de audio'],[300,'5 horas de audio'],[600,'10 horas de audio']]),
+ ...tier('room','hi',()=>S.stats.rooms||0,g=>g===1?'Únete a una sala de speaking':'Únete a '+g+' salas de speaking',[[1,'En vivo','room1'],[5,'5 salas'],[15,'15 salas']]),
+ {id:'test',name:'Conozco mi nivel',desc:'Haz el test de nivel',art:'chart',cur:()=>S.test?1:0,goal:1},
+ {id:'mem',name:'Memoria de loro',desc:'Parejas en 10 movimientos o menos',art:'cards',ok:()=>S.stats.bestPairs>0&&S.stats.bestPairs<=10},
+ ...LV.flatMap(lvSet),
+ ...TOP.flatMap(topSet),
+ {id:'grad',name:'Graduado de Pico English',desc:'Completa las '+ALLU()+' unidades del A1 al C1',art:'medal',cur:()=>LV.reduce((a,l)=>a+lvDone(l),0),goal:ALLU(),fin:1},
+ {id:'grad-vc',name:'Conversador total',desc:'Completa las '+ALLU()+' videollamadas del curso',art:'phone',cur:()=>LV.reduce((a,l)=>a+lvVc(l),0),goal:ALLU(),fin:1},
+ {id:'grad-3s',name:'Curso perfecto',desc:'Consigue 3 estrellas en las '+ALLU()+' unidades',art:'trophy',cur:()=>LV.reduce((a,l)=>a+lv3(l),0),goal:ALLU(),fin:1}];
+const bdOk=b=>S.badges.includes(b.id),bdIs=b=>b.ok?b.ok():(b.cur()||0)>=b.goal;
+// Nivel al que llegaste: el elegido, el del test, cualquiera con avance y el siguiente a uno terminado. Nunca baja.
+function reachIdx(){const ix=id=>LV.findIndex(l=>l.id===id);let r=Math.max(0,ix(S.lvl),S.test&&S.test.lvl?ix(S.test.lvl):0,S.lvMax||0);
+  LV.forEach((l,k)=>{if(uKeys(l).some(x=>S.done[x]||(Array.isArray(S.stg[x])&&S.stg[x].some(Boolean))))r=Math.max(r,k);if(lvDone(l)===l.units.length)r=Math.max(r,Math.min(LV.length-1,k+1))});
+  S.lvMax=r;return r}
+// Visibles: los ganados, los de los niveles alcanzados, el siguiente escalón de cada serie y la meta final.
+function visBadges(r){const nx={};return BADGES.filter(b=>{if(bdOk(b))return true;if(b.lv)return LV.findIndex(l=>l.id===b.lv)<=r;
+  if(b.fam){if(nx[b.fam])return false;nx[b.fam]=1;return true}return true})}
+function awards(){const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&bdIs(b));nb.forEach(b=>S.badges.push(b.id));return nb}
+const nbHTML=nb=>nb.length?`<div class="newb">${nb.slice(0,3).map(b=>`<span>${art('medal')} Nuevo logro: <b>${esc(b.name)}</b></span>`).join('')}${nb.length>3?`<span>y ${nb.length-3} logros más en Logros</span>`:''}</div>`:'';
+const bdPct=b=>b.goal?Math.min(1,(b.cur()||0)/b.goal):0;
+// Las metas más cercanas entre los logros visibles (las del nivel en el que vas primero si empatan).
+// Una por serie (p. ej. solo la siguiente de «unidades de A2»); empate: la más fácil y luego la del nivel actual.
+const bdChain=b=>b.fam||(b.lv?b.lv+(/-vc/.test(b.id)?'vc':/-3s$/.test(b.id)?'3s':'u'):b.id);
+function nextGoals(n){const r=reachIdx(),cur=LV[r].id,seen={};return visBadges(r).filter(b=>!bdOk(b)&&b.goal).sort((a,b)=>bdPct(b)-bdPct(a)||a.goal-b.goal||(b.lv===cur)-(a.lv===cur))
+  .filter(b=>{const k=bdChain(b);if(seen[k])return false;seen[k]=1;return true}).slice(0,n)}
+const nextHTML=()=>{const b=nextGoals(1)[0];return b?`<p class="small nxg">Próximo logro: <b>${esc(b.name)}</b> · ${fmtN(Math.min(b.cur()||0,b.goal))} de ${fmtN(b.goal)}</p>`:''};
+const bdCard=b=>{const on=bdOk(b),c=b.goal?Math.min(b.cur()||0,b.goal):0;return `<div class="bd${on?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span class="bdd">${esc(b.desc)}</span>${!on&&b.goal>1?`<span class="bdp" aria-hidden="true"><i style="width:${Math.round(c/b.goal*100)}%"></i></span><small>${fmtN(c)} de ${fmtN(b.goal)}</small>`:''}</div>`};
+function badgesHTML(){const r=reachIdx(),vis=visBadges(r),won=BADGES.filter(bdOk).length,todo=vis.filter(b=>!bdOk(b)).length,hid=BADGES.length-vis.length;
+  const grp=(title,list,open)=>list.length?`<details class="bdg"${open?' open':''}><summary>${title} <span>${list.filter(bdOk).length} de ${list.length}</span></summary><div class="badges">${list.map(bdCard).join('')}</div></details>`:'';
+  const lvs=LV.slice(0,r+1).map((l,k)=>grp(`Nivel ${l.id} · ${esc(l.name)}`,vis.filter(b=>b.lv===l.id),k===r)).reverse().join('');
+  const nl=LV[r+1],teaser=nl?`<p class="bdlock">${art('key')}<span>Empieza una unidad de <b>${nl.id}</b> o termina ${LV[r].id} para desbloquear ${BADGES.filter(b=>b.lv===nl.id).length} logros nuevos.</span></p>`:'';
+  const ng=nextGoals(3);
+  return `<p class="small">${won} ${won===1?'logro ganado':'logros ganados'} · ${todo} por conseguir${hid?` · ${hid} más se desbloquean mientras avanzas`:''}</p>
+  ${ng.length?`<h3 class="bdh">Tus próximas metas</h3><div class="badges">${ng.map(bdCard).join('')}</div>`:'<p><b>¡Ganaste todos los logros de Pico English!</b></p>'}
+  ${lvs}${teaser}${grp('Constancia y práctica',vis.filter(b=>b.fam&&!b.fam.startsWith('t-')||(!b.fam&&!b.lv&&!b.fin)),true)}${grp('Temas',vis.filter(b=>b.fam&&b.fam.startsWith('t-')),false)}${grp('Meta final del curso',vis.filter(b=>b.fin),false)}`}
 function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();const v=$('v-logros');
   v.innerHTML=`${acctHTML()}${ME?'<div id="admp"></div>':''}<h2 class="vt">Sonido</h2><div class="sndc"><button class="btn" id="sfxT" aria-pressed="${S.sfx!==false}">Efectos al tocar y responder: ${S.sfx===false?'No':'Sí'}</button><button class="btn" id="ttsT">Probar voz en inglés</button></div><p class="small" id="ttsDg">${ttsDiag()}</p><h2 class="vt">Tus logros</h2><div class="stats">${[[S.xp,'puntos'],[Math.max(S.maxStreak||0,S.streak),'racha máxima (días)'],[S.stats.lessons,'lecciones'],[S.stats.listen,'aciertos de escucha'],[S.stats.speak,'aciertos de habla'],[S.stats.games,'partidas jugadas'],[S.stats.drive||0,'min en modo manejo'],[S.stats.vocab||0,'prácticas de vocabulario']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
-  <p class="small">${S.badges.length} de ${BADGES.length} logros desbloqueados</p>
-  <div class="badges">${BADGES.map(b=>`<div class="bd${S.badges.includes(b.id)?' on':''}"><span class="pic">${art(b.art)}</span><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div>`).join('')}</div>`+aboutHTML();bindAcct();admInit();
+  ${badgesHTML()}`+aboutHTML();bindAcct();admInit();
   const ub=$('abchk');if(ub)ub.onclick=()=>checkUpdate(true);
   const cu=$('cpuid');if(cu)cu.onclick=()=>{try{navigator.clipboard.writeText(ME.uid).then(()=>{cu.textContent='Copiado ✓'},()=>{cu.textContent='Mantén presionado el ID para copiarlo'})}catch(e){cu.textContent='Mantén presionado el ID para copiarlo'}}}
 // Datos de la última apertura (para revisar si tarda): tiempo hasta recibir la página y hasta ver la app.
@@ -9125,7 +9172,8 @@ function mergeCloud(c){if(!c)return;
   (c.errs||[]).forEach(e=>{const m=S.errs[e.en];if(!m||m.n<e.n)S.errs[e.en]={es:e.es,n:e.n}});
   (c.miss||[]).forEach(w=>{if(w&&w.en&&!S.miss.some(x=>x.en===w.en))S.miss.push(w)});
   if(c.test&&(!S.test||(c.test.at||0)>(S.test.at||0)))S.test=c.test;
-  if(c.lvl&&!Object.keys(S.done).length)S.lvl=c.lvl}
+  if(c.lvl&&!Object.keys(S.done).length)S.lvl=c.lvl;
+  try{awards()}catch(e){}}
 
 /* --- pantalla de acceso --- */
 const roleHTML=(r='student')=>`<div class="roles" role="radiogroup" aria-label="Tipo de cuenta">${[['student','Alumno','Aprendo inglés, con o sin grupo'],['teacher','Maestro','Creo grupos y veo el avance']].map(([v,n,d])=>`<label class="role"><input type="radio" name="role" value="${v}"${v===r?' checked':''}><span>${n}<i>${d}</i></span></label>`).join('')}</div>`;
@@ -9206,6 +9254,7 @@ const NETMSG='Sin conexión a internet. Podrás entrar en cuanto vuelva la seña
 const netNote=()=>{const n=$('anet');if(n)n.textContent=navigator.onLine?'':NETMSG};
 window.addEventListener('online',netNote);window.addEventListener('offline',netNote);
 async function boot(){
+  try{if(awards().length)save()}catch(e){}
   if(!CLOUD){show();return}
   // Con sesión guardada se entra directo; sin sesión, la pantalla de acceso aparece al instante aunque no haya internet.
   if(S.uid&&S.me){ME=S.me;applyRole();show()}else authScreen('login');
@@ -9378,7 +9427,7 @@ function endCall(c){if(G&&G.timer)clearInterval(G.timer);G=null;const r=c.me?c.o
   S.vc[key]=Math.max(S.vc[key]||0,stars);S.xp+=xp;S.stats.calls=(S.stats.calls||0)+1;S.stats.lessons++;markDay();const nb=awards();save();CALL=null;
   const sec=Math.round((Date.now()-c.start)/1000);$('lBar').style.width='100%';
   $('stage').innerHTML=`<div class="end pop"><div class="mas"><span class="say2">Great call!</span>${parrot(150)}</div><h2>Llamada terminada</h2><div class="stars">${[1,2,3].map(k=>STAR(k<=stars)).join('')}</div>
-  <p>${Math.round(r*100)}% de tus respuestas se entendieron · ${Math.floor(sec/60)} min ${sec%60} s · +${xp} puntos</p>${nbHTML(nb)}<p class="small">Racha: ${S.streak} ${S.streak===1?'día':'días'}</p>
+  <p>${Math.round(r*100)}% de tus respuestas se entendieron · ${Math.floor(sec/60)} min ${sec%60} s · +${xp} puntos</p>${nbHTML(nb)}${nextHTML()}<p class="small">Racha: ${S.streak} ${S.streak===1?'día':'días'}</p>
   <div class="acts"><button class="btn main" id="cagain">Llamar otra vez</button><button class="btn" id="csheet">Ver etapas</button></div></div>`;
   $('cagain').onclick=()=>startCall(l,ui);$('csheet').onclick=()=>openSheet(l,ui)}
 
@@ -10012,7 +10061,7 @@ function finish(){
     if(L.mode==='daily'&&S.daily!==day()){S.daily=day();S.xp+=50;S.stats.daily++;h+='<p><b>Reto del día superado: +50 puntos extra</b></p>'}
     h+=`<h2>${stars===3?'¡Perfecto!':stars===2?'¡Muy bien!':'¡Lección completada!'}</h2><div class="stars">${[1,2,3].map(k=>STAR(k<=stars)).join('')}</div><p>${Math.round(acc*100)}% de aciertos a la primera · +${L.ok*10} puntos</p>`}
   markDay();
-  h+=`${nbHTML(awards())}<p class="small">Racha: ${S.streak} ${S.streak===1?'día':'días'}</p></div>`;save();
+  h+=`${nbHTML(awards())}${L.mode==='test'?'':nextHTML()}<p class="small">Racha: ${S.streak} ${S.streak===1?'día':'días'}</p></div>`;save();
   if(L.mode==='unit'&&L.stage!=null){const nx=L.next,lv=L.l,ui=L.ui;h=h.replace(/<\/div>$/,`<div class="acts">${nx!=null?`<button class="btn main" id="nxs">Etapa ${nx+1}: ${STG[nx].n}</button>`:`<button class="btn main" id="nvc">Videollamada con Pico</button>`}<button class="btn" id="tosheet">Ver etapas</button></div></div>`);
     g.innerHTML=h;setFoot('','');ck.textContent='Volver al inicio';ck.disabled=false;ck.onclick=()=>{L=null;closeL()};
     if($('nxs'))$('nxs').onclick=()=>startStage(lv,ui,nx);if($('nvc'))$('nvc').onclick=()=>startCall(lv,ui);$('tosheet').onclick=()=>openSheet(lv,ui);return}
