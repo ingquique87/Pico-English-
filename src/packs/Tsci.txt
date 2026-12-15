@@ -1,10 +1,34 @@
 // Temas · Ciencias. Niveles: b = Básico, i = Intermedio, a = Avanzado
 #X 0
 LV i
+Q We ___ the experiment three times.|repeated|repeat|repeating
+Q After the experiment, we reached a ___.|conclusion|hypothesis|variable
+Q Each ___ was measured twice.|sample|data|hypothesis
+F Nuestra hipótesis era correcta|Our hypothesis was correct
+F Necesitamos una muestra más grande|We need a bigger sample
+F Llegamos a una conclusión|We reached a conclusion
+D So, what were the results of your experiment?|The plants with blue light grew faster.|Interesting. Was your hypothesis correct?|Yes, it was. But we need a bigger sample to be sure.
+DQ ¿Qué plantas crecieron más rápido?|Las de luz azul|Las de luz roja|Las que no tenían luz
 #X 1
 LV b
+Q ___ your hands after the experiment.|Wash|Washes|Washing
+Q Never ___ in the lab.|eat|eats|eating
+Q Pour the solution ___ the beaker.|into|onto|at
+F Lávate las manos|Wash your hands
+F No comas en el laboratorio|Don't eat in the lab
+F Vierte el líquido en el vaso|Pour the liquid into the beaker
+D What do we do after the experiment?|First, clean the beakers and turn off the hot plate.|Should I throw the solution in the sink?|No, never do that. Pour it into the waste container.
+DQ ¿Dónde hay que tirar la solución?|En el contenedor de residuos|En el lavabo|En el vaso
 #X 2
 LV i
+Q Sales ___ steady during the winter.|remained|remain to|remaining
+Q The number of cases fell ___ 20%.|by|of|in
+Q The graph ___ a sharp increase in 2020.|shows|show|showing
+F Los números se mantuvieron estables|The numbers remained steady
+F La gráfica muestra un aumento|The graph shows an increase
+F Los casos bajaron un veinte por ciento|Cases fell by twenty percent
+D What does this graph show?|It shows the number of cases from January to June.|When did the cases start to decrease?|In April. They fell by twenty percent in two months.
+DQ ¿Cuándo empezaron a bajar los casos?|En abril|En enero|En junio
 #N Números y medidas|Numbers and measurements|Leer cifras y unidades|scale|b
 G Decir números en inglés|<p class="ex">3.5 = three <b>point</b> five · 25% = twenty-five <b>percent</b> · 2 kg = two <b>kilograms</b> · <b>How long</b> is it? It's 10 cm <b>long</b>.</p><p>En inglés el decimal se marca con <b>punto</b> (<i>point</i>), no con coma.</p>
 W length=longitud; weight=peso; width=ancho; height=altura; percent=por ciento; to weigh=pesar; volume=volumen; ruler=regla
@@ -18,6 +42,14 @@ F Mide diez centímetros de largo|It's ten centimeters long
 F ¿Cuál es la altura?|What is the height
 D How long is the sample?|It's four point five centimeters long.|And how much does it weigh?|It weighs twelve grams. I measured it with the digital scale.
 DQ ¿Cuánto pesa la muestra?|Doce gramos|Cuatro gramos|Cuarenta y cinco gramos
+Q How ___ is the tower? It's 300 meters high.|tall|long|wide
+Q The water is ___ 25 degrees.|at|in|on
+Q A kilometer is a thousand ___.|meters|grams|liters
+F El agua hierve a cien grados|Water boils at one hundred degrees
+F ¿Cuánto mide de ancho?|How wide is it
+F Un kilo son mil gramos|A kilo is a thousand grams
+D What is the temperature of the water?|It's twenty-five degrees Celsius.|And how much water is in the beaker?|About half a liter. That's five hundred milliliters.
+DQ ¿Cuánta agua hay en el vaso?|Medio litro|Un litro|Veinticinco mililitros
 #N El cuerpo humano|The human body|Presente simple para hechos|heart|b
 G Describir funciones|<p class="ex">The heart <b>pumps</b> blood. · The lungs <b>take in</b> oxygen. · Bones <b>are made of</b> calcium.</p><p>Para hechos científicos usa el <b>presente simple</b>; con <i>he/she/it</i> añade <b>-s</b>: <i>it pumps</i>.</p>
 W heart=corazón; lungs=pulmones; brain=cerebro; bone=hueso; blood=sangre; muscle=músculo; skin=piel; stomach=estómago
@@ -31,6 +63,14 @@ F El cerebro controla el cuerpo|The brain controls the body
 F Los huesos son fuertes|Bones are strong
 D What does the heart do?|It pumps blood around the body.|And what about the lungs?|They take in oxygen when we breathe.
 DQ ¿Qué hacen los pulmones?|Toman oxígeno al respirar|Bombean sangre|Controlan el cuerpo
+Q An adult has 206 ___.|bones|lungs|hearts
+Q The stomach ___ food.|digests|digest|digesting
+Q Muscles help us ___.|move|moving|moves
+F Los músculos nos ayudan a movernos|Muscles help us move
+F El estómago digiere la comida|The stomach digests food
+F Respiramos con los pulmones|We breathe with our lungs
+D How many bones does an adult have?|An adult has two hundred and six bones.|Wow! And what does the stomach do?|It digests the food we eat.
+DQ ¿Cuántos huesos tiene un adulto?|Doscientos seis|Ciento seis|Dos mil seis
 #N La Tierra y el espacio|Earth and space|Comparativos y superlativos|globe|b
 G Comparar en ciencia|<p class="ex">The Sun is <b>bigger than</b> the Earth. · Jupiter is <b>the largest</b> planet. · Mercury is <b>the closest</b> planet <b>to</b> the Sun.</p><p>Adjetivos cortos: <b>-er / the -est</b>. Largos: <b>more / the most</b> (<i>the most distant</i>).</p>
 W planet=planeta; star=estrella; moon=luna; orbit=órbita; gravity=gravedad; atmosphere=atmósfera; solar system=sistema solar; to rotate=girar (rotar)
@@ -44,6 +84,14 @@ F Júpiter es el planeta más grande|Jupiter is the largest planet
 F La Luna no tiene atmósfera|The Moon has no atmosphere
 D Which planet is the closest to the Sun?|Mercury. It's also the smallest planet.|And which one is the largest?|Jupiter. It's more than ten times bigger than the Earth.
 DQ ¿Qué planeta es el más pequeño?|Mercurio|Júpiter|La Tierra
+Q Mars is ___ than the Earth.|smaller|smallest|more small
+Q The Earth goes around the Sun once a ___.|year|day|month
+Q Venus is the ___ planet.|hottest|hotter|most hot
+F Marte es más pequeño que la Tierra|Mars is smaller than the Earth
+F Venus es el planeta más caliente|Venus is the hottest planet
+F La Luna gira alrededor de la Tierra|The Moon goes around the Earth
+D Which planet is the hottest?|Venus. It's even hotter than Mercury.|Really? But Mercury is closer to the Sun.|Yes, but Venus has a very thick atmosphere.
+DQ ¿Por qué Venus es más caliente que Mercurio?|Tiene una atmósfera muy densa|Está más cerca del Sol|Es más grande
 #N Medio ambiente y clima|Environment and climate|Causa y efecto|spark|i
 G Expresar causa y efecto|<p class="ex">Burning fossil fuels <b>leads to</b> global warming. · <b>As a result</b>, sea levels are rising. · Floods are <b>caused by</b> heavy rain.</p><p><b>Lead to / cause</b> van de la causa al efecto; <b>be caused by / result from</b>, del efecto a la causa.</p>
 W emissions=emisiones; greenhouse gas=gas de efecto invernadero; renewable=renovable; drought=sequía; to rise=subir (aumentar); pollution=contaminación; carbon footprint=huella de carbono; to reduce=reducir
@@ -57,6 +105,14 @@ F Debemos reducir las emisiones|We must reduce emissions
 F El nivel del mar está subiendo|Sea levels are rising
 D Why are temperatures rising so fast?|Mainly because of greenhouse gas emissions from cars and factories.|What can we do about it?|Switch to renewable energy and reduce our carbon footprint.|As a result, future droughts may be less severe.
 DQ Según el diálogo, ¿por qué suben las temperaturas?|Por las emisiones de gases|Por las sequías|Por la energía renovable
+Q Plastic waste ends ___ in the ocean.|up|in|on
+Q If we don't act now, temperatures ___ keep rising.|will|would|are
+Q Many species are in danger ___ extinction.|of|from|to
+F El plástico termina en el océano|Plastic ends up in the ocean
+F Muchas especies están en peligro|Many species are in danger
+F Debemos usar energía renovable|We must use renewable energy
+D What happens to plastic waste?|A lot of it ends up in the ocean and harms marine life.|What can we do as individuals?|We can recycle more and use fewer plastic bags.
+DQ ¿Qué pueden hacer las personas según el diálogo?|Reciclar más y usar menos bolsas|Comprar más plástico|Nada
 #N Escribir un artículo científico|Writing a research paper|Estructura y pasiva|magnifier|a
 G Las partes del artículo|<p class="ex"><b>This study aims to</b> examine… · Participants <b>were recruited</b> from… · <b>Our findings indicate that</b>… · <b>Further research is needed</b>.</p><p>Partes: <i>abstract, introduction, methods, results, discussion</i>. En <b>methods</b> domina la pasiva en pasado.</p>
 W abstract=resumen; findings=hallazgos; peer review=revisión por pares; methodology=metodología; to cite=citar; literature review=revisión bibliográfica; participant=participante; journal=revista científica
@@ -70,6 +126,14 @@ F Los participantes fueron elegidos al azar|Participants were selected at random
 F Se necesita más investigación|Further research is needed
 D How is your paper going?|I've finished the methods and results. Now I'm writing the abstract.|Which journal are you sending it to?|A neuroscience journal. Peer review usually takes about three months.
 DQ ¿Cuánto suele tardar la revisión por pares?|Unos tres meses|Unas tres semanas|Un año
+Q The ___ summarizes the whole paper in 250 words.|abstract|method|citation
+Q Data ___ collected over six months.|were|have|did
+Q In this paper, we ___ a new method.|propose|proposal|proposing
+F Proponemos un nuevo método|We propose a new method
+F Los datos se recogieron durante seis meses|Data were collected over six months
+F El resumen tiene doscientas palabras|The abstract has two hundred words
+D The reviewers sent their comments on your paper.|Great. Do they want major or minor changes?|Minor changes. They want you to explain the method in more detail.|No problem. I'll revise it and send it back this week.
+DQ ¿Qué piden los revisores?|Explicar el método con más detalle|Cambiar todos los datos|Escribir un nuevo resumen
 #N Resultados y limitaciones|Results and limitations|Lenguaje prudente (hedging)|puzzle|a
 G Matizar las conclusiones|<p class="ex">The results <b>may</b> be explained by… · <b>It is likely that</b>… · <b>One limitation of</b> this study <b>is</b>… · <b>These findings should be interpreted with caution</b>.</p><p>En ciencia se evita afirmar de más: usa <b>may, might, appear to, suggest</b>.</p>
 W limitation=limitación; bias=sesgo; sample size=tamaño de la muestra; reliable=fiable; to interpret=interpretar; evidence=evidencia; correlation=correlación; causation=causalidad
@@ -83,6 +147,14 @@ F Los resultados podrían explicarse de otra forma|The results might be explaine
 F Correlación no implica causalidad|Correlation does not imply causation
 D Your data show a strong correlation between coffee and memory.|Yes, but correlation does not imply causation.|True. Were there any other limitations?|The sample size was small, so the results should be interpreted with caution.
 DQ ¿Qué limitación menciona?|La muestra era pequeña|El café era malo|No había correlación
+Q Future research ___ include a larger sample.|should|should to|shoulds
+Q The results ___ to suggest a link.|appear|appears|appearing
+Q It is ___ that other factors played a role.|possible|possibly|possibility
+F Los resultados parecen indicar una relación|The results appear to suggest a link
+F Es posible que otros factores influyeran|It is possible that other factors played a role
+F Se necesita una muestra más grande|A larger sample is needed
+D Can we say that coffee improves memory?|Not exactly. The results appear to suggest a link, but we can't be sure.|What should future research do?|It should include a larger and more diverse sample.
+DQ ¿Qué debería incluir la investigación futura?|Una muestra más grande y diversa|Más café|Menos participantes
 #N Ciencia, ética y tecnología|Science, ethics and technology|Argumentar a favor y en contra|bolt|a
 G Debatir con argumentos|<p class="ex"><b>On the one hand</b>, AI can save lives. <b>On the other hand</b>, it raises privacy concerns. · <b>It could be argued that</b>… · <b>Whereas</b> some experts…, others…</p><p>Conectores de contraste: <b>however, whereas, although, on the other hand</b>.</p>
 W artificial intelligence=inteligencia artificial; genetic engineering=ingeniería genética; privacy=privacidad; ethical=ético; consent=consentimiento; to regulate=regular; breakthrough=gran avance; risk=riesgo
@@ -96,3 +168,11 @@ F Por otro lado hay riesgos|On the other hand there are risks
 F Hay que proteger la privacidad|We need to protect privacy
 D Do you think genetic engineering is ethical?|On the one hand, it could cure serious diseases.|And on the other hand?|There are risks, and patients must always give their consent.|So it should be strictly regulated.|Exactly. Whereas the science is exciting, the rules have to be clear.
 DQ ¿Qué debe dar siempre el paciente?|Su consentimiento|Su privacidad|Una cura
+Q AI raises serious questions ___ privacy.|about|for|at
+Q ___ its benefits, the technology has some risks.|Despite|Although|However
+Q Personal data should be ___ securely.|stored|store|storing
+F A pesar de sus beneficios tiene riesgos|Despite its benefits it has risks
+F Los datos deben guardarse de forma segura|Data should be stored securely
+F Necesitamos reglas claras|We need clear rules
+D Should companies use AI to choose new employees?|It could save time, but it might be unfair to some people.|Why do you think it might be unfair?|Because AI can learn biases from old data. We need clear rules.
+DQ ¿Por qué la IA podría ser injusta?|Puede aprender sesgos de datos antiguos|Es muy lenta|Cuesta mucho dinero

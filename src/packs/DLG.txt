@@ -1662,3 +1662,122 @@ And on the other hand?|¿Y por otro lado?
 There are risks, and patients must always give their consent.|Hay riesgos, y los pacientes siempre deben dar su consentimiento.
 So it should be strictly regulated.|Entonces debería estar estrictamente regulada.
 Exactly. Whereas the science is exciting, the rules have to be clear.|Exacto. Aunque la ciencia es emocionante, las reglas tienen que ser claras.
+We only have five minutes left. Can we wrap up?|Solo nos quedan cinco minutos. ¿Podemos terminar?
+Sure. Let's quickly go through the action items.|Claro. Repasemos rápido las tareas pendientes.
+Who is taking the minutes today?|¿Quién toma el acta hoy?
+I am. I'll send them to all the attendees this afternoon.|Yo. Se la enviaré a todos los asistentes esta tarde.
+Our budget is fifty thousand dollars. Can you do it for that price?|Nuestro presupuesto es de cincuenta mil dólares. ¿Pueden hacerlo por ese precio?
+I'm afraid that's a bit low. Could we meet in the middle?|Me temo que es un poco bajo. ¿Podríamos llegar a un punto medio?
+OK, if you deliver in May, we have a deal.|De acuerdo, si entregan en mayo, tenemos un trato.
+That works for us. I'll send you the new proposal tomorrow.|Nos parece bien. Mañana te envío la nueva propuesta.
+Hi Sam, can you hear me? Your video is frozen.|Hola, Sam, ¿me escuchas? Tu video está congelado.
+Sorry, my connection is slow. Can you hear me now?|Perdón, mi conexión es lenta. ¿Me escuchas ahora?
+Yes, much better. Could you share your screen?|Sí, mucho mejor. ¿Podrías compartir tu pantalla?
+Sure. Just a second, I'm sharing it now.|Claro. Un segundo, ya la estoy compartiendo.
+Hi! Are you new here? I'm Ben, from finance.|¡Hola! ¿Eres nueva aquí? Soy Ben, de finanzas.
+Yes, I'm Sofia. I'm the new sales manager.|Sí, soy Sofia. Soy la nueva gerente de ventas.
+Nice to meet you, Sofia. Welcome to the team!|Mucho gusto, Sofia. ¡Bienvenida al equipo!
+Thank you. Nice to meet you too, Ben.|Gracias. Mucho gusto también, Ben.
+Hi, do you know where the meeting room is?|Hola, ¿sabes dónde está la sala de juntas?
+Yes, it's on the third floor, next to the elevator.|Sí, está en el tercer piso, junto al elevador.
+Thanks! Is there a projector in the room?|¡Gracias! ¿Hay un proyector en la sala?
+Yes, there is. There are also two laptops you can use.|Sí, hay uno. También hay dos computadoras portátiles que puedes usar.
+Hi Tom, something came up. Can we reschedule our meeting?|Hola, Tom, me surgió algo. ¿Podemos cambiar la fecha de nuestra reunión?
+No problem. When are you available?|No hay problema. ¿Cuándo estás disponible?
+How about Thursday at four o'clock?|¿Qué tal el jueves a las cuatro?
+Thursday at four works for me. I'll send a new invite.|El jueves a las cuatro me funciona. Enviaré una nueva invitación.
+Can you check my email to the client before I send it?|¿Puedes revisar mi correo para el cliente antes de que lo envíe?
+Sure. The subject line is good, but the greeting is too informal.|Claro. El asunto está bien, pero el saludo es demasiado informal.
+What should I write instead of hey?|¿Qué debería escribir en lugar de hey?
+Write Dear Mr. Brown, and end with Best regards.|Escribe Dear Mr. Brown y termina con Best regards.
+Thank you for your presentation. Can I ask a question?|Gracias por su presentación. ¿Puedo hacer una pregunta?
+Of course. Feel free to ask.|Por supuesto. Adelante, pregunte.
+Why did online sales grow so much this year?|¿Por qué crecieron tanto las ventas en línea este año?
+Mainly because we launched a new app. That brings me to my last slide.|Principalmente porque lanzamos una nueva aplicación. Eso me lleva a mi última diapositiva.
+I'd like to lead a bigger team and keep learning.|Me gustaría dirigir un equipo más grande y seguir aprendiendo.
+Do you have any questions for us?|¿Tienes alguna pregunta para nosotros?
+Yes. What does a typical day look like in this role?|Sí. ¿Cómo es un día típico en este puesto?
+I feel that my ideas were ignored in the meeting.|Siento que ignoraron mis ideas en la reunión.
+I'm sorry, I didn't mean to ignore them. Can we discuss this in private?|Lo siento, no fue mi intención ignorarlas. ¿Podemos hablarlo en privado?
+Sure. I just want everyone to have a chance to speak.|Claro. Solo quiero que todos tengan la oportunidad de hablar.
+That's fair. Let's find a solution that works for everyone.|Es justo. Busquemos una solución que funcione para todos.
+Next, please. Where are you flying today?|Siguiente, por favor. ¿A dónde vuela hoy?
+To Chicago. Here is my passport and my boarding pass.|A Chicago. Aquí están mi pasaporte y mi pase de abordar.
+Thank you. Your flight is delayed. The new departure time is eleven.|Gracias. Su vuelo está retrasado. La nueva hora de salida es a las once.
+OK. Where can I wait? Is there a restaurant near the gate?|De acuerdo. ¿Dónde puedo esperar? ¿Hay un restaurante cerca de la puerta?
+Front desk, how can I help you?|Recepción, ¿en qué puedo ayudarle?
+Hi, I'm in room 305. The air conditioning doesn't work.|Hola, estoy en la habitación 305. El aire acondicionado no funciona.
+I'm sorry about that. I'll send someone right away.|Lo siento mucho. Enviaré a alguien de inmediato.
+Thank you. Could you also bring two more towels?|Gracias. ¿Podrían traer también dos toallas más?
+Hello, this is the police. What's the emergency?|Hola, habla la policía. ¿Cuál es la emergencia?
+Someone stole my bag. My passport was inside.|Alguien robó mi bolsa. Mi pasaporte estaba adentro.
+Where did it happen?|¿Dónde ocurrió?
+At the train station, about ten minutes ago.|En la estación de tren, hace unos diez minutos.
+Good morning. Where are you going?|Buenos días. ¿A dónde va?
+To the airport. How much is a round-trip ticket?|Al aeropuerto. ¿Cuánto cuesta un boleto de ida y vuelta?
+It's twelve dollars. The next train leaves from platform four.|Son doce dólares. El próximo tren sale del andén cuatro.
+Great. I'll take one round-trip ticket, please.|Perfecto. Me llevo un boleto de ida y vuelta, por favor.
+Hi! Can I help you with anything?|¡Hola! ¿Le puedo ayudar en algo?
+Yes, please. How much are these black shoes?|Sí, por favor. ¿Cuánto cuestan estos zapatos negros?
+They're sixty dollars, but they're on sale today for forty.|Cuestan sesenta dólares, pero hoy están en oferta a cuarenta.
+Great. Do you have them in size eight?|Perfecto. ¿Los tiene en talla ocho?
+You look lost. Can I help you?|Parece perdido. ¿Le puedo ayudar?
+Yes, thanks. How do I get to the museum?|Sí, gracias. ¿Cómo llego al museo?
+Take the second street on the right. It's between the bank and the pharmacy.|Tome la segunda calle a la derecha. Está entre el banco y la farmacia.
+Thank you very much. Is it far from here?|Muchas gracias. ¿Está lejos de aquí?
+Here are your keys. The car is in parking space twelve.|Aquí están sus llaves. El auto está en el lugar doce del estacionamiento.
+Thanks. I noticed a scratch on the door. Can you note it?|Gracias. Noté un rayón en la puerta. ¿Puede anotarlo?
+Of course. I'll write it on the form so you don't pay for it.|Por supuesto. Lo anotaré en el formulario para que no lo pague.
+Great. Is there an extra charge for a second driver?|Perfecto. ¿Hay un cargo extra por un segundo conductor?
+I'm sorry, but you missed your connection to Rome.|Lo siento, pero perdió su conexión a Roma.
+That's not my fault. My first flight was two hours late.|No es mi culpa. Mi primer vuelo llegó dos horas tarde.
+I understand. I can put you on the next available flight at six.|Entiendo. Puedo ponerlo en el próximo vuelo disponible a las seis.
+I'd appreciate that. Could you also give me a meal voucher?|Se lo agradecería. ¿Podría darme también un vale de comida?
+Are you allergic to any medicine?|¿Es alérgico a algún medicamento?
+Yes, I'm allergic to penicillin.|Sí, soy alérgico a la penicilina.
+OK. Take this one instead, one pill every eight hours.|De acuerdo. Tome este en su lugar, una pastilla cada ocho horas.
+Thank you. Should I come back if I don't feel better?|Gracias. ¿Debo volver si no me siento mejor?
+It's a beautiful day, isn't it?|Hace un día precioso, ¿verdad?
+Yes, it is! Are you from around here?|¡Sí! ¿Eres de por aquí?
+Born and raised. How long have you been here?|Nací y crecí aquí. ¿Cuánto tiempo llevas aquí?
+Just three days, but I already love this city.|Solo tres días, pero ya me encanta esta ciudad.
+So, what were the results of your experiment?|Entonces, ¿cuáles fueron los resultados de tu experimento?
+The plants with blue light grew faster.|Las plantas con luz azul crecieron más rápido.
+Interesting. Was your hypothesis correct?|Interesante. ¿Tu hipótesis era correcta?
+Yes, it was. But we need a bigger sample to be sure.|Sí. Pero necesitamos una muestra más grande para estar seguros.
+What do we do after the experiment?|¿Qué hacemos después del experimento?
+First, clean the beakers and turn off the hot plate.|Primero, limpia los vasos y apaga la parrilla.
+Should I throw the solution in the sink?|¿Tiro la solución en el lavabo?
+No, never do that. Pour it into the waste container.|No, nunca hagas eso. Viértela en el contenedor de residuos.
+What does this graph show?|¿Qué muestra esta gráfica?
+It shows the number of cases from January to June.|Muestra el número de casos de enero a junio.
+When did the cases start to decrease?|¿Cuándo empezaron a disminuir los casos?
+In April. They fell by twenty percent in two months.|En abril. Bajaron un veinte por ciento en dos meses.
+What is the temperature of the water?|¿Cuál es la temperatura del agua?
+It's twenty-five degrees Celsius.|Está a veinticinco grados centígrados.
+And how much water is in the beaker?|¿Y cuánta agua hay en el vaso?
+About half a liter. That's five hundred milliliters.|Como medio litro. Son quinientos mililitros.
+How many bones does an adult have?|¿Cuántos huesos tiene un adulto?
+An adult has two hundred and six bones.|Un adulto tiene doscientos seis huesos.
+Wow! And what does the stomach do?|¡Vaya! ¿Y qué hace el estómago?
+It digests the food we eat.|Digiere la comida que comemos.
+Which planet is the hottest?|¿Qué planeta es el más caliente?
+Venus. It's even hotter than Mercury.|Venus. Es incluso más caliente que Mercurio.
+Really? But Mercury is closer to the Sun.|¿En serio? Pero Mercurio está más cerca del Sol.
+Yes, but Venus has a very thick atmosphere.|Sí, pero Venus tiene una atmósfera muy densa.
+What happens to plastic waste?|¿Qué pasa con los residuos de plástico?
+A lot of it ends up in the ocean and harms marine life.|Mucho termina en el océano y daña la vida marina.
+What can we do as individuals?|¿Qué podemos hacer como individuos?
+We can recycle more and use fewer plastic bags.|Podemos reciclar más y usar menos bolsas de plástico.
+The reviewers sent their comments on your paper.|Los revisores enviaron sus comentarios sobre tu artículo.
+Great. Do they want major or minor changes?|Genial. ¿Piden cambios mayores o menores?
+Minor changes. They want you to explain the method in more detail.|Cambios menores. Quieren que expliques el método con más detalle.
+No problem. I'll revise it and send it back this week.|No hay problema. Lo revisaré y lo enviaré de vuelta esta semana.
+Can we say that coffee improves memory?|¿Podemos decir que el café mejora la memoria?
+Not exactly. The results appear to suggest a link, but we can't be sure.|No exactamente. Los resultados parecen indicar una relación, pero no podemos estar seguros.
+What should future research do?|¿Qué debería hacer la investigación futura?
+It should include a larger and more diverse sample.|Debería incluir una muestra más grande y diversa.
+Should companies use AI to choose new employees?|¿Deberían las empresas usar la IA para elegir nuevos empleados?
+It could save time, but it might be unfair to some people.|Podría ahorrar tiempo, pero podría ser injusta con algunas personas.
+Why do you think it might be unfair?|¿Por qué crees que podría ser injusta?
+Because AI can learn biases from old data. We need clear rules.|Porque la IA puede aprender sesgos de datos antiguos. Necesitamos reglas claras.

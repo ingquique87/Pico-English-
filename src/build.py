@@ -55,11 +55,12 @@ LV.forEach(l=>{const big=l.units.filter(isBig2).length;console.log(l.id,'units',
   for(let k=0;k<3;k++){const n=stageSteps(u,l,k).length;if(n!==20)e(l,u,'stage '+k+' has '+n)}})});
 TOP.forEach(t=>{console.log(t.id,'units',t.units.length,'levels',['b','i','a'].map(x=>t.units.filter(u=>u.lv===x).length).join('/'));
  if(t.units.length!==10)e(t,{t:''},'topic units '+t.units.length);
- t.units.forEach(u=>{if(!['b','i','a'].includes(u.lv))e(t,u,'lv '+u.lv);if(u.w.length<8)e(t,u,'words '+u.w.length);if(u.q.length<4)e(t,u,'q '+u.q.length);if(u.f.length<3)e(t,u,'f '+u.f.length);
+ t.units.forEach(u=>{if(!['b','i','a'].includes(u.lv))e(t,u,'lv '+u.lv);if(u.w.length<8)e(t,u,'words '+u.w.length);if(u.q.length<7)e(t,u,'q '+u.q.length);if(u.f.length<6)e(t,u,'f '+u.f.length);
   if(new Set(u.w.map(w=>w.es)).size!==u.w.length||new Set(u.w.map(w=>w.en.toLowerCase())).size!==u.w.length)e(t,u,'dup words');
   u.q.forEach(q=>{if(q.length!==4||new Set(q.slice(1)).size!==3||!q[0].includes('___'))e(t,u,'opts '+q.join('|'))});
   u.f.forEach(f=>{if(f.length!==2||/[,.?!¿¡]/.test(f[1]))e(t,u,'phrase '+f.join('|'))});
-  if(!u.d||u.d.length<4)e(t,u,'dialog');if(!u.dq||u.dq.length!==4||new Set(u.dq.slice(1)).size!==3)e(t,u,'dq');if(!ART_KEYS.includes(u.art))e(t,u,'art '+u.art);if(!u.g||!u.g[1])e(t,u,'no grammar')})});
+  if(!u.d||u.d.length<4||!u.d2||u.d2.length<4)e(t,u,'dialog');[u.dq,u.dq2].forEach(dq=>{if(!dq||dq.length!==4||new Set(dq.slice(1)).size!==3)e(t,u,'dq '+dq)});
+  if(!isTema(u))e(t,u,'no es lección con etapas');else for(let k=0;k<3;k++){const n=stageSteps(u,t,k).length;if(n!==12)e(t,u,'stage '+k+' has '+n)}if(!ART_KEYS.includes(u.art))e(t,u,'art '+u.art);if(!u.g||!u.g[1])e(t,u,'no grammar')})});
 VOC.forEach(s=>{const n=s.k==='verbs'?s.verbs.length:s.cats.reduce((a,c)=>a+c.items.length,0);console.log('vocab',s.k,n,s.k==='verbs'?'tenses '+s.tenses.length:'cats '+s.cats.length);
  if(s.k==='verbs'){if(s.tenses.length!==14)e({id:'VOC'},{t:s.k},'tenses');s.verbs.forEach(v=>{if(v.ex){if(Object.values(v.ex).some(x=>!x||!x[0]||!x[1]))e({id:'VOC'},{t:v.base},'be ex')}else if([v.base,v.past,v.pp,v.ing,v.inf,v.pres,v.pret,v.pes,v.ger,v.ce,v.cs].some(x=>!x))e({id:'VOC'},{t:v.base},'verb fields')})}
  else s.cats.forEach(c=>c.items.forEach(it=>{if(!it.en||!it.es||!it.xe||!it.xs)e({id:'VOC'},{t:it.en},'item fields');if(it.wr&&it.wr.length!==3)e({id:'VOC'},{t:it.en},'wr');

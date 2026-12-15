@@ -1,10 +1,34 @@
 // Temas · Viajes. Niveles: b = Básico, i = Intermedio, a = Avanzado
 #X 0
 LV b
+Q Where is the ___ for flight 207?|gate|luggage|customs
+Q Do I have to go through ___? I have nothing to declare.|customs|departure|carry-on
+Q My ___ is too heavy. It's 25 kilos.|luggage|boarding pass|window seat
+F ¿Dónde recojo mi equipaje?|Where do I pick up my luggage
+F Aquí está mi pase de abordar|Here is my boarding pass
+F ¿A qué hora sale el vuelo?|What time does the flight leave
+D Next, please. Where are you flying today?|To Chicago. Here is my passport and my boarding pass.|Thank you. Your flight is delayed. The new departure time is eleven.|OK. Where can I wait? Is there a restaurant near the gate?
+DQ ¿A qué hora sale ahora el vuelo?|A las once|A las siete|A las nueve
 #X 1
 LV b
+Q Could I have two more ___ for the bathroom?|towels|reservations|check-outs
+Q My key card doesn't ___. Can you help me?|work|works|working
+Q What time ___ breakfast served?|is|are|does
+F Mi tarjeta llave no funciona|My key card doesn't work
+F ¿Puedo dejar mi equipaje aquí?|Can I leave my luggage here
+F Quisiera una habitación más tranquila|I'd like a quieter room
+D Front desk, how can I help you?|Hi, I'm in room 305. The air conditioning doesn't work.|I'm sorry about that. I'll send someone right away.|Thank you. Could you also bring two more towels?
+DQ ¿Qué problema hay en la habitación?|No funciona el aire acondicionado|Hay mucho ruido|La tarjeta no abre
 #X 2
 LV i
+Q Is the tip ___ in the bill?|included|include|including
+Q Call the ___! Someone stole my bag.|police|pharmacy|menu
+Q Where is the nearest ___? I need some medicine.|pharmacy|police|bill
+F ¿Está incluida la propina?|Is the tip included
+F Llame a una ambulancia|Call an ambulance
+F ¿Dónde está la farmacia más cercana?|Where is the nearest pharmacy
+D Hello, this is the police. What's the emergency?|Someone stole my bag. My passport was inside.|Where did it happen?|At the train station, about ten minutes ago.
+DQ ¿Qué había dentro de la bolsa?|El pasaporte|La cartera|El teléfono
 #N Transporte público|Public transport|Comprar boletos y preguntar|pin|b
 G Comprar boletos y preguntar|<p class="ex"><b>How much is</b> a ticket to…? · <b>Which line goes to</b> the station? · <b>Does this bus stop at</b>…?</p><p>En preguntas con <b>do/does</b>, el verbo va en forma base: <i>Does it <b>stop</b>…?</i></p>
 W ticket=boleto; one-way=solo ida; round-trip=ida y vuelta; stop=parada; platform=andén; subway=metro; to get off=bajarse; fare=tarifa
@@ -18,6 +42,14 @@ F ¿Este autobús para en la estación?|Does this bus stop at the station
 F Me bajo en la siguiente parada|I get off at the next stop
 D Excuse me, does this subway go to the museum?|No, you need line two. Change at Central station.|Thanks. And how much is the fare?|It's two dollars. Get off at Park stop.
 DQ ¿En qué estación tiene que cambiar de línea?|En la estación Central|En la parada Park|En el museo
+Q The next train ___ at 8:15.|leaves|leave|leaving
+Q You have to change ___ Central Station.|at|in|on
+Q Is this seat ___?|free|freedom|freely
+F ¿A qué hora sale el próximo tren?|What time does the next train leave
+F Un boleto sencillo por favor|A one-way ticket please
+F ¿Dónde está la parada de autobús?|Where is the bus stop
+D Good morning. Where are you going?|To the airport. How much is a round-trip ticket?|It's twelve dollars. The next train leaves from platform four.|Great. I'll take one round-trip ticket, please.
+DQ ¿De qué andén sale el tren?|Del andén cuatro|Del andén doce|Del andén dos
 #N De compras|Shopping|Tallas, precios y pagos|bag|b
 G Preguntar precios y tallas|<p class="ex"><b>How much is</b> this jacket? · <b>Can I try it on</b>? · Do you have it <b>in a smaller size</b>? · <b>Can I pay by card</b>?</p><p>Con verbos frasales y pronombre, el pronombre va en medio: <i>try <b>it</b> on</i>, no <i>try on it</i>.</p>
 W size=talla; fitting room=probador; receipt=recibo; discount=descuento; cash=efectivo; to try on=probarse; cheap=barato; expensive=caro
@@ -31,6 +63,14 @@ F ¿Tiene una talla más grande?|Do you have a bigger size
 F ¿Puedo pagar con tarjeta?|Can I pay by card
 D Hi, can I try on this jacket?|Of course. The fitting room is over there.|It's a bit small. Do you have it in a larger size?|Yes, here you are. And today there's a twenty percent discount.|Great, I'll take it. Can I pay by card?
 DQ ¿Qué descuento hay hoy?|Veinte por ciento|Diez por ciento|No hay descuento
+Q How much ___ these shoes?|are|is|does
+Q Do you ___ this in black?|have|has|having
+Q Can I get a ___? It doesn't fit.|refund|discount|fitting room
+F ¿Cuánto cuestan estos zapatos?|How much are these shoes
+F Solo estoy mirando gracias|I'm just looking thanks
+F Me lo llevo|I'll take it
+D Hi! Can I help you with anything?|Yes, please. How much are these black shoes?|They're sixty dollars, but they're on sale today for forty.|Great. Do you have them in size eight?
+DQ ¿Cuánto cuestan hoy los zapatos?|Cuarenta dólares|Sesenta dólares|Ocho dólares
 #N Pedir direcciones|Asking for directions|Imperativo y lugares|pin|i
 G Dar y entender direcciones|<p class="ex"><b>Go straight</b> for two blocks. · <b>Turn left at</b> the corner. · It's <b>across from</b> the bank. · <b>You can't miss it.</b></p><p>Las indicaciones usan el <b>imperativo</b>: el verbo sin sujeto.</p>
 W block=cuadra; corner=esquina; traffic light=semáforo; across from=enfrente de; straight ahead=todo recto; to turn=dar vuelta; nearby=cerca; crosswalk=paso peatonal
@@ -44,6 +84,14 @@ F Siga todo recto dos cuadras|Go straight for two blocks
 F Está enfrente del banco|It's across from the bank
 D Excuse me, how do I get to the train station?|Go straight for three blocks and turn right at the traffic light.|Is it far?|Not really. It's about ten minutes on foot. It's across from a big hotel.
 DQ ¿Qué hay enfrente de la estación?|Un hotel grande|Un banco|Un semáforo
+Q Take the second street ___ the right.|on|in|at
+Q It's ___ the bank and the pharmacy.|between|among|across
+Q How ___ is it from here? About five minutes.|far|many|much
+F Gire a la derecha en la esquina|Turn right at the corner
+F Está entre el banco y la farmacia|It's between the bank and the pharmacy
+F ¿Está lejos de aquí?|Is it far from here
+D You look lost. Can I help you?|Yes, thanks. How do I get to the museum?|Take the second street on the right. It's between the bank and the pharmacy.|Thank you very much. Is it far from here?
+DQ ¿Entre qué lugares está el museo?|El banco y la farmacia|El hotel y el parque|La estación y el banco
 #N Alquilar un auto|Renting a car|Condiciones y verbos frasales|key|i
 G Condiciones y seguro|<p class="ex"><b>Is insurance included</b>? · I'd like to <b>pick it up</b> on Monday and <b>drop it off</b> on Friday. · <b>What happens if</b>…?</p><p><b>Pick up</b> = recoger, <b>drop off</b> = devolver o dejar. Son verbos frasales muy comunes en viajes.</p>
 W insurance=seguro; driver's license=licencia de conducir; deposit=depósito; to pick up=recoger; to drop off=devolver (dejar); fuel=combustible; full tank=tanque lleno; mileage=kilometraje
@@ -57,6 +105,14 @@ F Quiero devolverlo el viernes|I want to drop it off on Friday
 F ¿Hay que pagar un depósito?|Do I have to pay a deposit
 D Hi, I have a reservation for a small car.|Sure. Can I see your driver's license and a credit card?|Here you are. Is insurance included?|Basic insurance is included. There's also a two hundred dollar deposit.|And do I need to return it with a full tank?|Yes, please, or we charge you for the fuel.
 DQ ¿Cuánto es el depósito?|Doscientos dólares|Veinte dólares|No hay depósito
+Q How much is it ___ day?|per|for each|by
+Q Is there an extra ___ for a second driver?|charge|change|charging
+Q The car has a scratch. Please ___ it on the form.|note|notes|noting
+F ¿Cuánto cuesta por día?|How much is it per day
+F El auto tiene un rayón|The car has a scratch
+F Necesito un auto automático|I need an automatic car
+D Here are your keys. The car is in parking space twelve.|Thanks. I noticed a scratch on the door. Can you note it?|Of course. I'll write it on the form so you don't pay for it.|Great. Is there an extra charge for a second driver?
+DQ ¿Qué notó en la puerta?|Un rayón|Una llanta baja|Nada
 #N Vuelo cancelado|Cancelled flight|Reclamar con cortesía|plane|a
 G Reclamar con firmeza y cortesía|<p class="ex"><b>I'm afraid</b> my flight has been cancelled. · <b>I'd appreciate it if</b> you could… · <b>Am I entitled to</b> compensation? · <b>I'd like to speak to</b> a supervisor.</p><p><b>Has been cancelled</b> es pasiva en presente perfecto: importa lo que pasó, no quién lo hizo.</p>
 W cancelled=cancelado; compensation=compensación; refund=reembolso; voucher=vale; to rebook=volver a reservar; to be entitled to=tener derecho a; overnight=durante la noche; complaint=queja
@@ -70,6 +126,14 @@ F ¿Tengo derecho a un reembolso?|Am I entitled to a refund
 F Quiero hablar con un supervisor|I'd like to speak to a supervisor
 D I'm afraid my flight to Madrid has been cancelled.|I'm very sorry. We can rebook you on the first flight tomorrow morning.|I'd appreciate that. Am I entitled to a hotel for the night?|Yes, here is a hotel voucher and a meal voucher.|Thank you. And can I get compensation for the delay?|You can fill in this form online.
 DQ ¿Qué le dan al pasajero?|Un vale de hotel y uno de comida|Un reembolso completo|Un asiento en primera clase
+Q We apologize ___ the inconvenience.|for|of|about to
+Q I was supposed to ___ in Madrid by noon.|arrive|arriving|arrived
+Q Could you put me ___ the next available flight?|on|in|at
+F ¿Me pueden poner en el próximo vuelo?|Could you put me on the next flight
+F Perdí mi conexión|I missed my connection
+F Disculpen las molestias|We apologize for the inconvenience
+D I'm sorry, but you missed your connection to Rome.|That's not my fault. My first flight was two hours late.|I understand. I can put you on the next available flight at six.|I'd appreciate that. Could you also give me a meal voucher?
+DQ ¿Por qué perdió la conexión?|Su primer vuelo llegó dos horas tarde|Se quedó dormido|Perdió su pasaporte
 #N En el médico|At the doctor's|Describir síntomas|heart|a
 G Describir síntomas|<p class="ex">I<b>'ve been feeling</b> sick <b>since</b> yesterday. · I have <b>a sore throat</b>. · It <b>hurts when</b> I swallow. · <b>Do I need a prescription</b>?</p><p>El <b>present perfect continuous</b> (have been + -ing) describe algo que empezó en el pasado y sigue ahora.</p>
 W symptom=síntoma; fever=fiebre; sore throat=dolor de garganta; prescription=receta médica; dizzy=mareado; to swallow=tragar; painkiller=analgésico; appointment=cita
@@ -83,6 +147,14 @@ F Me duele la garganta|I have a sore throat
 F ¿Necesito una receta?|Do I need a prescription
 D What seems to be the problem?|I've been feeling sick since yesterday. I have a fever and a sore throat.|Does it hurt when you swallow?|Yes, a lot.|It looks like an infection. I'll give you a prescription for antibiotics.
 DQ ¿Qué le va a dar el médico?|Una receta de antibióticos|Un analgésico|Una cita para mañana
+Q Take one pill three times ___ day.|a|the|per a
+Q Are you allergic ___ any medicine?|to|of|with
+Q I've had this cough ___ last week.|since|for|from
+F Tome una pastilla cada ocho horas|Take one pill every eight hours
+F Soy alérgico a la penicilina|I'm allergic to penicillin
+F Tengo tos desde hace una semana|I've had a cough for a week
+D Are you allergic to any medicine?|Yes, I'm allergic to penicillin.|OK. Take this one instead, one pill every eight hours.|Thank you. Should I come back if I don't feel better?
+DQ ¿A qué es alérgico el paciente?|A la penicilina|A los frutos secos|A nada
 #N Conversar con locales|Small talk with locals|Question tags y seguimiento|quote|a
 G Mantener una conversación|<p class="ex">So, <b>what brings you</b> here? · <b>Have you ever been</b> to…? · <b>That sounds amazing!</b> · You<b>'re from</b> Mexico, <b>aren't you</b>?</p><p>Las <b>question tags</b> (<i>aren't you?, don't you?</i>) confirman algo y mantienen viva la conversación.</p>
 W local=lugareño; recommendation=recomendación; hidden gem=joya escondida; must-see=imperdible; to recommend=recomendar; crowded=lleno de gente; neighborhood=barrio; tourist trap=trampa para turistas
@@ -96,3 +168,11 @@ F ¿Qué me recomiendas visitar?|What do you recommend visiting
 F Eso suena increíble|That sounds amazing
 D So, what brings you to Lisbon?|I'm here on vacation. Do you have any recommendations?|Sure. Skip the main square, it's a bit of a tourist trap.|Really? What should I see instead?|Go to the Alfama neighborhood. It's a hidden gem, especially at sunset.
 DQ ¿Qué barrio le recomiendan?|Alfama|La plaza principal|El centro comercial
+Q It's a beautiful day, ___ it?|isn't|is|doesn't
+Q How long ___ you been here?|have|did|are
+Q You should ___ the local food. It's delicious.|try|to try|trying
+F ¿Cuánto tiempo llevas aquí?|How long have you been here
+F Deberías probar la comida local|You should try the local food
+F Me encanta esta ciudad|I love this city
+D It's a beautiful day, isn't it?|Yes, it is! Are you from around here?|Born and raised. How long have you been here?|Just three days, but I already love this city.
+DQ ¿Cuánto tiempo lleva el viajero en la ciudad?|Tres días|Tres semanas|Toda su vida

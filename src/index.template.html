@@ -412,6 +412,19 @@ details.del[open]{padding-bottom:12px}
 .drend{text-align:center;padding-top:40px}.drend h2{font-size:34px;margin:10px 0}
 .drend .acts{max-width:420px;margin:18px auto 0}
 .drivebtn{grid-column:1/-1}
+.expb{display:inline-block;background:none;border:0;padding:8px 18px 0 0;margin:0;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+.repb{display:inline-block}
+.xpc h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.xps{margin:14px 0;padding-top:12px;border-top:1px solid var(--line)}
+.xpen{display:flex;gap:10px;align-items:flex-start;font-size:19px;margin:10px 0 4px}
+.xpes{margin:0 0 4px 46px;color:var(--soft)}
+.xpic{font-size:44px;margin:6px 0 0 46px}
+.xsay{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.xsay svg{width:18px;height:18px}
+.xpn{margin:0;padding-left:18px}.xpn li{margin:0 0 8px;line-height:1.45}
+.xpw{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}.xpw li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 9px;font-size:14px}
+.xpl{list-style:none;margin:0;padding:0}.xpl li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+.xpg summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}.xpg summary::after{content:'▾';margin-left:auto;padding-left:10px;color:var(--soft)}.xpg[open] summary::after{content:'▴'}.xpg .theory{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1258,7 +1271,7 @@ function home(){
 }
 const TLV={b:'Básico',i:'Intermedio',a:'Avanzado'},TLV_EN={b:'Basic',i:'Intermediate',a:'Advanced'};
 function unitCards(el,l,idx,off=0){idx=idx||l.units.map((u,i)=>i);
-  el.innerHTML=idx.map((i,pos)=>{const u=l.units[i],st=S.done[l.id+'-'+i]||0,big=isBig(u),ns=big?stagesOf(l.id+'-'+i).filter(x=>x).length:0;
+  el.innerHTML=idx.map((i,pos)=>{const u=l.units[i],st=S.done[l.id+'-'+i]||0,big=hasStg(u),ns=big?stagesOf(l.id+'-'+i).filter(x=>x).length:0;
     return `<li><button class="unit${st?' done':''}" data-i="${i}"><span class="pic">${art(u.art)}<span class="n">${off+pos+1}</span></span><span><b>${esc(u.t)}</b>${u.te?`<span class="en" lang="en">${esc(u.te)}</span>`:''}<span>${u.lv?`<span class="lvt lv-${u.lv}">${TLV[u.lv]}</span> `:''}${esc(u.s)} · ${big?`Etapa ${Math.min(ns+1,3)} de 3${ns===3?' ✓':''}`:u.w.length+' palabras'}</span>${big&&ns&&ns<3?`<span class="sbar" aria-hidden="true"><i style="width:${ns/3*100}%"></i></span>`:''}</span><span class="stars">${[1,2,3].map(k=>STAR(k<=st)).join('')}</span></button></li>`}).join('');
   el.querySelectorAll('.unit').forEach(b=>b.onclick=()=>startUnit(l,+b.dataset.i));
 }
@@ -2111,7 +2124,7 @@ function stopCall(){if(CALL){try{CALL.r&&CALL.r.abort()}catch(e){}CALL=null}}
 function startCall(l,i){const u=l.units[i],can=!!SR&&!selfMode;setLc(l.col);stopCall();if(G&&G.timer)clearInterval(G.timer);G=null;
   L={mode:'call',l,ui:i,key:l.id+'-'+i,unit:u};$('lesson').classList.add('on');document.body.style.overflow='hidden';$('foot').hidden=true;$('lBar').style.width='0';
   const me=callTurns(u).filter(t=>t.who==='me').length;
-  $('stage').innerHTML=`<div class="pop"><div class="kind">${esc(l.id)} · Unidad ${i+1} · Videollamada</div><div class="banner"><div class="bi">${art('video')}</div><div class="mas"><span class="say2">Call me!</span>${parrot()}</div></div>
+  $('stage').innerHTML=`<div class="pop"><div class="kind">${esc(uLabel(l,i))} · Videollamada</div><div class="banner"><div class="bi">${art('video')}</div><div class="mas"><span class="say2">Call me!</span>${parrot()}</div></div>
   <h2 class="q">Videollamada con Pico<span class="en2" lang="en">Video call simulation</span></h2>
   <div class="theory"><p>Pico te llama para practicar las conversaciones de <b>${esc(u.t)}</b>. Él dice sus líneas en voz alta y tú respondes <b>solo hablando</b>: el micrófono reconoce tu respuesta (${me} turnos).</p><p>Usa audífonos si puedes y habla claro, sin prisa. Si quieres un reto, toca “Ocultar texto”.</p>${can?'':'<p><b>Este navegador no reconoce la voz.</b> Responde en voz alta y toca “Ya lo dije”. Para la experiencia completa usa Chrome en Android o en computadora.</p>'}</div>
   <button class="btn main wide ib" id="cgo">${CAM}<span>Contestar la llamada</span></button></div>`;
@@ -2271,26 +2284,40 @@ function startPractice(what){const l=lvOf(S.lvl),F=shuf(levelF(l)),W=l.units.fla
   else{const D=shuf(l.units.flatMap(u=>u.d));st=[...F.slice(0,4).map(x=>repeatStep(x[1])),...F.slice(4,8).map(sayStep),...D.slice(0,3).map(x=>repeatStep(x,'Repite la línea del diálogo')),...shuf(W).slice(0,2).map(w=>repeatStep(w.en,'Pronuncia la palabra'))]}
   L={mode:'practice',steps:shuf(st),i:0,ok:0,bad:0,total:0};openL()}
 const isBig=u=>!!(u&&u.w.length>=16&&u.q.length>=12&&u.f.length>=8&&u.d&&u.d2&&u.dq2);
+/* lecciones de Temas: 8 palabras, 7+ preguntas, 6 frases y 2 diálogos → 3 etapas cortas (12 preguntas) y videollamada */
+const isTema=u=>!!(u&&!isBig(u)&&u.w.length>=8&&u.q.length>=7&&u.f.length>=6&&u.d&&u.d2&&u.dq2);
+const hasStg=u=>isBig(u)||isTema(u);
+const uLabel=(l,i)=>LV.includes(l)?`${l.id} · Unidad ${i+1}`:`${l.name}${l.units[i]&&l.units[i].lv?' · '+TLV[l.units[i].lv]:''}`;
 const STG=[{n:'Aprende',en:'Learn',d:'Vocabulario y escucha'},{n:'Practica',en:'Practice',d:'Gramática y escritura'},{n:'Domina',en:'Master',d:'Conversación, habla y repaso'}];
 const stagesOf=k=>{const a=S.stg[k];if(Array.isArray(a))return [a[0]||0,a[1]||0,a[2]||0];const d=S.done[k]||0;return [d,d,d]};
 const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-function stageSteps(u,l,k){const W=shuf(u.w),F=shuf(u.f),Q=shuf(u.q),st=[];
-  const mw=(w,toEn)=>toEn?mc('Traduce al inglés',`¿Cómo se dice “${w.es}”?`,w.en,others(u,w,'en'),{word:w}):mc('Vocabulario',`¿Qué significa “${w.en}”?`,w.es,others(u,w,'es'),{speak:w.en,word:w});
-  const bld=f=>({type:'build',kind:'Ordena la frase',q:f[0],a:f[1]}),gq=(kind,[q,a,...wr])=>mc(kind,q,a,wr);
+const mwStep=(u,w,toEn)=>toEn?mc('Traduce al inglés',`¿Cómo se dice “${w.es}”?`,w.en,others(u,w,'en'),{word:w}):mc('Vocabulario',`¿Qué significa “${w.en}”?`,w.es,others(u,w,'es'),{speak:w.en,word:w});
+const bldStep=f=>({type:'build',kind:'Ordena la frase',q:f[0],a:f[1]}),gqStep=(kind,[q,a,...wr])=>mc(kind,q,a,wr);
+const dialog2Step=u=>({type:'dialog',kind:'Conversación',lines:u.d2,q:u.dq2[0],a:u.dq2[1],opts:shuf(u.dq2.slice(1))});
+function stageStepsT(u,l,k){const W=shuf(u.w),F=shuf(u.f),Q=shuf(u.q),st=[],mw=(w,e)=>mwStep(u,w,e);
+  if(k===0){const pp=picPool(l,W);let np=0;W.slice(0,4).forEach(w=>{const ps=np<2&&picStep(w,pp,np%2?'name':'tap');if(ps){np++;st.push(ps)}else st.push(mw(w))});
+    W.slice(4,6).forEach(w=>st.push(mw(w,1)));W.slice(6,8).forEach(w=>st.push(wordListen(u.w,w)));F.slice(0,3).forEach(f=>st.push(meanStep(f,l)));st.push(dialogStep(u))}
+  else if(k===1){Q.slice(0,7).forEach(x=>st.push(gqStep('Gramática',x)));F.slice(0,3).forEach(f=>st.push(bldStep(f)));F.slice(3,5).forEach(f=>st.push(dictStep(f[1],l)))}
+  else{const D=[...u.d,...u.d2],sh=D.filter(x=>x.split(' ').length<=12);st.push(dialog2Step(u));shuf(sh.length>=2?sh:D).slice(0,2).forEach(x=>st.push(repeatStep(x,'Repite la línea del diálogo')));
+    F.slice(0,3).forEach(f=>st.push(sayStep(f)));W.slice(0,2).forEach(w=>st.push(repeatStep(w.en,'Pronuncia la palabra')));
+    Q.slice(0,2).forEach(x=>st.push(gqStep('Repaso de gramática',x)));st.push(mw(W[2],1),bldStep(F[5]))}
+  return shuf(st)}
+function stageSteps(u,l,k){if(!isBig(u))return stageStepsT(u,l,k);const W=shuf(u.w),F=shuf(u.f),Q=shuf(u.q),st=[];
+  const mw=(w,toEn)=>mwStep(u,w,toEn),bld=bldStep,gq=gqStep;
   if(k===0){const pp=picPool(l,W);let np=0;W.slice(0,6).forEach(w=>{const ps=np<3&&picStep(w,pp,np%2?'name':'tap');if(ps){np++;st.push(ps)}else st.push(mw(w))});W.slice(6,10).forEach(w=>st.push(mw(w,1)));W.slice(10,16).forEach(w=>st.push(wordListen(u.w,w)));F.slice(0,4).forEach(f=>st.push(meanStep(f,l)))}
   else if(k===1){Q.forEach(x=>st.push(gq('Gramática',x)));F.slice(0,4).forEach(f=>st.push(bld(f)));F.slice(4,8).forEach(f=>st.push(dictStep(f[1],l)))}
-  else{st.push(dialogStep(u),{type:'dialog',kind:'Conversación',lines:u.d2,q:u.dq2[0],a:u.dq2[1],opts:shuf(u.dq2.slice(1))});
+  else{st.push(dialogStep(u),dialog2Step(u));
     shuf([...u.d,...u.d2]).slice(0,3).forEach(x=>st.push(repeatStep(x,'Repite la línea del diálogo')));
     F.slice(0,4).forEach(f=>st.push(sayStep(f)));W.slice(0,3).forEach(w=>st.push(repeatStep(w.en,'Pronuncia la palabra')));
     Q.slice(0,3).forEach(x=>st.push(gq('Repaso de gramática',x)));W.slice(3,5).forEach(w=>st.push(mw(w,1)));F.slice(4,6).forEach(f=>st.push(bld(f)));st.push(meanStep(F[6],l))}
   return shuf(st)}
-function startUnit(l,i){const u=l.units[i];setLc(l.col);if(isBig(u))return openSheet(l,i);
+function startUnit(l,i){const u=l.units[i];setLc(l.col);if(hasStg(u))return openSheet(l,i);
   L={mode:'unit',key:l.id+'-'+i,unit:u,steps:[{type:'intro',kind:'Antes de empezar'},...unitSteps(u,l)],i:0,ok:0,bad:0,total:0};openL()}
-function openSheet(l,i){const u=l.units[i],key=l.id+'-'+i,a=stagesOf(key);setLc(l.col);
+function openSheet(l,i){const u=l.units[i],key=l.id+'-'+i,a=stagesOf(key),N=[0,1,2].map(k=>stageSteps(u,l,k).length);setLc(l.col);
   L={mode:'sheet',l,i};$('lesson').classList.add('on');document.body.style.overflow='hidden';$('foot').hidden=true;$('lBar').style.width=Math.round(a.filter(x=>x).length/3*100)+'%';
-  $('stage').innerHTML=`<div class="pop"><div class="kind">${esc(l.id)} · Unidad ${i+1}</div><div class="banner"><div class="bi">${art(u.art)}</div><div class="mas"><span class="say2">${a[2]?'Great job!':a[0]?'Keep going!':"Let's go!"}</span>${parrot()}</div></div>
-  <h2 class="q">${esc(u.t)}${u.te?`<span class="en2" lang="en">${esc(u.te)}</span>`:''}</h2><p class="small" style="margin:-8px 0 16px">${esc(u.s)} · 3 etapas de 20 preguntas</p>
-  ${STG.map((s,k)=>{const open=k===0||a[k-1]>0;return `<button class="stg${a[k]?' ok':''}" data-k="${k}"${open?'':' disabled'}><span class="num">${a[k]?'✓':k+1}</span><span><b>${s.n} <i lang="en">· ${s.en}</i></b><span>${s.d} · 20 preguntas</span>${open?'':'<span>Termina la etapa anterior para abrirla</span>'}</span>${open?`<span class="stars" role="img" aria-label="${a[k]} de 3 estrellas">${[1,2,3].map(j=>STAR(j<=a[k])).join('')}</span>`:LOCK}</button>`}).join('')}
+  $('stage').innerHTML=`<div class="pop"><div class="kind">${esc(uLabel(l,i))}</div><div class="banner"><div class="bi">${art(u.art)}</div><div class="mas"><span class="say2">${a[2]?'Great job!':a[0]?'Keep going!':"Let's go!"}</span>${parrot()}</div></div>
+  <h2 class="q">${esc(u.t)}${u.te?`<span class="en2" lang="en">${esc(u.te)}</span>`:''}</h2><p class="small" style="margin:-8px 0 16px">${esc(u.s)} · 3 etapas de ${N[0]===N[1]&&N[1]===N[2]?N[0]:N.join(', ')} preguntas</p>
+  ${STG.map((s,k)=>{const open=k===0||a[k-1]>0;return `<button class="stg${a[k]?' ok':''}" data-k="${k}"${open?'':' disabled'}><span class="num">${a[k]?'✓':k+1}</span><span><b>${s.n} <i lang="en">· ${s.en}</i></b><span>${s.d} · ${N[k]} preguntas</span>${open?'':'<span>Termina la etapa anterior para abrirla</span>'}</span>${open?`<span class="stars" role="img" aria-label="${a[k]} de 3 estrellas">${[1,2,3].map(j=>STAR(j<=a[k])).join('')}</span>`:LOCK}</button>`}).join('')}
   ${(()=>{const open=a[2]>0,vc=S.vc[key]||0;return `<button class="stg vcall${vc?' ok':''}" id="vcall"${open?'':' disabled'}><span class="num">${vc?'✓':CAM}</span><span><b>Videollamada <i lang="en">· Video call</i></b><span>Pico te llama y respondes hablando</span>${open?'':'<span>Termina la etapa 3 para abrirla</span>'}</span>${open?`<span class="stars" role="img" aria-label="${vc} de 3 estrellas">${[1,2,3].map(j=>STAR(j<=vc)).join('')}</span>`:LOCK}</button>`})()}
   <button class="btn wide" id="theo">Ver explicación y vocabulario</button></div>`;
   $('stage').scrollTop=0;
@@ -2312,11 +2339,11 @@ function startTest(){const speak=!!SR&&!selfMode,steps=[{type:'tintro',kind:'Tes
     steps.push(speak?T('spk',Object.assign(li<2?repeatStep(F[1][1]):sayStep(F[1]),{nohint:1})):T('lis',meanStep(F[2],l)))});
   L={mode:'test',steps,i:0,ok:0,bad:0,total:0,score:{},ans:{},sk:{}};openL()}
 function openL(){$('lesson').classList.add('on');document.body.style.overflow='hidden';L.total=L.steps.length;render()}
-function closeL(){closeRep();stopListen();if(L&&L.mode==='unit'&&L.stage!=null&&L.i<L.steps.length&&L.i>0&&!confirm('¿Salir de la etapa? Perderás el avance de esta etapa.'))return;stopCall();if(G&&G.timer)clearInterval(G.timer);G=null;$('foot').hidden=false;$('lesson').classList.remove('on');document.body.style.overflow='';hush();L=null;show()}
+function closeL(){closeRep();closeExp();stopListen();if(L&&L.mode==='unit'&&L.stage!=null&&L.i<L.steps.length&&L.i>0&&!confirm('¿Salir de la etapa? Perderás el avance de esta etapa.'))return;stopCall();if(G&&G.timer)clearInterval(G.timer);G=null;$('foot').hidden=false;$('lesson').classList.remove('on');document.body.style.overflow='';hush();L=null;show()}
 let sel=null,built=[];
 function setFoot(state,html){const f=$('foot');f.className='foot'+(state?' '+state:'');$('msg').innerHTML=html||'';}
 let RT=0;
-function render(){hush();stopListen();closeRep();REP=null;const tok=++RT,later=(f,ms)=>setTimeout(()=>{if(RT===tok&&L)f()},ms);
+function render(){hush();stopListen();closeRep();closeExp();REP=null;const tok=++RT,later=(f,ms)=>setTimeout(()=>{if(RT===tok&&L)f()},ms);
   const st=L.steps[L.i];sel=null;built=[];setFoot('','');
   $('lBar').style.width=Math.round(L.i/L.steps.length*100)+'%';$('lBar').style.background='var(--lc)';
   const ck=$('check'),sk=$('skip');ck.textContent='Comprobar';ck.disabled=true;ck.className='btn main';sk.hidden=true;ck.onclick=check;
@@ -2490,14 +2517,194 @@ function check(){
   if(st.word&&st.type!=='pic'&&pic(st.word.en))$('msg').insertAdjacentHTML('afterbegin',`<span class="fpic" aria-hidden="true">${pic(st.word.en)}</span>`);
   save();const ck=$('check');ck.textContent='Continuar';ck.disabled=false;$('skip').hidden=true;ck.onclick=()=>{L.i++;render()};ck.focus();
   $('stage').querySelectorAll('button').forEach(b=>b.disabled=true);
-  repBtn(st,good);
+  expBtn(st);repBtn(st,good);
 }
+/* ---------- explicación de la frase: después de comprobar, «💡 Explicación» abre la traducción, el significado de cada palabra,
+   notas de gramática detectadas en la frase (gNotes) y, en preguntas de completar, por qué va esa respuesta (ansNote). */
+const XP={
+ ppi:new Set('been done gone seen made had taken given written eaten known found left felt kept met paid sent spent taught won lost broken chosen forgotten begun swum sung fallen heard understood stood sat worn driven ridden flown grown thrown caught brought built sold held led meant spoken woken said told thought bought drunk slept come become put cut let set hit gotten got shown stolen hidden bitten forgiven risen shaken beaten drawn fed fought hung hurt lent lit quit rung shot shut sunk spread stuck struck swept torn upset'.split(' ')),
+ pasti:new Set('was were went had did made took got saw came said told thought knew bought ate drank slept wrote ran gave found left felt kept met paid sent spent taught won lost broke chose forgot began swam sang fell heard understood stood sat wore drove rode flew grew threw caught brought built sold held led meant spoke woke became bit blew drew fought fed forgave froze hid hung lent lay rose rang shook shot sank stole stuck struck swept tore'.split(' ')),
+ noIng:new Set('thing something nothing anything everything morning evening ceiling king ring spring sing bring during interesting boring amazing exciting surprising tiring relaxing confusing disappointing embarrassing frightening shocking annoying charming missing outstanding ongoing upcoming willing amusing worrying challenging demanding promising'.split(' ')),
+ adjEd:new Set('tired interested bored excited worried married surprised scared pleased delighted disappointed confused embarrassed relaxed stressed amazed satisfied located supposed used based allowed closed crowded qualified experienced organized prepared dressed engaged retired divorced annoyed impressed involved concerned frozen lost broken'.split(' ')),
+ modal:{can:'<b>can</b> = poder o saber (habilidad, permiso o posibilidad).',could:'<b>could</b> = podría o pude. Para pedir algo con cortesía: <i>Could you…?</i>',should:'<b>should</b> = debería (consejo o recomendación).',must:'<b>must</b> = deber, tener que (obligación fuerte o deducción).',might:'<b>might</b> = podría, quizá (posibilidad).',may:'<b>may</b> = puede que (posibilidad) o ¿puedo…? (permiso formal).',shall:'<b>Shall we…?</b> = ¿…? para proponer algo.'},
+ wh:[['how about','qué tal (para proponer algo)',1],['what about','¿y…?, ¿qué tal…?',1],['what time','a qué hora'],['how much','cuánto (cosas incontables y precios)'],['how many','cuántos (cosas contables)'],['how long','cuánto tiempo'],['how far','qué tan lejos'],['how often','con qué frecuencia'],['how old','qué edad'],['what','qué'],['where','dónde'],['when','cuándo'],['who','quién'],['why','por qué'],['which','cuál'],['whose','de quién'],['how','cómo']],
+ pv:{'get up':'levantarse','get off':'bajarse (de un transporte)','get on':'subirse (a un transporte)','get back':'regresar','get along':'llevarse bien','pick up':'recoger','drop off':'dejar, entregar','wrap up':'concluir, terminar','move on':'pasar a lo siguiente','kick off':'arrancar, empezar','look for':'buscar','look after':'cuidar','look forward to':'esperar con ganas','look up':'buscar (información)','find out':'averiguar','give up':'rendirse, dejar','give back':'devolver','turn on':'encender','turn off':'apagar','turn down':'bajar (volumen), rechazar','put on':'ponerse (ropa)','take off':'quitarse, despegar','check in':'registrarse','check out':'salir del hotel, revisar','fill in':'llenar (un formulario)','fill out':'llenar (un formulario)','end up':'terminar (en un lugar o situación)','come up':'surgir','come back':'volver','set up':'organizar, montar','carry out':'llevar a cabo','point out':'señalar','run out of':'quedarse sin','walk through':'explicar paso a paso','go through':'revisar, pasar por','try on':'probarse (ropa)','sum up':'resumir','call back':'devolver la llamada','hang up':'colgar','write down':'anotar','work out':'resolver, hacer ejercicio','bring up':'mencionar','follow up':'dar seguimiento','catch up':'ponerse al día','break down':'averiarse','show up':'presentarse, llegar','figure out':'descifrar, entender','take in':'tomar, absorber','set off':'salir (de viaje)','pay back':'devolver (dinero)'},
+ place:{'next to':'al lado de','across from':'enfrente de','in front of':'delante de','between':'entre','behind':'detrás de','opposite':'enfrente de','on the left':'a la izquierda','on the right':'a la derecha','on the corner':'en la esquina','at the corner':'en la esquina','close to':'cerca de','far from':'lejos de','near':'cerca de','under':'debajo de','above':'encima de','around':'alrededor de','inside':'dentro de'},
+ days:'monday tuesday wednesday thursday friday saturday sunday mondays tuesdays wednesdays thursdays fridays saturdays sundays weekend weekends birthday'.split(' '),
+ months:'january february march april may june july august september october november december spring summer fall autumn winter'.split(' '),
+ nums:'one two three four five six seven eight nine ten eleven twelve noon midnight night'.split(' '),
+ base:new Set('turn go take put mix wash pour call send check write read look listen open close use try come wait stop tell give bring show add heat keep make sit stand follow ask help remember find get pay press choose be have do enjoy feel meet repeat speak click fill sign print share book order drink eat buy leave return join start finish skip avoid note feel switch reduce recycle clean throw measure compare walk run drive change cross wear sleep relax hold move tell explain describe imagine think'.split(' ')),
+ toV:'want wants wanted need needs needed like hope hopes hoped plan plans planned decide decided try tries tried aim aims forget forgot learn learned agree agreed promise promised seem seems appear appears start started begin began continue refuse offer expect manage managed love prefer'.split(' '),
+ ingV:'like likes love loves enjoy enjoys enjoyed hate hates finish finished stop stopped mind suggest suggested recommend recommends avoid keep kept consider miss practice'.split(' '),
+ pvSep:new Set(['pick up','drop off','turn on','turn off','turn down','fill in','fill out','write down','call back','give back','pay back','figure out','look up','set up','bring up','wrap up','sum up','check out','try on','walk through']),
+ det:new Set('the a an my your his her our their its this that these those me him us them it some any no every each'.split(' '))
+};
+const xpRev=(()=>{const m={};Object.entries(IRR).forEach(([p,b])=>{if(!m[b])m[b]=p});return m})();
+function xpand(t){return t.replace(/\b(it|he|she|that|there|who)'s (\w+) (me|you|him|her|us|them|a|an|the|my|your|his|our|their|it)\b/g,(z,a,b,c)=>isPP(b)?`${a} has ${b} ${c}`:z).replace(/\b(it|he|she|that|there|what|where|who|here|how)'s (been|got|had|gone|done|made|seen|left)\b/g,'$1 has $2').replace(/\b(it|he|she|that|there|what|where|who|here|how)'s\b/g,'$1 is')
+  .replace(/\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not').replace(/n't\b/g,' not')
+  .replace(/\bi'm\b/g,'i am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will')
+  .replace(/'d (like|love|prefer|rather|appreciate|be|say|go|have|need|want|recommend|suggest|do|help|feel|know)\b/g,' would $1').replace(/'d\b/g,' had')}
+const XC={"i'm":'I am',"you're":'you are',"we're":'we are',"they're":'they are',"he's":'he is / he has',"she's":'she is / she has',"it's":'it is / it has',"that's":'that is',"there's":'there is',"what's":'what is',"where's":'where is',"who's":'who is',"let's":'let us',"i've":'I have',"you've":'you have',"we've":'we have',"they've":'they have',"i'll":'I will',"you'll":'you will',"we'll":'we will',"they'll":'they will',"he'll":'he will',"she'll":'she will',"it'll":'it will',"i'd":'I would / I had',"you'd":'you would / you had',"we'd":'we would / we had',"they'd":'they would / they had',"he'd":'he would / he had',"she'd":'she would / she had',"don't":'do not',"doesn't":'does not',"didn't":'did not',"can't":'cannot',"couldn't":'could not',"won't":'will not',"wouldn't":'would not',"shouldn't":'should not',"isn't":'is not',"aren't":'are not',"wasn't":'was not',"weren't":'were not',"haven't":'have not',"hasn't":'has not',"hadn't":'had not',"mustn't":'must not'};
+const isPP=w=>XP.ppi.has(w)||/[a-z]{2}ed$/.test(w);
+const isIng=w=>/[a-z]{2}ing$/.test(w)&&!XP.noIng.has(w);
+function gNotes(en,es){
+  const raw=String(en||''),o=gnorm(raw),x=' '+xpand(o)+' ',W=x.trim().split(' '),N=[],add=(t,d)=>{if(!N.some(n=>n.t===t))N.push({t,d})},has=re=>re.test(x),m=re=>(x.match(re)||[])[0],ex=s=>s?` <i lang="en">${esc(String(s).trim())}</i>`:'';
+  const sn=raw.split(/(?<=[.!?])\s+/),qs=sn.find(z=>/\?\s*$/.test(z)),oq=gnorm(qs||raw),first=sn[0]||'';
+  const q=/\?\s*$/.test(raw)||/^\s*¿/.test(es||'')||!/[.!?]/.test(raw)&&/^(do|does|did|is|are|am|was|were|can|could|would|will|have|has|should|may|shall|what|where|when|who|why|how|which|whose)\b/.test(o)&&!/^(what|how) (a|an)\b/.test(o);
+  // condicionales
+  if(has(/\bif\b/)){
+    if(has(/\bwould have\b/)&&has(/\bhad\b/))add('Tercer condicional','<b>If + had + participio, would have + participio</b>: algo que no pasó en el pasado y su resultado imaginario.');
+    else if(has(/\bwould\b/)&&has(/\bif (i|you|he|she|it|we|they|\w+) (were|had|could|did|knew|lived|went|was|\w+ed)\b/))add('Segundo condicional','<b>If + pasado, would + verbo</b>: una situación imaginaria o poco probable en el presente.');
+    else if(has(/\bwill\b/))add('Primer condicional','<b>If + presente, will + verbo</b>: algo posible y su resultado. Después de <i>if</i> no se usa <i>will</i>.');
+    else add('Condición','<b>if</b> = si (condición). '+(has(/\bif you could\b/)?'<i>if you could…</i> suena muy amable al pedir algo.':''))}
+  // tiempos verbales
+  const gt=m(/\b(am|is|are|was|were) going to (\w+)/);
+  const gtV=gt&&!XP.det.has(gt.split(' ').pop())&&!['work','school','bed','church','class','college'].includes(gt.split(' ').pop());
+  if(gtV)add('Futuro con going to','<b>be going to + verbo</b>: planes e intenciones.'+ex(gt));
+  if(has(/\bwill\b/)&&!N.some(n=>n.t==='Primer condicional'))add('Futuro con will','<b>will + verbo</b>: decisiones del momento, promesas, ofrecimientos y predicciones. Negativo: <i>won\'t</i> (will not).'+ex(m(/\bwill( not)? \w+/)));
+  const ppc=m(/\b(have|has)( not)? been \w+ing\b/);
+  if(ppc)add('Presente perfecto continuo','<b>have/has been + -ing</b>: algo que empezó en el pasado y sigue ahora.'+ex(ppc));
+  const pp=W.findIndex((w,i)=>{if(!['have','has'].includes(w)||['to','got'].includes(W[i+1]))return false;let j=i+1;if(W[j]==='not')j++;if(['i','you','we','they','he','she','it'].includes(W[j]))j++;if(['ever','never','already','just','recently','always'].includes(W[j]))j++;const n=W[j]||'';return isPP(n)&&n!=='got'&&!(n==='been'&&isIng(W[j+1]||''))});
+  if(pp>=0&&!ppc){add('Presente perfecto','<b>have/has + participio</b>: experiencias, algo reciente o algo que empezó en el pasado y sigue.'+(has(/\bsince\b/)?' <b>since</b> + el momento de inicio.':'')+(has(/\bfor (a|an|one|two|three|four|five|six|seven|eight|nine|ten|\d+|many|several|a few) (year|month|week|day|hour|minute)/)?' <b>for</b> + la duración.':'')+(has(/\bever\b/)?' <b>ever</b> = alguna vez.':''))}
+  if(has(/\bhad\b/)&&W.some((w,i)=>w==='had'&&isPP(W[i+1]||'')&&W[i+1]!=='had'))add('Pasado perfecto','<b>had + participio</b>: algo que pasó antes de otro momento del pasado.');
+  const pc=m(/\b(was|were)( not)? (\w+ing)\b/);if(pc&&isIng(pc.split(' ').pop())&&!/going to/.test(x))add('Pasado continuo','<b>was/were + -ing</b>: una acción en progreso en un momento del pasado.'+ex(pc));
+  const pv=W.findIndex((w,i)=>['am','is','are','was','were','be','been','being'].includes(w)&&(()=>{const n=W[i+1]==='not'?W[i+2]:W[i+1];return n&&isPP(n)&&!XP.adjEd.has(n)})());
+  if(pv>=0)add('Voz pasiva','<b>be + participio</b>: lo importante es la acción o el objeto, no quién la hace.'+ex(W.slice(pv,pv+2+(W[pv+1]==='not'?1:0)).join(' ')));
+  const prc=W.findIndex((w,i)=>['am','is','are'].includes(w)&&(()=>{const n=W[i+1]==='not'?W[i+2]:W[i+1];return n&&isIng(n)&&!(n==='going'&&gtV)&&!(n==='being'&&isPP(W[i+2]||''))})());
+  if(prc>=0)add('Presente continuo','<b>am/is/are + -ing</b>: lo que pasa ahora o un plan ya acordado.'+ex(W.slice(prc,prc+2+(W[prc+1]==='not'?1:0)).join(' ')));
+  if(has(/\bdid\b/))add('Pasado con did','En preguntas y negativos del pasado se usa <b>did / didn\'t</b> y el verbo va en forma base: <i>Did you go?</i> · <i>I didn\'t go</i>.');
+  const subjPast=W.findIndex((w,i)=>['i','you','he','she','it','we','they','someone','somebody','everyone','everybody','nobody'].includes(w)&&!['have','has','had','did','do','does'].includes(W[i-1])&&W[i+1]&&(XP.pasti.has(W[i+1])||(/[a-z]{2}ed$/.test(W[i+1])&&!XP.adjEd.has(W[i+1])))&&!['was','were'].includes(W[i+1])&&!(W[i+1]==='had'&&isPP(W[i+2]||'')));
+  const dPast=['the','my','your','his','her','our','their','this','that'].includes(W[0])&&W[2]&&!/'s$/.test(W[1])&&!['was','were'].includes(W[2])&&(XP.pasti.has(W[2])||/[a-z]{2}ed$/.test(W[2])&&!XP.adjEd.has(W[2]))&&!['had'].includes(W[2]);
+  const timePast=has(/\b(yesterday|ago|last (night|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend)|in (19|20)\d\d)\b/)&&W.some(w=>XP.pasti.has(w)||(/[a-z]{2}ed$/.test(w)&&!XP.adjEd.has(w)));
+  if((subjPast>=0||dPast||timePast&&!N.some(n=>/Voz pasiva|Presente perfecto/.test(n.t)))&&!N.some(n=>/Pasado perfecto|Pasado con did|Segundo condicional/.test(n.t)))add('Pasado simple','Acción terminada en el pasado. Regulares con <b>-ed</b> (<i>worked</i>); los irregulares cambian (<i>go → went</i>).'+(subjPast>=0?ex(W.slice(subjPast,subjPast+2).join(' ')):'')+(has(/\bago\b/)?' <b>ago</b> va después del tiempo: <i>ten minutes ago</i> = hace diez minutos.':''));
+  if(has(/\b(was|were)\b/)&&!pc&&!N.some(n=>n.t==='Voz pasiva'))add('Pasado de to be','<b>was</b> con I/he/she/it y <b>were</b> con you/we/they.');
+  if(has(/\b(does|doesn't|does not)\b/))add('Presente con does','Con <b>he/she/it</b>, las preguntas y negativos usan <b>does / doesn\'t</b> y el verbo va sin -s: <i>Does it hurt?</i>');
+  else if(/^(do|don't) (you|we|they|i)\b/.test(oq)&&q)add('Pregunta con do','Pregunta en presente simple: <b>Do + sujeto + verbo</b>. <i>Do you have…?</i>');
+  const p3=m(/\b(he|she|it) (always |usually |often |never |sometimes |also |really |only |still |just )?(?!is\b|was\b|has\b|does\b|this\b|his\b|us\b)([a-z]+s)\b/);
+  if(p3&&!/'s$/.test(p3))add('Presente simple (he/she/it)','En presente, con <b>he/she/it</b> el verbo lleva <b>-s</b>: <i>she works</i>, <i>it hurts</i>.'+ex(p3));
+  if(has(/\b(he|she|it) has\b/)&&pp<0)add('has','Con <b>he/she/it</b>, <i>have</i> cambia a <b>has</b>.');
+  // modales y estructuras
+  if(has(/\bwould (like|love|prefer)\b/))add('Pedir con cortesía','<b>would like</b> (<i>I\'d like</i>) = me gustaría, quisiera. Es la forma educada de pedir algo.');
+  else if(has(/\bwould\b/)&&!N.some(n=>/condicional/.test(n.t)))add('would','<b>would + verbo</b> = forma condicional (-ría): <i>Would you be willing…?</i> = ¿Estaría dispuesto…?');
+  Object.keys(XP.modal).forEach(k=>{if(has(new RegExp('\\b'+k+'\\b'))&&!(k==='may'&&has(/\bin may\b/))&&!(k==='can'&&has(/\bcan (of|be opened)\b/)))add('Modal '+k,XP.modal[k]+' Después de un modal el verbo va en forma base, sin <i>to</i>.')});
+  if(has(/\b(have|has|had) to \w+/)&&!has(/\b(have|has|had) to (the|a|an|my|your)\b/))add('have to','<b>have to / has to + verbo</b> = tener que (obligación). Pasado: <i>had to</i>.');
+  if(has(/\bused to \w+/)&&!has(/\b(am|is|are|was|were|get|got) used to\b/))add('used to','<b>used to + verbo</b> = solía (hábito del pasado).');
+  if(has(/\b(am|is|are|was|were) supposed to\b/))add('be supposed to','<b>be supposed to</b> = se supone que, debería (lo planeado o esperado).');
+  const th=m(/\bthere (is|are|was|were|will be|has been|have been)\b/);
+  if(th)add('There is / there are','<b>there is</b> + singular, <b>there are</b> + plural = hay. Pasado: <i>there was / there were</i>.'+ex(th));
+  const imp=sn.map(z=>gnorm(z).split(' ')).find(z=>z[0]&&!/\?/.test(sn[0])&&(XP.base.has(z[0])||z[0]==='please'&&XP.base.has(z[1])||/^(don't|never)$/.test(z[0])&&XP.base.has(z[1])||z[0]==='do'&&z[1]==='not'));
+  if(has(/\blet(')?s\b/)||has(/\blet us\b/))add("Let's",'<b>Let\'s + verbo</b> = vamos a…, hagamos… (para proponer algo al grupo). El verbo va sin <i>to</i>.');
+  else if(imp&&!(q&&sn.length===1))add('Imperativo','Instrucciones o peticiones: el verbo va en forma base, sin sujeto. Negativo: <b>Don\'t + verbo</b>.'+(imp[0]==='please'?' <b>please</b> lo hace más amable.':''));
+  const cmp=m(/\b(\w+er|more \w+|less \w+|better|worse) than\b/);
+  if(cmp&&!/^(other|rather|never|ever|whether|either|neither|over|after|under) than/.test(cmp))add('Comparativo','Adjetivo corto + <b>-er than</b> (<i>bigger than</i>); adjetivo largo: <b>more … than</b>. Irregulares: good → better, bad → worse.'+ex(cmp));
+  const sup=m(/\bthe (\w+est|most \w+|least \w+|best|worst)\b/);
+  if(sup&&!/\b(rest|west|test|guest|interest|forest|chest|request|contest|protest|quest|nest|vest|suggest|arrest|digest|honest|modest)\b/.test(sup))add('Superlativo','<b>the + adjetivo-est</b> (<i>the largest</i>) o <b>the most + adjetivo</b> (<i>the most important</i>) = el más….'+ex(sup));
+  // preguntas
+  if(q){const wh=XP.wh.find(([k])=>oq.startsWith(k+' '));const aux=/^(do|does|did|is|are|am|was|were|can|could|will|would|should|have|has|must|may|might)$/.test((oq.slice(wh?wh[0].length:0).trim().split(' ')[0])||'');
+    if(wh)add('Pregunta con '+wh[0],`<b>${wh[0]}</b> = ${wh[1]}.`+(!wh[2]&&aux?' Orden: <b>palabra de pregunta + auxiliar (do/does/did, is/are, can…) + sujeto + verbo</b>.':''));
+    else if(/^(can|could|would|will) you\b/.test(oq))add('Pedir o preguntar con cortesía','<b>Can/Could/Would you…?</b> sirve para pedir algo; <i>could</i> y <i>would</i> suenan más amables que <i>can</i>.');
+    const tag=raw.match(/,\s*(isn't|aren't|don't|doesn't|didn't|wasn't|weren't|won't|can't|haven't|hasn't|is|are|do|does|did|was|will|can|have|has) (it|you|he|she|they|we|there|i)\s*\?\s*$/i);
+    if(tag)add('Question tag','La coletilla <i lang="en">'+esc(tag[0].replace(/^,\s*/,''))+'</i> es como «¿verdad?» o «¿no?»: si la frase es afirmativa, la coletilla es negativa, y al revés.')}
+  // verbo + -ing / to + verbo
+  const gi=W.findIndex((w,i)=>XP.ingV.includes(w)&&isIng(W[i+1]||''));if(gi>=0)add('Verbo + -ing',`Después de <b>${W[gi]}</b> el siguiente verbo va en <b>-ing</b>.`+ex(W.slice(gi,gi+2).join(' ')));
+  if(has(/\blook(s|ing|ed)? forward to \w+ing\b/))add('look forward to + -ing','En <b>look forward to</b> el <i>to</i> es preposición, por eso sigue <b>-ing</b>: <i>I look forward to hearing from you</i>.');
+  else{const pi=W.findIndex((w,i)=>['by','for','about','of','without','before','after','instead','at','in','on'].includes(w)&&isIng(W[i+1]||'')&&!(w==='in'&&W[i+1]==='during'));
+    if(pi>=0)add('Preposición + -ing',`Después de una preposición (<b>${W[pi]}</b>) el verbo va en <b>-ing</b>.`+ex(W.slice(pi,pi+2).join(' ')))}
+  const ti=W.findIndex((w,i)=>(XP.toV.includes(w)||(w==='like'&&W[i-1]==='would'))&&W[i+1]==='to'&&W[i+2]&&!XP.det.has(W[i+2])&&!/ing$/.test(W[i+2])&&!['work','school','bed','class'].includes(W[i+2]));
+  if(ti>=0)add('Verbo + to + verbo',`<b>${W[ti]} to + verbo</b>: después de <i>${W[ti]}</i> va <i>to</i> y el verbo en forma base.`+ex(W.slice(ti,ti+3).join(' ')));
+  const hr='one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\\d+';
+  if(new RegExp('\\b(half|quarter|five|ten|twenty|twenty five|twenty-five|\\d+) (past|to) ('+hr+')\\b').test(x))add('La hora','<b>past</b> = y (minutos después de la hora) y <b>to</b> = para (antes de la hora): <i>ten past six</i> = las seis y diez, <i>a quarter to seven</i> = las siete menos cuarto. Se empieza con <i>It\'s…</i>');
+  else if(has(/\bo'clock\b/))add('La hora','<b>o\'clock</b> = en punto: <i>It\'s ten o\'clock</i> = son las diez en punto.');
+  // preposiciones
+  const T=[];const tOn=m(new RegExp('\\bon (the )?('+XP.days.join('|')+'|\\d+(st|nd|rd|th)?)\\b')),tAt=m(new RegExp("\\bat (\\d+(:\\d+)?|("+XP.nums.join('|')+")( o'clock| thirty| fifteen| forty five)?)\\b")),tIn=m(new RegExp('\\bin (the )?('+XP.months.join('|')+'|(19|20)\\d\\d|morning|afternoon|evening)\\b'));
+  if(tOn)T.push('<b>on</b> + día (<i>on Monday</i>)');if(tAt)T.push('<b>at</b> + hora (<i>at nine</i>)');if(tIn)T.push('<b>in</b> + mes, año o parte del día (<i>in May</i>, <i>in the morning</i>)');
+  if(T.length)add('Preposiciones de tiempo',T.join(' · ')+'.');
+  const P=Object.entries(XP.place).filter(([k])=>has(new RegExp('\\b'+k+'\\b'))&&!(k==='under'&&has(/\bunder the name\b/))&&!(k==='around'&&has(/\baround (\d|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|a hundred)\b/)));
+  if(P.length)add('Lugar',P.slice(0,3).map(([k,v])=>`<b>${k}</b> = ${v}`).join(' · ')+'.');
+  // verbos frasales
+  const F=Object.entries(XP.pv).filter(([k])=>{const [b,...pt]=k.split(' '),fs=[b,b+'s',b+'es',b+'ing',b.replace(/e$/,'')+'ing',b+b.slice(-1)+'ing',b+'ed',b+'d',b+b.slice(-1)+'ed',xpRev[b]].filter(Boolean);
+    return new RegExp('\\b('+fs.join('|')+')'+(XP.pvSep.has(k)?'( (it|them|me|him|her|us|you))?':'')+' '+pt.join(' ')+'\\b').test(x)});
+  if(F.length)add('Verbo frasal',F.slice(0,2).map(([k,v])=>`<b>${k}</b> = ${v}`).join(' · ')+'. Verbo + partícula: juntos cambian el significado.');
+  if(has(/\ban [a-z]/))add('a / an','<b>an</b> antes de sonido de vocal (<i>an engineer</i>, <i>an hour</i>); <b>a</b> antes de sonido de consonante (<i>a team</i>, <i>a university</i>).');
+  // contracciones
+  const C=o.split(' ').filter((w,i,a)=>XC[w]&&a.indexOf(w)===i);
+  if(C.length)add('Contracciones',C.slice(0,4).map(w=>`<i lang="en">${w}</i> = ${XC[w]}`).join(' · ')+'.');
+  return N.slice(0,6)}
+/* por qué va esta respuesta en una pregunta de completar */
+const XA={an:'<b>an</b> va antes de sonido de vocal (<i>an engineer</i>, <i>an hour</i>) y <b>a</b> antes de sonido de consonante (<i>a designer</i>, <i>a university</i>).',
+ since:'<b>since</b> + el momento en que empezó (<i>since 2019</i>); <b>for</b> + la duración (<i>for ten years</i>).',
+ much:'<b>much</b> con cosas incontables y precios (<i>how much money</i>); <b>many</b> con contables en plural (<i>how many bags</i>).',
+ some:'<b>some</b> en frases afirmativas y ofrecimientos; <b>any</b> en preguntas y negativas.',
+ do:'Auxiliares del presente: <b>do</b> con I/you/we/they y <b>does</b> con he/she/it; en pasado, <b>did</b>. Después del auxiliar el verbo va en forma base.',
+ is:'El verbo <b>to be</b> concuerda con el sujeto: <i>I am</i>, <i>he/she/it is</i>, <i>you/we/they are</i>. Pasado: <i>was</i> / <i>were</i>.',
+ has:'<b>have</b> con I/you/we/they y <b>has</b> con he/she/it.',
+ than:'<b>than</b> = que, en las comparaciones (<i>bigger than</i>).',
+ who:'Relativos: <b>who</b> para personas, <b>which</b> para cosas, <b>that</b> para ambas; <b>where</b> para lugares.',
+ as:'<b>as</b> = como (función o papel): <i>I work as a designer</i>. <b>like</b> = parecido a.',
+ prep:'Preposiciones: <b>on</b> + días y superficies (<i>on Monday</i>, <i>on the desk</i>, <i>on the second floor</i>); <b>at</b> + horas y puntos concretos (<i>at 9</i>, <i>at the station</i>); <b>in</b> + meses, años, partes del día y espacios cerrados (<i>in May</i>, <i>in the morning</i>, <i>in the box</i>).'};
+['a'].forEach(k=>XA[k]=XA.an);['for','during'].forEach(k=>XA[k]=XA.since);['many'].forEach(k=>XA[k]=XA.much);['any'].forEach(k=>XA[k]=XA.some);['does','did'].forEach(k=>XA[k]=XA.do);['am','are','was','were'].forEach(k=>XA[k]=XA.is);['have'].forEach(k=>XA[k]=XA.has);['which','that','whose','where'].forEach(k=>XA[k]=XA.who);['on','in','at'].forEach(k=>XA[k]=XA.prep);
+function ansNote(st){const a=String(st.a||'').trim(),al=a.toLowerCase(),opts=(st.opts||[]).map(String),ol=opts.map(x=>x.toLowerCase());
+  const pre=gnorm(st.q.split('___')[0]).split(' ').filter(Boolean),prev=pre[pre.length-1]||'',post=gnorm(st.q.split('___')[1]||'').split(' ').filter(Boolean),next=post[0]||'';
+  const out=[];
+  if(XA[al]&&ol.filter(o=>XA[o]===XA[al]).length>=2)out.push(XA[al]);
+  const PR=['on','in','at','for','to','of','with','from','by','about','into','onto','up','off','out','down','over','as','like','after','before','through','around','across','under','between'];
+  const PN={by:'taxi bus car train plane bike boat card cash email phone mail hand mistake chance far',on:'foot time purpose vacation holiday sale fire duty average',in:'cash time advance person charge fact general total danger',at:'home work school night noon midnight least first last once'};
+  if(!out.length&&PN[al]&&PN[al].split(' ').includes(next))out.push(`Se dice <b lang="en">${esc(a)} ${esc(next)}</b>: esta combinación es fija y conviene aprenderla junta.`);
+  if(!out.length&&PR.includes(al)&&ol.filter(o=>PR.includes(o)).length>=2&&(prev||next)){const w2=pre[pre.length-2]||'',lead=(['you','me','him','her','us','them','it'].includes(prev)||PR.includes(w2)&&w2!==al)&&w2?w2+' '+prev:prev,
+      k1=`${prev} ${al}`,pvm=XP.pv[k1]||XP.pv[`${w2} ${k1}`]||XP.pv[`${k1} ${next}`]||XP.place[k1]||XP.place[al+' '+next]||'';
+    out.push(lead?`Se dice <b lang="en">${esc(lead)} ${esc(a)}</b>${pvm?' = '+esc(pvm):''}: esta preposición acompaña a <i>${esc(prev)}</i> y conviene aprenderlas juntas.`:`Se dice <b lang="en">${esc(a)} ${esc(next)}</b>${pvm?' = '+esc(pvm):''}.`)}
+  if(!out.length&&XA[al]&&['a','an','than','as'].includes(al))out.push(XA[al]);
+  const stem=s=>String(s).toLowerCase().split(' ').pop().replace(/(ing|ed|es|s|ly|ion|ment|ness|ity|y)$/,'').replace(/e$/,'').slice(0,4);
+  const sameStem=opts.length>=3&&new Set(opts.map(stem)).size===1;
+  const BV=['to','can','could','should','must','might','may','will','would',"let's",'lets','not','please',"don't","doesn't","didn't",'do','does','did'];
+  if(!out.length&&/^(have|has) \w+/.test(al))out.push('<b>have/has + participio</b> = presente perfecto: algo que empezó en el pasado y sigue'+(/\b(since|for)\b/.test(st.q)?' (con <i>since</i> + inicio o <i>for</i> + duración)':'')+'.');
+  else if(!out.length&&/^(is|are|was|were|be|been) \w+/.test(al)&&isPP(al.split(' ').pop()))out.push('<b>be + participio</b> = voz pasiva: importa la acción, no quién la hace.');
+  if(!out.length&&sameStem){
+    if((BV.includes(prev)||BV.includes(pre[pre.length-2]||'')&&['i','you','we','they','he','she','it'].includes(prev))&&!/(ing|ed|s)$/.test(al))out.push(`Después de <b>${esc(BV.includes(prev)?prev:pre.slice(-2).join(' '))}</b> el verbo va en <b>forma base</b>, sin -s, -ing ni -ed.`);
+    else if(/ing$/.test(al)&&['for','about','of','by','without','before','after','to','in','at','on','from'].includes(prev))out.push(`Después de la preposición <b>${esc(prev)}</b> el verbo va en <b>-ing</b>.`);
+    else if(/ly$/.test(al))out.push('Se necesita un <b>adverbio</b> (termina en <b>-ly</b>): dice <i>cómo</i> pasa la acción.');
+    else if(/(ed|en)$/.test(al)||XP.ppi.has(al)){if(['is','are','was','were','be','been','being','am'].includes(prev))out.push('<b>be + participio</b> = voz pasiva.');else if(['have','has','had',"i've","we've","they've","you've"].includes(prev))out.push('<b>have/has + participio</b> = presente perfecto.');else out.push('Aquí va el <b>participio</b> (-ed o forma irregular).')}
+    else if(/s$/.test(al)&&['he','she','it'].includes(prev))out.push('Con <b>he/she/it</b> el verbo en presente lleva <b>-s</b>.');
+    else if(XP.det.has(prev)||['very','so','too','a','an','the'].includes(prev))out.push(`Después de <b>${esc(prev)}</b> va un sustantivo o un adjetivo, no un verbo.`)}
+  const mean=opts.map(o=>[o,wordES(o)]).filter(([,v])=>v);
+  if(mean.length>=2&&!sameStem&&!out.length)out.push('Significado de las opciones: '+mean.map(([o,v])=>`<b lang="en">${esc(o)}</b>${o===a?' ✓':''} = ${esc(v)}`).join(' · ')+'.');
+  else if(!out.length&&wordES(a))out.push(`<b lang="en">${esc(a)}</b> = ${esc(wordES(a))}.`);
+  return out}
+function expData(st){if(!st)return null;
+  if(st.type==='dialog')return {lines:st.lines};
+  if(st.type==='build')return {en:st.a,es:st.audio?trES(st.a):st.q};
+  if(st.type==='speak')return {en:st.a,es:st.es||trES(st.a)};
+  if(st.word)return {word:st.word,en:st.word.en,es:st.word.es};
+  if(st.type==='listen'&&st.speak)return {en:st.speak,es:st.a};
+  if(st.type==='mc'&&st.q&&st.q.includes('___')){const en=st.q.replace('___',st.a).replace(/\s*\([^)]*\)/g,'').trim();return {en,es:trES(en),blank:1}}
+  return null}
+function expBtn(st){const m=$('msg'),d=expData(st);if(!m||!d)return;m.insertAdjacentHTML('beforeend','<button type="button" class="expb" id="expb">💡 Explicación</button>');$('expb').onclick=()=>openExp(st)}
+function closeExp(){const d=$('expd');if(d)d.remove()}
+function expHTML(st){const d=expData(st),u=L&&L.unit,sec=(t,h)=>h?`<section class="xps"><h3>${t}</h3>${h}</section>`:'';
+  if(d.lines)return sec('La conversación',`<ol class="xpl">${d.lines.map(x=>{const es=trES(x);return `<li><button type="button" class="xsay" data-say="${esc(x)}" aria-label="Escuchar">${SPK}</button><span><b lang="en">${esc(x)}</b>${es?`<br><span class="small">${esc(es)}</span>`:''}</span></li>`}).join('')}</ol>`)+(st.q?sec('La pregunta',`<p>${esc(st.q)} → <b>${esc(st.a)}</b></p>`):'')+uGram(u);
+  let h=`<p class="xpen"><button type="button" class="xsay" data-say="${esc(d.en)}" aria-label="Escuchar">${SPK}</button><b lang="en">${esc(d.en)}</b></p>${d.es?`<p class="xpes">${esc(d.es)}</p>`:''}`;
+  if(d.word){const ex=wordEx(d.word,u);h+=(pic(d.word.en)?`<p class="xpic" aria-hidden="true">${pic(d.word.en)}</p>`:'')+(ex?sec('En una frase',`<p><b lang="en">${esc(ex[1])}</b>${ex[0]?`<br><span class="small">${esc(ex[0])}</span>`:''}</p>`):'');
+    const n=gNotes(ex?ex[1]:'',ex?ex[0]:'');return h+(n.length?sec('Gramática',`<ul class="xpn">${n.map(x=>`<li><b>${esc(x.t)}:</b> ${x.d}</li>`).join('')}</ul>`):'')+uGram(u)}
+  if(d.blank){const a=ansNote(st);if(a.length)h+=sec('¿Por qué «'+esc(st.a)+'»?',a.map(x=>`<p>${x}</p>`).join(''))}
+  const n=gNotes(d.en,d.es);if(n.length)h+=sec('Gramática de la frase',`<ul class="xpn">${n.map(x=>`<li><b>${esc(x.t)}:</b> ${x.d}</li>`).join('')}</ul>`);
+  const tk=glossTokens(d.en).filter(x=>gnorm(x.t));if(tk.length>1)h+=sec('Palabra por palabra',`<ul class="xpw">${tk.map(x=>`<li><b lang="en">${esc(gnorm(x.t))}</b> ${x.es?'= '+esc(x.es):'<i>—</i>'}</li>`).join('')}</ul>`);
+  return h+uGram(u)}
+function wordEx(w,u){const k=gnorm(vcl(w.en)).replace(/^to /,''),hit=s=>(' '+gnorm(s)+' ').includes(' '+k+' ');if(!k)return null;
+  const l=L&&L.l||[...LV,...TOP].find(x=>u&&x.units.includes(u)),us=[u,...(l?l.units:[])].filter(Boolean);
+  for(const x of us){const f=(x.f||[]).find(z=>hit(z[1]));if(f)return [f[0],f[1]];const dl=[...(x.d||[]),...(x.d2||[])].find(hit);if(dl)return [trES(dl),dl]}
+  for(const s of VOC)for(const c of s.cats)for(const it of c.items)if(hit(it.xe))return [it.xs,it.xe];return null}
+function uGram(u){return u&&u.g&&u.g[1]?`<details class="xps xpg"><summary>Gramática de la unidad: ${esc(u.g[0])}</summary><div class="theory">${u.g[1]}</div></details>`:''}
+function openExp(st){closeExp();const d=document.createElement('div');d.id='expd';d.className='repd';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','xpt');
+  d.innerHTML=`<div class="repc xpc"><h2 id="xpt">💡 Explicación</h2>${expHTML(st)}<div class="row"><button type="button" class="btn main" id="xpx">Entendido</button></div></div>`;
+  document.body.appendChild(d);d.onclick=e=>{if(e.target===d)closeExp()};$('xpx').onclick=closeExp;
+  d.querySelectorAll('.xsay').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeExp()}});$('xpx').focus()}
 /* ---------- reportes: después de comprobar (antes de Continuar) el alumno puede reportar el ejercicio.
    Se guarda en reports/{id} con el ejercicio, su respuesta y la de la app; el administrador (admins/{uid}) los ve en Logros. */
 const RCAT={tr:'Traducción incorrecta',ok:'Mi respuesta también es correcta',ans:'La respuesta correcta está mal',audio:'El audio o la voz falla',mic:'El micrófono no me entendió',other:'Otra sugerencia o problema'};
 const cut=(s,n)=>String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n);
 let REP=null;
-function repWhere(){if(!L)return '';const m=/^(.+)-(\d+)$/.exec(L.key||''),k=m?`${m[1]} · Unidad ${+m[2]+1}`+(L.stage!=null?' · etapa '+(L.stage+1):''):'';
+function repWhere(){if(!L)return '';const m=/^(.+)-(\d+)$/.exec(L.key||''),ul=m&&[...LV,...TOP].find(x=>x.id===m[1]),k=m?(ul&&!LV.includes(ul)&&ul.units[+m[2]]?`${ul.name} · ${ul.units[+m[2]].t}`:`${m[1]} · Unidad ${+m[2]+1}`)+(L.stage!=null?' · etapa '+(L.stage+1):''):'';
   if(k)return cut(k,80);
   return cut(({unit:'Unidad',vocab:'Vocabulario',daily:'Práctica diaria',practice:'Práctica',review:'Repaso de errores',test:'Test de nivel'}[L.mode]||L.mode)+(k?' '+k:'')+(L.sec?' '+L.sec:''),80)}
 function repBtn(st,good){const m=$('msg');if(!m||!st)return;

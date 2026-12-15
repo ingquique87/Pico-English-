@@ -412,6 +412,19 @@ details.del[open]{padding-bottom:12px}
 .drend{text-align:center;padding-top:40px}.drend h2{font-size:34px;margin:10px 0}
 .drend .acts{max-width:420px;margin:18px auto 0}
 .drivebtn{grid-column:1/-1}
+.expb{display:inline-block;background:none;border:0;padding:8px 18px 0 0;margin:0;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+.repb{display:inline-block}
+.xpc h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.xps{margin:14px 0;padding-top:12px;border-top:1px solid var(--line)}
+.xpen{display:flex;gap:10px;align-items:flex-start;font-size:19px;margin:10px 0 4px}
+.xpes{margin:0 0 4px 46px;color:var(--soft)}
+.xpic{font-size:44px;margin:6px 0 0 46px}
+.xsay{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.xsay svg{width:18px;height:18px}
+.xpn{margin:0;padding-left:18px}.xpn li{margin:0 0 8px;line-height:1.45}
+.xpw{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}.xpw li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 9px;font-size:14px}
+.xpl{list-style:none;margin:0;padding:0}.xpl li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+.xpg summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}.xpg summary::after{content:'▾';margin-left:auto;padding-left:10px;color:var(--soft)}.xpg[open] summary::after{content:'▴'}.xpg .theory{margin-top:8px}
 </style>
 </head>
 <body>
@@ -5419,10 +5432,34 @@ DQ ¿Qué le sugiere reconsiderar?|La conclusión|El título|Los datos
 loadPack('work',String.raw`// Temas · Trabajo. Niveles: b = Básico, i = Intermedio, a = Avanzado
 #X 0
 LV i
+Q Who is going to ___ the meeting today?|chair|chairs|chairing
+Q Let's ___ up. We're out of time.|wrap|kick|move
+Q There are twelve ___ on the call today.|attendees|agendas|minutes
+F Gracias a todos por venir|Thank you all for coming
+F Terminemos aquí|Let's wrap up here
+F ¿Alguna pregunta antes de seguir?|Any questions before we move on
+D We only have five minutes left. Can we wrap up?|Sure. Let's quickly go through the action items.|Who is taking the minutes today?|I am. I'll send them to all the attendees this afternoon.
+DQ ¿Cuándo enviará el acta?|Esta tarde|Mañana|En cinco minutos
 #X 1
 LV i
+Q Our main ___ is the delivery date.|concern|agree|disagree
+Q If you lower the price, we ___ sign today.|will|would to|are
+Q We can't go over ___ budget.|our|us|we
+F No estoy seguro de que sea la mejor opción|I'm not sure that's the best option
+F ¿Podemos hablar del presupuesto?|Can we talk about the budget
+F Tenemos un trato|We have a deal
+D Our budget is fifty thousand dollars. Can you do it for that price?|I'm afraid that's a bit low. Could we meet in the middle?|OK, if you deliver in May, we have a deal.|That works for us. I'll send you the new proposal tomorrow.
+DQ ¿Qué condición pone para cerrar el trato?|Entregar en mayo|Bajar el precio a la mitad|Firmar hoy
 #X 2
 LV b
+Q You're ___ mute. We can't hear you.|on|in|at
+Q Can you ___ the main points, please?|summarize|summary|summarizing
+Q I'll send you a ___ the day before the call.|reminder|remind|reminding
+F ¿Me escuchan?|Can you hear me
+F Tu conexión es lenta|Your connection is slow
+F ¿Puedes repetir eso por favor?|Could you repeat that please
+D Hi Sam, can you hear me? Your video is frozen.|Sorry, my connection is slow. Can you hear me now?|Yes, much better. Could you share your screen?|Sure. Just a second, I'm sharing it now.
+DQ ¿Qué problema tiene Sam?|Su conexión es lenta|Está silenciado|No tiene pantalla
 #N Presentarte en el trabajo|Introducing yourself at work|Presente simple y puestos|hi|b
 G Hablar de tu trabajo|<p class="ex">I <b>work as</b> an engineer. · I'm <b>in charge of</b> sales. · I <b>work for</b> a bank.</p><p>Usa <b>a/an</b> con las profesiones: <i>I'm <b>a</b> designer</i>, <i>I'm <b>an</b> accountant</i>.</p>
 W colleague=colega; manager=gerente; department=departamento; team=equipo; position=puesto; to be in charge of=estar a cargo de; company=empresa; new hire=nuevo empleado
@@ -5436,6 +5473,14 @@ F Trabajo en el departamento de finanzas|I work in the finance department
 F Encantado de conocerte|Nice to meet you
 D Hi, you must be the new hire. I'm Laura, from marketing.|Nice to meet you, Laura. I'm Daniel. I work as a designer.|Welcome to the team! Who is your manager?|Mr. Smith. I'm in charge of the new website.
 DQ ¿De qué está a cargo Daniel?|Del nuevo sitio web|Del equipo de marketing|De las ventas
+Q This is Pedro. He ___ in the IT department.|works|work|working
+Q What do you ___? I'm a designer.|do|make|work
+Q Welcome ___ the team!|to|in|at
+F Ella es mi colega Ana|She's my colleague Ana
+F ¿A qué te dedicas?|What do you do
+F Bienvenido al equipo|Welcome to the team
+D Hi! Are you new here? I'm Ben, from finance.|Yes, I'm Sofia. I'm the new sales manager.|Nice to meet you, Sofia. Welcome to the team!|Thank you. Nice to meet you too, Ben.
+DQ ¿Cuál es el puesto de Sofia?|Gerente de ventas|Trabaja en finanzas|Diseñadora
 #N En la oficina|Around the office|There is / there are y lugares|briefcase|b
 G Pedir y ubicar cosas|<p class="ex"><b>Is there</b> a printer on this floor? · The meeting room is <b>next to</b> the kitchen. · <b>Can I borrow</b> your charger?</p><p>Usa <b>there is</b> con singular y <b>there are</b> con plural.</p>
 W printer=impresora; desk=escritorio; meeting room=sala de juntas; floor=piso (planta); stapler=engrapadora; laptop=computadora portátil; to borrow=pedir prestado; break room=sala de descanso
@@ -5449,6 +5494,14 @@ F ¿Me prestas tu cargador?|Can I borrow your charger
 F La sala de juntas está al lado de la cocina|The meeting room is next to the kitchen
 D Excuse me, is there a printer on this floor?|Yes, it's next to the break room.|Thanks. Can I borrow your stapler too?|Sure, it's on my desk. Bring it back later, please.
 DQ ¿Dónde está la impresora?|Al lado de la sala de descanso|En el escritorio|En otro piso
+Q Where ___ the meeting rooms?|are|is|be
+Q The printer is ___ the second floor.|on|in|at
+Q Could you ___ me your laptop for an hour?|lend|borrow|take
+F Mi escritorio está junto a la ventana|My desk is next to the window
+F La impresora no funciona|The printer doesn't work
+F ¿Dónde está la sala de descanso?|Where is the break room
+D Hi, do you know where the meeting room is?|Yes, it's on the third floor, next to the elevator.|Thanks! Is there a projector in the room?|Yes, there is. There are also two laptops you can use.
+DQ ¿En qué piso está la sala de juntas?|En el tercero|En el segundo|En el primero
 #N Agendar una reunión|Scheduling a meeting|Proponer fechas y horas|clock|b
 G Proponer y confirmar horarios|<p class="ex"><b>Are you free</b> on Tuesday? · <b>How about</b> 3 p.m.? · <b>Let's meet</b> on Friday <b>at</b> ten.</p><p>Preposiciones: <b>on</b> + día (<i>on Monday</i>), <b>at</b> + hora (<i>at 9</i>), <b>in</b> + mes (<i>in May</i>).</p>
 W available=disponible; schedule=agenda; to reschedule=cambiar la fecha; calendar invite=invitación de calendario; to confirm=confirmar; time slot=espacio (horario); busy=ocupado; deadline=fecha límite
@@ -5462,6 +5515,14 @@ F ¿Qué tal a las tres?|How about three o'clock
 F Te envío una invitación|I'll send you an invite
 D Hi Ana, are you free on Tuesday for a quick meeting?|Sorry, I'm busy all day. How about Wednesday?|Wednesday works. Is ten o'clock OK?|Perfect. Send me a calendar invite, please.
 DQ ¿Cuándo será la reunión?|El miércoles a las diez|El martes a las diez|El miércoles por la tarde
+Q Can you ___ the time of the meeting?|confirm|confirmed|confirming
+Q I'm not ___ on Friday afternoon.|available|busy to|schedule
+Q The ___ for the report is next Monday.|deadline|time slot|invite
+F ¿Podemos cambiar la reunión?|Can we reschedule the meeting
+F Estoy ocupado el lunes|I'm busy on Monday
+F Te confirmo la reunión del jueves|I can confirm the meeting on Thursday
+D Hi Tom, something came up. Can we reschedule our meeting?|No problem. When are you available?|How about Thursday at four o'clock?|Thursday at four works for me. I'll send a new invite.
+DQ ¿Para cuándo cambian la reunión?|El jueves a las cuatro|El martes a las cuatro|El jueves a las diez
 #N Correos profesionales|Professional emails|Fórmulas formales|news|i
 G Estructura de un correo|<p class="ex"><b>Dear</b> Ms. Lee, · <b>I am writing to</b> ask about… · <b>Please find attached</b> the report. · <b>I look forward to hearing</b> from you. · <b>Best regards</b>,</p><p>Después de <b>look forward to</b> el verbo va en <b>-ing</b>.</p>
 W attachment=archivo adjunto; subject line=asunto; to reply=responder; request=solicitud; to forward=reenviar; regards=saludos; inquiry=consulta; signature=firma
@@ -5475,6 +5536,14 @@ F Adjunto el informe|Please find attached the report
 F Quedo atento a su respuesta|I look forward to hearing from you
 D Did you reply to the client's inquiry?|Not yet. What should I write in the subject line?|Something clear, like price request. And attach the catalog.|OK. I'll forward you a copy before I send it.
 DQ ¿Qué va a adjuntar en el correo?|El catálogo|La factura|El informe
+Q Thank you ___ your quick reply.|for|to|of
+Q I'm sorry ___ the late response.|for|to|about to
+Q Please let me know ___ you have any questions.|if|that|what
+F Gracias por su rápida respuesta|Thank you for your quick reply
+F Disculpe la demora|Sorry for the delay
+F Avíseme si tiene alguna pregunta|Let me know if you have any questions
+D Can you check my email to the client before I send it?|Sure. The subject line is good, but the greeting is too informal.|What should I write instead of hey?|Write Dear Mr. Brown, and end with Best regards.
+DQ ¿Qué problema tiene el correo?|El saludo es muy informal|El asunto no es claro|Falta el archivo adjunto
 #N Presentaciones|Giving a presentation|Señalizar la estructura|chart|a
 G Lenguaje para presentar|<p class="ex"><b>I'd like to start by</b>… · <b>Moving on to</b> my next point… · <b>As you can see</b> on this slide… · <b>To sum up</b>,…</p><p>Estas frases de transición ayudan al público a seguir tu estructura. Después de <b>start by</b> usa <b>-ing</b>.</p>
 W slide=diapositiva; audience=público; outline=esquema; key point=punto clave; to highlight=destacar; handout=material impreso; Q&A session=ronda de preguntas; takeaway=conclusión principal
@@ -5488,6 +5557,14 @@ F Como pueden ver en esta diapositiva|As you can see on this slide
 F Ahora pasemos a las preguntas|Now let's move on to questions
 D Good afternoon. I'd like to start by giving you a short outline.|First, the results. Then, our plans for next year.|As you can see on this slide, sales grew by twenty percent.|To sum up, the key takeaway is that online sales are the future.|We now have time for a short Q&A session.
 DQ ¿Cuánto crecieron las ventas?|Un veinte por ciento|Un doce por ciento|Un dos por ciento
+Q That ___ me to my next point.|brings|takes|leads to
+Q Feel free to ___ questions at the end.|ask|make|do
+Q Let me ___ you through the main figures.|walk|go|come
+F Eso me lleva al siguiente punto|That brings me to my next point
+F Gracias por su atención|Thank you for your attention
+F Déjenme explicarles los números|Let me walk you through the numbers
+D Thank you for your presentation. Can I ask a question?|Of course. Feel free to ask.|Why did online sales grow so much this year?|Mainly because we launched a new app. That brings me to my last slide.
+DQ ¿Por qué crecieron las ventas en línea?|Por una nueva aplicación|Por una tienda nueva|Por precios más bajos
 #N Entrevista de trabajo|Job interview|Presente perfecto y logros|briefcase|a
 G Hablar de experiencia y logros|<p class="ex">I<b>'ve worked</b> in sales <b>for</b> five years. · I <b>managed</b> a team of ten in 2021. · My main <b>strength</b> is…</p><p><b>Present perfect</b> para experiencia hasta hoy (<i>for/since</i>); <b>pasado simple</b> para hechos con fecha.</p>
 W strength=fortaleza; weakness=debilidad; experience=experiencia; skill=habilidad; achievement=logro; to apply for=postularse a; salary=salario; to hire=contratar
@@ -5501,6 +5578,14 @@ F Mi mayor fortaleza es la comunicación|My greatest strength is communication
 F ¿Por qué quieres este puesto?|Why do you want this position
 D So, tell me about your experience.|I've worked in marketing for six years. Last year I led a team of five.|What would you say is your greatest strength?|I'm very good at solving problems under pressure.|And why did you apply for this position?|I want to grow and take on more responsibility.
 DQ ¿Cuánto tiempo ha trabajado en marketing?|Seis años|Cinco años|Un año
+Q Where do you see yourself ___ five years?|in|on|at
+Q I'm looking ___ new challenges.|for|after|at
+Q I ___ my degree in 2018.|finished|have finished|finish
+F Busco nuevos retos|I'm looking for new challenges
+F Trabajo bien en equipo|I work well in a team
+F ¿Cuándo puedo empezar?|When can I start
+D Where do you see yourself in five years?|I'd like to lead a bigger team and keep learning.|Do you have any questions for us?|Yes. What does a typical day look like in this role?
+DQ ¿Qué le gustaría hacer en cinco años?|Dirigir un equipo más grande|Cambiar de empresa|Estudiar otra carrera
 #N Feedback y conflictos|Feedback and conflict|Suavizar el mensaje|swap|a
 G Dar feedback con tacto|<p class="ex"><b>You might want to</b> check the figures. · <b>It would be great if</b> you could… · <b>I see where you're coming from</b>, but…</p><p>Para críticas usa el modelo <b>positivo + sugerencia + positivo</b>, y modales suaves: <i>could, might, would</i>.</p>
 W feedback=comentarios (retroalimentación); to improve=mejorar; misunderstanding=malentendido; to point out=señalar; constructive=constructivo; tension=tensión; to resolve=resolver; perspective=punto de vista
@@ -5514,14 +5599,46 @@ F Creo que hubo un malentendido|I think there was a misunderstanding
 F Podrías revisar los números otra vez|You could check the numbers again
 D Do you have a minute? I'd like to give you some feedback on the report.|Sure. Is something wrong?|The analysis is excellent. You might want to add a short summary at the start.|That makes sense. I'll add one today.|Great. Overall, it's a very strong piece of work.
 DQ ¿Qué le sugiere añadir al informe?|Un resumen al inicio|Más gráficas|Un análisis nuevo
+Q Let's try to find a solution that works ___ everyone.|for|to|with
+Q I'm sorry, I didn't ___ to upset you.|mean|meant|meaning
+Q Could we ___ this in private?|discuss|discuss about|talk
+F No era mi intención molestarte|I didn't mean to upset you
+F Busquemos una solución|Let's find a solution
+F ¿Podemos hablarlo en privado?|Can we discuss this in private
+D I feel that my ideas were ignored in the meeting.|I'm sorry, I didn't mean to ignore them. Can we discuss this in private?|Sure. I just want everyone to have a chance to speak.|That's fair. Let's find a solution that works for everyone.
+DQ ¿Qué siente la primera persona?|Que ignoraron sus ideas|Que la reunión fue corta|Que no tiene trabajo
 `);
 loadPack('travel',String.raw`// Temas · Viajes. Niveles: b = Básico, i = Intermedio, a = Avanzado
 #X 0
 LV b
+Q Where is the ___ for flight 207?|gate|luggage|customs
+Q Do I have to go through ___? I have nothing to declare.|customs|departure|carry-on
+Q My ___ is too heavy. It's 25 kilos.|luggage|boarding pass|window seat
+F ¿Dónde recojo mi equipaje?|Where do I pick up my luggage
+F Aquí está mi pase de abordar|Here is my boarding pass
+F ¿A qué hora sale el vuelo?|What time does the flight leave
+D Next, please. Where are you flying today?|To Chicago. Here is my passport and my boarding pass.|Thank you. Your flight is delayed. The new departure time is eleven.|OK. Where can I wait? Is there a restaurant near the gate?
+DQ ¿A qué hora sale ahora el vuelo?|A las once|A las siete|A las nueve
 #X 1
 LV b
+Q Could I have two more ___ for the bathroom?|towels|reservations|check-outs
+Q My key card doesn't ___. Can you help me?|work|works|working
+Q What time ___ breakfast served?|is|are|does
+F Mi tarjeta llave no funciona|My key card doesn't work
+F ¿Puedo dejar mi equipaje aquí?|Can I leave my luggage here
+F Quisiera una habitación más tranquila|I'd like a quieter room
+D Front desk, how can I help you?|Hi, I'm in room 305. The air conditioning doesn't work.|I'm sorry about that. I'll send someone right away.|Thank you. Could you also bring two more towels?
+DQ ¿Qué problema hay en la habitación?|No funciona el aire acondicionado|Hay mucho ruido|La tarjeta no abre
 #X 2
 LV i
+Q Is the tip ___ in the bill?|included|include|including
+Q Call the ___! Someone stole my bag.|police|pharmacy|menu
+Q Where is the nearest ___? I need some medicine.|pharmacy|police|bill
+F ¿Está incluida la propina?|Is the tip included
+F Llame a una ambulancia|Call an ambulance
+F ¿Dónde está la farmacia más cercana?|Where is the nearest pharmacy
+D Hello, this is the police. What's the emergency?|Someone stole my bag. My passport was inside.|Where did it happen?|At the train station, about ten minutes ago.
+DQ ¿Qué había dentro de la bolsa?|El pasaporte|La cartera|El teléfono
 #N Transporte público|Public transport|Comprar boletos y preguntar|pin|b
 G Comprar boletos y preguntar|<p class="ex"><b>How much is</b> a ticket to…? · <b>Which line goes to</b> the station? · <b>Does this bus stop at</b>…?</p><p>En preguntas con <b>do/does</b>, el verbo va en forma base: <i>Does it <b>stop</b>…?</i></p>
 W ticket=boleto; one-way=solo ida; round-trip=ida y vuelta; stop=parada; platform=andén; subway=metro; to get off=bajarse; fare=tarifa
@@ -5535,6 +5652,14 @@ F ¿Este autobús para en la estación?|Does this bus stop at the station
 F Me bajo en la siguiente parada|I get off at the next stop
 D Excuse me, does this subway go to the museum?|No, you need line two. Change at Central station.|Thanks. And how much is the fare?|It's two dollars. Get off at Park stop.
 DQ ¿En qué estación tiene que cambiar de línea?|En la estación Central|En la parada Park|En el museo
+Q The next train ___ at 8:15.|leaves|leave|leaving
+Q You have to change ___ Central Station.|at|in|on
+Q Is this seat ___?|free|freedom|freely
+F ¿A qué hora sale el próximo tren?|What time does the next train leave
+F Un boleto sencillo por favor|A one-way ticket please
+F ¿Dónde está la parada de autobús?|Where is the bus stop
+D Good morning. Where are you going?|To the airport. How much is a round-trip ticket?|It's twelve dollars. The next train leaves from platform four.|Great. I'll take one round-trip ticket, please.
+DQ ¿De qué andén sale el tren?|Del andén cuatro|Del andén doce|Del andén dos
 #N De compras|Shopping|Tallas, precios y pagos|bag|b
 G Preguntar precios y tallas|<p class="ex"><b>How much is</b> this jacket? · <b>Can I try it on</b>? · Do you have it <b>in a smaller size</b>? · <b>Can I pay by card</b>?</p><p>Con verbos frasales y pronombre, el pronombre va en medio: <i>try <b>it</b> on</i>, no <i>try on it</i>.</p>
 W size=talla; fitting room=probador; receipt=recibo; discount=descuento; cash=efectivo; to try on=probarse; cheap=barato; expensive=caro
@@ -5548,6 +5673,14 @@ F ¿Tiene una talla más grande?|Do you have a bigger size
 F ¿Puedo pagar con tarjeta?|Can I pay by card
 D Hi, can I try on this jacket?|Of course. The fitting room is over there.|It's a bit small. Do you have it in a larger size?|Yes, here you are. And today there's a twenty percent discount.|Great, I'll take it. Can I pay by card?
 DQ ¿Qué descuento hay hoy?|Veinte por ciento|Diez por ciento|No hay descuento
+Q How much ___ these shoes?|are|is|does
+Q Do you ___ this in black?|have|has|having
+Q Can I get a ___? It doesn't fit.|refund|discount|fitting room
+F ¿Cuánto cuestan estos zapatos?|How much are these shoes
+F Solo estoy mirando gracias|I'm just looking thanks
+F Me lo llevo|I'll take it
+D Hi! Can I help you with anything?|Yes, please. How much are these black shoes?|They're sixty dollars, but they're on sale today for forty.|Great. Do you have them in size eight?
+DQ ¿Cuánto cuestan hoy los zapatos?|Cuarenta dólares|Sesenta dólares|Ocho dólares
 #N Pedir direcciones|Asking for directions|Imperativo y lugares|pin|i
 G Dar y entender direcciones|<p class="ex"><b>Go straight</b> for two blocks. · <b>Turn left at</b> the corner. · It's <b>across from</b> the bank. · <b>You can't miss it.</b></p><p>Las indicaciones usan el <b>imperativo</b>: el verbo sin sujeto.</p>
 W block=cuadra; corner=esquina; traffic light=semáforo; across from=enfrente de; straight ahead=todo recto; to turn=dar vuelta; nearby=cerca; crosswalk=paso peatonal
@@ -5561,6 +5694,14 @@ F Siga todo recto dos cuadras|Go straight for two blocks
 F Está enfrente del banco|It's across from the bank
 D Excuse me, how do I get to the train station?|Go straight for three blocks and turn right at the traffic light.|Is it far?|Not really. It's about ten minutes on foot. It's across from a big hotel.
 DQ ¿Qué hay enfrente de la estación?|Un hotel grande|Un banco|Un semáforo
+Q Take the second street ___ the right.|on|in|at
+Q It's ___ the bank and the pharmacy.|between|among|across
+Q How ___ is it from here? About five minutes.|far|many|much
+F Gire a la derecha en la esquina|Turn right at the corner
+F Está entre el banco y la farmacia|It's between the bank and the pharmacy
+F ¿Está lejos de aquí?|Is it far from here
+D You look lost. Can I help you?|Yes, thanks. How do I get to the museum?|Take the second street on the right. It's between the bank and the pharmacy.|Thank you very much. Is it far from here?
+DQ ¿Entre qué lugares está el museo?|El banco y la farmacia|El hotel y el parque|La estación y el banco
 #N Alquilar un auto|Renting a car|Condiciones y verbos frasales|key|i
 G Condiciones y seguro|<p class="ex"><b>Is insurance included</b>? · I'd like to <b>pick it up</b> on Monday and <b>drop it off</b> on Friday. · <b>What happens if</b>…?</p><p><b>Pick up</b> = recoger, <b>drop off</b> = devolver o dejar. Son verbos frasales muy comunes en viajes.</p>
 W insurance=seguro; driver's license=licencia de conducir; deposit=depósito; to pick up=recoger; to drop off=devolver (dejar); fuel=combustible; full tank=tanque lleno; mileage=kilometraje
@@ -5574,6 +5715,14 @@ F Quiero devolverlo el viernes|I want to drop it off on Friday
 F ¿Hay que pagar un depósito?|Do I have to pay a deposit
 D Hi, I have a reservation for a small car.|Sure. Can I see your driver's license and a credit card?|Here you are. Is insurance included?|Basic insurance is included. There's also a two hundred dollar deposit.|And do I need to return it with a full tank?|Yes, please, or we charge you for the fuel.
 DQ ¿Cuánto es el depósito?|Doscientos dólares|Veinte dólares|No hay depósito
+Q How much is it ___ day?|per|for each|by
+Q Is there an extra ___ for a second driver?|charge|change|charging
+Q The car has a scratch. Please ___ it on the form.|note|notes|noting
+F ¿Cuánto cuesta por día?|How much is it per day
+F El auto tiene un rayón|The car has a scratch
+F Necesito un auto automático|I need an automatic car
+D Here are your keys. The car is in parking space twelve.|Thanks. I noticed a scratch on the door. Can you note it?|Of course. I'll write it on the form so you don't pay for it.|Great. Is there an extra charge for a second driver?
+DQ ¿Qué notó en la puerta?|Un rayón|Una llanta baja|Nada
 #N Vuelo cancelado|Cancelled flight|Reclamar con cortesía|plane|a
 G Reclamar con firmeza y cortesía|<p class="ex"><b>I'm afraid</b> my flight has been cancelled. · <b>I'd appreciate it if</b> you could… · <b>Am I entitled to</b> compensation? · <b>I'd like to speak to</b> a supervisor.</p><p><b>Has been cancelled</b> es pasiva en presente perfecto: importa lo que pasó, no quién lo hizo.</p>
 W cancelled=cancelado; compensation=compensación; refund=reembolso; voucher=vale; to rebook=volver a reservar; to be entitled to=tener derecho a; overnight=durante la noche; complaint=queja
@@ -5587,6 +5736,14 @@ F ¿Tengo derecho a un reembolso?|Am I entitled to a refund
 F Quiero hablar con un supervisor|I'd like to speak to a supervisor
 D I'm afraid my flight to Madrid has been cancelled.|I'm very sorry. We can rebook you on the first flight tomorrow morning.|I'd appreciate that. Am I entitled to a hotel for the night?|Yes, here is a hotel voucher and a meal voucher.|Thank you. And can I get compensation for the delay?|You can fill in this form online.
 DQ ¿Qué le dan al pasajero?|Un vale de hotel y uno de comida|Un reembolso completo|Un asiento en primera clase
+Q We apologize ___ the inconvenience.|for|of|about to
+Q I was supposed to ___ in Madrid by noon.|arrive|arriving|arrived
+Q Could you put me ___ the next available flight?|on|in|at
+F ¿Me pueden poner en el próximo vuelo?|Could you put me on the next flight
+F Perdí mi conexión|I missed my connection
+F Disculpen las molestias|We apologize for the inconvenience
+D I'm sorry, but you missed your connection to Rome.|That's not my fault. My first flight was two hours late.|I understand. I can put you on the next available flight at six.|I'd appreciate that. Could you also give me a meal voucher?
+DQ ¿Por qué perdió la conexión?|Su primer vuelo llegó dos horas tarde|Se quedó dormido|Perdió su pasaporte
 #N En el médico|At the doctor's|Describir síntomas|heart|a
 G Describir síntomas|<p class="ex">I<b>'ve been feeling</b> sick <b>since</b> yesterday. · I have <b>a sore throat</b>. · It <b>hurts when</b> I swallow. · <b>Do I need a prescription</b>?</p><p>El <b>present perfect continuous</b> (have been + -ing) describe algo que empezó en el pasado y sigue ahora.</p>
 W symptom=síntoma; fever=fiebre; sore throat=dolor de garganta; prescription=receta médica; dizzy=mareado; to swallow=tragar; painkiller=analgésico; appointment=cita
@@ -5600,6 +5757,14 @@ F Me duele la garganta|I have a sore throat
 F ¿Necesito una receta?|Do I need a prescription
 D What seems to be the problem?|I've been feeling sick since yesterday. I have a fever and a sore throat.|Does it hurt when you swallow?|Yes, a lot.|It looks like an infection. I'll give you a prescription for antibiotics.
 DQ ¿Qué le va a dar el médico?|Una receta de antibióticos|Un analgésico|Una cita para mañana
+Q Take one pill three times ___ day.|a|the|per a
+Q Are you allergic ___ any medicine?|to|of|with
+Q I've had this cough ___ last week.|since|for|from
+F Tome una pastilla cada ocho horas|Take one pill every eight hours
+F Soy alérgico a la penicilina|I'm allergic to penicillin
+F Tengo tos desde hace una semana|I've had a cough for a week
+D Are you allergic to any medicine?|Yes, I'm allergic to penicillin.|OK. Take this one instead, one pill every eight hours.|Thank you. Should I come back if I don't feel better?
+DQ ¿A qué es alérgico el paciente?|A la penicilina|A los frutos secos|A nada
 #N Conversar con locales|Small talk with locals|Question tags y seguimiento|quote|a
 G Mantener una conversación|<p class="ex">So, <b>what brings you</b> here? · <b>Have you ever been</b> to…? · <b>That sounds amazing!</b> · You<b>'re from</b> Mexico, <b>aren't you</b>?</p><p>Las <b>question tags</b> (<i>aren't you?, don't you?</i>) confirman algo y mantienen viva la conversación.</p>
 W local=lugareño; recommendation=recomendación; hidden gem=joya escondida; must-see=imperdible; to recommend=recomendar; crowded=lleno de gente; neighborhood=barrio; tourist trap=trampa para turistas
@@ -5613,14 +5778,46 @@ F ¿Qué me recomiendas visitar?|What do you recommend visiting
 F Eso suena increíble|That sounds amazing
 D So, what brings you to Lisbon?|I'm here on vacation. Do you have any recommendations?|Sure. Skip the main square, it's a bit of a tourist trap.|Really? What should I see instead?|Go to the Alfama neighborhood. It's a hidden gem, especially at sunset.
 DQ ¿Qué barrio le recomiendan?|Alfama|La plaza principal|El centro comercial
+Q It's a beautiful day, ___ it?|isn't|is|doesn't
+Q How long ___ you been here?|have|did|are
+Q You should ___ the local food. It's delicious.|try|to try|trying
+F ¿Cuánto tiempo llevas aquí?|How long have you been here
+F Deberías probar la comida local|You should try the local food
+F Me encanta esta ciudad|I love this city
+D It's a beautiful day, isn't it?|Yes, it is! Are you from around here?|Born and raised. How long have you been here?|Just three days, but I already love this city.
+DQ ¿Cuánto tiempo lleva el viajero en la ciudad?|Tres días|Tres semanas|Toda su vida
 `);
 loadPack('sci',String.raw`// Temas · Ciencias. Niveles: b = Básico, i = Intermedio, a = Avanzado
 #X 0
 LV i
+Q We ___ the experiment three times.|repeated|repeat|repeating
+Q After the experiment, we reached a ___.|conclusion|hypothesis|variable
+Q Each ___ was measured twice.|sample|data|hypothesis
+F Nuestra hipótesis era correcta|Our hypothesis was correct
+F Necesitamos una muestra más grande|We need a bigger sample
+F Llegamos a una conclusión|We reached a conclusion
+D So, what were the results of your experiment?|The plants with blue light grew faster.|Interesting. Was your hypothesis correct?|Yes, it was. But we need a bigger sample to be sure.
+DQ ¿Qué plantas crecieron más rápido?|Las de luz azul|Las de luz roja|Las que no tenían luz
 #X 1
 LV b
+Q ___ your hands after the experiment.|Wash|Washes|Washing
+Q Never ___ in the lab.|eat|eats|eating
+Q Pour the solution ___ the beaker.|into|onto|at
+F Lávate las manos|Wash your hands
+F No comas en el laboratorio|Don't eat in the lab
+F Vierte el líquido en el vaso|Pour the liquid into the beaker
+D What do we do after the experiment?|First, clean the beakers and turn off the hot plate.|Should I throw the solution in the sink?|No, never do that. Pour it into the waste container.
+DQ ¿Dónde hay que tirar la solución?|En el contenedor de residuos|En el lavabo|En el vaso
 #X 2
 LV i
+Q Sales ___ steady during the winter.|remained|remain to|remaining
+Q The number of cases fell ___ 20%.|by|of|in
+Q The graph ___ a sharp increase in 2020.|shows|show|showing
+F Los números se mantuvieron estables|The numbers remained steady
+F La gráfica muestra un aumento|The graph shows an increase
+F Los casos bajaron un veinte por ciento|Cases fell by twenty percent
+D What does this graph show?|It shows the number of cases from January to June.|When did the cases start to decrease?|In April. They fell by twenty percent in two months.
+DQ ¿Cuándo empezaron a bajar los casos?|En abril|En enero|En junio
 #N Números y medidas|Numbers and measurements|Leer cifras y unidades|scale|b
 G Decir números en inglés|<p class="ex">3.5 = three <b>point</b> five · 25% = twenty-five <b>percent</b> · 2 kg = two <b>kilograms</b> · <b>How long</b> is it? It's 10 cm <b>long</b>.</p><p>En inglés el decimal se marca con <b>punto</b> (<i>point</i>), no con coma.</p>
 W length=longitud; weight=peso; width=ancho; height=altura; percent=por ciento; to weigh=pesar; volume=volumen; ruler=regla
@@ -5634,6 +5831,14 @@ F Mide diez centímetros de largo|It's ten centimeters long
 F ¿Cuál es la altura?|What is the height
 D How long is the sample?|It's four point five centimeters long.|And how much does it weigh?|It weighs twelve grams. I measured it with the digital scale.
 DQ ¿Cuánto pesa la muestra?|Doce gramos|Cuatro gramos|Cuarenta y cinco gramos
+Q How ___ is the tower? It's 300 meters high.|tall|long|wide
+Q The water is ___ 25 degrees.|at|in|on
+Q A kilometer is a thousand ___.|meters|grams|liters
+F El agua hierve a cien grados|Water boils at one hundred degrees
+F ¿Cuánto mide de ancho?|How wide is it
+F Un kilo son mil gramos|A kilo is a thousand grams
+D What is the temperature of the water?|It's twenty-five degrees Celsius.|And how much water is in the beaker?|About half a liter. That's five hundred milliliters.
+DQ ¿Cuánta agua hay en el vaso?|Medio litro|Un litro|Veinticinco mililitros
 #N El cuerpo humano|The human body|Presente simple para hechos|heart|b
 G Describir funciones|<p class="ex">The heart <b>pumps</b> blood. · The lungs <b>take in</b> oxygen. · Bones <b>are made of</b> calcium.</p><p>Para hechos científicos usa el <b>presente simple</b>; con <i>he/she/it</i> añade <b>-s</b>: <i>it pumps</i>.</p>
 W heart=corazón; lungs=pulmones; brain=cerebro; bone=hueso; blood=sangre; muscle=músculo; skin=piel; stomach=estómago
@@ -5647,6 +5852,14 @@ F El cerebro controla el cuerpo|The brain controls the body
 F Los huesos son fuertes|Bones are strong
 D What does the heart do?|It pumps blood around the body.|And what about the lungs?|They take in oxygen when we breathe.
 DQ ¿Qué hacen los pulmones?|Toman oxígeno al respirar|Bombean sangre|Controlan el cuerpo
+Q An adult has 206 ___.|bones|lungs|hearts
+Q The stomach ___ food.|digests|digest|digesting
+Q Muscles help us ___.|move|moving|moves
+F Los músculos nos ayudan a movernos|Muscles help us move
+F El estómago digiere la comida|The stomach digests food
+F Respiramos con los pulmones|We breathe with our lungs
+D How many bones does an adult have?|An adult has two hundred and six bones.|Wow! And what does the stomach do?|It digests the food we eat.
+DQ ¿Cuántos huesos tiene un adulto?|Doscientos seis|Ciento seis|Dos mil seis
 #N La Tierra y el espacio|Earth and space|Comparativos y superlativos|globe|b
 G Comparar en ciencia|<p class="ex">The Sun is <b>bigger than</b> the Earth. · Jupiter is <b>the largest</b> planet. · Mercury is <b>the closest</b> planet <b>to</b> the Sun.</p><p>Adjetivos cortos: <b>-er / the -est</b>. Largos: <b>more / the most</b> (<i>the most distant</i>).</p>
 W planet=planeta; star=estrella; moon=luna; orbit=órbita; gravity=gravedad; atmosphere=atmósfera; solar system=sistema solar; to rotate=girar (rotar)
@@ -5660,6 +5873,14 @@ F Júpiter es el planeta más grande|Jupiter is the largest planet
 F La Luna no tiene atmósfera|The Moon has no atmosphere
 D Which planet is the closest to the Sun?|Mercury. It's also the smallest planet.|And which one is the largest?|Jupiter. It's more than ten times bigger than the Earth.
 DQ ¿Qué planeta es el más pequeño?|Mercurio|Júpiter|La Tierra
+Q Mars is ___ than the Earth.|smaller|smallest|more small
+Q The Earth goes around the Sun once a ___.|year|day|month
+Q Venus is the ___ planet.|hottest|hotter|most hot
+F Marte es más pequeño que la Tierra|Mars is smaller than the Earth
+F Venus es el planeta más caliente|Venus is the hottest planet
+F La Luna gira alrededor de la Tierra|The Moon goes around the Earth
+D Which planet is the hottest?|Venus. It's even hotter than Mercury.|Really? But Mercury is closer to the Sun.|Yes, but Venus has a very thick atmosphere.
+DQ ¿Por qué Venus es más caliente que Mercurio?|Tiene una atmósfera muy densa|Está más cerca del Sol|Es más grande
 #N Medio ambiente y clima|Environment and climate|Causa y efecto|spark|i
 G Expresar causa y efecto|<p class="ex">Burning fossil fuels <b>leads to</b> global warming. · <b>As a result</b>, sea levels are rising. · Floods are <b>caused by</b> heavy rain.</p><p><b>Lead to / cause</b> van de la causa al efecto; <b>be caused by / result from</b>, del efecto a la causa.</p>
 W emissions=emisiones; greenhouse gas=gas de efecto invernadero; renewable=renovable; drought=sequía; to rise=subir (aumentar); pollution=contaminación; carbon footprint=huella de carbono; to reduce=reducir
@@ -5673,6 +5894,14 @@ F Debemos reducir las emisiones|We must reduce emissions
 F El nivel del mar está subiendo|Sea levels are rising
 D Why are temperatures rising so fast?|Mainly because of greenhouse gas emissions from cars and factories.|What can we do about it?|Switch to renewable energy and reduce our carbon footprint.|As a result, future droughts may be less severe.
 DQ Según el diálogo, ¿por qué suben las temperaturas?|Por las emisiones de gases|Por las sequías|Por la energía renovable
+Q Plastic waste ends ___ in the ocean.|up|in|on
+Q If we don't act now, temperatures ___ keep rising.|will|would|are
+Q Many species are in danger ___ extinction.|of|from|to
+F El plástico termina en el océano|Plastic ends up in the ocean
+F Muchas especies están en peligro|Many species are in danger
+F Debemos usar energía renovable|We must use renewable energy
+D What happens to plastic waste?|A lot of it ends up in the ocean and harms marine life.|What can we do as individuals?|We can recycle more and use fewer plastic bags.
+DQ ¿Qué pueden hacer las personas según el diálogo?|Reciclar más y usar menos bolsas|Comprar más plástico|Nada
 #N Escribir un artículo científico|Writing a research paper|Estructura y pasiva|magnifier|a
 G Las partes del artículo|<p class="ex"><b>This study aims to</b> examine… · Participants <b>were recruited</b> from… · <b>Our findings indicate that</b>… · <b>Further research is needed</b>.</p><p>Partes: <i>abstract, introduction, methods, results, discussion</i>. En <b>methods</b> domina la pasiva en pasado.</p>
 W abstract=resumen; findings=hallazgos; peer review=revisión por pares; methodology=metodología; to cite=citar; literature review=revisión bibliográfica; participant=participante; journal=revista científica
@@ -5686,6 +5915,14 @@ F Los participantes fueron elegidos al azar|Participants were selected at random
 F Se necesita más investigación|Further research is needed
 D How is your paper going?|I've finished the methods and results. Now I'm writing the abstract.|Which journal are you sending it to?|A neuroscience journal. Peer review usually takes about three months.
 DQ ¿Cuánto suele tardar la revisión por pares?|Unos tres meses|Unas tres semanas|Un año
+Q The ___ summarizes the whole paper in 250 words.|abstract|method|citation
+Q Data ___ collected over six months.|were|have|did
+Q In this paper, we ___ a new method.|propose|proposal|proposing
+F Proponemos un nuevo método|We propose a new method
+F Los datos se recogieron durante seis meses|Data were collected over six months
+F El resumen tiene doscientas palabras|The abstract has two hundred words
+D The reviewers sent their comments on your paper.|Great. Do they want major or minor changes?|Minor changes. They want you to explain the method in more detail.|No problem. I'll revise it and send it back this week.
+DQ ¿Qué piden los revisores?|Explicar el método con más detalle|Cambiar todos los datos|Escribir un nuevo resumen
 #N Resultados y limitaciones|Results and limitations|Lenguaje prudente (hedging)|puzzle|a
 G Matizar las conclusiones|<p class="ex">The results <b>may</b> be explained by… · <b>It is likely that</b>… · <b>One limitation of</b> this study <b>is</b>… · <b>These findings should be interpreted with caution</b>.</p><p>En ciencia se evita afirmar de más: usa <b>may, might, appear to, suggest</b>.</p>
 W limitation=limitación; bias=sesgo; sample size=tamaño de la muestra; reliable=fiable; to interpret=interpretar; evidence=evidencia; correlation=correlación; causation=causalidad
@@ -5699,6 +5936,14 @@ F Los resultados podrían explicarse de otra forma|The results might be explaine
 F Correlación no implica causalidad|Correlation does not imply causation
 D Your data show a strong correlation between coffee and memory.|Yes, but correlation does not imply causation.|True. Were there any other limitations?|The sample size was small, so the results should be interpreted with caution.
 DQ ¿Qué limitación menciona?|La muestra era pequeña|El café era malo|No había correlación
+Q Future research ___ include a larger sample.|should|should to|shoulds
+Q The results ___ to suggest a link.|appear|appears|appearing
+Q It is ___ that other factors played a role.|possible|possibly|possibility
+F Los resultados parecen indicar una relación|The results appear to suggest a link
+F Es posible que otros factores influyeran|It is possible that other factors played a role
+F Se necesita una muestra más grande|A larger sample is needed
+D Can we say that coffee improves memory?|Not exactly. The results appear to suggest a link, but we can't be sure.|What should future research do?|It should include a larger and more diverse sample.
+DQ ¿Qué debería incluir la investigación futura?|Una muestra más grande y diversa|Más café|Menos participantes
 #N Ciencia, ética y tecnología|Science, ethics and technology|Argumentar a favor y en contra|bolt|a
 G Debatir con argumentos|<p class="ex"><b>On the one hand</b>, AI can save lives. <b>On the other hand</b>, it raises privacy concerns. · <b>It could be argued that</b>… · <b>Whereas</b> some experts…, others…</p><p>Conectores de contraste: <b>however, whereas, although, on the other hand</b>.</p>
 W artificial intelligence=inteligencia artificial; genetic engineering=ingeniería genética; privacy=privacidad; ethical=ético; consent=consentimiento; to regulate=regular; breakthrough=gran avance; risk=riesgo
@@ -5712,6 +5957,14 @@ F Por otro lado hay riesgos|On the other hand there are risks
 F Hay que proteger la privacidad|We need to protect privacy
 D Do you think genetic engineering is ethical?|On the one hand, it could cure serious diseases.|And on the other hand?|There are risks, and patients must always give their consent.|So it should be strictly regulated.|Exactly. Whereas the science is exciting, the rules have to be clear.
 DQ ¿Qué debe dar siempre el paciente?|Su consentimiento|Su privacidad|Una cura
+Q AI raises serious questions ___ privacy.|about|for|at
+Q ___ its benefits, the technology has some risks.|Despite|Although|However
+Q Personal data should be ___ securely.|stored|store|storing
+F A pesar de sus beneficios tiene riesgos|Despite its benefits it has risks
+F Los datos deben guardarse de forma segura|Data should be stored securely
+F Necesitamos reglas claras|We need clear rules
+D Should companies use AI to choose new employees?|It could save time, but it might be unfair to some people.|Why do you think it might be unfair?|Because AI can learn biases from old data. We need clear rules.
+DQ ¿Por qué la IA podría ser injusta?|Puede aprender sesgos de datos antiguos|Es muy lenta|Cuesta mucho dinero
 `);
 loadDlg(String.raw`Hi! I'm Carlos. What's your name?|¡Hola! Soy Carlos. ¿Cómo te llamas?
 Hello Carlos, I'm Emma. Nice to meet you.|Hola Carlos, soy Emma. Mucho gusto.
@@ -7377,6 +7630,125 @@ And on the other hand?|¿Y por otro lado?
 There are risks, and patients must always give their consent.|Hay riesgos, y los pacientes siempre deben dar su consentimiento.
 So it should be strictly regulated.|Entonces debería estar estrictamente regulada.
 Exactly. Whereas the science is exciting, the rules have to be clear.|Exacto. Aunque la ciencia es emocionante, las reglas tienen que ser claras.
+We only have five minutes left. Can we wrap up?|Solo nos quedan cinco minutos. ¿Podemos terminar?
+Sure. Let's quickly go through the action items.|Claro. Repasemos rápido las tareas pendientes.
+Who is taking the minutes today?|¿Quién toma el acta hoy?
+I am. I'll send them to all the attendees this afternoon.|Yo. Se la enviaré a todos los asistentes esta tarde.
+Our budget is fifty thousand dollars. Can you do it for that price?|Nuestro presupuesto es de cincuenta mil dólares. ¿Pueden hacerlo por ese precio?
+I'm afraid that's a bit low. Could we meet in the middle?|Me temo que es un poco bajo. ¿Podríamos llegar a un punto medio?
+OK, if you deliver in May, we have a deal.|De acuerdo, si entregan en mayo, tenemos un trato.
+That works for us. I'll send you the new proposal tomorrow.|Nos parece bien. Mañana te envío la nueva propuesta.
+Hi Sam, can you hear me? Your video is frozen.|Hola, Sam, ¿me escuchas? Tu video está congelado.
+Sorry, my connection is slow. Can you hear me now?|Perdón, mi conexión es lenta. ¿Me escuchas ahora?
+Yes, much better. Could you share your screen?|Sí, mucho mejor. ¿Podrías compartir tu pantalla?
+Sure. Just a second, I'm sharing it now.|Claro. Un segundo, ya la estoy compartiendo.
+Hi! Are you new here? I'm Ben, from finance.|¡Hola! ¿Eres nueva aquí? Soy Ben, de finanzas.
+Yes, I'm Sofia. I'm the new sales manager.|Sí, soy Sofia. Soy la nueva gerente de ventas.
+Nice to meet you, Sofia. Welcome to the team!|Mucho gusto, Sofia. ¡Bienvenida al equipo!
+Thank you. Nice to meet you too, Ben.|Gracias. Mucho gusto también, Ben.
+Hi, do you know where the meeting room is?|Hola, ¿sabes dónde está la sala de juntas?
+Yes, it's on the third floor, next to the elevator.|Sí, está en el tercer piso, junto al elevador.
+Thanks! Is there a projector in the room?|¡Gracias! ¿Hay un proyector en la sala?
+Yes, there is. There are also two laptops you can use.|Sí, hay uno. También hay dos computadoras portátiles que puedes usar.
+Hi Tom, something came up. Can we reschedule our meeting?|Hola, Tom, me surgió algo. ¿Podemos cambiar la fecha de nuestra reunión?
+No problem. When are you available?|No hay problema. ¿Cuándo estás disponible?
+How about Thursday at four o'clock?|¿Qué tal el jueves a las cuatro?
+Thursday at four works for me. I'll send a new invite.|El jueves a las cuatro me funciona. Enviaré una nueva invitación.
+Can you check my email to the client before I send it?|¿Puedes revisar mi correo para el cliente antes de que lo envíe?
+Sure. The subject line is good, but the greeting is too informal.|Claro. El asunto está bien, pero el saludo es demasiado informal.
+What should I write instead of hey?|¿Qué debería escribir en lugar de hey?
+Write Dear Mr. Brown, and end with Best regards.|Escribe Dear Mr. Brown y termina con Best regards.
+Thank you for your presentation. Can I ask a question?|Gracias por su presentación. ¿Puedo hacer una pregunta?
+Of course. Feel free to ask.|Por supuesto. Adelante, pregunte.
+Why did online sales grow so much this year?|¿Por qué crecieron tanto las ventas en línea este año?
+Mainly because we launched a new app. That brings me to my last slide.|Principalmente porque lanzamos una nueva aplicación. Eso me lleva a mi última diapositiva.
+I'd like to lead a bigger team and keep learning.|Me gustaría dirigir un equipo más grande y seguir aprendiendo.
+Do you have any questions for us?|¿Tienes alguna pregunta para nosotros?
+Yes. What does a typical day look like in this role?|Sí. ¿Cómo es un día típico en este puesto?
+I feel that my ideas were ignored in the meeting.|Siento que ignoraron mis ideas en la reunión.
+I'm sorry, I didn't mean to ignore them. Can we discuss this in private?|Lo siento, no fue mi intención ignorarlas. ¿Podemos hablarlo en privado?
+Sure. I just want everyone to have a chance to speak.|Claro. Solo quiero que todos tengan la oportunidad de hablar.
+That's fair. Let's find a solution that works for everyone.|Es justo. Busquemos una solución que funcione para todos.
+Next, please. Where are you flying today?|Siguiente, por favor. ¿A dónde vuela hoy?
+To Chicago. Here is my passport and my boarding pass.|A Chicago. Aquí están mi pasaporte y mi pase de abordar.
+Thank you. Your flight is delayed. The new departure time is eleven.|Gracias. Su vuelo está retrasado. La nueva hora de salida es a las once.
+OK. Where can I wait? Is there a restaurant near the gate?|De acuerdo. ¿Dónde puedo esperar? ¿Hay un restaurante cerca de la puerta?
+Front desk, how can I help you?|Recepción, ¿en qué puedo ayudarle?
+Hi, I'm in room 305. The air conditioning doesn't work.|Hola, estoy en la habitación 305. El aire acondicionado no funciona.
+I'm sorry about that. I'll send someone right away.|Lo siento mucho. Enviaré a alguien de inmediato.
+Thank you. Could you also bring two more towels?|Gracias. ¿Podrían traer también dos toallas más?
+Hello, this is the police. What's the emergency?|Hola, habla la policía. ¿Cuál es la emergencia?
+Someone stole my bag. My passport was inside.|Alguien robó mi bolsa. Mi pasaporte estaba adentro.
+Where did it happen?|¿Dónde ocurrió?
+At the train station, about ten minutes ago.|En la estación de tren, hace unos diez minutos.
+Good morning. Where are you going?|Buenos días. ¿A dónde va?
+To the airport. How much is a round-trip ticket?|Al aeropuerto. ¿Cuánto cuesta un boleto de ida y vuelta?
+It's twelve dollars. The next train leaves from platform four.|Son doce dólares. El próximo tren sale del andén cuatro.
+Great. I'll take one round-trip ticket, please.|Perfecto. Me llevo un boleto de ida y vuelta, por favor.
+Hi! Can I help you with anything?|¡Hola! ¿Le puedo ayudar en algo?
+Yes, please. How much are these black shoes?|Sí, por favor. ¿Cuánto cuestan estos zapatos negros?
+They're sixty dollars, but they're on sale today for forty.|Cuestan sesenta dólares, pero hoy están en oferta a cuarenta.
+Great. Do you have them in size eight?|Perfecto. ¿Los tiene en talla ocho?
+You look lost. Can I help you?|Parece perdido. ¿Le puedo ayudar?
+Yes, thanks. How do I get to the museum?|Sí, gracias. ¿Cómo llego al museo?
+Take the second street on the right. It's between the bank and the pharmacy.|Tome la segunda calle a la derecha. Está entre el banco y la farmacia.
+Thank you very much. Is it far from here?|Muchas gracias. ¿Está lejos de aquí?
+Here are your keys. The car is in parking space twelve.|Aquí están sus llaves. El auto está en el lugar doce del estacionamiento.
+Thanks. I noticed a scratch on the door. Can you note it?|Gracias. Noté un rayón en la puerta. ¿Puede anotarlo?
+Of course. I'll write it on the form so you don't pay for it.|Por supuesto. Lo anotaré en el formulario para que no lo pague.
+Great. Is there an extra charge for a second driver?|Perfecto. ¿Hay un cargo extra por un segundo conductor?
+I'm sorry, but you missed your connection to Rome.|Lo siento, pero perdió su conexión a Roma.
+That's not my fault. My first flight was two hours late.|No es mi culpa. Mi primer vuelo llegó dos horas tarde.
+I understand. I can put you on the next available flight at six.|Entiendo. Puedo ponerlo en el próximo vuelo disponible a las seis.
+I'd appreciate that. Could you also give me a meal voucher?|Se lo agradecería. ¿Podría darme también un vale de comida?
+Are you allergic to any medicine?|¿Es alérgico a algún medicamento?
+Yes, I'm allergic to penicillin.|Sí, soy alérgico a la penicilina.
+OK. Take this one instead, one pill every eight hours.|De acuerdo. Tome este en su lugar, una pastilla cada ocho horas.
+Thank you. Should I come back if I don't feel better?|Gracias. ¿Debo volver si no me siento mejor?
+It's a beautiful day, isn't it?|Hace un día precioso, ¿verdad?
+Yes, it is! Are you from around here?|¡Sí! ¿Eres de por aquí?
+Born and raised. How long have you been here?|Nací y crecí aquí. ¿Cuánto tiempo llevas aquí?
+Just three days, but I already love this city.|Solo tres días, pero ya me encanta esta ciudad.
+So, what were the results of your experiment?|Entonces, ¿cuáles fueron los resultados de tu experimento?
+The plants with blue light grew faster.|Las plantas con luz azul crecieron más rápido.
+Interesting. Was your hypothesis correct?|Interesante. ¿Tu hipótesis era correcta?
+Yes, it was. But we need a bigger sample to be sure.|Sí. Pero necesitamos una muestra más grande para estar seguros.
+What do we do after the experiment?|¿Qué hacemos después del experimento?
+First, clean the beakers and turn off the hot plate.|Primero, limpia los vasos y apaga la parrilla.
+Should I throw the solution in the sink?|¿Tiro la solución en el lavabo?
+No, never do that. Pour it into the waste container.|No, nunca hagas eso. Viértela en el contenedor de residuos.
+What does this graph show?|¿Qué muestra esta gráfica?
+It shows the number of cases from January to June.|Muestra el número de casos de enero a junio.
+When did the cases start to decrease?|¿Cuándo empezaron a disminuir los casos?
+In April. They fell by twenty percent in two months.|En abril. Bajaron un veinte por ciento en dos meses.
+What is the temperature of the water?|¿Cuál es la temperatura del agua?
+It's twenty-five degrees Celsius.|Está a veinticinco grados centígrados.
+And how much water is in the beaker?|¿Y cuánta agua hay en el vaso?
+About half a liter. That's five hundred milliliters.|Como medio litro. Son quinientos mililitros.
+How many bones does an adult have?|¿Cuántos huesos tiene un adulto?
+An adult has two hundred and six bones.|Un adulto tiene doscientos seis huesos.
+Wow! And what does the stomach do?|¡Vaya! ¿Y qué hace el estómago?
+It digests the food we eat.|Digiere la comida que comemos.
+Which planet is the hottest?|¿Qué planeta es el más caliente?
+Venus. It's even hotter than Mercury.|Venus. Es incluso más caliente que Mercurio.
+Really? But Mercury is closer to the Sun.|¿En serio? Pero Mercurio está más cerca del Sol.
+Yes, but Venus has a very thick atmosphere.|Sí, pero Venus tiene una atmósfera muy densa.
+What happens to plastic waste?|¿Qué pasa con los residuos de plástico?
+A lot of it ends up in the ocean and harms marine life.|Mucho termina en el océano y daña la vida marina.
+What can we do as individuals?|¿Qué podemos hacer como individuos?
+We can recycle more and use fewer plastic bags.|Podemos reciclar más y usar menos bolsas de plástico.
+The reviewers sent their comments on your paper.|Los revisores enviaron sus comentarios sobre tu artículo.
+Great. Do they want major or minor changes?|Genial. ¿Piden cambios mayores o menores?
+Minor changes. They want you to explain the method in more detail.|Cambios menores. Quieren que expliques el método con más detalle.
+No problem. I'll revise it and send it back this week.|No hay problema. Lo revisaré y lo enviaré de vuelta esta semana.
+Can we say that coffee improves memory?|¿Podemos decir que el café mejora la memoria?
+Not exactly. The results appear to suggest a link, but we can't be sure.|No exactamente. Los resultados parecen indicar una relación, pero no podemos estar seguros.
+What should future research do?|¿Qué debería hacer la investigación futura?
+It should include a larger and more diverse sample.|Debería incluir una muestra más grande y diversa.
+Should companies use AI to choose new employees?|¿Deberían las empresas usar la IA para elegir nuevos empleados?
+It could save time, but it might be unfair to some people.|Podría ahorrar tiempo, pero podría ser injusta con algunas personas.
+Why do you think it might be unfair?|¿Por qué crees que podría ser injusta?
+Because AI can learn biases from old data. We need clear rules.|Porque la IA puede aprender sesgos de datos antiguos. Necesitamos reglas claras.
 `);
 loadVoc(String.raw`#S verbs|Verbos en todos sus tiempos|Verbs in all tenses|Los 14 tiempos del inglés con estructura, uso y ejemplos para 34 verbos de uso diario.|clock
 T ps|Presente simple|Present simple|Hábitos, rutinas y verdades generales.|I/you/we/they + verbo · he/she/it + verbo-s|I don't + verbo · she doesn't + verbo|Do you + verbo? · Does she + verbo?|every day, always, usually, never, on Mondays
@@ -7755,7 +8127,7 @@ function home(){
 }
 const TLV={b:'Básico',i:'Intermedio',a:'Avanzado'},TLV_EN={b:'Basic',i:'Intermediate',a:'Advanced'};
 function unitCards(el,l,idx,off=0){idx=idx||l.units.map((u,i)=>i);
-  el.innerHTML=idx.map((i,pos)=>{const u=l.units[i],st=S.done[l.id+'-'+i]||0,big=isBig(u),ns=big?stagesOf(l.id+'-'+i).filter(x=>x).length:0;
+  el.innerHTML=idx.map((i,pos)=>{const u=l.units[i],st=S.done[l.id+'-'+i]||0,big=hasStg(u),ns=big?stagesOf(l.id+'-'+i).filter(x=>x).length:0;
     return `<li><button class="unit${st?' done':''}" data-i="${i}"><span class="pic">${art(u.art)}<span class="n">${off+pos+1}</span></span><span><b>${esc(u.t)}</b>${u.te?`<span class="en" lang="en">${esc(u.te)}</span>`:''}<span>${u.lv?`<span class="lvt lv-${u.lv}">${TLV[u.lv]}</span> `:''}${esc(u.s)} · ${big?`Etapa ${Math.min(ns+1,3)} de 3${ns===3?' ✓':''}`:u.w.length+' palabras'}</span>${big&&ns&&ns<3?`<span class="sbar" aria-hidden="true"><i style="width:${ns/3*100}%"></i></span>`:''}</span><span class="stars">${[1,2,3].map(k=>STAR(k<=st)).join('')}</span></button></li>`}).join('');
   el.querySelectorAll('.unit').forEach(b=>b.onclick=()=>startUnit(l,+b.dataset.i));
 }
@@ -8317,7 +8689,7 @@ function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();con
 const T0=(()=>{try{return performance.getEntriesByType('navigation')[0]||null}catch(e){return null}})();
 let BOOTMS=0;
 /* ---------- actualizaciones: la app compara su versión con la publicada (sw.js) y se actualiza sola */
-const APPV='pico-v38';
+const APPV='pico-v39';
 const UPD={t:0,start:Date.now(),busy:false};
 const updMsg=t=>{const e=$('abupd');if(e)e.textContent=t};
 const busyUI=()=>!!L||$('drive').classList.contains('on');
@@ -8608,7 +8980,7 @@ function stopCall(){if(CALL){try{CALL.r&&CALL.r.abort()}catch(e){}CALL=null}}
 function startCall(l,i){const u=l.units[i],can=!!SR&&!selfMode;setLc(l.col);stopCall();if(G&&G.timer)clearInterval(G.timer);G=null;
   L={mode:'call',l,ui:i,key:l.id+'-'+i,unit:u};$('lesson').classList.add('on');document.body.style.overflow='hidden';$('foot').hidden=true;$('lBar').style.width='0';
   const me=callTurns(u).filter(t=>t.who==='me').length;
-  $('stage').innerHTML=`<div class="pop"><div class="kind">${esc(l.id)} · Unidad ${i+1} · Videollamada</div><div class="banner"><div class="bi">${art('video')}</div><div class="mas"><span class="say2">Call me!</span>${parrot()}</div></div>
+  $('stage').innerHTML=`<div class="pop"><div class="kind">${esc(uLabel(l,i))} · Videollamada</div><div class="banner"><div class="bi">${art('video')}</div><div class="mas"><span class="say2">Call me!</span>${parrot()}</div></div>
   <h2 class="q">Videollamada con Pico<span class="en2" lang="en">Video call simulation</span></h2>
   <div class="theory"><p>Pico te llama para practicar las conversaciones de <b>${esc(u.t)}</b>. Él dice sus líneas en voz alta y tú respondes <b>solo hablando</b>: el micrófono reconoce tu respuesta (${me} turnos).</p><p>Usa audífonos si puedes y habla claro, sin prisa. Si quieres un reto, toca “Ocultar texto”.</p>${can?'':'<p><b>Este navegador no reconoce la voz.</b> Responde en voz alta y toca “Ya lo dije”. Para la experiencia completa usa Chrome en Android o en computadora.</p>'}</div>
   <button class="btn main wide ib" id="cgo">${CAM}<span>Contestar la llamada</span></button></div>`;
@@ -8768,26 +9140,40 @@ function startPractice(what){const l=lvOf(S.lvl),F=shuf(levelF(l)),W=l.units.fla
   else{const D=shuf(l.units.flatMap(u=>u.d));st=[...F.slice(0,4).map(x=>repeatStep(x[1])),...F.slice(4,8).map(sayStep),...D.slice(0,3).map(x=>repeatStep(x,'Repite la línea del diálogo')),...shuf(W).slice(0,2).map(w=>repeatStep(w.en,'Pronuncia la palabra'))]}
   L={mode:'practice',steps:shuf(st),i:0,ok:0,bad:0,total:0};openL()}
 const isBig=u=>!!(u&&u.w.length>=16&&u.q.length>=12&&u.f.length>=8&&u.d&&u.d2&&u.dq2);
+/* lecciones de Temas: 8 palabras, 7+ preguntas, 6 frases y 2 diálogos → 3 etapas cortas (12 preguntas) y videollamada */
+const isTema=u=>!!(u&&!isBig(u)&&u.w.length>=8&&u.q.length>=7&&u.f.length>=6&&u.d&&u.d2&&u.dq2);
+const hasStg=u=>isBig(u)||isTema(u);
+const uLabel=(l,i)=>LV.includes(l)?`${l.id} · Unidad ${i+1}`:`${l.name}${l.units[i]&&l.units[i].lv?' · '+TLV[l.units[i].lv]:''}`;
 const STG=[{n:'Aprende',en:'Learn',d:'Vocabulario y escucha'},{n:'Practica',en:'Practice',d:'Gramática y escritura'},{n:'Domina',en:'Master',d:'Conversación, habla y repaso'}];
 const stagesOf=k=>{const a=S.stg[k];if(Array.isArray(a))return [a[0]||0,a[1]||0,a[2]||0];const d=S.done[k]||0;return [d,d,d]};
 const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-function stageSteps(u,l,k){const W=shuf(u.w),F=shuf(u.f),Q=shuf(u.q),st=[];
-  const mw=(w,toEn)=>toEn?mc('Traduce al inglés',`¿Cómo se dice “${w.es}”?`,w.en,others(u,w,'en'),{word:w}):mc('Vocabulario',`¿Qué significa “${w.en}”?`,w.es,others(u,w,'es'),{speak:w.en,word:w});
-  const bld=f=>({type:'build',kind:'Ordena la frase',q:f[0],a:f[1]}),gq=(kind,[q,a,...wr])=>mc(kind,q,a,wr);
+const mwStep=(u,w,toEn)=>toEn?mc('Traduce al inglés',`¿Cómo se dice “${w.es}”?`,w.en,others(u,w,'en'),{word:w}):mc('Vocabulario',`¿Qué significa “${w.en}”?`,w.es,others(u,w,'es'),{speak:w.en,word:w});
+const bldStep=f=>({type:'build',kind:'Ordena la frase',q:f[0],a:f[1]}),gqStep=(kind,[q,a,...wr])=>mc(kind,q,a,wr);
+const dialog2Step=u=>({type:'dialog',kind:'Conversación',lines:u.d2,q:u.dq2[0],a:u.dq2[1],opts:shuf(u.dq2.slice(1))});
+function stageStepsT(u,l,k){const W=shuf(u.w),F=shuf(u.f),Q=shuf(u.q),st=[],mw=(w,e)=>mwStep(u,w,e);
+  if(k===0){const pp=picPool(l,W);let np=0;W.slice(0,4).forEach(w=>{const ps=np<2&&picStep(w,pp,np%2?'name':'tap');if(ps){np++;st.push(ps)}else st.push(mw(w))});
+    W.slice(4,6).forEach(w=>st.push(mw(w,1)));W.slice(6,8).forEach(w=>st.push(wordListen(u.w,w)));F.slice(0,3).forEach(f=>st.push(meanStep(f,l)));st.push(dialogStep(u))}
+  else if(k===1){Q.slice(0,7).forEach(x=>st.push(gqStep('Gramática',x)));F.slice(0,3).forEach(f=>st.push(bldStep(f)));F.slice(3,5).forEach(f=>st.push(dictStep(f[1],l)))}
+  else{const D=[...u.d,...u.d2],sh=D.filter(x=>x.split(' ').length<=12);st.push(dialog2Step(u));shuf(sh.length>=2?sh:D).slice(0,2).forEach(x=>st.push(repeatStep(x,'Repite la línea del diálogo')));
+    F.slice(0,3).forEach(f=>st.push(sayStep(f)));W.slice(0,2).forEach(w=>st.push(repeatStep(w.en,'Pronuncia la palabra')));
+    Q.slice(0,2).forEach(x=>st.push(gqStep('Repaso de gramática',x)));st.push(mw(W[2],1),bldStep(F[5]))}
+  return shuf(st)}
+function stageSteps(u,l,k){if(!isBig(u))return stageStepsT(u,l,k);const W=shuf(u.w),F=shuf(u.f),Q=shuf(u.q),st=[];
+  const mw=(w,toEn)=>mwStep(u,w,toEn),bld=bldStep,gq=gqStep;
   if(k===0){const pp=picPool(l,W);let np=0;W.slice(0,6).forEach(w=>{const ps=np<3&&picStep(w,pp,np%2?'name':'tap');if(ps){np++;st.push(ps)}else st.push(mw(w))});W.slice(6,10).forEach(w=>st.push(mw(w,1)));W.slice(10,16).forEach(w=>st.push(wordListen(u.w,w)));F.slice(0,4).forEach(f=>st.push(meanStep(f,l)))}
   else if(k===1){Q.forEach(x=>st.push(gq('Gramática',x)));F.slice(0,4).forEach(f=>st.push(bld(f)));F.slice(4,8).forEach(f=>st.push(dictStep(f[1],l)))}
-  else{st.push(dialogStep(u),{type:'dialog',kind:'Conversación',lines:u.d2,q:u.dq2[0],a:u.dq2[1],opts:shuf(u.dq2.slice(1))});
+  else{st.push(dialogStep(u),dialog2Step(u));
     shuf([...u.d,...u.d2]).slice(0,3).forEach(x=>st.push(repeatStep(x,'Repite la línea del diálogo')));
     F.slice(0,4).forEach(f=>st.push(sayStep(f)));W.slice(0,3).forEach(w=>st.push(repeatStep(w.en,'Pronuncia la palabra')));
     Q.slice(0,3).forEach(x=>st.push(gq('Repaso de gramática',x)));W.slice(3,5).forEach(w=>st.push(mw(w,1)));F.slice(4,6).forEach(f=>st.push(bld(f)));st.push(meanStep(F[6],l))}
   return shuf(st)}
-function startUnit(l,i){const u=l.units[i];setLc(l.col);if(isBig(u))return openSheet(l,i);
+function startUnit(l,i){const u=l.units[i];setLc(l.col);if(hasStg(u))return openSheet(l,i);
   L={mode:'unit',key:l.id+'-'+i,unit:u,steps:[{type:'intro',kind:'Antes de empezar'},...unitSteps(u,l)],i:0,ok:0,bad:0,total:0};openL()}
-function openSheet(l,i){const u=l.units[i],key=l.id+'-'+i,a=stagesOf(key);setLc(l.col);
+function openSheet(l,i){const u=l.units[i],key=l.id+'-'+i,a=stagesOf(key),N=[0,1,2].map(k=>stageSteps(u,l,k).length);setLc(l.col);
   L={mode:'sheet',l,i};$('lesson').classList.add('on');document.body.style.overflow='hidden';$('foot').hidden=true;$('lBar').style.width=Math.round(a.filter(x=>x).length/3*100)+'%';
-  $('stage').innerHTML=`<div class="pop"><div class="kind">${esc(l.id)} · Unidad ${i+1}</div><div class="banner"><div class="bi">${art(u.art)}</div><div class="mas"><span class="say2">${a[2]?'Great job!':a[0]?'Keep going!':"Let's go!"}</span>${parrot()}</div></div>
-  <h2 class="q">${esc(u.t)}${u.te?`<span class="en2" lang="en">${esc(u.te)}</span>`:''}</h2><p class="small" style="margin:-8px 0 16px">${esc(u.s)} · 3 etapas de 20 preguntas</p>
-  ${STG.map((s,k)=>{const open=k===0||a[k-1]>0;return `<button class="stg${a[k]?' ok':''}" data-k="${k}"${open?'':' disabled'}><span class="num">${a[k]?'✓':k+1}</span><span><b>${s.n} <i lang="en">· ${s.en}</i></b><span>${s.d} · 20 preguntas</span>${open?'':'<span>Termina la etapa anterior para abrirla</span>'}</span>${open?`<span class="stars" role="img" aria-label="${a[k]} de 3 estrellas">${[1,2,3].map(j=>STAR(j<=a[k])).join('')}</span>`:LOCK}</button>`}).join('')}
+  $('stage').innerHTML=`<div class="pop"><div class="kind">${esc(uLabel(l,i))}</div><div class="banner"><div class="bi">${art(u.art)}</div><div class="mas"><span class="say2">${a[2]?'Great job!':a[0]?'Keep going!':"Let's go!"}</span>${parrot()}</div></div>
+  <h2 class="q">${esc(u.t)}${u.te?`<span class="en2" lang="en">${esc(u.te)}</span>`:''}</h2><p class="small" style="margin:-8px 0 16px">${esc(u.s)} · 3 etapas de ${N[0]===N[1]&&N[1]===N[2]?N[0]:N.join(', ')} preguntas</p>
+  ${STG.map((s,k)=>{const open=k===0||a[k-1]>0;return `<button class="stg${a[k]?' ok':''}" data-k="${k}"${open?'':' disabled'}><span class="num">${a[k]?'✓':k+1}</span><span><b>${s.n} <i lang="en">· ${s.en}</i></b><span>${s.d} · ${N[k]} preguntas</span>${open?'':'<span>Termina la etapa anterior para abrirla</span>'}</span>${open?`<span class="stars" role="img" aria-label="${a[k]} de 3 estrellas">${[1,2,3].map(j=>STAR(j<=a[k])).join('')}</span>`:LOCK}</button>`}).join('')}
   ${(()=>{const open=a[2]>0,vc=S.vc[key]||0;return `<button class="stg vcall${vc?' ok':''}" id="vcall"${open?'':' disabled'}><span class="num">${vc?'✓':CAM}</span><span><b>Videollamada <i lang="en">· Video call</i></b><span>Pico te llama y respondes hablando</span>${open?'':'<span>Termina la etapa 3 para abrirla</span>'}</span>${open?`<span class="stars" role="img" aria-label="${vc} de 3 estrellas">${[1,2,3].map(j=>STAR(j<=vc)).join('')}</span>`:LOCK}</button>`})()}
   <button class="btn wide" id="theo">Ver explicación y vocabulario</button></div>`;
   $('stage').scrollTop=0;
@@ -8809,11 +9195,11 @@ function startTest(){const speak=!!SR&&!selfMode,steps=[{type:'tintro',kind:'Tes
     steps.push(speak?T('spk',Object.assign(li<2?repeatStep(F[1][1]):sayStep(F[1]),{nohint:1})):T('lis',meanStep(F[2],l)))});
   L={mode:'test',steps,i:0,ok:0,bad:0,total:0,score:{},ans:{},sk:{}};openL()}
 function openL(){$('lesson').classList.add('on');document.body.style.overflow='hidden';L.total=L.steps.length;render()}
-function closeL(){closeRep();stopListen();if(L&&L.mode==='unit'&&L.stage!=null&&L.i<L.steps.length&&L.i>0&&!confirm('¿Salir de la etapa? Perderás el avance de esta etapa.'))return;stopCall();if(G&&G.timer)clearInterval(G.timer);G=null;$('foot').hidden=false;$('lesson').classList.remove('on');document.body.style.overflow='';hush();L=null;show()}
+function closeL(){closeRep();closeExp();stopListen();if(L&&L.mode==='unit'&&L.stage!=null&&L.i<L.steps.length&&L.i>0&&!confirm('¿Salir de la etapa? Perderás el avance de esta etapa.'))return;stopCall();if(G&&G.timer)clearInterval(G.timer);G=null;$('foot').hidden=false;$('lesson').classList.remove('on');document.body.style.overflow='';hush();L=null;show()}
 let sel=null,built=[];
 function setFoot(state,html){const f=$('foot');f.className='foot'+(state?' '+state:'');$('msg').innerHTML=html||'';}
 let RT=0;
-function render(){hush();stopListen();closeRep();REP=null;const tok=++RT,later=(f,ms)=>setTimeout(()=>{if(RT===tok&&L)f()},ms);
+function render(){hush();stopListen();closeRep();closeExp();REP=null;const tok=++RT,later=(f,ms)=>setTimeout(()=>{if(RT===tok&&L)f()},ms);
   const st=L.steps[L.i];sel=null;built=[];setFoot('','');
   $('lBar').style.width=Math.round(L.i/L.steps.length*100)+'%';$('lBar').style.background='var(--lc)';
   const ck=$('check'),sk=$('skip');ck.textContent='Comprobar';ck.disabled=true;ck.className='btn main';sk.hidden=true;ck.onclick=check;
@@ -8987,14 +9373,194 @@ function check(){
   if(st.word&&st.type!=='pic'&&pic(st.word.en))$('msg').insertAdjacentHTML('afterbegin',`<span class="fpic" aria-hidden="true">${pic(st.word.en)}</span>`);
   save();const ck=$('check');ck.textContent='Continuar';ck.disabled=false;$('skip').hidden=true;ck.onclick=()=>{L.i++;render()};ck.focus();
   $('stage').querySelectorAll('button').forEach(b=>b.disabled=true);
-  repBtn(st,good);
+  expBtn(st);repBtn(st,good);
 }
+/* ---------- explicación de la frase: después de comprobar, «💡 Explicación» abre la traducción, el significado de cada palabra,
+   notas de gramática detectadas en la frase (gNotes) y, en preguntas de completar, por qué va esa respuesta (ansNote). */
+const XP={
+ ppi:new Set('been done gone seen made had taken given written eaten known found left felt kept met paid sent spent taught won lost broken chosen forgotten begun swum sung fallen heard understood stood sat worn driven ridden flown grown thrown caught brought built sold held led meant spoken woken said told thought bought drunk slept come become put cut let set hit gotten got shown stolen hidden bitten forgiven risen shaken beaten drawn fed fought hung hurt lent lit quit rung shot shut sunk spread stuck struck swept torn upset'.split(' ')),
+ pasti:new Set('was were went had did made took got saw came said told thought knew bought ate drank slept wrote ran gave found left felt kept met paid sent spent taught won lost broke chose forgot began swam sang fell heard understood stood sat wore drove rode flew grew threw caught brought built sold held led meant spoke woke became bit blew drew fought fed forgave froze hid hung lent lay rose rang shook shot sank stole stuck struck swept tore'.split(' ')),
+ noIng:new Set('thing something nothing anything everything morning evening ceiling king ring spring sing bring during interesting boring amazing exciting surprising tiring relaxing confusing disappointing embarrassing frightening shocking annoying charming missing outstanding ongoing upcoming willing amusing worrying challenging demanding promising'.split(' ')),
+ adjEd:new Set('tired interested bored excited worried married surprised scared pleased delighted disappointed confused embarrassed relaxed stressed amazed satisfied located supposed used based allowed closed crowded qualified experienced organized prepared dressed engaged retired divorced annoyed impressed involved concerned frozen lost broken'.split(' ')),
+ modal:{can:'<b>can</b> = poder o saber (habilidad, permiso o posibilidad).',could:'<b>could</b> = podría o pude. Para pedir algo con cortesía: <i>Could you…?</i>',should:'<b>should</b> = debería (consejo o recomendación).',must:'<b>must</b> = deber, tener que (obligación fuerte o deducción).',might:'<b>might</b> = podría, quizá (posibilidad).',may:'<b>may</b> = puede que (posibilidad) o ¿puedo…? (permiso formal).',shall:'<b>Shall we…?</b> = ¿…? para proponer algo.'},
+ wh:[['how about','qué tal (para proponer algo)',1],['what about','¿y…?, ¿qué tal…?',1],['what time','a qué hora'],['how much','cuánto (cosas incontables y precios)'],['how many','cuántos (cosas contables)'],['how long','cuánto tiempo'],['how far','qué tan lejos'],['how often','con qué frecuencia'],['how old','qué edad'],['what','qué'],['where','dónde'],['when','cuándo'],['who','quién'],['why','por qué'],['which','cuál'],['whose','de quién'],['how','cómo']],
+ pv:{'get up':'levantarse','get off':'bajarse (de un transporte)','get on':'subirse (a un transporte)','get back':'regresar','get along':'llevarse bien','pick up':'recoger','drop off':'dejar, entregar','wrap up':'concluir, terminar','move on':'pasar a lo siguiente','kick off':'arrancar, empezar','look for':'buscar','look after':'cuidar','look forward to':'esperar con ganas','look up':'buscar (información)','find out':'averiguar','give up':'rendirse, dejar','give back':'devolver','turn on':'encender','turn off':'apagar','turn down':'bajar (volumen), rechazar','put on':'ponerse (ropa)','take off':'quitarse, despegar','check in':'registrarse','check out':'salir del hotel, revisar','fill in':'llenar (un formulario)','fill out':'llenar (un formulario)','end up':'terminar (en un lugar o situación)','come up':'surgir','come back':'volver','set up':'organizar, montar','carry out':'llevar a cabo','point out':'señalar','run out of':'quedarse sin','walk through':'explicar paso a paso','go through':'revisar, pasar por','try on':'probarse (ropa)','sum up':'resumir','call back':'devolver la llamada','hang up':'colgar','write down':'anotar','work out':'resolver, hacer ejercicio','bring up':'mencionar','follow up':'dar seguimiento','catch up':'ponerse al día','break down':'averiarse','show up':'presentarse, llegar','figure out':'descifrar, entender','take in':'tomar, absorber','set off':'salir (de viaje)','pay back':'devolver (dinero)'},
+ place:{'next to':'al lado de','across from':'enfrente de','in front of':'delante de','between':'entre','behind':'detrás de','opposite':'enfrente de','on the left':'a la izquierda','on the right':'a la derecha','on the corner':'en la esquina','at the corner':'en la esquina','close to':'cerca de','far from':'lejos de','near':'cerca de','under':'debajo de','above':'encima de','around':'alrededor de','inside':'dentro de'},
+ days:'monday tuesday wednesday thursday friday saturday sunday mondays tuesdays wednesdays thursdays fridays saturdays sundays weekend weekends birthday'.split(' '),
+ months:'january february march april may june july august september october november december spring summer fall autumn winter'.split(' '),
+ nums:'one two three four five six seven eight nine ten eleven twelve noon midnight night'.split(' '),
+ base:new Set('turn go take put mix wash pour call send check write read look listen open close use try come wait stop tell give bring show add heat keep make sit stand follow ask help remember find get pay press choose be have do enjoy feel meet repeat speak click fill sign print share book order drink eat buy leave return join start finish skip avoid note feel switch reduce recycle clean throw measure compare walk run drive change cross wear sleep relax hold move tell explain describe imagine think'.split(' ')),
+ toV:'want wants wanted need needs needed like hope hopes hoped plan plans planned decide decided try tries tried aim aims forget forgot learn learned agree agreed promise promised seem seems appear appears start started begin began continue refuse offer expect manage managed love prefer'.split(' '),
+ ingV:'like likes love loves enjoy enjoys enjoyed hate hates finish finished stop stopped mind suggest suggested recommend recommends avoid keep kept consider miss practice'.split(' '),
+ pvSep:new Set(['pick up','drop off','turn on','turn off','turn down','fill in','fill out','write down','call back','give back','pay back','figure out','look up','set up','bring up','wrap up','sum up','check out','try on','walk through']),
+ det:new Set('the a an my your his her our their its this that these those me him us them it some any no every each'.split(' '))
+};
+const xpRev=(()=>{const m={};Object.entries(IRR).forEach(([p,b])=>{if(!m[b])m[b]=p});return m})();
+function xpand(t){return t.replace(/\b(it|he|she|that|there|who)'s (\w+) (me|you|him|her|us|them|a|an|the|my|your|his|our|their|it)\b/g,(z,a,b,c)=>isPP(b)?`${a} has ${b} ${c}`:z).replace(/\b(it|he|she|that|there|what|where|who|here|how)'s (been|got|had|gone|done|made|seen|left)\b/g,'$1 has $2').replace(/\b(it|he|she|that|there|what|where|who|here|how)'s\b/g,'$1 is')
+  .replace(/\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not').replace(/n't\b/g,' not')
+  .replace(/\bi'm\b/g,'i am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will')
+  .replace(/'d (like|love|prefer|rather|appreciate|be|say|go|have|need|want|recommend|suggest|do|help|feel|know)\b/g,' would $1').replace(/'d\b/g,' had')}
+const XC={"i'm":'I am',"you're":'you are',"we're":'we are',"they're":'they are',"he's":'he is / he has',"she's":'she is / she has',"it's":'it is / it has',"that's":'that is',"there's":'there is',"what's":'what is',"where's":'where is',"who's":'who is',"let's":'let us',"i've":'I have',"you've":'you have',"we've":'we have',"they've":'they have',"i'll":'I will',"you'll":'you will',"we'll":'we will',"they'll":'they will',"he'll":'he will',"she'll":'she will',"it'll":'it will',"i'd":'I would / I had',"you'd":'you would / you had',"we'd":'we would / we had',"they'd":'they would / they had',"he'd":'he would / he had',"she'd":'she would / she had',"don't":'do not',"doesn't":'does not',"didn't":'did not',"can't":'cannot',"couldn't":'could not',"won't":'will not',"wouldn't":'would not',"shouldn't":'should not',"isn't":'is not',"aren't":'are not',"wasn't":'was not',"weren't":'were not',"haven't":'have not',"hasn't":'has not',"hadn't":'had not',"mustn't":'must not'};
+const isPP=w=>XP.ppi.has(w)||/[a-z]{2}ed$/.test(w);
+const isIng=w=>/[a-z]{2}ing$/.test(w)&&!XP.noIng.has(w);
+function gNotes(en,es){
+  const raw=String(en||''),o=gnorm(raw),x=' '+xpand(o)+' ',W=x.trim().split(' '),N=[],add=(t,d)=>{if(!N.some(n=>n.t===t))N.push({t,d})},has=re=>re.test(x),m=re=>(x.match(re)||[])[0],ex=s=>s?` <i lang="en">${esc(String(s).trim())}</i>`:'';
+  const sn=raw.split(/(?<=[.!?])\s+/),qs=sn.find(z=>/\?\s*$/.test(z)),oq=gnorm(qs||raw),first=sn[0]||'';
+  const q=/\?\s*$/.test(raw)||/^\s*¿/.test(es||'')||!/[.!?]/.test(raw)&&/^(do|does|did|is|are|am|was|were|can|could|would|will|have|has|should|may|shall|what|where|when|who|why|how|which|whose)\b/.test(o)&&!/^(what|how) (a|an)\b/.test(o);
+  // condicionales
+  if(has(/\bif\b/)){
+    if(has(/\bwould have\b/)&&has(/\bhad\b/))add('Tercer condicional','<b>If + had + participio, would have + participio</b>: algo que no pasó en el pasado y su resultado imaginario.');
+    else if(has(/\bwould\b/)&&has(/\bif (i|you|he|she|it|we|they|\w+) (were|had|could|did|knew|lived|went|was|\w+ed)\b/))add('Segundo condicional','<b>If + pasado, would + verbo</b>: una situación imaginaria o poco probable en el presente.');
+    else if(has(/\bwill\b/))add('Primer condicional','<b>If + presente, will + verbo</b>: algo posible y su resultado. Después de <i>if</i> no se usa <i>will</i>.');
+    else add('Condición','<b>if</b> = si (condición). '+(has(/\bif you could\b/)?'<i>if you could…</i> suena muy amable al pedir algo.':''))}
+  // tiempos verbales
+  const gt=m(/\b(am|is|are|was|were) going to (\w+)/);
+  const gtV=gt&&!XP.det.has(gt.split(' ').pop())&&!['work','school','bed','church','class','college'].includes(gt.split(' ').pop());
+  if(gtV)add('Futuro con going to','<b>be going to + verbo</b>: planes e intenciones.'+ex(gt));
+  if(has(/\bwill\b/)&&!N.some(n=>n.t==='Primer condicional'))add('Futuro con will','<b>will + verbo</b>: decisiones del momento, promesas, ofrecimientos y predicciones. Negativo: <i>won\'t</i> (will not).'+ex(m(/\bwill( not)? \w+/)));
+  const ppc=m(/\b(have|has)( not)? been \w+ing\b/);
+  if(ppc)add('Presente perfecto continuo','<b>have/has been + -ing</b>: algo que empezó en el pasado y sigue ahora.'+ex(ppc));
+  const pp=W.findIndex((w,i)=>{if(!['have','has'].includes(w)||['to','got'].includes(W[i+1]))return false;let j=i+1;if(W[j]==='not')j++;if(['i','you','we','they','he','she','it'].includes(W[j]))j++;if(['ever','never','already','just','recently','always'].includes(W[j]))j++;const n=W[j]||'';return isPP(n)&&n!=='got'&&!(n==='been'&&isIng(W[j+1]||''))});
+  if(pp>=0&&!ppc){add('Presente perfecto','<b>have/has + participio</b>: experiencias, algo reciente o algo que empezó en el pasado y sigue.'+(has(/\bsince\b/)?' <b>since</b> + el momento de inicio.':'')+(has(/\bfor (a|an|one|two|three|four|five|six|seven|eight|nine|ten|\d+|many|several|a few) (year|month|week|day|hour|minute)/)?' <b>for</b> + la duración.':'')+(has(/\bever\b/)?' <b>ever</b> = alguna vez.':''))}
+  if(has(/\bhad\b/)&&W.some((w,i)=>w==='had'&&isPP(W[i+1]||'')&&W[i+1]!=='had'))add('Pasado perfecto','<b>had + participio</b>: algo que pasó antes de otro momento del pasado.');
+  const pc=m(/\b(was|were)( not)? (\w+ing)\b/);if(pc&&isIng(pc.split(' ').pop())&&!/going to/.test(x))add('Pasado continuo','<b>was/were + -ing</b>: una acción en progreso en un momento del pasado.'+ex(pc));
+  const pv=W.findIndex((w,i)=>['am','is','are','was','were','be','been','being'].includes(w)&&(()=>{const n=W[i+1]==='not'?W[i+2]:W[i+1];return n&&isPP(n)&&!XP.adjEd.has(n)})());
+  if(pv>=0)add('Voz pasiva','<b>be + participio</b>: lo importante es la acción o el objeto, no quién la hace.'+ex(W.slice(pv,pv+2+(W[pv+1]==='not'?1:0)).join(' ')));
+  const prc=W.findIndex((w,i)=>['am','is','are'].includes(w)&&(()=>{const n=W[i+1]==='not'?W[i+2]:W[i+1];return n&&isIng(n)&&!(n==='going'&&gtV)&&!(n==='being'&&isPP(W[i+2]||''))})());
+  if(prc>=0)add('Presente continuo','<b>am/is/are + -ing</b>: lo que pasa ahora o un plan ya acordado.'+ex(W.slice(prc,prc+2+(W[prc+1]==='not'?1:0)).join(' ')));
+  if(has(/\bdid\b/))add('Pasado con did','En preguntas y negativos del pasado se usa <b>did / didn\'t</b> y el verbo va en forma base: <i>Did you go?</i> · <i>I didn\'t go</i>.');
+  const subjPast=W.findIndex((w,i)=>['i','you','he','she','it','we','they','someone','somebody','everyone','everybody','nobody'].includes(w)&&!['have','has','had','did','do','does'].includes(W[i-1])&&W[i+1]&&(XP.pasti.has(W[i+1])||(/[a-z]{2}ed$/.test(W[i+1])&&!XP.adjEd.has(W[i+1])))&&!['was','were'].includes(W[i+1])&&!(W[i+1]==='had'&&isPP(W[i+2]||'')));
+  const dPast=['the','my','your','his','her','our','their','this','that'].includes(W[0])&&W[2]&&!/'s$/.test(W[1])&&!['was','were'].includes(W[2])&&(XP.pasti.has(W[2])||/[a-z]{2}ed$/.test(W[2])&&!XP.adjEd.has(W[2]))&&!['had'].includes(W[2]);
+  const timePast=has(/\b(yesterday|ago|last (night|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend)|in (19|20)\d\d)\b/)&&W.some(w=>XP.pasti.has(w)||(/[a-z]{2}ed$/.test(w)&&!XP.adjEd.has(w)));
+  if((subjPast>=0||dPast||timePast&&!N.some(n=>/Voz pasiva|Presente perfecto/.test(n.t)))&&!N.some(n=>/Pasado perfecto|Pasado con did|Segundo condicional/.test(n.t)))add('Pasado simple','Acción terminada en el pasado. Regulares con <b>-ed</b> (<i>worked</i>); los irregulares cambian (<i>go → went</i>).'+(subjPast>=0?ex(W.slice(subjPast,subjPast+2).join(' ')):'')+(has(/\bago\b/)?' <b>ago</b> va después del tiempo: <i>ten minutes ago</i> = hace diez minutos.':''));
+  if(has(/\b(was|were)\b/)&&!pc&&!N.some(n=>n.t==='Voz pasiva'))add('Pasado de to be','<b>was</b> con I/he/she/it y <b>were</b> con you/we/they.');
+  if(has(/\b(does|doesn't|does not)\b/))add('Presente con does','Con <b>he/she/it</b>, las preguntas y negativos usan <b>does / doesn\'t</b> y el verbo va sin -s: <i>Does it hurt?</i>');
+  else if(/^(do|don't) (you|we|they|i)\b/.test(oq)&&q)add('Pregunta con do','Pregunta en presente simple: <b>Do + sujeto + verbo</b>. <i>Do you have…?</i>');
+  const p3=m(/\b(he|she|it) (always |usually |often |never |sometimes |also |really |only |still |just )?(?!is\b|was\b|has\b|does\b|this\b|his\b|us\b)([a-z]+s)\b/);
+  if(p3&&!/'s$/.test(p3))add('Presente simple (he/she/it)','En presente, con <b>he/she/it</b> el verbo lleva <b>-s</b>: <i>she works</i>, <i>it hurts</i>.'+ex(p3));
+  if(has(/\b(he|she|it) has\b/)&&pp<0)add('has','Con <b>he/she/it</b>, <i>have</i> cambia a <b>has</b>.');
+  // modales y estructuras
+  if(has(/\bwould (like|love|prefer)\b/))add('Pedir con cortesía','<b>would like</b> (<i>I\'d like</i>) = me gustaría, quisiera. Es la forma educada de pedir algo.');
+  else if(has(/\bwould\b/)&&!N.some(n=>/condicional/.test(n.t)))add('would','<b>would + verbo</b> = forma condicional (-ría): <i>Would you be willing…?</i> = ¿Estaría dispuesto…?');
+  Object.keys(XP.modal).forEach(k=>{if(has(new RegExp('\\b'+k+'\\b'))&&!(k==='may'&&has(/\bin may\b/))&&!(k==='can'&&has(/\bcan (of|be opened)\b/)))add('Modal '+k,XP.modal[k]+' Después de un modal el verbo va en forma base, sin <i>to</i>.')});
+  if(has(/\b(have|has|had) to \w+/)&&!has(/\b(have|has|had) to (the|a|an|my|your)\b/))add('have to','<b>have to / has to + verbo</b> = tener que (obligación). Pasado: <i>had to</i>.');
+  if(has(/\bused to \w+/)&&!has(/\b(am|is|are|was|were|get|got) used to\b/))add('used to','<b>used to + verbo</b> = solía (hábito del pasado).');
+  if(has(/\b(am|is|are|was|were) supposed to\b/))add('be supposed to','<b>be supposed to</b> = se supone que, debería (lo planeado o esperado).');
+  const th=m(/\bthere (is|are|was|were|will be|has been|have been)\b/);
+  if(th)add('There is / there are','<b>there is</b> + singular, <b>there are</b> + plural = hay. Pasado: <i>there was / there were</i>.'+ex(th));
+  const imp=sn.map(z=>gnorm(z).split(' ')).find(z=>z[0]&&!/\?/.test(sn[0])&&(XP.base.has(z[0])||z[0]==='please'&&XP.base.has(z[1])||/^(don't|never)$/.test(z[0])&&XP.base.has(z[1])||z[0]==='do'&&z[1]==='not'));
+  if(has(/\blet(')?s\b/)||has(/\blet us\b/))add("Let's",'<b>Let\'s + verbo</b> = vamos a…, hagamos… (para proponer algo al grupo). El verbo va sin <i>to</i>.');
+  else if(imp&&!(q&&sn.length===1))add('Imperativo','Instrucciones o peticiones: el verbo va en forma base, sin sujeto. Negativo: <b>Don\'t + verbo</b>.'+(imp[0]==='please'?' <b>please</b> lo hace más amable.':''));
+  const cmp=m(/\b(\w+er|more \w+|less \w+|better|worse) than\b/);
+  if(cmp&&!/^(other|rather|never|ever|whether|either|neither|over|after|under) than/.test(cmp))add('Comparativo','Adjetivo corto + <b>-er than</b> (<i>bigger than</i>); adjetivo largo: <b>more … than</b>. Irregulares: good → better, bad → worse.'+ex(cmp));
+  const sup=m(/\bthe (\w+est|most \w+|least \w+|best|worst)\b/);
+  if(sup&&!/\b(rest|west|test|guest|interest|forest|chest|request|contest|protest|quest|nest|vest|suggest|arrest|digest|honest|modest)\b/.test(sup))add('Superlativo','<b>the + adjetivo-est</b> (<i>the largest</i>) o <b>the most + adjetivo</b> (<i>the most important</i>) = el más….'+ex(sup));
+  // preguntas
+  if(q){const wh=XP.wh.find(([k])=>oq.startsWith(k+' '));const aux=/^(do|does|did|is|are|am|was|were|can|could|will|would|should|have|has|must|may|might)$/.test((oq.slice(wh?wh[0].length:0).trim().split(' ')[0])||'');
+    if(wh)add('Pregunta con '+wh[0],`<b>${wh[0]}</b> = ${wh[1]}.`+(!wh[2]&&aux?' Orden: <b>palabra de pregunta + auxiliar (do/does/did, is/are, can…) + sujeto + verbo</b>.':''));
+    else if(/^(can|could|would|will) you\b/.test(oq))add('Pedir o preguntar con cortesía','<b>Can/Could/Would you…?</b> sirve para pedir algo; <i>could</i> y <i>would</i> suenan más amables que <i>can</i>.');
+    const tag=raw.match(/,\s*(isn't|aren't|don't|doesn't|didn't|wasn't|weren't|won't|can't|haven't|hasn't|is|are|do|does|did|was|will|can|have|has) (it|you|he|she|they|we|there|i)\s*\?\s*$/i);
+    if(tag)add('Question tag','La coletilla <i lang="en">'+esc(tag[0].replace(/^,\s*/,''))+'</i> es como «¿verdad?» o «¿no?»: si la frase es afirmativa, la coletilla es negativa, y al revés.')}
+  // verbo + -ing / to + verbo
+  const gi=W.findIndex((w,i)=>XP.ingV.includes(w)&&isIng(W[i+1]||''));if(gi>=0)add('Verbo + -ing',`Después de <b>${W[gi]}</b> el siguiente verbo va en <b>-ing</b>.`+ex(W.slice(gi,gi+2).join(' ')));
+  if(has(/\blook(s|ing|ed)? forward to \w+ing\b/))add('look forward to + -ing','En <b>look forward to</b> el <i>to</i> es preposición, por eso sigue <b>-ing</b>: <i>I look forward to hearing from you</i>.');
+  else{const pi=W.findIndex((w,i)=>['by','for','about','of','without','before','after','instead','at','in','on'].includes(w)&&isIng(W[i+1]||'')&&!(w==='in'&&W[i+1]==='during'));
+    if(pi>=0)add('Preposición + -ing',`Después de una preposición (<b>${W[pi]}</b>) el verbo va en <b>-ing</b>.`+ex(W.slice(pi,pi+2).join(' ')))}
+  const ti=W.findIndex((w,i)=>(XP.toV.includes(w)||(w==='like'&&W[i-1]==='would'))&&W[i+1]==='to'&&W[i+2]&&!XP.det.has(W[i+2])&&!/ing$/.test(W[i+2])&&!['work','school','bed','class'].includes(W[i+2]));
+  if(ti>=0)add('Verbo + to + verbo',`<b>${W[ti]} to + verbo</b>: después de <i>${W[ti]}</i> va <i>to</i> y el verbo en forma base.`+ex(W.slice(ti,ti+3).join(' ')));
+  const hr='one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\\d+';
+  if(new RegExp('\\b(half|quarter|five|ten|twenty|twenty five|twenty-five|\\d+) (past|to) ('+hr+')\\b').test(x))add('La hora','<b>past</b> = y (minutos después de la hora) y <b>to</b> = para (antes de la hora): <i>ten past six</i> = las seis y diez, <i>a quarter to seven</i> = las siete menos cuarto. Se empieza con <i>It\'s…</i>');
+  else if(has(/\bo'clock\b/))add('La hora','<b>o\'clock</b> = en punto: <i>It\'s ten o\'clock</i> = son las diez en punto.');
+  // preposiciones
+  const T=[];const tOn=m(new RegExp('\\bon (the )?('+XP.days.join('|')+'|\\d+(st|nd|rd|th)?)\\b')),tAt=m(new RegExp("\\bat (\\d+(:\\d+)?|("+XP.nums.join('|')+")( o'clock| thirty| fifteen| forty five)?)\\b")),tIn=m(new RegExp('\\bin (the )?('+XP.months.join('|')+'|(19|20)\\d\\d|morning|afternoon|evening)\\b'));
+  if(tOn)T.push('<b>on</b> + día (<i>on Monday</i>)');if(tAt)T.push('<b>at</b> + hora (<i>at nine</i>)');if(tIn)T.push('<b>in</b> + mes, año o parte del día (<i>in May</i>, <i>in the morning</i>)');
+  if(T.length)add('Preposiciones de tiempo',T.join(' · ')+'.');
+  const P=Object.entries(XP.place).filter(([k])=>has(new RegExp('\\b'+k+'\\b'))&&!(k==='under'&&has(/\bunder the name\b/))&&!(k==='around'&&has(/\baround (\d|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|a hundred)\b/)));
+  if(P.length)add('Lugar',P.slice(0,3).map(([k,v])=>`<b>${k}</b> = ${v}`).join(' · ')+'.');
+  // verbos frasales
+  const F=Object.entries(XP.pv).filter(([k])=>{const [b,...pt]=k.split(' '),fs=[b,b+'s',b+'es',b+'ing',b.replace(/e$/,'')+'ing',b+b.slice(-1)+'ing',b+'ed',b+'d',b+b.slice(-1)+'ed',xpRev[b]].filter(Boolean);
+    return new RegExp('\\b('+fs.join('|')+')'+(XP.pvSep.has(k)?'( (it|them|me|him|her|us|you))?':'')+' '+pt.join(' ')+'\\b').test(x)});
+  if(F.length)add('Verbo frasal',F.slice(0,2).map(([k,v])=>`<b>${k}</b> = ${v}`).join(' · ')+'. Verbo + partícula: juntos cambian el significado.');
+  if(has(/\ban [a-z]/))add('a / an','<b>an</b> antes de sonido de vocal (<i>an engineer</i>, <i>an hour</i>); <b>a</b> antes de sonido de consonante (<i>a team</i>, <i>a university</i>).');
+  // contracciones
+  const C=o.split(' ').filter((w,i,a)=>XC[w]&&a.indexOf(w)===i);
+  if(C.length)add('Contracciones',C.slice(0,4).map(w=>`<i lang="en">${w}</i> = ${XC[w]}`).join(' · ')+'.');
+  return N.slice(0,6)}
+/* por qué va esta respuesta en una pregunta de completar */
+const XA={an:'<b>an</b> va antes de sonido de vocal (<i>an engineer</i>, <i>an hour</i>) y <b>a</b> antes de sonido de consonante (<i>a designer</i>, <i>a university</i>).',
+ since:'<b>since</b> + el momento en que empezó (<i>since 2019</i>); <b>for</b> + la duración (<i>for ten years</i>).',
+ much:'<b>much</b> con cosas incontables y precios (<i>how much money</i>); <b>many</b> con contables en plural (<i>how many bags</i>).',
+ some:'<b>some</b> en frases afirmativas y ofrecimientos; <b>any</b> en preguntas y negativas.',
+ do:'Auxiliares del presente: <b>do</b> con I/you/we/they y <b>does</b> con he/she/it; en pasado, <b>did</b>. Después del auxiliar el verbo va en forma base.',
+ is:'El verbo <b>to be</b> concuerda con el sujeto: <i>I am</i>, <i>he/she/it is</i>, <i>you/we/they are</i>. Pasado: <i>was</i> / <i>were</i>.',
+ has:'<b>have</b> con I/you/we/they y <b>has</b> con he/she/it.',
+ than:'<b>than</b> = que, en las comparaciones (<i>bigger than</i>).',
+ who:'Relativos: <b>who</b> para personas, <b>which</b> para cosas, <b>that</b> para ambas; <b>where</b> para lugares.',
+ as:'<b>as</b> = como (función o papel): <i>I work as a designer</i>. <b>like</b> = parecido a.',
+ prep:'Preposiciones: <b>on</b> + días y superficies (<i>on Monday</i>, <i>on the desk</i>, <i>on the second floor</i>); <b>at</b> + horas y puntos concretos (<i>at 9</i>, <i>at the station</i>); <b>in</b> + meses, años, partes del día y espacios cerrados (<i>in May</i>, <i>in the morning</i>, <i>in the box</i>).'};
+['a'].forEach(k=>XA[k]=XA.an);['for','during'].forEach(k=>XA[k]=XA.since);['many'].forEach(k=>XA[k]=XA.much);['any'].forEach(k=>XA[k]=XA.some);['does','did'].forEach(k=>XA[k]=XA.do);['am','are','was','were'].forEach(k=>XA[k]=XA.is);['have'].forEach(k=>XA[k]=XA.has);['which','that','whose','where'].forEach(k=>XA[k]=XA.who);['on','in','at'].forEach(k=>XA[k]=XA.prep);
+function ansNote(st){const a=String(st.a||'').trim(),al=a.toLowerCase(),opts=(st.opts||[]).map(String),ol=opts.map(x=>x.toLowerCase());
+  const pre=gnorm(st.q.split('___')[0]).split(' ').filter(Boolean),prev=pre[pre.length-1]||'',post=gnorm(st.q.split('___')[1]||'').split(' ').filter(Boolean),next=post[0]||'';
+  const out=[];
+  if(XA[al]&&ol.filter(o=>XA[o]===XA[al]).length>=2)out.push(XA[al]);
+  const PR=['on','in','at','for','to','of','with','from','by','about','into','onto','up','off','out','down','over','as','like','after','before','through','around','across','under','between'];
+  const PN={by:'taxi bus car train plane bike boat card cash email phone mail hand mistake chance far',on:'foot time purpose vacation holiday sale fire duty average',in:'cash time advance person charge fact general total danger',at:'home work school night noon midnight least first last once'};
+  if(!out.length&&PN[al]&&PN[al].split(' ').includes(next))out.push(`Se dice <b lang="en">${esc(a)} ${esc(next)}</b>: esta combinación es fija y conviene aprenderla junta.`);
+  if(!out.length&&PR.includes(al)&&ol.filter(o=>PR.includes(o)).length>=2&&(prev||next)){const w2=pre[pre.length-2]||'',lead=(['you','me','him','her','us','them','it'].includes(prev)||PR.includes(w2)&&w2!==al)&&w2?w2+' '+prev:prev,
+      k1=`${prev} ${al}`,pvm=XP.pv[k1]||XP.pv[`${w2} ${k1}`]||XP.pv[`${k1} ${next}`]||XP.place[k1]||XP.place[al+' '+next]||'';
+    out.push(lead?`Se dice <b lang="en">${esc(lead)} ${esc(a)}</b>${pvm?' = '+esc(pvm):''}: esta preposición acompaña a <i>${esc(prev)}</i> y conviene aprenderlas juntas.`:`Se dice <b lang="en">${esc(a)} ${esc(next)}</b>${pvm?' = '+esc(pvm):''}.`)}
+  if(!out.length&&XA[al]&&['a','an','than','as'].includes(al))out.push(XA[al]);
+  const stem=s=>String(s).toLowerCase().split(' ').pop().replace(/(ing|ed|es|s|ly|ion|ment|ness|ity|y)$/,'').replace(/e$/,'').slice(0,4);
+  const sameStem=opts.length>=3&&new Set(opts.map(stem)).size===1;
+  const BV=['to','can','could','should','must','might','may','will','would',"let's",'lets','not','please',"don't","doesn't","didn't",'do','does','did'];
+  if(!out.length&&/^(have|has) \w+/.test(al))out.push('<b>have/has + participio</b> = presente perfecto: algo que empezó en el pasado y sigue'+(/\b(since|for)\b/.test(st.q)?' (con <i>since</i> + inicio o <i>for</i> + duración)':'')+'.');
+  else if(!out.length&&/^(is|are|was|were|be|been) \w+/.test(al)&&isPP(al.split(' ').pop()))out.push('<b>be + participio</b> = voz pasiva: importa la acción, no quién la hace.');
+  if(!out.length&&sameStem){
+    if((BV.includes(prev)||BV.includes(pre[pre.length-2]||'')&&['i','you','we','they','he','she','it'].includes(prev))&&!/(ing|ed|s)$/.test(al))out.push(`Después de <b>${esc(BV.includes(prev)?prev:pre.slice(-2).join(' '))}</b> el verbo va en <b>forma base</b>, sin -s, -ing ni -ed.`);
+    else if(/ing$/.test(al)&&['for','about','of','by','without','before','after','to','in','at','on','from'].includes(prev))out.push(`Después de la preposición <b>${esc(prev)}</b> el verbo va en <b>-ing</b>.`);
+    else if(/ly$/.test(al))out.push('Se necesita un <b>adverbio</b> (termina en <b>-ly</b>): dice <i>cómo</i> pasa la acción.');
+    else if(/(ed|en)$/.test(al)||XP.ppi.has(al)){if(['is','are','was','were','be','been','being','am'].includes(prev))out.push('<b>be + participio</b> = voz pasiva.');else if(['have','has','had',"i've","we've","they've","you've"].includes(prev))out.push('<b>have/has + participio</b> = presente perfecto.');else out.push('Aquí va el <b>participio</b> (-ed o forma irregular).')}
+    else if(/s$/.test(al)&&['he','she','it'].includes(prev))out.push('Con <b>he/she/it</b> el verbo en presente lleva <b>-s</b>.');
+    else if(XP.det.has(prev)||['very','so','too','a','an','the'].includes(prev))out.push(`Después de <b>${esc(prev)}</b> va un sustantivo o un adjetivo, no un verbo.`)}
+  const mean=opts.map(o=>[o,wordES(o)]).filter(([,v])=>v);
+  if(mean.length>=2&&!sameStem&&!out.length)out.push('Significado de las opciones: '+mean.map(([o,v])=>`<b lang="en">${esc(o)}</b>${o===a?' ✓':''} = ${esc(v)}`).join(' · ')+'.');
+  else if(!out.length&&wordES(a))out.push(`<b lang="en">${esc(a)}</b> = ${esc(wordES(a))}.`);
+  return out}
+function expData(st){if(!st)return null;
+  if(st.type==='dialog')return {lines:st.lines};
+  if(st.type==='build')return {en:st.a,es:st.audio?trES(st.a):st.q};
+  if(st.type==='speak')return {en:st.a,es:st.es||trES(st.a)};
+  if(st.word)return {word:st.word,en:st.word.en,es:st.word.es};
+  if(st.type==='listen'&&st.speak)return {en:st.speak,es:st.a};
+  if(st.type==='mc'&&st.q&&st.q.includes('___')){const en=st.q.replace('___',st.a).replace(/\s*\([^)]*\)/g,'').trim();return {en,es:trES(en),blank:1}}
+  return null}
+function expBtn(st){const m=$('msg'),d=expData(st);if(!m||!d)return;m.insertAdjacentHTML('beforeend','<button type="button" class="expb" id="expb">💡 Explicación</button>');$('expb').onclick=()=>openExp(st)}
+function closeExp(){const d=$('expd');if(d)d.remove()}
+function expHTML(st){const d=expData(st),u=L&&L.unit,sec=(t,h)=>h?`<section class="xps"><h3>${t}</h3>${h}</section>`:'';
+  if(d.lines)return sec('La conversación',`<ol class="xpl">${d.lines.map(x=>{const es=trES(x);return `<li><button type="button" class="xsay" data-say="${esc(x)}" aria-label="Escuchar">${SPK}</button><span><b lang="en">${esc(x)}</b>${es?`<br><span class="small">${esc(es)}</span>`:''}</span></li>`}).join('')}</ol>`)+(st.q?sec('La pregunta',`<p>${esc(st.q)} → <b>${esc(st.a)}</b></p>`):'')+uGram(u);
+  let h=`<p class="xpen"><button type="button" class="xsay" data-say="${esc(d.en)}" aria-label="Escuchar">${SPK}</button><b lang="en">${esc(d.en)}</b></p>${d.es?`<p class="xpes">${esc(d.es)}</p>`:''}`;
+  if(d.word){const ex=wordEx(d.word,u);h+=(pic(d.word.en)?`<p class="xpic" aria-hidden="true">${pic(d.word.en)}</p>`:'')+(ex?sec('En una frase',`<p><b lang="en">${esc(ex[1])}</b>${ex[0]?`<br><span class="small">${esc(ex[0])}</span>`:''}</p>`):'');
+    const n=gNotes(ex?ex[1]:'',ex?ex[0]:'');return h+(n.length?sec('Gramática',`<ul class="xpn">${n.map(x=>`<li><b>${esc(x.t)}:</b> ${x.d}</li>`).join('')}</ul>`):'')+uGram(u)}
+  if(d.blank){const a=ansNote(st);if(a.length)h+=sec('¿Por qué «'+esc(st.a)+'»?',a.map(x=>`<p>${x}</p>`).join(''))}
+  const n=gNotes(d.en,d.es);if(n.length)h+=sec('Gramática de la frase',`<ul class="xpn">${n.map(x=>`<li><b>${esc(x.t)}:</b> ${x.d}</li>`).join('')}</ul>`);
+  const tk=glossTokens(d.en).filter(x=>gnorm(x.t));if(tk.length>1)h+=sec('Palabra por palabra',`<ul class="xpw">${tk.map(x=>`<li><b lang="en">${esc(gnorm(x.t))}</b> ${x.es?'= '+esc(x.es):'<i>—</i>'}</li>`).join('')}</ul>`);
+  return h+uGram(u)}
+function wordEx(w,u){const k=gnorm(vcl(w.en)).replace(/^to /,''),hit=s=>(' '+gnorm(s)+' ').includes(' '+k+' ');if(!k)return null;
+  const l=L&&L.l||[...LV,...TOP].find(x=>u&&x.units.includes(u)),us=[u,...(l?l.units:[])].filter(Boolean);
+  for(const x of us){const f=(x.f||[]).find(z=>hit(z[1]));if(f)return [f[0],f[1]];const dl=[...(x.d||[]),...(x.d2||[])].find(hit);if(dl)return [trES(dl),dl]}
+  for(const s of VOC)for(const c of s.cats)for(const it of c.items)if(hit(it.xe))return [it.xs,it.xe];return null}
+function uGram(u){return u&&u.g&&u.g[1]?`<details class="xps xpg"><summary>Gramática de la unidad: ${esc(u.g[0])}</summary><div class="theory">${u.g[1]}</div></details>`:''}
+function openExp(st){closeExp();const d=document.createElement('div');d.id='expd';d.className='repd';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','xpt');
+  d.innerHTML=`<div class="repc xpc"><h2 id="xpt">💡 Explicación</h2>${expHTML(st)}<div class="row"><button type="button" class="btn main" id="xpx">Entendido</button></div></div>`;
+  document.body.appendChild(d);d.onclick=e=>{if(e.target===d)closeExp()};$('xpx').onclick=closeExp;
+  d.querySelectorAll('.xsay').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeExp()}});$('xpx').focus()}
 /* ---------- reportes: después de comprobar (antes de Continuar) el alumno puede reportar el ejercicio.
    Se guarda en reports/{id} con el ejercicio, su respuesta y la de la app; el administrador (admins/{uid}) los ve en Logros. */
 const RCAT={tr:'Traducción incorrecta',ok:'Mi respuesta también es correcta',ans:'La respuesta correcta está mal',audio:'El audio o la voz falla',mic:'El micrófono no me entendió',other:'Otra sugerencia o problema'};
 const cut=(s,n)=>String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n);
 let REP=null;
-function repWhere(){if(!L)return '';const m=/^(.+)-(\d+)$/.exec(L.key||''),k=m?`${m[1]} · Unidad ${+m[2]+1}`+(L.stage!=null?' · etapa '+(L.stage+1):''):'';
+function repWhere(){if(!L)return '';const m=/^(.+)-(\d+)$/.exec(L.key||''),ul=m&&[...LV,...TOP].find(x=>x.id===m[1]),k=m?(ul&&!LV.includes(ul)&&ul.units[+m[2]]?`${ul.name} · ${ul.units[+m[2]].t}`:`${m[1]} · Unidad ${+m[2]+1}`)+(L.stage!=null?' · etapa '+(L.stage+1):''):'';
   if(k)return cut(k,80);
   return cut(({unit:'Unidad',vocab:'Vocabulario',daily:'Práctica diaria',practice:'Práctica',review:'Repaso de errores',test:'Test de nivel'}[L.mode]||L.mode)+(k?' '+k:'')+(L.sec?' '+L.sec:''),80)}
 function repBtn(st,good){const m=$('msg');if(!m||!st)return;
