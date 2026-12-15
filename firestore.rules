@@ -9,6 +9,11 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    // Administrador: quien tenga un documento admins/{su uid} (se crea a mano en la consola de Firebase).
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
     function isTeacher() {
       return signedIn()
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
@@ -65,6 +70,26 @@ service cloud.firestore {
       allow read: if signedIn()
         && (request.auth.uid == uid || resource.data.teacherUid == request.auth.uid);
       allow write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Administradores: cada persona solo puede comprobar si ella misma lo es. Nadie los crea desde la app.
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Reportes de ejercicios: cualquiera con sesión envía los suyos; el administrador los lee, marca y borra.
+    // Quien lo envió puede leer y borrar los suyos (al eliminar su cuenta).
+    match /reports/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.st == 'new'
+        && request.resource.data.keys().size() <= 24
+        && request.resource.data.note is string && request.resource.data.note.size() <= 500
+        && request.resource.data.prompt is string && request.resource.data.prompt.size() <= 1000;
+      allow read, delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st'])
+        && request.resource.data.st in ['new', 'done'];
     }
 
     // Juegos desbloqueados por alumno: los edita solo el maestro cuyo uid está en progress/{uid}.teacherUid.
