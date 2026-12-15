@@ -1,0 +1,48 @@
+Copyright (c) 2026 Pico English. Todos los derechos reservados.
+
+Este repositorio contiene la aplicación Pico English: su código, diseño,
+textos, lecciones, ejercicios, diálogos, traducciones, ilustraciones,
+nombre y logotipo.
+
+Todo ese contenido es propiedad de Pico English y está protegido por las
+leyes de derechos de autor. Que el código se pueda ver públicamente no
+concede ninguna licencia de uso.
+
+Sin permiso previo y por escrito de Pico English, no está permitido:
+
+  - copiar, descargar para reutilizar o reproducir el código o el contenido,
+    total o parcialmente;
+  - modificarlo o crear obras derivadas;
+  - publicarlo, alojarlo, distribuirlo, venderlo o sublicenciarlo, ni en la
+    web ni dentro de otra aplicación;
+  - usar el nombre Pico English, su mascota o su logotipo.
+
+Sí está permitido usar la aplicación publicada para aprender inglés, de forma
+personal o en clase, desde https://picoenglish.github.io/Pico-English-/ o
+desde la app oficial.
+
+Las bibliotecas de terceros que la aplicación carga (por ejemplo, Firebase y
+la fuente Lexend) conservan sus propias licencias.
+
+Para solicitar permisos: siiv.tecnologias@gmail.com
+
+---
+
+Copyright (c) 2026 Pico English. All rights reserved.
+
+This repository contains the Pico English application: its code, design,
+text, lessons, exercises, dialogues, translations, illustrations, name and
+logo. All of it is the property of Pico English and is protected by
+copyright law. Being able to view the code publicly does not grant any
+license.
+
+Without prior written permission from Pico English, you may not copy,
+reproduce, modify, publish, host, distribute, sell or sublicense the code or
+the content, in whole or in part, nor use the Pico English name, mascot or
+logo. You may use the published application to learn English, personally or
+in class.
+
+Third-party libraries loaded by the application (such as Firebase and the
+Lexend font) keep their own licenses.
+
+Permission requests: siiv.tecnologias@gmail.com

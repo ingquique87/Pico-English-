@@ -76,3 +76,7 @@ Abre `http://localhost:8000`. Para iniciar sesión en local, agrega `localhost` 
 
 ## Al actualizar
 Sube el número de `CACHE` en `sw.js` (por ejemplo `pico-v6`) para que los teléfonos que ya instalaron la app reciban la versión nueva.
+
+## Licencia
+
+© Pico English. Todos los derechos reservados. El código y el contenido no se pueden copiar, modificar ni publicar sin permiso por escrito; consulta [`LICENSE`](LICENSE).
