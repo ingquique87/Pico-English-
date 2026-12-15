@@ -8218,10 +8218,10 @@ function gSpeak(){openGame();const W=gWords(/^[a-z]{3,12}$/i).slice(0,8),g=G={i:
     if(!can){$('pself').onclick=()=>{if(!lock){g.ok++;go(200)}};return}
     $('pn').onclick=()=>{if(!lock){addErr(w);go(0)}};
     $('mic').onclick=()=>{if(lock)return;$('mic').classList.add('rec');$('ph').textContent='Escuchando…';
-      g.r=hear(alts=>{const m=$('mic');if(m)m.classList.remove('rec');if(G!==g||lock)return;const best=alts.find(a=>score(a,w.en)>=.75)||alts[0];
-        if(score(best,w.en)>=.75){g.ok++;$('ph').innerHTML=`<b style="color:var(--ok)">¡Bien dicho!</b> Oí: “${esc(best)}”`;go(1000)}
-        else if(++tries>=3){addErr(w);$('ph').innerHTML=`Oí: “${esc(best)}”. <b style="color:var(--bad)">Sigamos con otra.</b>`;say(w.en);go(1800)}
-        else $('ph').innerHTML=`Oí: “${esc(best)}”. Escucha y prueba otra vez.`},
+      g.r=hear(alts=>{const m=$('mic');if(m)m.classList.remove('rec');if(G!==g||lock)return;const best=bestAlt(alts,w.en);
+        if(score(best,w.en)>=.75){g.ok++;$('ph').innerHTML=`<b style="color:var(--ok)">¡Bien dicho!</b> Oí: “${esc(heardTxt(best))}”`;go(1000)}
+        else if(++tries>=3){addErr(w);$('ph').innerHTML=`Oí: “${esc(heardTxt(best))}”. <b style="color:var(--bad)">Sigamos con otra.</b>`;say(w.en);go(1800)}
+        else $('ph').innerHTML=`Oí: “${esc(heardTxt(best))}”. Escucha y prueba otra vez.`},
       ()=>{const m=$('mic');if(m)m.classList.remove('rec');if(G!==g||lock)return;if(selfMode)return showW();$('ph').textContent='No te escuché bien. Toca el micrófono otra vez.'})}};
   showW()}
 function gCatch(){openGame();const W=gUniq(poolWords()).filter(w=>w.en.length<=16),N=10,g=G={i:0,ok:0,timer:null};
@@ -8256,7 +8256,7 @@ function gSearch(){openGame();const N=8,grid=Array.from({length:N},()=>Array(N).
 const GRUN={time:gTime,pairs:()=>gPairs(),spell:gSpell,scramble:gScramble,hang:gHang,tf:gTF,bingo:gBingo,order:gOrder,surv:gSurv,miss:gMiss,speak:gSpeak,apairs:()=>gPairs(1),catch:gCatch,odd:gOdd,dlg:gDlg,gap:gGap,type:gType,streak:gStreak,search:gSearch,ear:gEar};
 /* reconocimiento de voz reutilizable: ok(alternativas) o fail(error), una sola vez */
 function hear(ok,fail){let done=0;const once=f=>(...a)=>{if(done)return;done=1;f(...a)};ok=once(ok);fail=once(fail);
-  try{const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;
+  try{const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;
     r.onresult=e=>ok([...e.results[0]].map(x=>x.transcript));
     r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))selfMode=true;fail(e.error)};
     r.onend=()=>fail('no-speech');r.start();return r}catch(e){selfMode=true;fail('x');return null}}
@@ -8293,7 +8293,7 @@ function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();con
 const T0=(()=>{try{return performance.getEntriesByType('navigation')[0]||null}catch(e){return null}})();
 let BOOTMS=0;
 /* ---------- actualizaciones: la app compara su versión con la publicada (sw.js) y se actualiza sola */
-const APPV='pico-v34';
+const APPV='pico-v35';
 const UPD={t:0,start:Date.now(),busy:false};
 const updMsg=t=>{const e=$('abupd');if(e)e.textContent=t};
 const busyUI=()=>!!L||$('drive').classList.contains('on');
@@ -8607,9 +8607,9 @@ function runCall(u){const turns=callTurns(u),c=CALL={i:0,ok:0,tries:0,start:Date
     $('cmic').disabled=false;$('cmic').onclick=()=>listenTurn(t);setTimeout(()=>{if(live()&&turns[c.i]===t&&!c.r)listenTurn(t)},400)};
   const listenTurn=t=>{if(c.r)try{c.r.abort()}catch(e){};const m=$('cmic');m.classList.add('rec');$('cself').classList.add('on');$('cheard').textContent='Escuchando…';
     const off=()=>{c.r=null;m.classList.remove('rec');$('cself').classList.remove('on')};
-    c.r=hear(alts=>{if(!live())return;off();const best=alts.find(a=>score(a,t.text)>=.6)||alts[0];
+    c.r=hear(alts=>{if(!live())return;off();const best=bestAlt(alts,t.text);
         if(score(best,t.text)>=.6){c.ok+=c.tries?.5:1;S.stats.speak++;$('cmic').disabled=true;$('cheard').innerHTML=`<b style="color:var(--ok)">¡Bien!</b> ${diff(best,t.text)}`;next(1100)}
-        else{c.tries++;$('cheard').innerHTML=`Oí: “${esc(best)}”<br>${diff(best,t.text)}<br>${c.tries>=2?'<button class="btn" id="cnext">Seguir con la llamada</button>':'Casi. Toca el micrófono e inténtalo otra vez.'}`;
+        else{c.tries++;$('cheard').innerHTML=`Oí: “${esc(heardTxt(best))}”<br>${diff(best,t.text)}<br>${c.tries>=2?'<button class="btn" id="cnext">Seguir con la llamada</button>':'Casi. Toca el micrófono e inténtalo otra vez.'}`;
           if($('cnext'))$('cnext').onclick=()=>{$('cmic').disabled=true;next(0)}}},
       ()=>{if(!live())return;off();if(selfMode)return myTurn(t);$('cheard').textContent='No te escuché. Toca el micrófono y habla.'})};
   $('crep').onclick=()=>{if(c.last)say(c.last,1)};
@@ -8830,13 +8830,74 @@ function render(){hush();const tok=++RT,later=(f,ms)=>setTimeout(()=>{if(RT===to
 function drawSlot(st){const s=$('slot');s.innerHTML=built.map((t,k)=>`<button class="tile" data-k="${k}">${esc(st.tiles[t])}</button>`).join('');
   s.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=built.splice(+b.dataset.k,1)[0];document.querySelector(`.pool [data-t="${t}"]`).classList.remove('used');drawSlot(st)});
   $('check').disabled=!built.length}
-function listen(st){try{const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;
+function listen(st){try{const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;
   $('heard').textContent='Escuchando…';$('mic').classList.add('rec');
-  r.onresult=e=>{const alts=[...e.results[0]].map(x=>x.transcript);sel=alts.find(a=>score(a,st.a)>=.75)||alts[0];$('heard').textContent='Oí: “'+sel+'”';$('check').disabled=false};
+  r.onresult=e=>{const alts=[...e.results[0]].map(x=>x.transcript);sel=bestAlt(alts,st.a);$('heard').textContent='Oí: “'+heardTxt(sel)+'”';$('check').disabled=false};
   r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){selfMode=true;render()}else $('heard').textContent='No te escuché bien, toca el micrófono otra vez.'};
   r.onend=()=>{const m=$('mic');if(m)m.classList.remove('rec')};r.start()}catch(e){selfMode=true;render()}}
-const diff=(heard,target)=>{const A=norm(heard).split(' ');return target.split(' ').map(w=>`<span class="wd" style="color:${A.includes(norm(w))?'var(--ok)':'var(--bad)'}">${esc(w)}</span>`).join(' ')};
-function score(a,b){const A=norm(a).split(' '),B=norm(b).split(' ');return B.filter(w=>A.includes(w)).length/B.length}
+/* ---------- comparar lo que dijo el alumno con la frase: el reconocedor escribe "9:00", "$5", "it's"…
+   numSay pasa cifras y horas a palabras (para mostrar y para comparar), snorm deja ambos lados en la misma forma
+   (contracciones, homófonos, ortografía británica) y marks acepta palabras juntas o separadas (goodbye / good bye). */
+const N0='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),
+  NT='  twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+function nW(n){n=Math.floor(n);if(n<20)return N0[n];if(n<100)return NT[n/10|0]+(n%10?'-'+N0[n%10]:'');
+  if(n<1000)return N0[n/100|0]+' hundred'+(n%100?' '+nW(n%100):'');
+  for(const [v,w] of [[1e9,'billion'],[1e6,'million'],[1e3,'thousand']])if(n>=v)return nW(n/v)+' '+w+(n%v?' '+nW(n%v):'');return String(n)}
+const ORDW={one:'first',two:'second',three:'third',five:'fifth',eight:'eighth',nine:'ninth',twelve:'twelfth'};
+const oW=n=>nW(n).replace(/[a-z]+$/,w=>ORDW[w]||(w.endsWith('y')?w.slice(0,-1)+'ieth':w+'th'));
+function yW(n){if(n<1100||n>2099)return '';if(n>=2000&&n<2010)return 'two thousand'+(n%10?' '+N0[n%10]:'');
+  const r=n%100;return nW(n/100)+' '+(r?r<10?'oh '+N0[r]:nW(r):'hundred')}
+function tW(h,m){h=h%12||12;const H=nW(h);if(!m)return [H,H+" o'clock"];
+  const a=[H+' '+(m<10?'oh '+N0[m]:nW(m))];
+  if(m<=30)a.push((m===15?'a quarter':m===30?'half':nW(m))+' past '+H,nW(m)+' after '+H);
+  else a.push((m===45?'a quarter':nW(60-m))+' to '+nW(h%12+1));
+  return a}
+const dig=x=>x.split('').map(k=>N0[k]).join(' ');
+function numSay(s){const alt=[];
+  const d=String(s||'').replace(/[’‘]/g,"'")
+    .replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g,(x,h,m)=>{const r=tW(+h,+m);alt.push(...r);return r[0]})
+    .replace(/([$€£])\s?(\d[\d,]*)(?:\.(\d\d))?/g,(x,c,a,ct)=>{a=+a.replace(/,/g,'');const w=nW(a)+' '+{'$':'dollar','€':'euro','£':'pound'}[c]+(a===1?'':'s')+(ct&&+ct?' '+nW(+ct):'');alt.push('and cents');return w})
+    .replace(/(\d)\s?%/g,'$1 percent')
+    .replace(/\b(\d+)(st|nd|rd|th)\b/gi,(x,n)=>+n<1000?oW(+n):x)
+    .replace(/\b\d{1,3}(?:,\d{3})+\b/g,x=>x.replace(/,/g,''))
+    .replace(/\b(\d+)\.(\d+)\b/g,(x,a,b)=>nW(+a)+' point '+dig(b))
+    .replace(/\b\d+\b/g,x=>{const n=+x;if(x.length>1&&x[0]==='0'){alt.push(dig(x));return x}
+      if(n<100)return nW(n);
+      alt.push(nW(n),dig(x));if(n>=1100&&n<=2099)alt.push(yW(n));return x});
+  return {d,alt:alt.join(' ')}}
+const CONTR=[[/\bwon't\b/g,'will not'],[/\bcan't\b/g,'can not'],[/\bcannot\b/g,'can not'],[/\bshan't\b/g,'shall not'],[/\blet's\b/g,'let us'],
+  [/n't\b/g,' not'],[/'m\b/g,' am'],[/'re\b/g,' are'],[/'ve\b/g,' have'],[/'ll\b/g,' will'],[/'d\b/g,' would'],
+  [/\b(it|that|what|he|she|there|here|who|where|how|when|why|this)'s\b/g,'$1 is']];
+const HOMO={};('to too two|for four|there their|right write|hear here|no know|by buy bye|one won|eight ate|see sea|son sun|meet meat|week weak|'+
+  'where wear|whole hole|flower flour|pair pear|peace piece|road rode|be bee|new knew|hour our|would wood|through threw|weather whether|'+
+  'okay ok|mister mr|missus mrs|doctor dr|gray grey|canceled cancelled|canceling cancelling|traveling travelling|traveled travelled|'+
+  'traveler traveller|color colour|colors colours|favorite favourite|center centre|theater theatre|neighbor neighbour|realize realise|'+
+  'organize organise|practice practise|program programme|mom mum|meter metre|liter litre|jewelry jewellery|check cheque')
+  .split('|').forEach(g=>{const w=g.split(' ');w.forEach(x=>HOMO[x]=w[0])});
+const WNUM={};N0.forEach((w,i)=>WNUM[HOMO[w]||w]=i);NT.forEach((w,i)=>{if(w)WNUM[w]=i*10});
+function snorm(s,raw){s=String(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/&/g,' and ').replace(/\b([ap])\.\s?m\b\.?/g,'$1m');
+  for(const [r,t] of CONTR)s=s.replace(r,t);
+  s=s.replace(/\b(\d+)(st|nd|rd|th)\b/g,(x,n)=>+n<1000?oW(+n):x);
+  return s.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(w=>raw?w:HOMO[w]||w)}
+function hset(heard){const R=numSay(heard),H=new Set();
+  [heard,R.d,R.alt].forEach(x=>snorm(x,1).forEach((w,i,a)=>{if(i)H.add(a[i-1]+w)}));
+  [snorm(heard),snorm(R.d),snorm(R.alt)].forEach(t=>t.forEach((w,i)=>{H.add(w);const p=t[i-1];if(p)H.add(p+w);
+    if(/^\d{2,}$/.test(w))w.split('').forEach(k=>H.add(k));
+    if(WNUM[w]!=null){H.add(String(WNUM[w]));if(p&&WNUM[p]>=20&&WNUM[p]%10===0&&WNUM[w]>0&&WNUM[w]<10)H.add(String(WNUM[p]+WNUM[w]))}}));
+  return H}
+/* marca cada palabra de la frase (B: forma comparable, R: la misma sin homófonos, para unir palabras: good bye = goodbye) */
+const marks=(heard,B,R)=>{const H=hset(heard),j=(i,k)=>H.has(B[i]+B[k])||H.has(R[i]+R[k]);
+  return B.map((w,i)=>H.has(w)||(i+1<B.length&&j(i,i+1))||(i>0&&j(i-1,i)))};
+const tgt=t=>{const W=String(t||'').split(' ');return {W,T:W.map(w=>snorm(w)),R:W.map(w=>snorm(w,1)).flat()}};
+/* un número equivocado (nine ↔ ten) no se acepta aunque el resto esté bien */
+const isNum=w=>/^\d+$/.test(w)||(WNUM[w]!=null&&!['one','to','for'].includes(w));
+function score(a,b){const {T,R}=tgt(b),B=T.flat();if(!B.length)return 0;const m=marks(a,B,R),r=m.filter(Boolean).length/B.length;
+  return B.some((w,i)=>!m[i]&&isNum(w))?Math.min(r,.5):r}
+const diff=(heard,target)=>{const {W,T,R}=tgt(target),m=marks(heard,T.flat(),R);let k=0;
+  return W.map((w,i)=>{const n=T[i].length,ok=m.slice(k,k+n).every(Boolean);k+=n;return `<span class="wd" style="color:${ok?'var(--ok)':'var(--bad)'}">${esc(w)}</span>`}).join(' ')};
+/* la alternativa del reconocedor que más se parece a la frase, y cómo se muestra ("10:00 past 6:00" → "ten past six") */
+const bestAlt=(alts,t)=>alts.reduce((b,a)=>score(a,t)>score(b,t)?a:b,alts[0]||'');
+const heardTxt=s=>numSay(s).d;
 function check(){
   const st=L.steps[L.i];let good,answer=st.a;
   if(st.type==='build')good=norm(built.map(t=>st.tiles[t]).join(' '))===norm(st.a);
@@ -8849,7 +8910,7 @@ function check(){
       :`<b>¡Correcto!</b>${st.type==='mc'&&!st.word?esc(st.q.replace('___',st.a)):''}`)}
   else{L.bad++;addErr(st.word);if(st.word&&!S.miss.some(w=>w.en===st.word.en))S.miss.push(st.word);
     if(L.mode!=='test'&&!st.retry)L.steps.push({...st,retry:1,opts:st.opts&&shuf(st.opts),tiles:null});
-    setFoot('wrong',st.type==='speak'?`<b>Casi. Se dice:</b>${diff(sel||'',st.a)}<br><span class="small">Oí: “${esc(sel||'')}”. Las palabras en rojo no se entendieron.</span>`:`<b>Respuesta correcta:</b>${esc(answer)}`)}
+    setFoot('wrong',st.type==='speak'?`<b>Casi. Se dice:</b>${diff(sel||'',st.a)}<br><span class="small">Oí: “${esc(heardTxt(sel||''))}”. Las palabras en rojo no se entendieron.</span>`:`<b>Respuesta correcta:</b>${esc(answer)}`)}
   const full=st.q?st.q.replace('___',st.a).replace(/\s*\([^)]*\)/g,''):'';
   const spoken=st.sayA?st.sayA:st.type==='build'?st.a:st.word?st.word.en:st.type==='mc'?full:st.type==='listen'?st.speak:st.type==='speak'&&(!good||st.mode==='say')?st.a:null;
   if(st.type==='dialog')$('dlg').classList.remove('blur');
