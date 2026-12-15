@@ -1738,12 +1738,13 @@ function gSpeak(){openGame();const W=gWords(/^[a-z]{3,12}$/i).slice(0,8),g=G={i:
     const go=d=>{lock=1;setTimeout(()=>{g.i++;showW()},d)};
     if(!can){$('pself').onclick=()=>{if(!lock){g.ok++;go(200)}};return}
     $('pn').onclick=()=>{if(!lock){addErr(w);go(0)}};
-    $('mic').onclick=()=>{if(lock)return;$('mic').classList.add('rec');$('ph').textContent='Escuchando…';
-      g.r=hear(alts=>{const m=$('mic');if(m)m.classList.remove('rec');if(G!==g||lock)return;const best=bestAlt(alts,w.en);
+    $('mic').onclick=()=>{if(lock)return;if(g.r){try{g.r.stop()}catch(e){}return}$('mic').classList.add('rec');$('ph').textContent='Escuchando…';
+      g.r=hear(alts=>{g.r=null;const m=$('mic');if(m)m.classList.remove('rec');if(G!==g||lock)return;const best=bestAlt(alts,w.en);
         if(score(best,w.en)>=.75){g.ok++;$('ph').innerHTML=`<b style="color:var(--ok)">¡Bien dicho!</b> Oí: “${esc(heardTxt(best,w.en))}”`;go(1000)}
         else if(++tries>=3){addErr(w);$('ph').innerHTML=`Oí: “${esc(heardTxt(best,w.en))}”. <b style="color:var(--bad)">Sigamos con otra.</b>${tipHTML(best,w.en)}`;say(w.en);go(1800)}
         else $('ph').innerHTML=`Oí: “${esc(heardTxt(best,w.en))}”. Escucha y prueba otra vez.${tipHTML(best,w.en)}`},
-      ()=>{const m=$('mic');if(m)m.classList.remove('rec');if(G!==g||lock)return;if(selfMode)return showW();$('ph').textContent='No te escuché bien. Toca el micrófono otra vez.'})}};
+      err=>{g.r=null;const m=$('mic');if(m)m.classList.remove('rec');if(G!==g||lock)return;if(selfMode)return showW();$('ph').textContent=recErr(err)},
+      t=>{if(G===g&&!lock&&$('ph'))$('ph').textContent='Escuchando… “'+heardTxt(t,w.en)+'”'})}};
   showW()}
 function gCatch(){openGame();const W=gUniq(poolWords()).filter(w=>w.en.length<=16),N=10,g=G={i:0,ok:0,timer:null};
   const round=()=>{if(G!==g)return;if(g.i>=N)return gFin('catch',`${g.ok} de ${N} palabras atrapadas`,g.ok*6,g.ok);
@@ -1775,12 +1776,16 @@ function gSearch(){openGame();const N=8,grid=Array.from({length:N},()=>Array(N).
     if(g.found===put.length)setTimeout(end,900)});
   $('wgive').onclick=()=>{put.filter(p=>!p.found).forEach(p=>{mark(p,'shown');addErr(p.w)});$('wgive').disabled=true;setTimeout(end,1800)}}
 const GRUN={time:gTime,pairs:()=>gPairs(),spell:gSpell,scramble:gScramble,hang:gHang,tf:gTF,bingo:gBingo,order:gOrder,surv:gSurv,miss:gMiss,speak:gSpeak,apairs:()=>gPairs(1),catch:gCatch,odd:gOdd,dlg:gDlg,gap:gGap,type:gType,streak:gStreak,search:gSearch,ear:gEar};
-/* reconocimiento de voz reutilizable: ok(alternativas) o fail(error), una sola vez */
-function hear(ok,fail){let done=0;const once=f=>(...a)=>{if(done)return;done=1;f(...a)};ok=once(ok);fail=once(fail);
-  try{const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;
-    r.onresult=e=>ok([...e.results[0]].map(x=>x.transcript));
-    r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))selfMode=true;fail(e.error)};
-    r.onend=()=>fail('no-speech');r.start();return r}catch(e){selfMode=true;fail('x');return null}}
+/* reconocimiento de voz reutilizable: ok(alternativas) o fail(error), una sola vez; part(texto) mientras va oyendo.
+   Si termina sin resultado final (pasa en algunos Android), usa lo último que oyó. */
+function hear(ok,fail,part){let done=0,last=null;const once=f=>(...a)=>{if(done)return;done=1;f(...a)};ok=once(ok);fail=once(fail);
+  try{const r=new SR();r.lang='en-US';r.interimResults=!!part;r.maxAlternatives=5;r.continuous=false;
+    r.onresult=e=>{const res=e.results[e.results.length-1];if(!res)return;const alts=[...res].map(x=>x.transcript).filter(Boolean);if(!alts.length)return;
+      if(res.isFinal||!part)ok(alts);else{last=alts;try{part(alts[0])}catch(err){}}};
+    r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))selfMode=true;if(last&&e.error!=='not-allowed')ok(last);else fail(e.error)};
+    r.onend=()=>{if(last)ok(last);else fail('no-speech')};r.start();return r}catch(e){selfMode=true;fail('x');return null}}
+const recErr=e=>e==='network'?(navigator.onLine?'El reconocimiento de voz no respondió. Toca el micrófono otra vez.':'Sin internet no se puede reconocer la voz. Dila en voz alta y toca «Saltar».')
+  :e==='aborted'?'Toca el micrófono para intentarlo otra vez.':'No te escuché bien. Toca el micrófono y habla cerca del teléfono.';
 
 /* ---------- logros ---------- */
 const lvBadge=l=>({id:'lv-'+l.id,name:'Nivel '+l.id+' completo',desc:'Completa todas las unidades de '+l.id,art:'medal',ok:()=>pct(l)===100});
@@ -2129,13 +2134,14 @@ function runCall(u){const turns=callTurns(u),c=CALL={i:0,ok:0,tries:0,start:Date
     $('chint').onclick=()=>say(t.text,1);
     if(!can){$('cself2').onclick=()=>{c.ok++;$('csub').textContent='';next(150)};return}
     $('cmic').disabled=false;$('cmic').onclick=()=>listenTurn(t);setTimeout(()=>{if(live()&&turns[c.i]===t&&!c.r)listenTurn(t)},400)};
-  const listenTurn=t=>{if(c.r)try{c.r.abort()}catch(e){};const m=$('cmic');m.classList.add('rec');$('cself').classList.add('on');$('cheard').textContent='Escuchando…';
+  const listenTurn=t=>{if(c.r){try{c.r.stop()}catch(e){}return}const m=$('cmic');m.classList.add('rec');$('cself').classList.add('on');$('cheard').textContent='Escuchando…';
     const off=()=>{c.r=null;m.classList.remove('rec');$('cself').classList.remove('on')};
     c.r=hear(alts=>{if(!live())return;off();const best=bestAlt(alts,t.text);
         if(score(best,t.text)>=.6){c.ok+=c.tries?.5:1;S.stats.speak++;$('cmic').disabled=true;$('cheard').innerHTML=`<b style="color:var(--ok)">¡Bien!</b> ${diff(best,t.text)}`;next(1100)}
         else{c.tries++;$('cheard').innerHTML=`Oí: “${esc(heardTxt(best,t.text))}”<br>${diff(best,t.text)}${tipHTML(best,t.text)}<br>${c.tries>=2?'<button class="btn" id="cnext">Seguir con la llamada</button>':'Casi. Toca el micrófono e inténtalo otra vez.'}`;
           if($('cnext'))$('cnext').onclick=()=>{$('cmic').disabled=true;next(0)}}},
-      ()=>{if(!live())return;off();if(selfMode)return myTurn(t);$('cheard').textContent='No te escuché. Toca el micrófono y habla.'})};
+      err=>{if(!live())return;off();if(selfMode)return myTurn(t);$('cheard').textContent=recErr(err)},
+      x=>{if(live()&&c.r)$('cheard').textContent='Escuchando… “'+heardTxt(x,t.text)+'”'})};
   $('crep').onclick=()=>{if(c.last)say(c.last,1)};
   $('chang').onclick=()=>{if(c.i<turns.length&&!confirm('¿Colgar la llamada? No se guardará el resultado.'))return;closeL()};
   step()}
@@ -2306,11 +2312,11 @@ function startTest(){const speak=!!SR&&!selfMode,steps=[{type:'tintro',kind:'Tes
     steps.push(speak?T('spk',Object.assign(li<2?repeatStep(F[1][1]):sayStep(F[1]),{nohint:1})):T('lis',meanStep(F[2],l)))});
   L={mode:'test',steps,i:0,ok:0,bad:0,total:0,score:{},ans:{},sk:{}};openL()}
 function openL(){$('lesson').classList.add('on');document.body.style.overflow='hidden';L.total=L.steps.length;render()}
-function closeL(){closeRep();if(L&&L.mode==='unit'&&L.stage!=null&&L.i<L.steps.length&&L.i>0&&!confirm('¿Salir de la etapa? Perderás el avance de esta etapa.'))return;stopCall();if(G&&G.timer)clearInterval(G.timer);G=null;$('foot').hidden=false;$('lesson').classList.remove('on');document.body.style.overflow='';hush();L=null;show()}
+function closeL(){closeRep();stopListen();if(L&&L.mode==='unit'&&L.stage!=null&&L.i<L.steps.length&&L.i>0&&!confirm('¿Salir de la etapa? Perderás el avance de esta etapa.'))return;stopCall();if(G&&G.timer)clearInterval(G.timer);G=null;$('foot').hidden=false;$('lesson').classList.remove('on');document.body.style.overflow='';hush();L=null;show()}
 let sel=null,built=[];
 function setFoot(state,html){const f=$('foot');f.className='foot'+(state?' '+state:'');$('msg').innerHTML=html||'';}
 let RT=0;
-function render(){hush();closeRep();REP=null;const tok=++RT,later=(f,ms)=>setTimeout(()=>{if(RT===tok&&L)f()},ms);
+function render(){hush();stopListen();closeRep();REP=null;const tok=++RT,later=(f,ms)=>setTimeout(()=>{if(RT===tok&&L)f()},ms);
   const st=L.steps[L.i];sel=null;built=[];setFoot('','');
   $('lBar').style.width=Math.round(L.i/L.steps.length*100)+'%';$('lBar').style.background='var(--lc)';
   const ck=$('check'),sk=$('skip');ck.textContent='Comprobar';ck.disabled=true;ck.className='btn main';sk.hidden=true;ck.onclick=check;
@@ -2354,11 +2360,13 @@ function render(){hush();closeRep();REP=null;const tok=++RT,later=(f,ms)=>setTim
 function drawSlot(st){const s=$('slot');s.innerHTML=built.map((t,k)=>`<button class="tile" data-k="${k}">${esc(st.tiles[t])}</button>`).join('');
   s.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=built.splice(+b.dataset.k,1)[0];document.querySelector(`.pool [data-t="${t}"]`).classList.remove('used');drawSlot(st)});
   $('check').disabled=!built.length}
-function listen(st){try{const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;
-  $('heard').textContent='Escuchando…';$('mic').classList.add('rec');
-  r.onresult=e=>{const alts=[...e.results[0]].map(x=>x.transcript);sel=bestAlt(alts,st.a);$('heard').textContent='Oí: “'+heardTxt(sel,st.a)+'”';$('check').disabled=false};
-  r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){selfMode=true;render()}else $('heard').textContent='No te escuché bien, toca el micrófono otra vez.'};
-  r.onend=()=>{const m=$('mic');if(m)m.classList.remove('rec')};r.start()}catch(e){selfMode=true;render()}}
+function listen(st){if(listen.r){try{listen.r.stop()}catch(e){}return}
+  const tok=RT,end=()=>{listen.r=null;const m=$('mic');if(m)m.classList.remove('rec')},here=()=>RT===tok&&L&&$('heard');
+  hush();$('heard').textContent='Escuchando… (toca otra vez para terminar)';$('mic').classList.add('rec');
+  listen.r=hear(alts=>{end();if(!here())return;sel=bestAlt(alts,st.a);$('heard').textContent='Oí: “'+heardTxt(sel,st.a)+'”';$('check').disabled=false},
+    err=>{end();if(!here())return;if(selfMode)return render();$('heard').textContent=recErr(err)},
+    t=>{if(here())$('heard').textContent='Escuchando… “'+heardTxt(t,st.a)+'”'})}
+function stopListen(){if(listen.r){const r=listen.r;listen.r=null;try{r.abort()}catch(e){}}}
 /* ---------- comparar lo que dijo el alumno con la frase: el reconocedor escribe "9:00", "$5", "it's"…
    numSay pasa cifras y horas a palabras (para mostrar y para comparar), snorm deja ambos lados en la misma forma
    (contracciones, homófonos, ortografía británica) y marks acepta palabras juntas o separadas (goodbye / good bye). */
@@ -2411,14 +2419,21 @@ function hset(heard){const R=numSay(heard),H=new Set();
     if(WNUM[w]!=null){H.add(String(WNUM[w]));if(p&&WNUM[p]>=20&&WNUM[p]%10===0&&WNUM[w]>0&&WNUM[w]<10)H.add(String(WNUM[p]+WNUM[w]))}}));
   return H}
 /* marca cada palabra de la frase (B: forma comparable, R: la misma sin homófonos, para unir palabras: good bye = goodbye) */
-const marks=(heard,B,R)=>{const H=hset(heard),j=(i,k)=>H.has(B[i]+B[k])||H.has(R[i]+R[k]);
-  return B.map((w,i)=>H.has(w)||(i+1<B.length&&j(i,i+1))||(i>0&&j(i-1,i)))};
-const tgt=t=>{const W=String(t||'').split(' ');return {W,T:W.map(w=>snorm(w)),R:W.map(w=>snorm(w,1)).flat()}};
+/* nombres propios (Ana, Leo, Sofía…): el reconocedor suele escribirlos distinto, se aceptan si se parecen */
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+const marks=(heard,B,R,P)=>{const H=hset(heard),j=(i,k)=>H.has(B[i]+B[k])||H.has(R[i]+R[k]),near=w=>[...H].some(h=>h.length>1&&lev(h,w)<=(w.length>=6?2:1));
+  return B.map((w,i)=>H.has(w)||(i+1<B.length&&j(i,i+1))||(i>0&&j(i-1,i))||(!!P&&P[i]&&!isNum(w)&&near(w)))};
+const isProper=(W,i)=>{const w=W[i].replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/,'');return i>0&&/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(w)&&!/[.!?:]["”’]?$/.test(W[i-1])};
+const tgt=t=>{const W=String(t||'').split(' '),T=W.map(w=>snorm(w));return {W,T,R:W.map(w=>snorm(w,1)).flat(),P:T.flatMap((x,i)=>x.map(()=>isProper(W,i)))}};
+/* los artículos y "and/of" cuentan la mitad: el reconocedor a veces no los escribe */
+const FW=new Set(['a','an','the','and','of']);
 /* un número equivocado (nine ↔ ten) no se acepta aunque el resto esté bien */
 const isNum=w=>/^\d+$/.test(w)||(WNUM[w]!=null&&!['one','to','for'].includes(w));
-function score(a,b){const {T,R}=tgt(b),B=T.flat();if(!B.length)return 0;const m=marks(a,B,R),r=m.filter(Boolean).length/B.length;
+function score(a,b){const {T,R,P}=tgt(b),B=T.flat();if(!B.length)return 0;const m=marks(a,B,R,P),wt=w=>FW.has(w)&&B.length>2?.5:1;
+  const r=B.reduce((x,w,i)=>x+(m[i]?wt(w):0),0)/B.reduce((x,w)=>x+wt(w),0);
   return B.some((w,i)=>!m[i]&&isNum(w))?Math.min(r,.5):r}
-const diff=(heard,target)=>{const {W,T,R}=tgt(target),m=marks(heard,T.flat(),R);let k=0;
+const diff=(heard,target)=>{const {W,T,R,P}=tgt(target),m=marks(heard,T.flat(),R,P);let k=0;
   return W.map((w,i)=>{const n=T[i].length,ok=m.slice(k,k+n).every(Boolean);k+=n;return `<span class="wd" style="color:${ok?'var(--ok)':'var(--bad)'}">${esc(w)}</span>`}).join(' ')};
 /* palabras con letras que no suenan: si no se reconocen, se explica cómo se dicen */
 const SIL={hour:['h','áuer'],honest:['h','ónest'],honor:['h','ónor'],honour:['h','ónor'],heir:['h','er'],
@@ -2429,10 +2444,29 @@ const SIL={hour:['h','áuer'],honest:['h','ónest'],honor:['h','ónor'],honour:[
   half:['l','jaf'],walk:['l','uók'],talk:['l','tók'],calm:['l','kaam'],could:['l','kud'],should:['l','shud'],would:['l','uud'],salmon:['l','sámon'],
   receipt:['p','risít'],psychology:['p','saikóloyi'],guest:['u','gest'],guess:['u','ges'],build:['u','bild'],
   sign:['g','sáin'],foreign:['g','fórin'],muscle:['c','másel'],science:['c','sáiens'],scissors:['c','sísers'],autumn:['n','ótum'],column:['n','kólum']};
-function tipHTML(heard,target){const {W,T,R}=tgt(target),m=marks(heard,T.flat(),R),out=[];let k=0;
-  W.forEach((w,i)=>{const n=T[i].length,ok=m.slice(k,k+n).every(Boolean);k+=n;const key=w.toLowerCase().replace(/[^a-z]/g,''),x=SIL[key]||SIL[key.replace(/s$/,'')],b=SIL[key]?key:key.replace(/s$/,'');
-    if(!ok&&x&&!out.some(o=>o[0]===b))out.push([b,x])});
-  return out.slice(0,2).map(([w,[l,s]])=>`<span class="ptip">💡 En <b lang="en">${esc(w)}</b> la <b>${l}</b> no suena: se dice «${s}».</span>`).join('')}
+/* sonidos que más se confunden al hablar desde el español: si el reconocedor escribió la palabra "vecina"
+   (think → sink, very → berry, ship → sheep, works → work…), se explica cómo se pronuncia */
+const CONF=[[/th/g,['s','t','f','d','z'],'«th»: saca un poco la punta de la lengua entre los dientes y sopla, como la «z» de España.'],
+  [/v/g,['b'],'«v»: apoya los dientes de arriba en el labio de abajo; no es «b».'],
+  [/sh/g,['ch','s'],'«sh»: sonido suave y largo, como cuando pides silencio: «shhh».'],
+  [/ch/g,['sh'],'«ch»: golpe corto, como en «chico».'],
+  [/ee|ea/g,['i'],'sonido largo: alarga la «ii» (sheep, no ship).'],
+  [/i(?=[^aeiouy]+e?$)/g,['ee','ea'],'«i» corta: más breve y relajada que la «i» española (ship, no sheep).'],
+  [/^y/g,['j','ch','g'],'«y» al inicio: suave, casi como una «i» rápida; no como «ll» ni «j».'],
+  [/^j/g,['y','ch'],'«j» inglesa: como «dy» con fuerza (job, just), no como la «j» española.'],
+  [/^h/g,[''],'«h» inglesa: suena como una «j» suave, de puro aire (house → «jaus»).'],
+  [/ed$/g,['','e'],'pronuncia el final «-ed» (worked → «workt», played → «pleid»).'],
+  [/s$/g,[''],'pronuncia la «s» final: cambia el significado (plurales, he/she works).']];
+function tipHTML(heard,target){const {W,T,R,P}=tgt(target),m=marks(heard,T.flat(),R,P),out=[],seen=new Set(),TR=new Set(R),key=x=>x.replace(/(.)\1/g,'$1');
+  const HK=new Map([...snorm(heard,1),...snorm(numSay(heard).d,1)].map(h=>[key(h),h]));let k=0;
+  W.forEach((w,i)=>{const n=T[i].length,ok=m.slice(k,k+n).every(Boolean);k+=n;const raw=w.toLowerCase().replace(/[^a-z]/g,'');
+    if(ok||!raw||seen.has(raw)||out.length>=2)return;seen.add(raw);
+    const b=SIL[raw]?raw:raw.replace(/s$/,''),x=SIL[b];
+    if(x){out.push(`💡 En <b lang="en">${esc(b)}</b> la <b>${x[0]}</b> no suena: se dice «${x[1]}».`);return}
+    for(const [re,subs,tip] of CONF){if(!new RegExp(re.source).test(raw))continue;
+      for(const sb of subs)for(const v of [raw.replace(re,sb),raw.replace(new RegExp(re.source),sb)]){const h=v&&v!==raw&&HK.get(key(v));
+        if(h&&!TR.has(h)){out.push(`💡 <b lang="en">${esc(raw)}</b> sonó como «${esc(h)}». ${tip}`);return}}}});
+  return out.map(t=>`<span class="ptip">${t}</span>`).join('')}
 /* la alternativa del reconocedor que más se parece a la frase, y cómo se muestra ("10:00 past 6:00" → "ten past six") */
 const bestAlt=(alts,t)=>alts.reduce((b,a)=>score(a,t)>score(b,t)?a:b,alts[0]||'');
 const heardTxt=(s,t)=>numSay(s,t).d;
