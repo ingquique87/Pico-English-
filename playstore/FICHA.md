@@ -118,16 +118,18 @@ Antes, crea dos cuentas de prueba en la app con **Crear cuenta** (correo y contr
 
 Escribe el correo y la contraseña de cada cuenta **solo en los campos de Play Console**, no en el chat ni en archivos del repositorio.
 
-**Instrucción 1** · Nombre: `Cuenta de alumno` · Otra información:
+Google pide estos datos **en inglés**.
+
+**Instrucción 1** · Nombre: `Student account` · Otra información:
 
 ```
-Cuenta de alumno. Abre la app, toca la pestaña «Entrar», escribe el correo y la contraseña de arriba y toca «Entrar». Este alumno está en el grupo de prueba del maestro. Pestañas: Aprender (niveles A1 a C1 con 3 etapas y videollamada), Temas, Vocabulario, Juegos (los que su maestro permite), Salas (salas de speaking del grupo) y Logros. Los ejercicios de habla y la videollamada piden permiso del micrófono.
+Student account. Open the app, tap the «Entrar» (Sign in) tab, enter the email and password above and tap «Entrar». This student is in the teacher's test group. The app is in Spanish, for Spanish speakers learning English. Tabs: Aprender (Learn: levels A1 to C1 with 3 stages and a video call), Temas (Topics), Vocabulario (Vocabulary), Juegos (Games allowed by the teacher), Salas (the group's speaking rooms) and Logros (Achievements). Speaking exercises and the video call ask for microphone permission.
 ```
 
-**Instrucción 2** · Nombre: `Cuenta de maestro` · Otra información:
+**Instrucción 2** · Nombre: `Teacher account` · Otra información:
 
 ```
-Cuenta de maestro. Abre la app, toca la pestaña «Entrar», escribe el correo y la contraseña de arriba y toca «Entrar». En la pestaña Grupos ve el grupo de prueba con su código, sus alumnos, el avance de cada uno y los juegos del grupo. En Salas puede crear una sala de speaking con «Nueva sala» (tema, enlace de Meet o Zoom, fecha y preguntas guía). También puede usar las lecciones igual que un alumno.
+Teacher account. Open the app, tap the «Entrar» (Sign in) tab, enter the email and password above and tap «Entrar». In the Grupos (Groups) tab the teacher sees the test group with its code, its students, each student's progress and the games allowed for the group. In Salas (Rooms) the teacher can create a speaking room with «Nueva sala» (New room): topic, Meet or Zoom link, date and guide questions. The teacher can also take the lessons like a student.
 ```
 
 ### Clasificación del contenido (cuestionario IARC)
