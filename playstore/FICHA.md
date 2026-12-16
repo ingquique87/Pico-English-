@@ -46,8 +46,8 @@ QUÉ INCLUYE
 • Vocabulario: verbos en todos sus tiempos, conectores, preposiciones de tiempo y lugar, adjetivos y adverbios, y frases de supervivencia.
 • Modo manejo: practica solo con audio mientras vas en el coche. Pico dice la frase, te deja pensar y luego te da la respuesta. Se controla con los botones del volante o del Bluetooth, sin mirar la pantalla.
 • Test de nivel adaptativo con gramática, vocabulario, escucha y habla.
-• Reto del día, rachas, puntos, estrellas y logros.
-• Repaso de tus errores para practicar lo que más te cuesta.
+• Reto del día, rachas, puntos, estrellas y más de 100 logros que se desbloquean nivel por nivel.
+• Mis errores: cada error se guarda en su sección (nivel, tema, vocabulario o juego) y lo repasas con el mismo ejercicio.
 
 PARA MAESTROS Y ESCUELAS
 • Crea grupos y comparte un código con tus alumnos.
@@ -74,6 +74,7 @@ Primera versión en Google Play.
 • 30 lecciones de Temas: trabajo, viajes y ciencias.
 • 20 juegos, Vocabulario y Modo manejo.
 • Explicación de cada respuesta y consejos de pronunciación.
+• Más de 100 logros y Mis errores guardados por sección.
 • Panel para maestros con grupos y salas de speaking.
 ```
 
