@@ -254,6 +254,15 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .aerr{color:var(--bad);font-size:14px;margin:0 0 10px}.aerr:empty{display:none}
 .aok{color:var(--ok);font-size:14px;margin:0 0 10px}.aok:empty{display:none}
 .wide{width:100%}
+.exs{border:2px solid var(--line);border-radius:18px;margin:12px 0;padding:0 14px;background:var(--card)}
+.exs>summary{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;list-style:none}.exs>summary::-webkit-details-marker{display:none}
+.exs>summary::after{content:'▾';margin-left:auto;color:var(--soft)}.exs[open]>summary::after{content:'▴'}
+.exb{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--lc) 16%,var(--bg))}.exb.t{background:var(--lc);color:#fff}.exb b{font-size:16px}.exb svg{width:30px;height:30px}
+.exh{display:flex;flex-direction:column}.exh small{color:var(--soft);font-size:13px}
+.exs .btn{margin:2px 0 8px}
+.exl{list-style:none;padding:0;margin:0 0 12px}.exl li{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 40px 10px 0;border-top:1px solid var(--line)}
+.ext{font-size:12px;font-weight:700;color:var(--lc)}.exm{font-weight:600}.exd{font-size:13px;color:var(--soft)}
+.exx{position:absolute;right:0;top:10px;width:34px;height:34px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--soft)}
 .lnk{border:0;background:none;color:var(--lnk);font-weight:600;padding:10px 0;min-height:44px}
 .or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;margin:6px 0 12px}
 .or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
@@ -8410,7 +8419,8 @@ S.stats=Object.assign({lessons:0,speak:0,listen:0,daily:0,games:0,bestTime:0,bes
 const markDay=()=>{if(S.last!==day()){S.streak=S.last===day(-1)?S.streak+1:1;S.last=day()}S.maxStreak=Math.max(S.maxStreak||0,S.streak)};
 let cloudPush=()=>{};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}cloudPush()};
-const addErr=w=>{if(!w||!w.en)return;const e=S.errs[w.en]||{es:w.es,n:0};e.n++;S.errs[w.en]=e};
+const addErr=w=>{if(!w||!w.en)return;const e=S.errs[w.en]||{es:w.es,n:0};e.n++;S.errs[w.en]=e;if(L&&L.mode==='game')logEx({type:'mc',q:'',a:w.en,word:w})};
+if(!Array.isArray(S.ex))S.ex=[];
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 if(S.last&&S.last!==day()&&S.last!==day(-1))S.streak=0;
 const $=id=>document.getElementById(id);
@@ -8484,7 +8494,7 @@ function home(){
   $('lvTitle').textContent=`${l.id} · ${l.name}`;$('lvDesc').textContent=l.desc;
   const p=pct(l),n=l.units.filter((u,i)=>S.done[l.id+'-'+i]).length;
   $('lvBar').style.width=p+'%';$('lvStat').textContent=`${n} de ${l.units.length} unidades completadas · ${p}%`;
-  $('revBtn').innerHTML=`<span class="bil">Mis errores (${S.miss.length})<small>My mistakes</small></span>`;$('revBtn').disabled=!S.miss.length;
+  $('revBtn').innerHTML=`<span class="bil">Mis errores (${S.ex.length})<small>My mistakes</small></span>`;$('revBtn').disabled=!S.ex.length;
   unitCards($('units'),l);
   drawRoute();
 }
@@ -8799,7 +8809,7 @@ const GAMES=[
 {id:'search',a:'flask',n:'Sopa de letras',d:'Encuentra 5 palabras escondidas en la cuadrícula.'},
 {id:'ear',a:'medal',n:'Oído fino',d:'Escucha una frase y elige lo que significa.'}];
 const DEF_GAMES=['time','pairs','spell'];
-const gMeta=id=>GAMES.find(g=>g.id===id);
+const gMeta=id=>GAMES.find(g=>g.id===id);let GID=null;
 const gRec=g=>g.rec?g.rec():S.stats['g_'+g.id]!=null?`Récord: ${S.stats['g_'+g.id]}`:'Aún sin récord';
 /* desbloqueo: solo aplica a alumnos con maestro; sin maestro (o sin cuenta) todo está abierto */
 const gLocked=()=>!!(CLOUD&&ME&&!isTeacher()&&ME.teacherUid);
@@ -8821,7 +8831,7 @@ function juegos(){const l=lvOf(S.lvl),i=LV.indexOf(l),v=$('v-juegos'),done=S.dai
   ${shut.length?`<details class="lvd" style="margin-top:16px"><summary>Bloqueados por tu maestro (${shut.length})</summary><div class="ggrid" style="margin-bottom:14px">${shut.map(g=>card(g,0)).join('')}</div></details>`:''}
   <p class="small">Los juegos usan palabras y frases de ${LV.slice(0,i+1).map(x=>x.id).join(', ')}. Cambia tu nivel en Aprender.</p>`;
   $('gDaily').onclick=startDaily;
-  v.querySelectorAll('.game:not([disabled])').forEach(b=>b.onclick=()=>{if(gIsOpen(b.dataset.g))GRUN[b.dataset.g]()});
+  v.querySelectorAll('.game:not([disabled])').forEach(b=>b.onclick=()=>{if(gIsOpen(b.dataset.g)){GID=b.dataset.g;GRUN[b.dataset.g]()}});
   loadUnlocks()}
 function startDaily(){const l=lvOf(S.lvl);const steps=shuf(shuf(l.units).slice(0,2).flatMap(u=>unitSteps(u,l))).slice(0,12);L={mode:'daily',steps,i:0,ok:0,bad:0,total:0};openL()}
 const poolWords=()=>{const l=lvOf(S.lvl);return LV.slice(0,LV.indexOf(l)+1).flatMap(x=>x.units.flatMap(u=>u.w))};
@@ -9096,7 +9106,7 @@ function logros(){const l=lvOf(S.lvl);setLc(l.col);if(awards().length)save();con
 const T0=(()=>{try{return performance.getEntriesByType('navigation')[0]||null}catch(e){return null}})();
 let BOOTMS=0;
 /* ---------- actualizaciones: la app compara su versión con la publicada (sw.js) y se actualiza sola */
-const APPV='pico-v42';
+const APPV='pico-v43';
 const UPD={t:0,start:Date.now(),busy:false};
 const updMsg=t=>{const e=$('abupd');if(e)e.textContent=t};
 const busyUI=()=>!!L||$('drive').classList.contains('on');
@@ -9157,7 +9167,7 @@ function errList(){return Object.entries(S.errs||{}).map(([en,v])=>({en,es:v.es|
 function pushNow(){if(!db||!ME||DELETING)return Promise.resolve();clearTimeout(pushT);
   return db.collection('progress').doc(ME.uid).set({uid:ME.uid,name:ME.name,role:ME.role,groupId:ME.groupId||null,teacherUid:ME.teacherUid||null,
     xp:S.xp||0,streak:S.streak||0,maxStreak:S.maxStreak||0,last:S.last||'',lvl:S.lvl||'A1',done:S.done||{},stg:S.stg||{},badges:S.badges||[],stats:S.stats||{},
-    test:S.test||null,vc:S.vc||{},errs:errList(),miss:(S.miss||[]).slice(0,50),lastSeen:ts()}).catch(()=>{})}
+    test:S.test||null,vc:S.vc||{},errs:errList(),ex:(S.ex||[]).slice(-150),lastSeen:ts()}).catch(()=>{})}
 cloudPush=()=>{if(!db||!ME)return;clearTimeout(pushT);pushT=setTimeout(pushNow,1500)};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pushNow()});
 window.addEventListener('online',()=>pushNow());
@@ -9170,7 +9180,7 @@ function mergeCloud(c){if(!c)return;
   (c.badges||[]).forEach(b=>{if(!S.badges.includes(b))S.badges.push(b)});
   Object.entries(c.stats||{}).forEach(([k,v])=>{const a=S.stats[k]||0;S.stats[k]=(k==='bestPairs'||k==='g_apairs')?(a&&v?Math.min(a,v):a||v||0):Math.max(a,v||0)});
   (c.errs||[]).forEach(e=>{const m=S.errs[e.en];if(!m||m.n<e.n)S.errs[e.en]={es:e.es,n:e.n}});
-  (c.miss||[]).forEach(w=>{if(w&&w.en&&!S.miss.some(x=>x.en===w.en))S.miss.push(w)});
+  (c.ex||[]).forEach(e=>{if(e&&e.id&&e.sec&&!S.ex.some(x=>x.id===e.id))S.ex.push(e)});exMigrate(c.miss);
   if(c.test&&(!S.test||(c.test.at||0)>(S.test.at||0)))S.test=c.test;
   if(c.lvl&&!Object.keys(S.done).length)S.lvl=c.lvl;
   try{awards()}catch(e){}}
@@ -9254,6 +9264,7 @@ const NETMSG='Sin conexión a internet. Podrás entrar en cuanto vuelva la seña
 const netNote=()=>{const n=$('anet');if(n)n.textContent=navigator.onLine?'':NETMSG};
 window.addEventListener('online',netNote);window.addEventListener('offline',netNote);
 async function boot(){
+  if(S.miss&&S.miss.length){exMigrate(S.miss);S.miss=[];save()}
   try{if(awards().length)save()}catch(e){}
   if(!CLOUD){show();return}
   // Con sesión guardada se entra directo; sin sesión, la pantalla de acceso aparece al instante aunque no haya internet.
@@ -9416,7 +9427,7 @@ function runCall(u){const turns=callTurns(u),c=CALL={i:0,ok:0,tries:0,start:Date
     const off=()=>{c.r=null;m.classList.remove('rec');$('cself').classList.remove('on')};
     c.r=hear(alts=>{if(!live())return;off();const best=bestAlt(alts,t.text);
         if(score(best,t.text)>=.6){c.ok+=c.tries?.5:1;S.stats.speak++;$('cmic').disabled=true;$('cheard').innerHTML=`<b style="color:var(--ok)">¡Bien!</b> ${diff(best,t.text)}`;next(1100)}
-        else{c.tries++;$('cheard').innerHTML=`Oí: “${esc(heardTxt(best,t.text))}”<br>${diff(best,t.text)}${tipHTML(best,t.text)}<br>${c.tries>=2?'<button class="btn" id="cnext">Seguir con la llamada</button>':'Casi. Toca el micrófono e inténtalo otra vez.'}`;
+        else{c.tries++;if(c.tries===1)logEx({type:'speak',kind:'Repite la línea de la videollamada',mode:'repeat',a:t.text});$('cheard').innerHTML=`Oí: “${esc(heardTxt(best,t.text))}”<br>${diff(best,t.text)}${tipHTML(best,t.text)}<br>${c.tries>=2?'<button class="btn" id="cnext">Seguir con la llamada</button>':'Casi. Toca el micrófono e inténtalo otra vez.'}`;
           if($('cnext'))$('cnext').onclick=()=>{$('cmic').disabled=true;next(0)}}},
       err=>{if(!live())return;off();if(selfMode)return myTurn(t);$('cheard').textContent=recErr(err)},
       x=>{if(live()&&c.r)$('cheard').textContent='Escuchando… “'+heardTxt(x,t.text)+'”'})};
@@ -9547,7 +9558,7 @@ const sayStep=([es,en])=>({type:'speak',kind:'Habla: dilo en inglés',mode:'say'
 function startPractice(what){const l=lvOf(S.lvl),F=shuf(levelF(l)),W=l.units.flatMap(u=>u.w);let st=[];
   if(what==='listen'){st=[...shuf(l.units).slice(0,5).map(dialogStep),...F.slice(0,3).map(x=>dictStep(x[1],l)),...F.slice(3,6).map(x=>meanStep(x,l)),...shuf(W).slice(0,2).map(w=>wordListen(W,w))]}
   else{const D=shuf(l.units.flatMap(u=>u.d));st=[...F.slice(0,4).map(x=>repeatStep(x[1])),...F.slice(4,8).map(sayStep),...D.slice(0,3).map(x=>repeatStep(x,'Repite la línea del diálogo')),...shuf(W).slice(0,2).map(w=>repeatStep(w.en,'Pronuncia la palabra'))]}
-  L={mode:'practice',steps:shuf(st),i:0,ok:0,bad:0,total:0};openL()}
+  L={mode:'practice',what,steps:shuf(st),i:0,ok:0,bad:0,total:0};openL()}
 const isBig=u=>!!(u&&u.w.length>=16&&u.q.length>=12&&u.f.length>=8&&u.d&&u.d2&&u.dq2);
 /* lecciones de Temas: 8 palabras, 7+ preguntas, 6 frases y 2 diálogos → 3 etapas cortas (12 preguntas) y videollamada */
 const isTema=u=>!!(u&&!isBig(u)&&u.w.length>=8&&u.q.length>=7&&u.f.length>=6&&u.d&&u.d2&&u.dq2);
@@ -9591,9 +9602,60 @@ function openSheet(l,i){const u=l.units[i],key=l.id+'-'+i,a=stagesOf(key),N=[0,1
   $('theo').onclick=()=>{$('foot').hidden=false;L={mode:'theory',l,i,unit:u,steps:[{type:'intro',kind:'Explicación'}],i:0,ok:0,bad:0,total:1};render();const ck=$('check');ck.textContent='Volver a las etapas';ck.onclick=()=>openSheet(l,i)}}
 function startStage(l,i,k){const u=l.units[i];$('foot').hidden=false;
   L={mode:'unit',key:l.id+'-'+i,unit:u,l,ui:i,stage:k,steps:[...(k<2?[{type:'intro',kind:`Etapa ${k+1} · ${STG[k].n}`}]:[]),...stageSteps(u,l,k)],i:0,ok:0,bad:0,total:0};render()}
-function startReview(){const pool=shuf(S.miss).slice(0,10);const all=LV.flatMap(l=>l.units.flatMap(u=>u.w));
-  const steps=pool.map(w=>{const wr=shuf(all.filter(x=>x.en!==w.en)).slice(0,3);return Math.random()<.5?mc('Repaso',`¿Qué significa “${w.en}”?`,w.es,wr.map(x=>x.es),{speak:w.en,word:w}):mc('Repaso',`¿Cómo se dice “${w.es}”?`,w.en,wr.map(x=>x.en),{word:w})});
-  L={mode:'review',steps,i:0,ok:0,bad:0,total:0};openL()}
+/* ---------- mis errores: cada error se guarda con su sección (nivel, Tema, Vocabulario o Juegos), dónde fue
+   y el ejercicio tal como era, para repetirlo. Al responderlo bien en el repaso se quita. */
+const TYX={voc:'Vocabulario',gram:'Gramática',lis:'Escucha',spk:'Habla',frase:'Frases'};
+const EXK=['type','kind','q','a','opts','speak','sub','mode','es','lines','audio','sayA','notext','nohint','echo','tiles','grid'];
+const exType=st=>st.type==='speak'?'spk':st.type==='mc'?(/___/.test(st.q||'')?'gram':'voc'):st.word||st.type==='pic'?'voc':st.type==='listen'||st.type==='dialog'?'lis':'frase';
+function exSec(st){if(!L)return null;const m=L.mode;
+  if(m==='unit'||m==='call'){const [k,n]=(L.key||'').split('-'),i=+n,l=LV.find(x=>x.id===k)||TOP.find(x=>x.id===k),u=l&&l.units[i];
+    return u?{sec:k,where:uLabel(l,i)+' · '+u.t+(m==='call'?' · Videollamada':'')}:null}
+  if(m==='daily')return {sec:S.lvl,where:'Reto del día'};
+  if(m==='practice')return {sec:S.lvl,where:L.what==='listen'?'Práctica de escucha':'Práctica de habla'};
+  if(m==='test')return st.lv?{sec:st.lv,where:'Test de nivel'}:null;
+  if(m==='vocab'){const v=VOC.find(x=>x.k===L.sec);return {sec:'voc',where:v?v.n:'Vocabulario'}}
+  if(m==='game'){const g=GID&&gMeta(GID);return {sec:'game',where:g?g.n:'Juegos'}}
+  return null}
+function logEx(st,ctx){if(!st)return;ctx=ctx||exSec(st);if(!ctx)return;const t=exType(st),w=t==='voc'&&st.word,
+    id=w?'w|'+w.en:t+'|'+(st.q||st.es||'')+'|'+st.a;
+  let e=S.ex.find(x=>x.id===id);
+  if(e){e.n++;e.at=Date.now();e.sec=ctx.sec;e.where=ctx.where}
+  else{e={id,sec:ctx.sec,where:ctx.where,t,n:1,at:Date.now()};if(w)e.w={en:w.en,es:w.es};else{e.st={};EXK.forEach(k=>{if(st[k]!=null)e.st[k]=st[k]})}S.ex.push(e)}
+  // Límite: 40 por sección y 300 en total; se van los más antiguos.
+  const per=S.ex.filter(x=>x.sec===e.sec);if(per.length>40){const old=per.sort((a,b)=>a.at-b.at)[0];S.ex.splice(S.ex.indexOf(old),1)}
+  if(S.ex.length>300){S.ex.sort((a,b)=>a.at-b.at);S.ex.splice(0,S.ex.length-300)}}
+// Los errores de antes (solo palabras, en S.miss) pasan a su sección buscando la unidad donde está la palabra.
+function exMigrate(list){(list||[]).forEach(w=>{if(!w||!w.en||S.ex.some(x=>x.id==='w|'+w.en))return;let ctx={sec:'other',where:'Errores anteriores'};
+  for(const l of [...LV,...TOP]){const i=l.units.findIndex(u=>u.w.some(x=>x.en===w.en));if(i>=0){ctx={sec:l.id,where:uLabel(l,i)+' · '+l.units[i].t};break}}
+  S.ex.push({id:'w|'+w.en,sec:ctx.sec,where:ctx.where,t:'voc',n:1,at:Date.now(),w:{en:w.en,es:w.es||''}})})}
+const EXS=()=>[...LV.map(l=>({k:l.id,n:l.id+' · '+l.name,col:l.col,tag:l.id})),...TOP.map(t=>({k:t.id,n:'Temas · '+t.name,col:t.col,art:t.art})),
+  {k:'voc',n:'Vocabulario',col:'--b1',art:'abc'},{k:'game',n:'Juegos',col:'--a2',art:'cards'},{k:'other',n:'Otros',col:'--b2',art:'puzzle'}];
+function exTxt(e){if(e.w)return [`${e.w.en} = ${e.w.es}`,''];const st=e.st||{};
+  if(st.type==='mc'&&/___/.test(st.q||''))return [st.q,'Respuesta: '+st.a];
+  if(st.type==='speak')return [st.a,st.es?'«'+st.es+'»':''];
+  if(st.type==='build')return [st.a,st.audio?'Dictado':st.q?'«'+st.q+'»':''];
+  if(st.type==='dialog')return [st.q,'Respuesta: '+st.a];
+  if(st.type==='listen')return [st.speak||st.a,st.speak&&st.a!==st.speak?'Respuesta: '+st.a:''];
+  return [st.q||st.a,'Respuesta: '+st.a]}
+function openErrs(openK){const secs=EXS().map(s=>({...s,list:S.ex.filter(e=>e.sec===s.k).sort((a,b)=>b.n-a.n||b.at-a.at)})).filter(s=>s.list.length);
+  setLc('--b2');L={mode:'errs'};$('lesson').classList.add('on');document.body.style.overflow='hidden';$('foot').hidden=true;$('lBar').style.width='0';
+  if(!secs.length){$('stage').innerHTML=`<div class="pop"><div class="kind">Mis errores · My mistakes</div><div class="mas"><span class="say2">All clear!</span>${parrot(130)}</div><h2 class="q">No tienes errores guardados</h2><p class="small">Cuando te equivoques en una lección, un juego o Vocabulario, el ejercicio se guarda aquí, en su sección, para que lo repases.</p></div>`;return}
+  const cnt=l=>Object.entries(l.reduce((a,e)=>(a[e.t]=(a[e.t]||0)+1,a),{})).map(([t,n])=>`${TYX[t]} ${n}`).join(' · ');
+  $('stage').innerHTML=`<div class="pop"><div class="kind">Mis errores · My mistakes</div><h2 class="q">Mis errores</h2>
+  <p class="small">${S.ex.length} ${S.ex.length===1?'error guardado':'errores guardados'} en ${secs.length} ${secs.length===1?'sección':'secciones'}. Repasa una sección o todo; cuando respondes bien un error, se quita de la lista.</p>
+  <button class="btn main wide" data-rev="">Repasar todo · ${Math.min(10,S.ex.length)} al azar</button>
+  ${secs.map(s=>`<details class="exs" style="--lc:var(${s.col})"${s.k===openK?' open':''}><summary><span class="exb${s.tag?' t':''}">${s.tag?`<b>${s.tag}</b>`:art(s.art)}</span><span class="exh"><b>${esc(s.n)}</b><small>${s.list.length} ${s.list.length===1?'error':'errores'} · ${cnt(s.list)}</small></span></summary>
+    <button class="btn main wide" data-rev="${s.k}">Repasar esta sección · ${Math.min(10,s.list.length)}</button>
+    <ul class="exl">${s.list.map(e=>{const [m,d]=exTxt(e);return `<li><span class="ext">${TYX[e.t]}</span><span class="exm"${e.w?' lang="en"':''}>${esc(m)}</span><span class="exd">${d?esc(d)+' · ':''}${esc(e.where)}${e.n>1?` · ${e.n} veces`:''}</span><button class="exx" data-del="${esc(e.id)}" data-s="${s.k}" aria-label="Quitar de la lista">✕</button></li>`}).join('')}</ul></details>`).join('')}</div>`;
+  $('stage').scrollTop=0;
+  $('stage').querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>startReview(b.dataset.rev||null));
+  $('stage').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.ex=S.ex.filter(x=>x.id!==b.dataset.del);save();openErrs(b.dataset.s)})}
+function startReview(sec){const pool=S.ex.filter(e=>!sec||e.sec===sec);if(!pool.length)return openErrs();
+  const pick=shuf(shuf(pool).sort((a,b)=>b.n-a.n).slice(0,10)),all=[...LV,...TOP].flatMap(l=>l.units.flatMap(u=>u.w));
+  const steps=pick.map(e=>{if(e.w){const w=e.w,wr=shuf(all.filter(x=>x.en!==w.en&&x.es!==w.es)).slice(0,3);
+      return {...(Math.random()<.5?mc('Repaso · Vocabulario',`¿Qué significa “${w.en}”?`,w.es,wr.map(x=>x.es),{speak:w.en}):mc('Repaso · Vocabulario',`¿Cómo se dice “${w.es}”?`,w.en,wr.map(x=>x.en))),word:w,exid:e.id}}
+    const st={...e.st,kind:'Repaso · '+(e.st.kind||TYX[e.t]),exid:e.id};if(st.opts)st.opts=shuf(st.opts);if(st.tiles)st.tiles=shuf(st.tiles);return st});
+  setLc('--b2');$('foot').hidden=false;L={mode:'review',sec,steps,i:0,ok:0,bad:0,total:0};openL()}
 const SKN={gram:'Gramática',voc:'Vocabulario',lis:'Escucha',spk:'Habla'};
 function startTest(){const speak=!!SR&&!selfMode,steps=[{type:'tintro',kind:'Test de nivel · Placement test'}];
   LV.forEach((l,li)=>{const us=shuf(l.units),F=shuf(levelF(l)),W=l.units.flatMap(u=>u.w),w=shuf(W)[0],
@@ -9769,10 +9831,10 @@ function check(){
   else good=sel===st.a;
   if(st.lv){L.score[st.lv]=(L.score[st.lv]||0)+(good?1:0);L.ans[st.lv]=(L.ans[st.lv]||0)+1;const k=L.sk[st.sk]=L.sk[st.sk]||[0,0];k[0]+=good?1:0;k[1]++}
   sfx(good?'ok':'bad');
-  if(good){L.ok++;S.xp+=10;if(st.type==='speak')S.stats.speak++;else if(st.type==='listen'||st.type==='dialog'||st.audio)S.stats.listen++;if(L.mode==='review'&&st.word)S.miss=S.miss.filter(w=>w.en!==st.word.en);
+  if(good){L.ok++;S.xp+=10;if(st.type==='speak')S.stats.speak++;else if(st.type==='listen'||st.type==='dialog'||st.audio)S.stats.listen++;if(L.mode==='review'&&st.exid)S.ex=S.ex.filter(x=>x.id!==st.exid);
     setFoot('good',st.type==='speak'?(sel?`<b>¡Bien dicho!</b>${diff(sel,st.a)}${tipHTML(sel,st.a)}`:`<b>¡Muy bien!</b>${st.mode==='say'?'Se dice: '+esc(st.a):'Sigue practicando en voz alta.'}`)
       :`<b>¡Correcto!</b>${st.type==='mc'&&!st.word?esc(st.q.replace('___',st.a)):''}`)}
-  else{L.bad++;addErr(st.word);if(st.word&&!S.miss.some(w=>w.en===st.word.en))S.miss.push(st.word);
+  else{L.bad++;addErr(st.word);if(L.mode==='review'){const e=st.exid&&S.ex.find(x=>x.id===st.exid);if(e){e.n++;e.at=Date.now()}}else if(!st.retry)logEx(st);
     if(L.mode!=='test'&&!st.retry)L.steps.push({...st,retry:1,opts:st.opts&&shuf(st.opts),tiles:null});
     setFoot('wrong',st.type==='speak'?`<b>Casi. Se dice:</b>${diff(sel||'',st.a)}<br><span class="small">Oí: “${esc(heardTxt(sel||'',st.a))}”. Las palabras en rojo no se entendieron.</span>${tipHTML(sel||'',st.a)}`:`<b>Respuesta correcta:</b>${esc(answer)}`)}
   const full=st.q?st.q.replace('___',st.a).replace(/\s*\([^)]*\)/g,''):'';
@@ -10066,10 +10128,11 @@ function finish(){
     g.innerHTML=h;setFoot('','');ck.textContent='Volver al inicio';ck.disabled=false;ck.onclick=()=>{L=null;closeL()};
     if($('nxs'))$('nxs').onclick=()=>startStage(lv,ui,nx);if($('nvc'))$('nvc').onclick=()=>startCall(lv,ui);$('tosheet').onclick=()=>openSheet(lv,ui);return}
   g.innerHTML=h;setFoot('','');ck.textContent='Volver al inicio';ck.disabled=false;ck.onclick=closeL;
+  if(L.mode==='review'&&S.ex.length){const sc=L.sec&&S.ex.some(e=>e.sec===L.sec)?L.sec:null;ck.textContent='Volver a Mis errores';ck.onclick=()=>openErrs(sc)}
 }
 $('close').onclick=closeL;
-$('driveBtn').onclick=openDrive;$('testBtn').onclick=startTest;$('lisBtn').onclick=()=>startPractice('listen');$('spkBtn').onclick=()=>startPractice('speak');$('revBtn').onclick=startReview;
-document.addEventListener('keydown',e=>{if(!L)return;if(e.key==='Escape')closeL();if(L.mode==='game'||L.mode==='sheet'||L.mode==='call')return;if(e.key==='Enter'&&!$('check').disabled&&document.activeElement.tagName!=='BUTTON')$('check').click();
+$('driveBtn').onclick=openDrive;$('testBtn').onclick=startTest;$('lisBtn').onclick=()=>startPractice('listen');$('spkBtn').onclick=()=>startPractice('speak');$('revBtn').onclick=()=>openErrs();
+document.addEventListener('keydown',e=>{if(!L)return;if(e.key==='Escape')closeL();if(L.mode==='game'||L.mode==='sheet'||L.mode==='call'||L.mode==='errs'||!L.steps)return;if(e.key==='Enter'&&!$('check').disabled&&document.activeElement.tagName!=='BUTTON')$('check').click();
   const st=L.steps[L.i];if(st&&/^[1-4]$/.test(e.key)){const b=$('stage').querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}});
 boot();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
