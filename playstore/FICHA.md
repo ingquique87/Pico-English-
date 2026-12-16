@@ -109,21 +109,25 @@ Títulos de las capturas:
 ### Anuncios
 **No**, la app no contiene anuncios.
 
-### Acceso a la app
-Elige **«Todas las funciones o algunas de ellas están restringidas»** y agrega instrucciones.
+### Acceso a la app (ahora se llama «Detalles de acceso»)
+Responde **Sí** (la app pide iniciar sesión al abrirla) y agrega **dos instrucciones**, una por cuenta.
 
-Antes, crea dos cuentas de prueba en la app (no uses tu cuenta personal):
-1. Una cuenta de **maestro**. Crea un grupo y anota su código.
+Antes, crea dos cuentas de prueba en la app con **Crear cuenta** (correo y contraseña, no Google; los revisores no pueden crear cuentas):
+1. Una cuenta de **maestro**. En Grupos crea un grupo y anota su código.
 2. Una cuenta de **alumno** que se una a ese grupo con el código.
 
-En Play Console, escribe el correo y la contraseña de cada cuenta **solo en los campos de Play Console**, no en el chat ni en archivos del repositorio. Texto para el campo de instrucciones:
+Escribe el correo y la contraseña de cada cuenta **solo en los campos de Play Console**, no en el chat ni en archivos del repositorio.
+
+**Instrucción 1** · Nombre: `Cuenta de alumno` · Otra información:
 
 ```
-La app funciona sin cuenta, pero el panel del maestro, los grupos, las salas de speaking y la sincronización del avance necesitan iniciar sesión.
-1. Abre la app y toca «Entrar con correo».
-2. Cuenta de alumno: ve el avance en Aprender, los juegos de su grupo en Juegos y las salas en Salas.
-3. Cuenta de maestro: en Grupos ve a sus alumnos, su avance, los juegos permitidos y las salas de speaking.
-Los ejercicios de habla piden permiso del micrófono.
+Cuenta de alumno. Abre la app, toca la pestaña «Entrar», escribe el correo y la contraseña de arriba y toca «Entrar». Este alumno está en el grupo de prueba del maestro. Pestañas: Aprender (niveles A1 a C1 con 3 etapas y videollamada), Temas, Vocabulario, Juegos (los que su maestro permite), Salas (salas de speaking del grupo) y Logros. Los ejercicios de habla y la videollamada piden permiso del micrófono.
+```
+
+**Instrucción 2** · Nombre: `Cuenta de maestro` · Otra información:
+
+```
+Cuenta de maestro. Abre la app, toca la pestaña «Entrar», escribe el correo y la contraseña de arriba y toca «Entrar». En la pestaña Grupos ve el grupo de prueba con su código, sus alumnos, el avance de cada uno y los juegos del grupo. En Salas puede crear una sala de speaking con «Nueva sala» (tema, enlace de Meet o Zoom, fecha y preguntas guía). También puede usar las lecciones igual que un alumno.
 ```
 
 ### Clasificación del contenido (cuestionario IARC)
@@ -194,8 +198,8 @@ Responde **No** en todas.
 ### Después de subir el `.aab`: la huella de Google
 Google vuelve a firmar la app con su propia clave. Si no agregas esa huella, la app descargada de Play mostrará la barra con la dirección arriba.
 
-1. Play Console → **Prueba y lanzamiento → Configuración → Integridad de la app → Firma de apps**.
-2. Copia el **certificado SHA-256 de la clave de firma de apps** (son 32 pares de letras y números separados por `:`). No es secreto.
+1. Play Console → **Protegido con Play → Protección de Play Store → Administrar la firma de apps de Play**.
+2. Copia la **huella SHA-256 del certificado** de la clave de firma de la app (clásica y poscuántica) (son 32 pares de letras y números separados por `:`). No es secreto.
 3. Mándamelo, o agrégalo tú en el repositorio `picoenglish.github.io`, archivo `.well-known/assetlinks.json`, junto a la huella que ya está:
 
 ```json
