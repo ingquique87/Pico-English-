@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que abra al instante, con o sin internet.
-const CACHE = 'pico-v43';
+const CACHE = 'pico-v44';
 const FILES = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 // Librerías de Firebase (misma versión que FBV en la plantilla): se guardan al instalar, si hay conexión.
 const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';

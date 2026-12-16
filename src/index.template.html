@@ -1932,7 +1932,7 @@ function aboutHTML(){const f=n=>(n/1000).toFixed(1).replace('.',',')+' s';
   ${row('Funciona sin internet',sw?'Sí':'Todavía no (abre la app con internet una vez)')}
   ${ME&&(ADMINS.includes(ME.uid)||ADM.is===true)?row('Tu ID de usuario',`<code class="uid">${esc(ME.uid)}</code> <button class="btn" id="cpuid">Copiar</button>`):''}
   ${row('Soporte',`<a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Pico English')}">${SUPPORT}</a>`)}
-  </dl><p class="abupd"><button class="btn" id="abchk">Buscar actualización</button> <span class="small" id="abupd" role="status"></span></p><p class="small"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p><p class="small abcp">© ${new Date().getFullYear()} Pico English. Todos los derechos reservados.</p></div></details>`}
+  </dl><p class="abupd"><button class="btn" id="abchk">Buscar actualización</button> <span class="small" id="abupd" role="status"></span></p><p class="small"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="terminos.html" target="_blank" rel="noopener">Condiciones</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p><p class="small abcp">© ${new Date().getFullYear()} Pico English. Todos los derechos reservados.</p></div></details>`}
 
 /* ---------- cuentas, grupos y panel del maestro (Firebase) ---------- */
 const CFG=window.PICO_FIREBASE||null;
@@ -1985,7 +1985,7 @@ function authScreen(mode,d={}){authMode=mode;const a=$('auth');a.classList.add('
     <div class="or">o</div><button type="button" class="btn wide" id="gbtn">Continuar con Google</button>`}
   else if(mode==='reset')h=`<h2>Recuperar contraseña</h2><p class="small">Te enviaremos un enlace para crear una nueva.</p><form id="af" novalidate><label class="fld">Correo<input id="ae" type="email" autocomplete="email" value="${esc(d.email||'')}"></label><p class="aerr" id="aerr" role="alert">${esc(d.err||'')}</p><p class="aok" id="aok" role="status"></p><button class="btn main wide" id="asub">Enviar enlace</button></form><button type="button" class="lnk" data-m="login">← Volver</button>`;
   else if(mode==='profile')h=`<h2>Completa tu perfil</h2><p class="small">${esc(d.email||'')}</p><form id="af" novalidate><label class="fld">Nombre<input id="an" autocomplete="name" maxlength="60" value="${esc(d.name||'')}"></label>${roleHTML(d.role)}${codeHTML(d.code,d.grp)}<p class="aerr" id="aerr" role="alert">${esc(d.err||'')}</p><button class="btn main wide" id="asub">Continuar</button></form><button type="button" class="lnk" id="other">Usar otra cuenta</button>`;
-  a.innerHTML=`<div class="authc"><div class="ahead">${parrot(72)}<h1>Pico English<small>Del A1 al C1, parada a parada</small></h1></div><div class="acard pop">${h}</div><p class="alinks"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminar cuenta</a></p></div>`;
+  a.innerHTML=`<div class="authc"><div class="ahead">${parrot(72)}<h1>Pico English<small>Del A1 al C1, parada a parada</small></h1></div><div class="acard pop">${h}</div><p class="alinks"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="terminos.html" target="_blank" rel="noopener">Condiciones</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminar cuenta</a></p></div>`;
   a.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>authScreen(b.dataset.m,{email:fv('ae')}));
   const roleSync=()=>{const r=a.querySelector('input[name=role]:checked'),c=$('codef'),ci=$('codein');if(c)c.hidden=!!r&&r.value==='teacher';if(ci)ci.hidden=pickGrp()==='no'};
   a.querySelectorAll('input[name=role],input[name=grp]').forEach(r=>r.onchange=roleSync);roleSync();
@@ -2093,7 +2093,7 @@ function acctHTML(){if(!CLOUD||!ME)return '';const t=isTeacher();
   ${usesPassword()?'<label class="fld">Tu contraseña<input id="dpw" type="password" autocomplete="current-password"></label>':'<p class="small">Te pediremos confirmar con tu cuenta de Google.</p>'}
   <p class="aerr" id="derr" role="alert"></p><button class="btn danger" id="dgo"${auth&&db?'':' disabled title="Necesitas conexión"'}>Eliminar mi cuenta para siempre</button>
   <p class="small">¿Problemas para eliminarla? Escribe a <a href="mailto:${SUPPORT}?subject=${encodeURIComponent('Eliminar mi cuenta de Pico English')}">${SUPPORT}</a>.</p></details>
-  <p class="small alinks2"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p>`}
+  <p class="small alinks2"><a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> · <a href="terminos.html" target="_blank" rel="noopener">Condiciones</a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener">Eliminación de datos</a></p>`}
 function bindAcct(){
   if($('dgo'))$('dgo').onclick=async()=>{const err=t=>{$('derr').textContent=t};err('');
     if($('dconf').value.trim().toUpperCase()!=='ELIMINAR')return err('Escribe ELIMINAR para confirmar.');

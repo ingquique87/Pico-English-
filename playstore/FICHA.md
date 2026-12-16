@@ -23,6 +23,7 @@ Todo lo que se escribe o sube en Play Console para publicar la app. Los textos e
 | Sitio web | https://picoenglish.github.io/Pico-English-/ |
 | Política de privacidad | https://picoenglish.github.io/Pico-English-/privacidad.html |
 | Eliminación de cuenta | https://picoenglish.github.io/Pico-English-/eliminar-cuenta.html |
+| Condiciones del servicio | https://picoenglish.github.io/Pico-English-/terminos.html |
 | Paquete (ID de la app) | `io.github.picoenglish.twa` |
 
 ## 2. Descripción breve (máx. 80 caracteres)
