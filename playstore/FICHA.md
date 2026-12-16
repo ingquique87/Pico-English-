@@ -156,29 +156,34 @@ Responde **No** en todas.
 
 ### Seguridad de los datos (Data safety)
 
-**Preguntas generales**
+La app pide iniciar sesión al abrirla, así que nombre, correo, ID de usuario y avance son **obligatorios**. Los reportes de problemas y las salas son **opcionales** (solo si el usuario los envía o las crea). No hay analíticas, anuncios ni SDK de terceros.
+
+**Seguridad y recopilación de datos**
 
 | Pregunta | Respuesta |
 |---|---|
 | ¿Recopila o comparte datos del usuario? | Sí |
 | ¿Todos los datos se cifran en tránsito? | Sí (HTTPS) |
-| ¿Los usuarios pueden pedir que se borren sus datos? | Sí |
-| ¿Se compromete con la política de Familias? | No (público 13+) |
-| ¿Revisión de seguridad independiente? | No |
+| Métodos para crear cuenta | Nombre de usuario y contraseña · OAuth (Google) |
+| Enlace para borrar la cuenta | `https://picoenglish.github.io/Pico-English-/eliminar-cuenta.html` |
+| ¿Pueden pedir que se borren datos sin borrar la cuenta? | No |
 
-**Datos que se recopilan** (ninguno se comparte con terceros; Firebase y GitHub son proveedores de servicio y Google no los cuenta como «compartir»):
+**Datos que se recopilan** (ninguno se comparte: Firebase y GitHub son proveedores de servicio y Google no los cuenta como «compartir»):
 
-| Tipo de dato | ¿Obligatorio? | Para qué | Nota |
+| Tipo de dato | ¿Efímero? | ¿Obligatorio? | Para qué |
 |---|---|---|---|
-| Información personal → **Nombre** | Opcional | Funcionalidad de la app, Administración de la cuenta | Solo si crea cuenta |
-| Información personal → **Dirección de correo electrónico** | Opcional | Funcionalidad de la app, Administración de la cuenta | Solo si crea cuenta |
-| Información personal → **ID de usuario** | Opcional | Funcionalidad de la app, Administración de la cuenta | ID de la cuenta de Firebase |
-| Actividad en la app → **Interacciones con la app** | Opcional | Funcionalidad de la app | Avance, estrellas, errores, test de nivel, videollamadas |
-| Actividad en la app → **Otro contenido generado por el usuario** | Opcional | Funcionalidad de la app | Comentario y respuesta de los reportes de problemas |
-| Información y rendimiento de la app → **Diagnóstico** | Opcional | Funcionalidad de la app | Versión de la app y tipo de navegador en los reportes |
+| Información personal → **Nombre** | No | Obligatorio | Funcionalidad de la app, Administración de la cuenta |
+| Información personal → **Dirección de correo electrónico** | No | Obligatorio | Funcionalidad de la app, Administración de la cuenta |
+| Información personal → **ID de usuario** | No | Obligatorio | Funcionalidad de la app, Administración de la cuenta |
+| Audio → **Grabaciones de voz o sonido** | **Sí** | Opcional | Funcionalidad de la app |
+| Actividad en la app → **Interacciones con la app** | No | Obligatorio | Funcionalidad de la app |
+| Actividad en la app → **Otro contenido generado por el usuario** | No | Opcional | Funcionalidad de la app |
+| Información y rendimiento de la app → **Diagnóstico** | No | Opcional | Estadísticas |
 
-- **«Opcional»** porque la app se puede usar sin cuenta y los reportes solo se envían si el alumno los manda.
-- **Audio:** no lo declares como recopilado. Los ejercicios de habla usan el reconocimiento de voz del sistema (Chrome/Android), y Pico English no recibe ni guarda el audio. Si prefieres declararlo por precaución, marca **Audio → Grabaciones de voz o sonido**, «Se procesa de forma efímera», para Funcionalidad de la app.
+- **Interacciones con la app:** avance, estrellas, errores, test de nivel, videollamadas y logros (el maestro ve el avance de sus alumnos).
+- **Otro contenido generado por el usuario:** salas de speaking que escriben los maestros y el comentario de los reportes.
+- **Diagnóstico:** versión de la app y tipo de navegador que van en los reportes.
+- **Audio:** los ejercicios de habla usan el reconocimiento de voz del sistema (Chrome/Android); Pico English no recibe ni guarda el audio. Se declara como efímero por precaución (los datos efímeros no se muestran en la ficha).
 - **No se recopila:** ubicación, contactos, fotos, archivos, calendario, información financiera, de salud, ni identificadores de publicidad.
 
 ---
