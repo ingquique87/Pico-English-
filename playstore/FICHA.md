@@ -123,7 +123,7 @@ Google pide estos datos **en inglés**.
 **Instrucción 1** · Nombre: `Student account` · Otra información:
 
 ```
-Student account. Open the app, tap the «Entrar» (Sign in) tab, enter the email and password above and tap «Entrar». This student is in the teacher's test group. The app is in Spanish, for Spanish speakers learning English. Tabs: Aprender (Learn: levels A1 to C1 with 3 stages and a video call), Temas (Topics), Vocabulario (Vocabulary), Juegos (Games allowed by the teacher), Salas (the group's speaking rooms) and Logros (Achievements). Speaking exercises and the video call ask for microphone permission.
+Student account. Open the app, tap the «Entrar» (Sign in) tab, enter the email and password above and tap «Entrar». This student is in the teacher's test group. The app is in Spanish, for Spanish speakers learning English. Tabs: Aprender (Learn: levels A1 to C1 with 3 stages and a video call), Temas (Topics), Vocabulario (Vocabulary), Juegos (Games allowed by the teacher), Salas (the group's speaking rooms) and Logros (Achievements). Speaking exercises ask for microphone permission.
 ```
 
 **Instrucción 2** · Nombre: `Teacher account` · Otra información:
