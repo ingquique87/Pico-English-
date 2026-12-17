@@ -73,7 +73,7 @@ Claves de ilustración válidas: hi, family, clock, coffee, beach, bag, suitcase
 ## Pendiente
 
 - Nada del plan de contenido: todos los niveles tienen 40 unidades completas.
-- **Google Play** (cuenta personal, declarada como comerciante): la app `io.github.picoenglish.twa` tiene una prueba interna y una **prueba cerrada (Alpha)** enviada a revisión el 16 de diciembre de 2026, con la lista «Verificadores» (27 correos) y 11 países. Cuando Google la apruebe: compartir el enlace de la prueba, mantener al menos 12 verificadores durante 14 días seguidos y luego **Solicitar acceso a producción**. `assetlinks.json` (repo `picoenglish.github.io`) ya tiene las huellas de Google Play y la de la clave de subida. Falta subir el video promocional a YouTube y pegar su enlace en la ficha.
+- **Google Play** (cuenta personal, declarada como comerciante): la app `io.github.picoenglish.twa` tiene una prueba interna y una **prueba cerrada (Alpha)** aprobada y publicada el 16 de diciembre de 2026, con la lista «Verificadores» (27 correos) y 11 países. Siguiente: compartir el enlace de la prueba (Prueba cerrada → Verificadores → «Unirse en la Web», `https://play.google.com/apps/testing/io.github.picoenglish.twa`), mantener al menos 12 verificadores durante 14 días seguidos y luego **Solicitar acceso a producción**. `assetlinks.json` (repo `picoenglish.github.io`) ya tiene las huellas de Google Play y la de la clave de subida. Falta subir el video promocional a YouTube y pegar su enlace en la ficha.
 
 ## Notas
 
